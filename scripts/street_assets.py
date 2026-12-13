@@ -25,7 +25,8 @@ def template(kind):
 class Assembly:
     """Store closed solids, allowing a small overlap at physical joints."""
 
-    def __init__(self):
+    def __init__(self, pitch):
+        self.pitch = pitch
         self.vertices, self.faces, self.material = [], [], []
         self.n = 0
         self.foundations = []
@@ -33,7 +34,7 @@ class Assembly:
     def locate(self, xy, ux):
         ux = np.array(ux)/np.linalg.norm(ux)
         self.basis = np.array([[*ux, 0], [-ux[1], ux[0], 0], [0., 0., 1.]])
-        self.origin = np.array([*xy, float(ground(*xy))])
+        self.origin = np.array([*xy, float(ground(*xy,self.pitch))])
 
     def add(self, kind, center, extents, mat, axis="z"):
         vertices, faces = template(kind)
@@ -50,7 +51,7 @@ class Assembly:
 
     def post(self, x, y, top, size, mat=METAL, kind="cylinder"):
         xy = (np.array([x, y, 0]) @ self.basis + self.origin)[:2]
-        terrain = [float(ground(*xy, pitch)) for pitch in (8,24)]
+        terrain = [float(ground(*xy, pitch)) for pitch in ((8,24) if self.pitch==8 else (self.pitch,))]
         low = min(*terrain, self.origin[2]) - .3 - self.origin[2]
         self.add(kind, (x,y,(top+low)/2), (*size,top-low), mat)
         self.foundations.append(min(terrain) - self.origin[2] - low)
@@ -144,14 +145,14 @@ def approach(row, tags, roads):
     return (dy,-dx), width
 
 
-def main():
+def assemble(pitch=8):
     roads = gpd.read_parquet("derived/roads.parquet")
     points = gpd.read_parquet("derived/pois.parquet")
     motor = roads.loc[roads.highway.isin(("primary","secondary","tertiary","residential","primary_link",
                                           "motorway_link","unclassified","trunk","service"))]
     walk = roads.loc[roads.highway.isin(("footway","cycleway","pedestrian","path"))]
     counts = Counter()
-    mesh = Assembly()
+    mesh = Assembly(pitch)
     for row in points.itertuples():
         tags = json.loads(row.tags)
         if tags.get("indoor") == "yes":
@@ -200,6 +201,8 @@ def main():
     _, ids = np.unique(v,axis=0,return_inverse=True)
     assert len(np.unique(np.sort(ids[f],axis=1),axis=0)) == len(f)
     assert min(mesh.foundations) >= .299
+    if pitch!=8:
+        return v,f,mat
     np.savez_compressed("derived/furniture.npz",v=v,f=f,mat=mat)
     with np.load("derived/furniture.npz") as check:
         assert np.array_equal(check["v"],v) and np.array_equal(check["f"],f) and np.array_equal(check["mat"],mat)
@@ -212,4 +215,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    assemble()

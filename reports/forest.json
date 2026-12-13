@@ -1,0 +1,44 @@
+{
+  "chm_peaks": 59339,
+  "canopy_pixels_ge5m": 4597017,
+  "modern_tiles": [
+    "391000_4025000",
+    "391000_4026000",
+    "391000_4027000",
+    "392000_4025000",
+    "392000_4026000"
+  ],
+  "osm_points": 236,
+  "local_lidar_peaks": 13179,
+  "sparse_peaks": 81021,
+  "naip_screened": 8909,
+  "naip_rejected": 175,
+  "after_height_test": 109003,
+  "exclusion_failures": 0,
+  "footprint_overlaps": 0,
+  "stems": 82200,
+  "osm_stems": 124,
+  "lidar_stems": 10457,
+  "chm_stems": 32739,
+  "sparse_stems": 38880,
+  "needleleaf": 3,
+  "height_chm": 21093,
+  "height_lidar2015": 49260,
+  "height_lidar_recent": 11847,
+  "height_m_p05_p50_p95": [
+    5.656036376953125,
+    12.238662719726562,
+    23.65687713623047
+  ],
+  "radius_m_p05_p50_p95": [
+    2.0,
+    3.5,
+    8.930000305175781
+  ],
+  "max_base_error_m": 3.814697265625e-06,
+  "min_spacing_m": 3.5355339059327378,
+  "city_inventory_size": 5141,
+  "inventory_within_2m": 71,
+  "inventory_within_5m": 176,
+  "inventory_median_m": 34.93896165414659
+}

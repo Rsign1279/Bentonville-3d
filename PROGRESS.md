@@ -42,3 +42,10 @@ Checked all 30 camera sites against the polygon, assigned 40 date and material r
 
 **In progress** · Canopy and street assets.
 **Next** · Assemble physically based materials and verify daylight renders.
+
+### 06 · Canopy and street assets
+
+Validated 82,200 placements against the master terrain and exclusions, including 61,107 heights based on LiDAR. The five prototype meshes have paired edges and positive volumes. Three trees have observed needleleaf tags. Modelled crowns are procedural, and only 176 of 5,141 municipal tree locations have a modelled stem within 5 m. The street layer contains 348 mapped assets. Each of its 2,791 solid components passed topology tests.
+
+**In progress** · Check the material library and initial renders.
+**Next** · Test optimized glTF, gallery and portable opening.

@@ -1,0 +1,11 @@
+{
+  "step_px": 16,
+  "side_m": 5.12,
+  "blocks_touching_city": 3557516,
+  "all_black": 0,
+  "all_white": 0,
+  "any_constant_color": 2275,
+  "constant_centers_in_buildings": 2183,
+  "constant_centers_in_water": 75,
+  "other_constant_centers": 17
+}
