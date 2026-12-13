@@ -35,3 +35,10 @@ During this phase route segments were split exactly at triangle edges. The revis
 
 **In progress** · Check landmark date conflicts and facade charts.
 **Next** · Vegetation, material and lighting, then LOD export.
+
+### 05 · Landmark detail
+
+Checked all 30 camera sites against the polygon, assigned 40 date and material rules and traced 29 roof areas. Of those, 25 have at least five LiDAR observations. The courthouse and museum front panels passed orientation and UV checks. Initial eye-level QA exposed lettering distortion. The wall charts now follow rectified parapet measurements and use nonrepeating image edges. The Compton Gardens roof was capped against the measured 2 m inset single-return maximum. The northern Crystal Bridges extension is represented only as an outline where older measurements predate construction. Removing two more preconstruction estimates reduced the final building count to 16,009 solids plus 3,284 unresolved outlines.
+
+**In progress** · Canopy and street assets.
+**Next** · Assemble physically based materials and verify daylight renders.

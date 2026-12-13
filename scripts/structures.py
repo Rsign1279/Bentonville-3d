@@ -136,8 +136,11 @@ def wall_uv(xy,a,b,z,floor,grade,tag):
         custom=on[a]&on[b]
         u0[custom]=u[a[custom]]
         u1[custom]=u[b[custom]]
-        v0[custom]=(floor-grade)/max(1,np.median(z)-grade)
-        va[custom]=vb[custom]=1
+        # Chart each planar bay at constant scale, independently of its neighbors.
+        band_z=np.maximum(z[a[custom]],z[b[custom]])-grade
+        v0[custom]=(floor-grade)/band_z
+        va[custom]=(z[a[custom]]-grade)/band_z
+        vb[custom]=(z[b[custom]]-grade)/band_z
     uv=np.stack((u0,v0,u1,v0,u1,vb,u0,v0,u1,vb,u0,va),axis=1).reshape(-1,3,2)
     return uv,custom.repeat(2)
 
@@ -156,6 +159,7 @@ def main():
     labels+=list(styles)
     def mid(key):return ntiles+labels.index(key)
     blocks=[]
+    partial=[]
     rows=[]
     summary=[]
     missing=[]
@@ -166,7 +170,13 @@ def main():
         height=row.height
         style=styles.get(tag)
         poly=row.geometry.simplify(.008,preserve_topology=True)
-        if style and style.get('min_year',2015)>2015 and source=='lidar2015':
+        if style and 'north_limit_2015' in style:
+            # Separate the undocumented height of the post-survey extension.
+            area=sh.box(391000,4026000,393000,style['north_limit_2015'])
+            partial.extend(sh.get_parts(poly.difference(area)))
+            poly=poly.intersection(area)
+            df.at[k,'geometry']=poly
+        if style and style.get('min_year',2015)>2015 and source.startswith('lidar2015'):
             source='microsoft'
             height=row.ms_height if row.ms_height>=1.8 else np.nan
         probe=sh.get_coordinates(sh.segmentize(poly,6.0))
@@ -204,6 +214,36 @@ def main():
         if sample is not None:
             roof_z=np.maximum(sample-np.percentile(sample,75)+top,grade+max(1.0,height*.24))
         else:roof_z=np.full(len(xy),top)
+        if tag in FRONTS:
+            # Rectify the street parapet bands from the surveyed front profile.
+            _,pt,end=FRONTS[tag]
+            axis=np.subtract(end,pt)
+            rel=xy-pt
+            u=rel@axis/np.dot(axis,axis)
+            use=(np.abs(rel[:,0]*axis[1]-rel[:,1]*axis[0])<.1*np.linalg.norm(axis))&(u>=-.01)&(u<=1.01)
+            if tag=='w577226262':
+                roof_z[use]=409.65
+            else:
+                y=xy[use,1]
+                roof_z[use]=grade+np.where(y<4025948,14.5,np.where(y<4025952,13,10))
+            top=float(np.percentile(roof_z,75))
+            height=top-grade
+        if tag=='w912841368':
+            # Nearby tree canopy is above the measured Compton roof. Use
+            # only the highest single return in the 2 m inset as upper bound.
+            with np.load('raw/lidar/391000_4026000.npz') as las:
+                vals=las['dsm']
+                jj,ii=np.where((las['multiple']==0)&np.isfinite(vals))
+                inside=sh.contains_xy(poly.buffer(-2),391000.5+ii,4026999.5-jj)
+                limit=float(vals[jj[inside],ii[inside]].max())
+                print('Compton upper limit',limit)
+                assert 394<limit<396
+                roof_z=np.minimum(roof_z,limit)
+        if tag=='r8240824':
+            # Trim basement exposure at the hill exit, and preserve the site datum.
+            roof_z=np.maximum(roof_z,ground(*xy.T)+.10)
+            top=float(np.percentile(roof_z,75))
+            height=top-grade
         # Reproduce the same vertices in reverse winding on the horizontal base.
         nv=len(xy)
         verts=np.vstack((np.column_stack((xy,roof_z)),np.column_stack((xy,np.full(nv,floor)))))
@@ -245,7 +285,7 @@ def main():
     np.savez('derived/structures.npz',v=v,f=f,mat=mat,uv=uv,labels=labels)
     out.to_parquet('derived/modeled.parquet',index=False)
     misses=df.iloc[missing]
-    xyz,ring=sh.get_coordinates(sh.get_exterior_ring(misses.geometry.array),return_index=True)
+    xyz,ring=sh.get_coordinates(sh.get_exterior_ring(list(misses.geometry)+partial),return_index=True)
     np.savez('derived/unresolved.npz',v=(np.column_stack((xyz,ground(*xyz.T)))-OFFSET).astype('f'),
              counts=np.bincount(ring))
     report=dict(footprints=len(df),solids=len(out),unresolved=len(missing),

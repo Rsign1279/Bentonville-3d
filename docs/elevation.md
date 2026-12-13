@@ -38,3 +38,15 @@ The rasters in `derived/` share a 1 m north-up grid beginning at easting 380000 
 The ground raster is gap-free. The lidar surface used for above-ground measurements has partial coverage. A network outage interrupted the 2015 EPT transfer after 738 of 2,255 candidate nodes. The reduced historical surface has observed returns in 22,317,794 of 92,722,494 municipal cell centres. Return density varies by location and octree depth.
 
 Five current 1 km² tiles contain 70,794,432 points acquired between January 2 and March 6, 2025. They give 4,971,548 valid cells out of 5,000,000 inside these tiles. After replacing historical tiles the observed citywide count is 27,142,334 (29.27%). The usable 2025 tiles have lower-left coordinates (391000, 4025000), (391000, 4026000), (391000, 4027000), (392000, 4025000) and (392000, 4026000). The remaining requested current tiles returned upstream HTTP 503 errors. A roof or tree outside this sample requires other evidence.
+
+## Ground consistency audit
+
+Run `python scripts/lidar_check.py` after the grid and LAZ downloads. The script checks the SHA-256 digest of each modern source and picks the closest non-withheld class-2 return to the centre of each 25 m cell, ignoring elevation during selection. It bilinearly samples the 1 m DEM and evaluates both triangulated terrain lattices at the same XY. The residual is the modeled elevation minus the return elevation.
+
+Of 8,000 cells, 7,921 contained an eligible observation. See [the aggregate report](../reports/lidar_ground.json). All quantities below are vertical distances. These checks quantify terrain simplification over the sampled downtown area. The returns likely share source data with the DEM, so independent survey checks are still needed.
+
+| Surface | Median absolute error | 95th percentile | Maximum | Above 2 m |
+| --- | ---: | ---: | ---: | ---: |
+| 1 m working DEM | 0.009 m | 0.053 m | 0.681 m | 0 |
+| 8 m terrain | 0.047 m | 0.316 m | 2.529 m | 2 |
+| 32 m terrain | 0.150 m | 1.208 m | 6.445 m | 164 |

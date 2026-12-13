@@ -1,9 +1,9 @@
 {
   "footprints": 19293,
-  "solids": 16011,
-  "unresolved": 3282,
+  "solids": 16009,
+  "unresolved": 3284,
   "sources": {
-    "lidar2015": 8451,
+    "lidar2015": 8449,
     "microsoft": 5893,
     "lidar": 1574,
     "lidar2015_sparse": 33,
@@ -13,8 +13,8 @@
     "site_2015": 1,
     "site_mixed": 1
   },
-  "shaped_roofs": 4564,
-  "area_m2": 6028897.729469307,
+  "shaped_roofs": 4562,
+  "area_m2": 6006689.024737156,
   "landmarks": [
     {
       "identifier": "w211198877",
@@ -100,7 +100,18 @@
       "source": "lidar",
       "height_m": 5.376,
       "roof_min": 394.1,
-      "roof_max": 407.8,
+      "roof_max": 394.94,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w949466244",
+      "name": "Walton Whole Health & Fitness Parking",
+      "vertices": 25184,
+      "source": "lidar",
+      "height_m": 3.743,
+      "roof_min": 399.83,
+      "roof_max": 405.5,
       "front": 0,
       "surface": true
     },
@@ -138,13 +149,46 @@
       "surface": false
     },
     {
+      "identifier": "w1209446797",
+      "name": "Walton Whole Health & Fitness",
+      "vertices": 19852,
+      "source": "lidar",
+      "height_m": 15.126,
+      "roof_min": 403.99,
+      "roof_max": 416.02,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w1209446798",
+      "name": "Little Squiggles Children\u2019s Enrichment Center",
+      "vertices": 5534,
+      "source": "lidar",
+      "height_m": 4.83,
+      "roof_min": 403.54,
+      "roof_max": 406.64,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w1209446799",
+      "name": "Little Squiggles Children\u2019s Enrichment Center",
+      "vertices": 5548,
+      "source": "lidar",
+      "height_m": 4.828,
+      "roof_min": 403.54,
+      "roof_max": 406.66,
+      "front": 0,
+      "surface": true
+    },
+    {
       "identifier": "r8240824",
       "name": "Crystal Bridges",
-      "vertices": 19215,
+      "vertices": 13113,
       "source": "site_mixed",
-      "height_m": 14.796,
-      "roof_min": 367.25,
-      "roof_max": 386.46,
+      "height_m": 9.419,
+      "roof_min": 366.82,
+      "roof_max": 386.42,
       "front": 0,
       "surface": true
     },
@@ -175,6 +219,14 @@
     "Together",
     "Change",
     "Upstream",
-    "Always"
+    "Always",
+    "Parking Deck B",
+    "Parking Deck C",
+    "Parking Deck H",
+    "Parking Deck J",
+    "Parking Deck G",
+    "Parking Deck F",
+    "Parking Deck E",
+    "Parking Deck D"
   ]
 }

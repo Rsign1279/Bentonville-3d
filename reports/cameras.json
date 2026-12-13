@@ -1,0 +1,596 @@
+[
+  {
+    "name": "Bentonville City Square",
+    "id": "square",
+    "ref": "square",
+    "position": [
+      660.27965,
+      825.58537,
+      172.83708
+    ],
+    "target": [
+      599.0,
+      957.0,
+      51.23708
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 130.262
+  },
+  {
+    "name": "Benton County Courthouse",
+    "id": "courthouse",
+    "ref": "courthouse",
+    "position": [
+      579.27553,
+      910.16079,
+      113.81641
+    ],
+    "target": [
+      669.0,
+      952.0,
+      49.52641
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 69.138
+  },
+  {
+    "name": "Crystal Bridges Museum of American Art",
+    "id": "crystal_bridges",
+    "ref": "crystal_bridges",
+    "position": [
+      1195.5,
+      2248.54929,
+      325.49537
+    ],
+    "target": [
+      1052.0,
+      2000.0,
+      21.53537
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 292.839
+  },
+  {
+    "name": "Walmart Home Office",
+    "id": "home_office",
+    "ref": "home_office",
+    "position": [
+      1361.08978,
+      457.09557,
+      771.73603
+    ],
+    "target": [
+      1882.0,
+      20.0,
+      56.93603
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 725.506
+  },
+  {
+    "name": "Walmart Museum",
+    "id": "walmart_museum",
+    "ref": "walmart_museum",
+    "position": [
+      603.118,
+      918.19076,
+      82.05137
+    ],
+    "target": [
+      542.0,
+      948.0,
+      51.33137
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 37.671
+  },
+  {
+    "name": "Bentonville High School",
+    "id": "high_school",
+    "ref": "high_school",
+    "position": [
+      1505.07918,
+      -1320.6695,
+      288.71975
+    ],
+    "target": [
+      1708.847,
+      -1491.651,
+      52.65975
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 239.602
+  },
+  {
+    "name": "8th Street Market",
+    "id": "eighth_street",
+    "ref": "eighth_street",
+    "position": [
+      1393.7863,
+      5.18894,
+      169.31274
+    ],
+    "target": [
+      1353.439,
+      137.159,
+      49.73274
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 124.893
+  },
+  {
+    "name": "Razorback Greenway · Mile 35",
+    "id": "greenway",
+    "ref": "greenway",
+    "position": [
+      662.73259,
+      1438.03687,
+      190.61658
+    ],
+    "target": [
+      727.0,
+      1537.0,
+      36.13658
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 158.664
+  },
+  {
+    "name": "Compton Gardens",
+    "id": "compton_gardens",
+    "ref": "compton_gardens",
+    "position": [
+      547.641,
+      1313.67922,
+      184.01754
+    ],
+    "target": [
+      631.0,
+      1400.0,
+      46.01754
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 140.98
+  },
+  {
+    "name": "Downtown Bentonville",
+    "id": "downtown",
+    "ref": "downtown",
+    "position": [
+      272.64079,
+      598.95022,
+      342.54535
+    ],
+    "target": [
+      600.0,
+      950.0,
+      50.94535
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 299.577
+  },
+  {
+    "name": "The Momentary",
+    "id": "momentary",
+    "ref": "momentary",
+    "position": [
+      1020.36792,
+      157.26311,
+      141.35031
+    ],
+    "target": [
+      1120.0,
+      276.0,
+      51.25031
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 92.385
+  },
+  {
+    "name": "Osage Park",
+    "id": "osage_park",
+    "ref": "osage_park",
+    "position": [
+      -183.15825,
+      -676.97189,
+      506.97001
+    ],
+    "target": [
+      -342.302,
+      -1166.766,
+      44.32001
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 468.302
+  },
+  {
+    "name": "The Peel Mansion Museum & Heritage Gardens",
+    "id": "peel_mansion",
+    "ref": "peel_mansion",
+    "position": [
+      -609.37097,
+      536.80405,
+      116.03599
+    ],
+    "target": [
+      -656.57,
+      595.09,
+      53.78599
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 67.778
+  },
+  {
+    "name": "Coler South Gateway",
+    "id": "coler",
+    "ref": "coler",
+    "position": [
+      -1894.04707,
+      1309.56287,
+      120.88453
+    ],
+    "target": [
+      -1928.47,
+      1438.031,
+      5.85453
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 110.867
+  },
+  {
+    "name": "Bentonville Public Library",
+    "id": "library",
+    "ref": "library",
+    "position": [
+      452.38301,
+      516.72609,
+      199.50525
+    ],
+    "target": [
+      605.178,
+      442.203,
+      50.80525
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 154.979
+  },
+  {
+    "name": "Memorial Park",
+    "id": "memorial_park",
+    "ref": "memorial_park",
+    "position": [
+      2848.56566,
+      1607.93971,
+      456.27354
+    ],
+    "target": [
+      2670.783,
+      1189.11,
+      48.22354
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 416.466
+  },
+  {
+    "name": "Citizens Park",
+    "id": "citizens_park",
+    "ref": "citizens_park",
+    "position": [
+      -843.06127,
+      -3520.99314,
+      244.15104
+    ],
+    "target": [
+      -990.27,
+      -3684.485,
+      49.95104
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 199.173
+  },
+  {
+    "name": "Vaughn Elementary School",
+    "id": "vaughn",
+    "ref": "vaughn",
+    "position": [
+      -7309.0014,
+      -4420.63068,
+      301.80843
+    ],
+    "target": [
+      -7069.809,
+      -4588.115,
+      42.08843
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 264.3
+  },
+  {
+    "name": "Wishing Springs Trailhead",
+    "id": "wishing_springs",
+    "ref": "wishing_springs",
+    "position": [
+      -399.33295,
+      6152.49023,
+      141.42363
+    ],
+    "target": [
+      -419.716,
+      6346.422,
+      -30.02637
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 176.222
+  },
+  {
+    "name": "Razorback Greenway · Mile 32",
+    "id": "greenway_south",
+    "ref": "greenway_south",
+    "position": [
+      2389.76531,
+      -1936.40812,
+      217.18857
+    ],
+    "target": [
+      2232.007,
+      -1821.79,
+      45.73857
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 175.988
+  },
+  {
+    "name": "Handcut Hollow MTB Park",
+    "id": "handcut_hollow",
+    "ref": "handcut_hollow",
+    "position": [
+      3979.656,
+      3724.191,
+      526.53715
+    ],
+    "target": [
+      3440.656,
+      3724.191,
+      42.04715
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 491.204
+  },
+  {
+    "name": "Benton County Fairgrounds",
+    "id": "fairgrounds",
+    "ref": "fairgrounds",
+    "position": [
+      -7181.77791,
+      -5482.7102,
+      419.32307
+    ],
+    "target": [
+      -7404.344,
+      -5126.53,
+      43.12307
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 387.194
+  },
+  {
+    "name": "Skills Park at Slaughter Pen",
+    "id": "slaughter_pen",
+    "ref": "slaughter_pen",
+    "position": [
+      737.226,
+      4512.28378,
+      139.1444
+    ],
+    "target": [
+      820.226,
+      4656.044,
+      -5.9156
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 159.654
+  },
+  {
+    "name": "Thaden Library",
+    "id": "thaden",
+    "ref": "thaden",
+    "position": [
+      727.3676,
+      -243.25846,
+      125.26442
+    ],
+    "target": [
+      766.821,
+      -162.367,
+      49.36442
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 83.051
+  },
+  {
+    "name": "Fly’s Eye Dome",
+    "id": "dome",
+    "ref": "dome",
+    "position": [
+      1189.12323,
+      1913.72307,
+      78.05593
+    ],
+    "target": [
+      1228.088,
+      1887.441,
+      41.28593
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 44.935
+  },
+  {
+    "name": "Razorback Greenway · Mile 38",
+    "id": "greenway_north",
+    "ref": "greenway_north",
+    "position": [
+      -187.84216,
+      5519.20286,
+      151.67968
+    ],
+    "target": [
+      -167.041,
+      5321.293,
+      -23.41032
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 165.722
+  },
+  {
+    "name": "Orchards Park",
+    "id": "orchards_park",
+    "ref": "orchards_park",
+    "position": [
+      1620.10271,
+      1554.39463,
+      250.38792
+    ],
+    "target": [
+      1786.12,
+      1399.581,
+      49.81792
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 208.285
+  },
+  {
+    "name": "Cornerstone Ridge Park",
+    "id": "cornerstone_ridge",
+    "ref": "cornerstone_ridge",
+    "position": [
+      -4035.39834,
+      -3404.65516,
+      296.44265
+    ],
+    "target": [
+      -3753.348,
+      -3329.08,
+      36.72265
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 268.798
+  },
+  {
+    "name": "21c Museum Hotel Bentonville",
+    "id": "museum_hotel",
+    "ref": "museum_hotel",
+    "position": [
+      718.25909,
+      1020.14337,
+      132.40768
+    ],
+    "target": [
+      674.676,
+      1105.68,
+      51.04768
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 90.881
+  },
+  {
+    "name": "Alice Walton School of Medicine",
+    "id": "medicine",
+    "ref": "medicine",
+    "position": [
+      1362.78931,
+      1899.76144,
+      236.17815
+    ],
+    "target": [
+      1503.842,
+      2062.024,
+      46.52815
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 208.644
+  },
+  {
+    "name": "Bentonville City Square",
+    "id": "square_eye",
+    "ref": "square",
+    "position": [
+      593.0,
+      925.0,
+      46.08236
+    ],
+    "target": [
+      590.0,
+      960.0,
+      49.20339
+    ],
+    "lens": 25,
+    "view": "eye level",
+    "agl_m": 1.65
+  },
+  {
+    "name": "Benton County Courthouse",
+    "id": "courthouse_eye",
+    "ref": "courthouse",
+    "position": [
+      629.0,
+      968.0,
+      46.28893
+    ],
+    "target": [
+      651.0,
+      956.0,
+      51.60371
+    ],
+    "lens": 19,
+    "view": "eye level",
+    "agl_m": 1.65
+  },
+  {
+    "name": "Walmart Museum",
+    "id": "walmart_museum_eye",
+    "ref": "walmart_museum",
+    "position": [
+      581.0,
+      956.0,
+      46.79095
+    ],
+    "target": [
+      553.5,
+      949.0,
+      50.914
+    ],
+    "lens": 29,
+    "view": "eye level",
+    "agl_m": 1.65
+  }
+]

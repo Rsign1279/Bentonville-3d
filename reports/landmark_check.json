@@ -1,0 +1,36 @@
+{
+  "in_boundary": 30,
+  "styles": 40,
+  "mask_count": 29,
+  "masked_footprints": 8,
+  "overlap_m2": 0.0,
+  "zones_with_samples": 25,
+  "facades": {
+    "w577226262": {
+      "material": "courthouse",
+      "image_px": [
+        2400,
+        1320
+      ],
+      "triangles": 48,
+      "west_or_east": "west",
+      "length_m": 29.445,
+      "max_u_error": 7.592454052546271e-07,
+      "max_distance_m": 2.9722533801233475e-05,
+      "min_normal_dot": 0.99999999932836
+    },
+    "w211198877": {
+      "material": "walmart_museum",
+      "image_px": [
+        2400,
+        1200
+      ],
+      "triangles": 42,
+      "west_or_east": "east",
+      "length_m": 25.41,
+      "max_u_error": 1.188350308711783e-06,
+      "max_distance_m": 2.901772353780285e-05,
+      "min_normal_dot": 0.9999999989514
+    }
+  }
+}

@@ -17,13 +17,13 @@ INDEX = ('https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/LPC/Projects
 CACHE = Path('raw/lidar')
 
 
-def sources():
+def sources(verify_index=False):
     folder = Path('raw/lidar-index.txt')
-    if not folder.exists():
+    if verify_index and not folder.exists():
         r = requests.get(INDEX, timeout=90)
         r.raise_for_status()
         folder.write_bytes(r.content)
-    urls = {u.split('/')[-1]: u for u in folder.read_text().splitlines()}
+    urls = set(folder.read_text().splitlines()) if verify_index else None
     area = geometry().buffer(20)
     x0, y0, x1, y1 = grid()
     tiles = []
@@ -31,8 +31,11 @@ def sources():
         for y in range(y0, y1, 1000):
             if area.intersects(shapely.box(x, y, x+1000, y+1000)):
                 code = f'15SUA{(x-300000)//100:03d}{(y-4000000)//100:03d}'
-                url = urls[f'USGS_LPC_AR_Western_B24_{code}.laz']
-                assert url.startswith('https://rockyweb.usgs.gov/')
+                url = ('https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/'
+                       'Projects/AR_Western_B24/AR_Western_1_B24/LAZ/'
+                       f'USGS_LPC_AR_Western_B24_{code}.laz')
+                if verify_index and url not in urls:
+                    raise ValueError(f'{url} absent from the USGS published index')
                 tiles.append((x, y, url))
     return sorted(tiles, key=lambda t: (t[0]-391500)**2+(t[1]-4025600)**2)
 
@@ -61,7 +64,7 @@ def download(url, target):
 def fetch(t):
     x, y, url = t
     name = CACHE / f'{x}_{y}.laz'
-    if not name.exists() and not name.with_suffix('.npz').exists():
+    if not name.exists():
         download(url, name)
     return name
 
@@ -178,17 +181,23 @@ def main():
     args = parser.parse_args()
     CACHE.mkdir(exist_ok=True, parents=True)
     if args.mode == 'download':
-        chosen = sources()
+        chosen = sources(verify_index=not args.selection)
         if args.selection:
             items = json.loads(args.selection.read_text())['tiles']
             chosen = [t for t in chosen if items[f'{t[0]}_{t[1]}']['year'] > 2015]
+            for x, y, url in chosen:
+                assert url == items[f'{x}_{y}']['url']
         if .8 * shutil.disk_usage('.').free < (len(chosen)*80e6+1e9):
             raise RuntimeError('Insufficient disk space for requested lidar tiles')
         with ThreadPoolExecutor(args.workers) as pool:
             for f in as_completed(pool.submit(fetch, t) for t in chosen):
                 name = f.result()
-                if name.exists():
-                    reduce_tile(name)
+                if args.selection:
+                    digest = hashlib.sha256(name.read_bytes()).hexdigest()
+                    if digest != items[name.stem]['sha256']:
+                        raise ValueError(f'Changed source file {name}, inspect before rebuilding')
+                reduced = reduce_tile(name)
+                print('Verified', reduced, flush=True)
     elif args.mode in ['assemble', 'reduce']:
         current()
     if args.mode in ['historical', 'assemble']:
