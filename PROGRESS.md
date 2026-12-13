@@ -63,3 +63,10 @@ The 44,282,464-byte binary glTF passed schema, accessor, face winding, image and
 
 **In progress** · Review rendered views against the 30 USDA windows and record control residuals.
 **Next** · Verify a clean clone with Git LFS assets.
+
+### 09 · Validation and corrections
+
+Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 64-building samples. Full residuals and shortcomings are in VALIDATION.md. All 33 renders were reviewed against 30 mapped NAIP windows. The review prompted fitting the central square to 184 edge returns and 105 elevated returns. Rebuilt the street assets and both models, rerendered the affected views, and repeated topology, GLB and Blender checks. The updated binary glTF is 44,316,712 bytes with 1,243,592 stored triangles. All images in the comparison viewer loaded in an isolated headless Chromium process using a local HTTP server. Keyboard navigation, wrapping and widths of 320, 390, 768 and 1360 px passed.
+
+**In progress** · Reprocess a separate copy of the cached inputs. Verify the deliverable checkout and recover the upstream push.
+**Next** · Record the final Git state and archive a clean, usable project.

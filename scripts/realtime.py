@@ -331,7 +331,8 @@ def furniture(model):
     for index,(name,rgb,metal,rough) in enumerate((
         ("Powder coat",(61,69,65),.45,.65), ("Timber",(151,97,64),0.,.84),
         ("Galvanized steel",(164,174,175),.67,.51), ("Lamp glass",(223,220,178),0.,.22),
-        ("Black housing",(33,36,36),.19,.72))):
+        ("Black housing",(33,36,36),.19,.72), ("Square bed",(105,112,70),0.,.76),
+        ("Fountain rim",(195,191,169),0.,.67), ("Winter profile",(53,73,46),0.,.75))):
         pts,tri,_ = subset(v,f[mat==index])
         items.append(model.primitive(pts,tri,model.material(name,rgb,rough,metal)))
     model.add("Street assets",items,"furniture")

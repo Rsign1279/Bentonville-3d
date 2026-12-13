@@ -1,0 +1,17 @@
+{
+  "structures": 16009,
+  "roof_vertices": 493167,
+  "max_z_difference_from_recorded_top_m": 3.050009536309517e-05,
+  "count_z_difference_above_1mm": 0,
+  "max_z_difference_from_recorded_base_m": 1.9073308976658154e-06,
+  "foundations_above_terrain_at_all_vertices": 0,
+  "foundations_above_terrain_at_any_vertex": 0,
+  "roofs_at_or_below_terrain_at_all_vertices": 0,
+  "roofs_at_or_below_terrain_at_any_vertex": 0,
+  "wall_edges": 239904,
+  "wall_probe_count": 796157,
+  "max_gap_under_wall_m": 0.0,
+  "structures_with_wall_gaps": [],
+  "max_buried_wall_top_m": 0.0,
+  "structures_with_buried_wall_tops": []
+}

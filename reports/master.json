@@ -2,9 +2,9 @@
   "cameras": 33,
   "geometry": {
     "furniture": {
-      "faces": 76584,
-      "sha256": "503b61839d71bda7f7482e0f419f203440dc3410fb5d84e06b45f2690ab11820",
-      "vertices": 43874
+      "faces": 79272,
+      "sha256": "e99a2b82d99b44b34c719dc7ffdc6c36a5bf2d075cce98b1cdfd199b051b7cc5",
+      "vertices": 45222
     },
     "ground8": {
       "faces": 3472212,

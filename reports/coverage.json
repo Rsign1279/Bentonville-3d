@@ -1,0 +1,44 @@
+{
+  "centerlines": {
+    "records": 4594,
+    "length_m": 633981.0996273161,
+    "sample_count": 129174,
+    "max_spacing_m": 5,
+    "street_lines": 7122,
+    "paths": 4954,
+    "within_m": {
+      "2": 83.481,
+      "5": 94.534,
+      "10": 95.954,
+      "20": 96.331
+    }
+  },
+  "footprints": {
+    "merged": 19293,
+    "solid_count": 16009,
+    "count_pct": 82.97828227854663,
+    "area_pct": 82.50390533353014,
+    "unknown": 3284,
+    "guide_rings": 3285,
+    "reference": {
+      "osmbuildings": {
+        "reference_count": 17053,
+        "any_positive_overlap": 14511,
+        "iou_ge_50pct": 14499,
+        "iou_ge_80pct": 14498
+      },
+      "ms": {
+        "reference_count": 17751,
+        "any_positive_overlap": 15876,
+        "iou_ge_50pct": 15602,
+        "iou_ge_80pct": 14198
+      },
+      "agio": {
+        "reference_count": 18027,
+        "any_positive_overlap": 15687,
+        "iou_ge_50pct": 15372,
+        "iou_ge_80pct": 13942
+      }
+    }
+  }
+}

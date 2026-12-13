@@ -1,9 +1,9 @@
 {
   "asset": "furniture",
-  "vertices": 43874,
-  "faces": 76584,
+  "vertices": 45222,
+  "faces": 79272,
   "unpaired_edges": 0,
   "repeated_pairs": 0,
   "min_area_m2": 0.00018388032913208008,
-  "signed_m3": 88.54311748550766
+  "signed_m3": 174.71012959678976
 }

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bentonville · City survey</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152f31;font:16px/1.52 system-ui,sans-serif}main{max-width:1540px;margin:auto;padding:26px 4.5vw}header,.tools,.heading,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{border-bottom:1px solid #bac9c5;padding-bottom:15px}.eyebrow,.numeral,figcaption,small{font:bold 11px/1.5 ui-monospace,monospace;letter-spacing:.105em;text-transform:uppercase}.eyebrow{color:#006b62}header .eyebrow{font-size:13px}a{color:#00675d}h1{font:normal clamp(32px,3.6vw,64px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:8px 0}.heading{padding:26px 0 17px}.tools{gap:6px}button,select{background:#fffef9;cursor:pointer;color:inherit;border:1px solid #9baca6;border-radius:5px;padding:9px 12px;font:inherit}button:hover,button:focus-visible,select:focus-visible{background:#d7e9df}select{max-width:min(65vw,290px);text-overflow:ellipsis}.compare{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}figure{margin:0}figure img{display:block;width:100%;border-radius:3px}figcaption{padding:8px 0;letter-spacing:.08em;display:flex;justify-content:space-between;gap:6px}.mark{color:#006d64}.gap{color:#a2490d}.notes{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;border-top:1px solid #b7c3bb;margin:8px 0 20px;padding:15px 0 0}.notes p{margin:4px 0;font-size:clamp(15px,1.18vw,18px);max-width:75ch;padding-right:2em}.notes aside{font-size:14px;color:#435454}.notes aside div{margin:4px 0}nav{display:flex;gap:8px;overflow:auto;padding:7px 2px 13px}nav button{border:0;background:transparent;text-align:left;position:relative;padding:0;flex:none}nav img{height:82px;width:132px;display:block;border-radius:3px;object-fit:cover}nav .numeral{position:absolute;bottom:3px;left:4px;background:#13202dc9;color:#fff;padding:0 4px;border-radius:2px}nav button[aria-current=true]{outline:3px solid #087e71}footer{font-size:12px;color:#4d6060;border-top:1px solid #b7c3bb;margin-top:15px;padding-top:16px}#loc{font:13px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#506965}a:focus-visible{outline:3px solid #087e71}#source{margin-right:1em}.hint{font-size:12px;color:#506965}
+@media(max-width:760px){.compare,.notes{grid-template-columns:1fr}.heading{gap:10px;padding:19px 0}main{padding:16px}.notes p{padding:0}.tools{flex-wrap:nowrap}.compare{gap:3px}nav img{height:60px;width:96px}figcaption{font-size:10px}#loc{font-size:11px}}
+</style>
+<main>
+<header><div class="eyebrow">Bentonville &nbsp; / &nbsp; Arkansas</div><span id="loc"></span></header>
+<div class="heading"><div><div class="eyebrow" id="index"></div><h1 id="title"></h1></div>
+<div class="tools"><button id="back" aria-label="Previous view">←</button><select id="pick" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div></div>
+<section class="compare">
+<figure><a id="full"><img id="scene" width="1024" height="640" style="height:auto" alt=""></a><figcaption><span>Blender · Cycles</span><span id="pose"></span></figcaption></figure>
+<figure><a id="maplink"><img id="map" width="640" height="640" style="height:auto" alt=""></a><figcaption><span>USDA NAIP 2023</span><span>512 m · North up</span></figcaption></figure>
+</section>
+<section class="notes">
+<div><div class="eyebrow">Field comparison</div><p id="note"></p></div>
+<aside><div><strong class="mark">Cyan</strong> outlines mark modelled buildings. <strong class="gap">Orange</strong> marks missing heights. The white circle locates the reference site.</div><div id="shift"></div><a id="source" rel="noreferrer">Source image</a><a href="../reports/registration.csv">Registration data</a></aside>
+</section>
+<div class="hint">Use ← and → to browse. Select either image for full size. Overhead images can verify site context only for eye-level views.</div>
+<nav aria-label="Browse renders"></nav>
+<footer><span>© OpenStreetMap contributors · Arkansas GIS Office · USGS · USDA · Microsoft · Meta and WRI · Maxar</span><a href="../SOURCES.md">Data credits and terms</a></footer>
+</main>
+<script>
+const rows=/*DATA*/;
+const id=x=>document.getElementById(x), nav=document.querySelector('nav'), pad=x=>String(x).padStart(2,'0');
+let index=0;
+rows.forEach((r,i)=>{
+ const opt=document.createElement('option'); opt.textContent=pad(i+1)+'  '+r.name+(r.view==='eye level'?' · Eye level':'');id('pick').append(opt);
+ const b=document.createElement('button');b.title=opt.textContent;b.ariaLabel=opt.textContent;
+ const img=document.createElement('img');img.src=r.id+'.jpg';img.alt='';const n=document.createElement('span');n.textContent=pad(i+1);n.className='numeral';b.append(img,n);b.onclick=()=>go(i);nav.append(b);
+});
+function go(num){
+ index=(num+rows.length)%rows.length;const r=rows[index];id('pick').selectedIndex=index;
+ id('index').textContent='City model   /   '+pad(index+1)+' of '+rows.length;
+ id('title').textContent=r.name;id('loc').textContent=r.latitude.toFixed(5)+'° N    '+Math.abs(r.longitude).toFixed(5)+'° W';
+ id('scene').src=id('full').href=r.id+'.jpg';id('map').src=id('maplink').href='maps/'+r.ref+'.jpg';
+ id('scene').alt=r.name+' '+r.view+' render';id('map').alt='Annotated aerial comparison for '+r.name;
+ id('pose').textContent=r.view+'   ·   '+r.agl_m.toFixed(2)+' m above ground';
+ id('shift').textContent=r.support==='sufficient'?'State imagery and NAIP differ by '+Number(r.shift).toFixed(2)+' m at the fitted center. This is relative image alignment.':'Too few reliable matches to estimate the local image shift.';
+ id('source').href=r.source;id('note').textContent=r.review;
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-current',String(index===i)));
+ nav.scrollLeft=nav.children[index].offsetLeft-nav.offsetLeft-nav.clientWidth/2+66;
+ history.replaceState(null,'','#'+r.id);
+}
+id('pick').onchange=e=>go(e.target.selectedIndex);id('back').onclick=()=>go(index-1);id('next').onclick=()=>go(index+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)});
+go(Math.max(0,rows.findIndex(r=>r.id===location.hash.slice(1))));
+</script></html>

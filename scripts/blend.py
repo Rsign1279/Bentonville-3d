@@ -233,7 +233,9 @@ def guides():
 def furniture():
     data=np.load('derived/furniture.npz')
     palette=[material('Steel','#2c3839',.38,.6),material('Timber','#94623f'),material('Galvanized','#999a92',.45,.45),
-             material('Diffuser','#e8e6cf',.21),material('Rubber','#171a1a')]
+             material('Diffuser','#e8e6cf',.21),material('Rubber','#171a1a'),
+             material('Square · bed','#697046',bump=.04),material('Square · coping','#c3bfa9',bump=.012),
+             material('Square · winter profile','#35492e',bump=.05)]
     add('OSM · street assets',make_mesh('Furniture',data['v'],data['f'],palette,data['mat']),group('03   Streetscape'))
 
 

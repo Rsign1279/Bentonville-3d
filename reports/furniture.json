@@ -6,9 +6,9 @@
     "street_lamp": 8,
     "bench": 111
   },
-  "vertices": 43874,
-  "triangles": 76584,
-  "closed_positive_solids": 2791,
+  "vertices": 45222,
+  "triangles": 79272,
+  "closed_positive_solids": 2794,
   "minimum_foundation_depth_m": 0.3,
   "signal_nodes_omitted": 152
 }

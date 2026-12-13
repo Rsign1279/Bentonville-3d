@@ -191,12 +191,17 @@ def assemble(pitch=8):
     f = np.vstack(mesh.faces).astype("int32")
     mat = np.concatenate(mesh.material)
     assert len(f) == len(mat) and np.isfinite(v).all()
+    from plaza import assemble as plaza_assets
+    pv,pf,pm=plaza_assets(pitch)
+    f=np.vstack((f,pf+len(v)))
+    v=np.vstack((v,pv))
+    mat=np.concatenate((mat,pm))
     model = trimesh.Trimesh(v, f, process=False)
     assert model.is_volume and model.is_watertight and model.is_winding_consistent
     assert model.nondegenerate_faces().all() and model.unique_faces().all()
     pieces = model.split(only_watertight=False)
     assert all(part.is_volume for part in pieces)
-    assert len(pieces) == len(mesh.faces)
+    assert len(pieces) == len(mesh.faces)+3
     # Detect geometrically coincident faces irrespective of vertex indexing.
     _, ids = np.unique(v,axis=0,return_inverse=True)
     assert len(np.unique(np.sort(ids[f],axis=1),axis=0)) == len(f)
