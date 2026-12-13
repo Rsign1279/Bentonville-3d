@@ -1,0 +1,9 @@
+.raw/
+raw/
+.cache/
+.tmp/
+.venv/
+.config/
+derived/
+__pycache__/
+*.blend[0-9]*
