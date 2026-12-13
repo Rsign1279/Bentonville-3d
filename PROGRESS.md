@@ -49,3 +49,10 @@ Validated 82,200 placements against the master terrain and exclusions, including
 
 **In progress** · Check the material library and initial renders.
 **Next** · Test optimized glTF, gallery and portable opening.
+
+### 07 · Materials, sun and Blender assembly
+
+A fresh factory-settings Blender process loaded both relative libraries, checked 317 distinct image paths by decoding the assets, and verified all 33 camera objects. Mesh vertices, face indices and material IDs matched the intermediate geometry. The sky is a linear EXR baked in Cycles from Nishita, with a separate 42° sun. A bilateral compositor pass uses diffuse albedo as an edge guide. First renders prompted a change to the courthouse camera, bounded tree whorls with physical twigs and rectified facade charts. Geometry tests were repeated after those changes.
+
+**In progress** · Check the portable LOD.
+**Next** · Validate exported files and compare the gallery with real imagery.

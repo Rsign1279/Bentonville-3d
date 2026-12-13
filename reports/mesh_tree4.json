@@ -1,9 +1,9 @@
 {
   "asset": "tree4",
-  "vertices": 19576,
-  "faces": 36868,
+  "vertices": 64996,
+  "faces": 116308,
   "unpaired_edges": 0,
   "repeated_pairs": 0,
-  "min_area_m2": 5.03307187826589e-05,
-  "signed_m3": 0.7372884931785272
+  "min_area_m2": 1.0152627942417082e-06,
+  "signed_m3": 1.0263952213507996
 }

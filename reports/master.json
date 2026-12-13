@@ -1,0 +1,47 @@
+{
+  "cameras": 33,
+  "geometry": {
+    "furniture": {
+      "faces": 76584,
+      "sha256": "503b61839d71bda7f7482e0f419f203440dc3410fb5d84e06b45f2690ab11820",
+      "vertices": 43874
+    },
+    "ground8": {
+      "faces": 3472212,
+      "sha256": "2124115f25b5a21c81bbfd2c53b385a4a44d0d3604363de512b9ce931d3e3463",
+      "vertices": 1736070
+    },
+    "structures": {
+      "faces": 1908652,
+      "sha256": "d5fae6d280f524207d5310f808c9bd42f9a3ae95ea31b204e99e8171bc36541d",
+      "vertices": 986334
+    },
+    "tree0": {
+      "faces": 73672,
+      "sha256": "71e7a0c436ecbf2dd33d1073ba5ae36eba1cf8447d67f541f053b68a18a8f902",
+      "vertices": 41170
+    },
+    "tree1": {
+      "faces": 73672,
+      "sha256": "806f0c797bd735baee5dff03e0c57fd24a41cce41df03cf1dbdd1e69f755df67",
+      "vertices": 41170
+    },
+    "tree2": {
+      "faces": 73672,
+      "sha256": "7bffa3747a3df5398cd7e97a8d0b71ca80a24538826780b749088ea04bd57d80",
+      "vertices": 41170
+    },
+    "tree3": {
+      "faces": 73672,
+      "sha256": "d7086a68ea44d478259266c63be933530401aa66838b16adc71c14a38a89ecc3",
+      "vertices": 41170
+    },
+    "tree4": {
+      "faces": 116308,
+      "sha256": "9dfb727add3cef4832cfe4ca671da9693b66ae57da5d5276c370fa7f6f3cd51e",
+      "vertices": 64996
+    }
+  },
+  "images": 317,
+  "trees": 82200
+}

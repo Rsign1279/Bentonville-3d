@@ -80,12 +80,19 @@ def tree(seed,conifer):
         stem([0,0,z-.17],center,.016)
         w=.18+.12*(1-j/count) if conifer else .32
         crown(center,[w,w,.10 if conifer else .15],2)
-        for _ in range(9):
-            pt=center+rng.normal(0,[.67*w,.67*w,.06])
-            crown(pt,[w*.48,w*.42,.079],1)
-        for _ in range(8):
-            pt=center+rng.normal(0,[.82*w,.82*w,.071])
-            crown(pt,[.07,.07,.032],0)
+        # Every crown lobe grows from an attached woody twig. Keep all
+        # branchlets within this whorl, including the fine terminal clusters.
+        for _ in range(14):
+            direction=rng.normal(size=3)
+            direction/=np.linalg.norm(direction)
+            pt=center+direction*np.array([w,w,.10 if conifer else .15])
+            stem(center,pt,.0035)
+            crown(pt,[w*.42,w*.40,.058],1)
+            for j in range(3):
+                d=rng.normal(size=3)
+                tip=pt+(d/np.linalg.norm(d))*np.array([w*.4,w*.38,.056])
+                stem(pt,tip,.002)
+                crown(tip,[.06,.06,.024],0)
     combined=tm.util.concatenate([m for m,_ in parts])
     assert combined.is_watertight and combined.is_winding_consistent
     v=combined.vertices
