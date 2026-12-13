@@ -1,0 +1,63 @@
+"""Create fully expanded and restorable Git deliveries from a clean checkout."""
+from hashlib import sha256
+from pathlib import Path
+import shutil
+import subprocess as sp
+import zipfile
+import json
+
+OUT=Path('packages')
+
+
+def git(*args):
+    return sp.check_output(['git',*args]).decode().strip()
+
+
+def digest(file):
+    h=sha256()
+    with open(file,'rb') as f:
+        for data in iter(lambda:f.read(1048576),b''):
+            h.update(data)
+    return h.hexdigest()
+
+
+def main():
+    assert not git('status','--porcelain')
+    assert shutil.disk_usage('.').free>3e9
+    OUT.mkdir(exist_ok=True)
+    git('lfs','fsck')
+    oid=git('rev-parse','main')
+    assert git('rev-parse','HEAD')==oid
+    paths=list(map(Path,git('ls-files').splitlines()))
+    assert all(p.parts[0] not in ('raw','derived','packages','.tmp','.cache','.venv','.git') for p in paths)
+    assert all(p.is_file() and p.stat().st_size<100000000 and not p.is_symlink() for p in paths)
+    work=OUT/'BentonvilleReplica.zip'
+    backup=OUT/'BentonvilleHistory.zip'
+    with zipfile.ZipFile(work,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=2) as z:
+        for path in paths:
+            z.write(path,'BentonvilleReplica/'+str(path))
+    # A bundle preserves commit IDs and parentage. The LFS transfer store
+    # is added separately since bundles contain only the small pointers.
+    bundle=OUT/'main.bundle'
+    sp.run(['git','bundle','create',str(bundle),'refs/heads/main'],check=True)
+    git('bundle','verify',str(bundle.resolve()))
+    hashes=set(line.split()[0] for line in git('lfs','ls-files','--all','--long').splitlines())
+    with zipfile.ZipFile(backup,'w',compression=zipfile.ZIP_STORED) as z:
+        z.write(bundle,'History/main.bundle')
+        for h in sorted(hashes):
+            key=h[:2]+'/'+h[2:4]+'/'+h
+            obj=Path('.git/lfs/objects')/key
+            assert len(h)==64 and digest(obj)==h,h
+            z.write(obj,'History/objects/'+key)
+        z.write('scripts/restore.py','History/restore.py')
+        z.writestr('History/HEAD.txt',oid+'\n')
+    stats=dict(head=oid,files=len(paths),objects=len(hashes),packages={})
+    for p in [work,backup]:
+        with zipfile.ZipFile(p) as z:assert z.testzip() is None
+        stats['packages'][p.name]={'size':p.stat().st_size,'sha256':digest(p)}
+    (OUT/'checksums.json').write_text(json.dumps(stats,indent=2)+'\n')
+    print(stats)
+
+
+if __name__=='__main__':
+    main()

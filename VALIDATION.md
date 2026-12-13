@@ -62,3 +62,17 @@ Revisions included the surveyed plaza rim, fixed-height texture charts on the tw
 ## 5 · Delivery
 
 See [progress](PROGRESS.md) and [blockers](BLOCKERS.md) for Git and fresh-checkout results. Local verification is distinct from remote publication.
+
+## 6 · Reproduction and opening
+
+A separate working directory started with the processing scripts, dependency manifest, the DSM and EPT selections and a copy of the cached inputs. The offline build passed through the controls stage. The cross-object overlap test ran separately on this reconstruction. Results matched across the following checks.
+
+| Compared products | Result |
+|---|---|
+| Binary glTF | Byte-for-byte match, SHA-256 `06b8b19ec2ce445bfd8a0a3e2def501b75e7396089eb028878ab200f69a01f29` |
+| Master geometry | All eight mesh hashes in [master.json](reports/master.json) matched, covering vertices, triangle indices and material assignments |
+| Textures | All 302 terrain images and 14 finish images were byte-identical. The EXR header changed. Blender measured a maximum absolute difference of 0.0 across all decoded sky channels. |
+| Comparison outputs | The 30 annotated maps and 41 files in `reports/` matched byte for byte. The separate gallery step creates the other report, `views.json`. |
+| Clean local Git clone | At the phase 9 checkpoint, a clone without local Git shortcuts passed Git and LFS integrity checks, GLB readback and a factory-settings Blender open. Cycles rendered a 544 × 340 downtown test frame. |
+
+The offline run did not repeat the online DEM comparison or all 33 final renders. It does not establish continued upstream availability. [Delivery verification](scripts/verify_delivery.sh) repeats the clean clone, readback and test frame checks and verifies the remote commit when run in remote mode.

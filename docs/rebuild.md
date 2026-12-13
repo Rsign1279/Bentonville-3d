@@ -1,0 +1,78 @@
+# Rebuilding the Bentonville model
+
+The [build driver](../scripts/rebuild.sh) runs the source processors, assembles the linked Blender master, writes the real-time GLB and computes numeric checks. Run it from a dedicated project copy. It replaces generated files in that copy and keeps the source cache between runs. It does not install packages, remove files, reset Git, commit changes or upload anything. Gallery renders and inspection of a fresh clone are separate steps.
+
+## Environment
+
+The tested Linux setup used Bash, Python 3.12, Blender 4.3.2 with Cycles and NumPy, Inkscape and Poppler’s `pdftotext`. Use the Python packages in [requirements.txt](../requirements.txt). Blender uses its own Python. Install Git LFS when checking out the published assets. A machine with four CPU cores and 16 GiB RAM was used for this build.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+bash scripts/rebuild.sh --preflight
+bash scripts/rebuild.sh
+```
+
+The driver prefers `.venv/bin/python`, then `python3`. Set `PYTHON` and `BLENDER` to alternate executable paths if needed. `THREADS` sets Blender’s thread count and defaults to 4. Package version differences produce warnings. Missing packages, disabled Python assertions and missing tools for the selected stages stop the build.
+
+For a fresh source build allow at least 12 GB free and start on a filesystem with at most 70% used. The DEM processor enforces that utilization limit when it starts. Leave extra room for an additional checkout or backup. The source cache on this run occupies roughly 5 GB and the derived data roughly 2 GB. The driver reserves one fifth of free space measured at startup and checks available space between operations. It also budgets for large imagery, elevation and canopy transfers before starting them. The checks do not impose a filesystem quota. Running other disk-intensive jobs concurrently can exhaust the remaining space.
+
+## Reuse or regenerate textures
+
+The texture generator validates and reuses existing files in `master/tiles/`. In a normal checkout, fetch LFS files first with `git lfs pull`. To regenerate every tile, including the roughness masks after a source change, use a clean working directory with only the scripts, requirements and two selection manifests. This example runs from the repository root and keeps the published assets intact. It uses files from the current commit.
+
+```bash
+mkdir -p .tmp
+build_dir=$(mktemp -d .tmp/rebuild.XXXXXXXX)
+git archive HEAD scripts requirements.txt reports/dsm.json reports/ept_nodes.json |
+    tar -x -C "$build_dir"
+export PYTHON="$PWD/.venv/bin/python"
+bash "$build_dir/scripts/rebuild.sh" --preflight
+bash "$build_dir/scripts/rebuild.sh"
+```
+
+The output directories are relative to the selected copy. Open `master/Bentonville.blend` with `Relief.blend`, `Architecture.blend`, `tiles/` and `finishes/` still beside it. The single-file alternative is `realtime/Bentonville.glb`. See [real-time viewer requirements](realtime.md).
+
+## Stages and checkpoints
+
+Use `--from` and `--through` with the following names. Both endpoints are included. The default range runs from `sources` through `controls`. On a failure retain `raw/` and `derived/`, correct the cause, and restart at the named stage. Preflight checks representative upstream files for a resumed build. Each processor also validates its own inputs.
+
+| Stage | Work and evidence |
+| --- | --- |
+| `sources` | Project the boundary, obtain canopy, [OSM and municipal data](roads.md), Microsoft and Arkansas footprints, landmarks, NAIP references, GPS sheets, DEM, ADOP and both LiDAR vintages. Verify the input inventory and compare the rebuilt DSM manifest with [the pinned selection](../reports/dsm.json). |
+| `terrain` | Build closed 8 m and 32 m grids and conform route segments to terrain triangles. Generate street furniture and run the mesh and classification checks. |
+| `buildings` | Reconcile [footprints and height sources](buildings.md), check GIS overlap and inspect orthophoto coverage. |
+| `landmarks` | Apply [measured roof zones and facade artwork](landmarks.md), generate the full set of building solids and unresolved guides, audit the mesh and verify UV placement. |
+| `vegetation` | Build the [selected canopy observations](forest.md) and run exclusion, height, spacing and grounding tests. |
+| `materials` | Prepare aerial tiles, roughness masks, wall textures, five tree prototypes and camera poses. Check prototype meshes. |
+| `master` | Bake the Nishita sky, write the relief and architecture libraries, then link the master in a separate Blender process. |
+| `realtime` | Assemble the GLB, validate it before publication in the working copy, then reopen the saved binary for a second check. |
+| `controls` | Register independent imagery, prepare reference sheets in `derived/`, and compare saved model geometry with [street, survey, roof and landmark controls](controls.md). |
+
+```bash
+bash scripts/rebuild.sh --through sources
+bash scripts/rebuild.sh --offline --from terrain
+bash scripts/rebuild.sh --offline --from master --through master
+bash scripts/rebuild.sh --offline --from controls
+```
+
+## Offline runs and reproducibility
+
+A clone excludes downloaded source datasets. For a complete offline rebuild, keep the full `raw/` directory from a successful source run, including its relative paths. Keep the Python environment and required executables available locally. Allow at least 8 GB free for reprocessing the cache and writing outputs. Resuming after the `sources` stage also requires earlier products in `derived/` and `reports/`.
+
+```bash
+bash scripts/rebuild.sh --offline --preflight
+bash scripts/rebuild.sh --offline
+```
+
+Offline preflight checks the selected EPT and recent LAZ files, both canopy rasters, the dated PBF, both Microsoft downloads and representative entries in the other caches. Missing pages or image tiles can still be detected during processing. The driver blocks Python network requests on cache misses, disables PROJ network grids and starts Blender in offline mode. The separate comparison against a remotely served USGS DEM tile in `elevation_check.py` runs only in online mode. Local checks against the retained point clouds and control sheets still run.
+
+The driver uses [738 historical EPT nodes](../reports/ept_nodes.json) and the five newer tiles in the DSM manifest. Extra modern LAZ or reduced NPZ tiles can alter the mosaic. Keep other source selections in separate working copies. [Elevation notes](elevation.md) describe coverage and acquisition dates. The [imagery service](ortho.md), city GIS and Arkansas GIS endpoints can change. The OSM and Microsoft downloads carry explicit digest checks. A dated Geofabrik extract may expire. If a different regional extract is needed, place it under `raw/` and run `bash scripts/rebuild.sh --pbf raw/alternative.osm.pbf`. That option changes the OSM input, skips the original PBF digest constraint and may require updating landmark object IDs. Repeat all acceptance checks after a change.
+
+A successful script exit means that the selected processing steps and their assertions ran. Review the control tables, acquisition dates, unresolved footprints, individual render comparisons and fresh-session checks before making any claim of geographic or visual accuracy. Output hashes may vary with source revisions, floating-point libraries, fonts and Blender serialization.
+
+## Verify a separate checkout
+
+Run `bash scripts/verify_delivery.sh --local` on a clean main branch. This creates a new directory under `.tmp/`, clones without local hard links, pulls the LFS objects and checks the master, GLB and a downtown test render. The `--remote` option reads the GitHub branch and requires the same commit before cloning. Neither option publishes.
+
+For resuming the requested GitHub transfer after connectivity returns, `bash scripts/verify_delivery.sh --publish` requires the original repository as the fetch and push destination, existing GitHub authorization and Gitleaks 8.30.1 on PATH. The script scans the history, sends all main-branch LFS objects before the branch, uses a regular fast-forward push, then runs the remote check. It stops if a step fails. No raw dataset or local archive is included.

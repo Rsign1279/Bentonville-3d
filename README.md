@@ -1,0 +1,72 @@
+![Aerial view of Bentonville Square and downtown from the Blender model](gallery/square.jpg)
+
+# Bentonville, Arkansas · 3D city model
+
+This georeferenced reconstruction covers the full 92.72 km² municipal terrain. It combines 2023 aerial photography, elevation data, mapped features and roof observations from different years. One scene unit equals one projected metre.
+
+**Acceptance remains partial.** Of 19,293 consolidated footprints, 16,009 have modeled volumes. Missing heights leave gaps, especially around recent construction. Most pavement detail comes from the aerial photographs. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
+
+## Explore the city
+
+| File | What to do |
+|---|---|
+| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Relief.blend`, `tiles/` and `finishes/`. |
+| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 44.3 MB model uses a 32 m terrain grid, simplified ordinary roofs and 82,200 tree instances. [Compatibility and checks](docs/realtime.md). |
+| [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 30 aerial and three eye-level renders with annotated USDA imagery at 30 locations. The references look down from above, including for the three eye-level views. |
+| [Landmark register](docs/landmarks.md) | Inspect the mapped sites, roof traces, facade references and construction-date exclusions. |
+| [Acceptance report](VALIDATION.md) | Inspect coverage, individual residuals, view reviews, topology and file checks. |
+| [Progress log](PROGRESS.md) | Review the phase checkpoints and delivery status. |
+
+The Blender scene uses Cycles, a baked sky environment and sunlight. Its 8 m terrain supports 151 textured tiles. To see all foliage, render an active camera with F12. The canopy Geometry Nodes modifiers are disabled in the interactive viewport to limit memory use. Enable their monitor icons for interactive previews. To inspect editable street, cycling and trail axes and footprints with unresolved heights, enable the **05 Survey guides** collection in the Outliner. These lines are excluded from renders.
+
+For an offline gallery served over loopback, run the following from the project root and open [the local gallery](http://127.0.0.1:8765/gallery/).
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+## Coordinates
+
+Blender uses local east, north and up. Add 391,000 to X and 4,025,000 to Y for NAD83 / UTM zone 15N (EPSG 26915). Add 350 to Z for elevation in metres. The NAVD88 interpretation of the state terrain is supported by a [USGS raster comparison](docs/elevation.md). The GLB uses right-handed Y-up coordinates, so the corresponding glTF position is (X, Z, −Y). [Datum conversion](scripts/georef.py) and [survey checks](docs/controls.md) document the remaining uncertainties. Do not use the model to set construction grades or locate property lines.
+
+## Open and verify a checkout
+
+The expanded project ZIP already contains the binary assets. In a Git checkout, use Git LFS to materialize them. The [delivery record](BLOCKERS.md) documents the interrupted GitHub transfer. A checkout ending at `76e75f7` contains only the early project files.
+
+```bash
+git lfs install --local
+git lfs pull
+git lfs fsck
+```
+
+From the project root, install the validation dependencies and check both files. Blender supplies its own Python interpreter.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/realtime_check.py
+blender -b -t 4 --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py
+```
+
+## Rebuild from data
+
+Use a separate working copy. Processing writes generated assets in place. Install Bash, Python 3.12, Blender 4.3.2, Inkscape, DejaVu fonts and Poppler. Set up the Python environment above and follow the [stage-by-stage rebuild guide](docs/rebuild.md). Allow at least 12 GB free on a volume below 70% utilization. The raw source cache is excluded from Git. The source services and pinned daily extract must be available for a new download.
+
+```bash
+bash scripts/rebuild.sh --preflight
+bash scripts/rebuild.sh
+bash scripts/gallery.sh
+```
+
+For recovery from the separate history ZIP, extract it and run `python3 History/restore.py recovered-city` from the extraction directory with Git and Git LFS installed. The destination must be new. The script checks the recorded commit, restores LFS objects, validates the working tree and sets the original GitHub remote. It makes no upload. [Packaging script](scripts/package.py) and [restore script](scripts/restore.py) describe the archive format.
+
+## Credits and reuse
+
+Keep these credits and the [complete source, license and modification ledger](SOURCES.md) with the model and its views. The sources have different licenses and survey dates.
+
+* © OpenStreetMap contributors via Geofabrik, [ODbL 1.0](https://www.openstreetmap.org/copyright). OSM-derived databases retain applicable share-alike terms.
+* City of Bentonville GIS Department (#COBGIS), limits, transport, inventory and survey comparisons. The public services specify no separate open redistribution license.
+* Arkansas GIS Office, ADOP 2023 photography with free reuse, elevation and composite structures with contributions from FEMA, ORNL, Microsoft and USGS. The Arkansas GIS Hub links to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Individual elevation and structure service terms are unspecified.
+* USGS 3DEP and The National Map, public-domain elevation and LiDAR. USDA National Agriculture Imagery Program, public-domain imagery with attribution.
+* Microsoft Global ML Building Footprints, [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/).
+* Meta and World Resources Institute, 2024, High Resolution Canopy Height Maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source imagery for CHM © 2016 Maxar. Accessed 13 December 2026. Derived canopy peaks, heights and radii were combined with airborne returns.

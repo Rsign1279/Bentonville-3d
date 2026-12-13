@@ -70,3 +70,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 
 **In progress** · Reprocess a separate copy of the cached inputs. Verify the deliverable checkout and recover the upstream push.
 **Next** · Record the final Git state and archive a clean, usable project.
+
+### 10 · Packaging and delivery
+
+**Completed** · A clean local clone at `c2124fb` passed Git and LFS checks, GLB validation, Blender factory startup, library and image checks and a downtown render. A separate build from the 4.6 GB cache passed processing from sources through controls. GLB bytes, tested master geometry, texture pixels, 30 annotated maps and 41 numeric or graphical reports matched. The release tree includes all rebuild and delivery scripts. Git LFS holds the master, optimized model and gallery. Git excludes the raw inputs, processing cache and portable archives.
+
+**In progress** · Remote publication is blocked. The first three commits reached GitHub. Later phase commits are local because Git and LFS have repeatedly received HTTP 503 errors. A read of GitHub main confirmed `76e75f7`. See [blockers](BLOCKERS.md). The working copy and portable archives provide local recovery.
+
+**Next** · Retry Git LFS transfer, a fast-forward push and the GitHub clone test using [the verification script](scripts/verify_delivery.sh) when the connection works. Additional surveyed building, road and street-level observations are needed to close the open [acceptance tests](VALIDATION.md).
