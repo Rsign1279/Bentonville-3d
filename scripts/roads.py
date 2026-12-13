@@ -1,6 +1,6 @@
 """Extract public OSM layers and optional municipal reference inventories.
 
-Run from project root after limits.geojson has been acquired. Cached downloads
+Run from project root after scripts/limits.py. Cached downloads
 are reused. To refresh use a separate clean project directory.
 """
 import argparse
@@ -35,10 +35,6 @@ LAYERS = {
     "trails": ("Parks/Parks_Recreation18/MapServer/158",
                "prim_name,trlwidth,surftype,trltyptxt,lighting,facdescrip"),
 }
-
-
-def boundary():
-    return limits()
 
 
 def municipal(city, layer):
@@ -217,7 +213,7 @@ if __name__ == "__main__":
     parser.add_argument("--pbf", type=Path, default=PBF)
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
-    clip_area = boundary()
+    clip_area = limits()
     if args.only != "city":
         if args.pbf == PBF:
             obtain(PBF)

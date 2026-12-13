@@ -19,3 +19,10 @@ Completed raster and vector intake checks in reports/inputs.json. The 116 image 
 
 **In progress** · Construct and check the terrain solid and transport data.
 **Next** · Building consolidation and height assignment.
+
+### 03 · Terrain and transport
+
+Both terrain solids passed directed edge, orientation and nonzero-area tests. Model plan area is 109.26 km² including a boundary apron, with 0 m² missing from the municipal polygon. The 8 m grid has 3,472,212 triangles and the 32 m grid has 227,856. The route layer has 12,076 draped lines and 309,107 vertices. Street furniture passed separate edge checks. GIS widths are sparse, so measured stripes, crossings and curb appearances rely largely on the aerial texture. No survey of all curb heights is available.
+
+**In progress** · Building height recovery, intersection checks and roof meshing.
+**Next** · Landmark-specific roof traces and facade work, then vegetation.

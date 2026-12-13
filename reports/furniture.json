@@ -1,0 +1,14 @@
+{
+  "assets": {
+    "vehicle_signal": 104,
+    "waste_basket": 76,
+    "bicycle_parking": 49,
+    "street_lamp": 8,
+    "bench": 111
+  },
+  "vertices": 43874,
+  "triangles": 76584,
+  "closed_positive_solids": 2791,
+  "minimum_foundation_depth_m": 0.3,
+  "signal_nodes_omitted": 152
+}
