@@ -1,0 +1,101 @@
+{
+  "roads": {
+    "count": 12306,
+    "invalid": 0
+  },
+  "trails": {
+    "count": 7747,
+    "invalid": 0
+  },
+  "trees": {
+    "count": 5141,
+    "invalid": 0
+  },
+  "centerlines": {
+    "count": 4594,
+    "invalid": 0
+  },
+  "landuse": {
+    "count": 1646,
+    "invalid": 0
+  },
+  "water": {
+    "count": 172,
+    "invalid": 0
+  },
+  "woods": {
+    "count": 20,
+    "invalid": 0
+  },
+  "pois": {
+    "count": 3796,
+    "invalid": 0
+  },
+  "osmbuildings": {
+    "count": 17054,
+    "invalid": 0
+  },
+  "parts": {
+    "count": 27,
+    "invalid": 0
+  },
+  "ms": {
+    "count": 17751,
+    "invalid": 0
+  },
+  "agio": {
+    "count": 18027,
+    "invalid": 0
+  },
+  "dem": {
+    "bounds": [
+      380000.0,
+      4012000.0,
+      397000.0,
+      4034000.0
+    ],
+    "size": [
+      17000,
+      22000
+    ],
+    "resolution": [
+      1.0,
+      1.0
+    ]
+  },
+  "ortho": {
+    "bounds": [
+      380678.0,
+      4012921.0,
+      397318.0,
+      4034681.0
+    ],
+    "size": [
+      52000,
+      68000
+    ],
+    "resolution": [
+      0.32,
+      0.32
+    ],
+    "tiles": 116,
+    "missing_m2": 0.0
+  },
+  "chm": {
+    "bounds": [
+      380000.0,
+      4013170.0,
+      396438.0,
+      4034000.0
+    ],
+    "size": [
+      8219,
+      10415
+    ],
+    "resolution": [
+      2.0,
+      2.0
+    ]
+  },
+  "area": 92722644.51453467
+}

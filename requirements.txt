@@ -16,3 +16,5 @@ lazrs==0.9.0
 pyarrow==26.0.1
 duckdb==2.0.1
 manifold3d==4.0.0
+matplotlib==3.10.8
+opencv-python-headless==5.1.0.95

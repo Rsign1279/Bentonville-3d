@@ -8,8 +8,8 @@ import geopandas as gpd
 import requests
 import shapely as sh
 
-URL = 'https://gis.bentonvillear.com/arcgis/rest/services/Planning/COB_City_Limits/FeatureServer/0/query?where=1%3D1&outSR=4326&f=geojson'
-POLYGON = Path('raw/limits.geojson')
+URL = 'https://gis.bentonvillear.com/arcgis/rest/services/Planning/COB_City_Limits/FeatureServer/0/query?where=1%3D1&outSR=26915&f=geojson'
+POLYGON = Path('raw/city26915.geojson')
 CRS = 26915
 ORIGIN = (391000, 4025000, 350)
 
@@ -30,6 +30,10 @@ if __name__ == '__main__':
         r = requests.get(URL, timeout=90)
         r.raise_for_status()
         POLYGON.write_bytes(r.content)
+    # Auxiliary interchange for code expecting longitude and latitude.
+    # This uses PROJ's default NAD83 to WGS84 operation in both directions.
+    aux = Path('raw/limits.geojson')
+    aux.write_text(gpd.read_file(POLYGON).to_crs(4326).to_json())
     geom = limits()
     report = dict(url=URL, sha256=hashlib.sha256(POLYGON.read_bytes()).hexdigest(),
                   crs=CRS, origin=ORIGIN, area_m2=geom.area, bounds=geom.bounds,

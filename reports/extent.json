@@ -1,18 +1,18 @@
 {
-  "url": "https://gis.bentonvillear.com/arcgis/rest/services/Planning/COB_City_Limits/FeatureServer/0/query?where=1%3D1&outSR=4326&f=geojson",
-  "sha256": "1628e270f23e42daafbad797e5e87110c89d183f7ec5924c34e5fadc1e3cb1dd",
+  "url": "https://gis.bentonvillear.com/arcgis/rest/services/Planning/COB_City_Limits/FeatureServer/0/query?where=1%3D1&outSR=26915&f=geojson",
+  "sha256": "d7b99f045eaf7c7465011a175239fd0697238209e842e2006adfe94c4e273ba4",
   "crs": 26915,
   "origin": [
     391000,
     4025000,
     350
   ],
-  "area_m2": 92722678.63126361,
+  "area_m2": 92722644.51453467,
   "bounds": [
-    380928.73587075464,
-    4013171.801974602,
-    396436.49835797306,
-    4033317.852168089
+    380929.3658546283,
+    4013171.072443251,
+    396437.12539277354,
+    4033317.1189565402
   ],
   "components": 4,
   "valid": true
