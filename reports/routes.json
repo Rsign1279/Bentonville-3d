@@ -5,5 +5,8 @@
   "widths": 966,
   "lane_tags": 1024,
   "omitted": 230,
-  "vertices": 309107
+  "vertices": 494815,
+  "source_vertices": 90726,
+  "inserted_terrain_crossings": 404089,
+  "max_sample_departure_m": 0.0001801240723580122
 }

@@ -26,3 +26,12 @@ Both terrain solids passed directed edge, orientation and nonzero-area tests. Mo
 
 **In progress** · Building height recovery, intersection checks and roof meshing.
 **Next** · Landmark-specific roof traces and facade work, then vegetation.
+
+### 04 · Buildings
+
+The merged footprint table has 19,293 valid rows. The intermediate inventory has 16,019 height assignments. After temporal screening, the initial meshing pass produced 16,011 closed solids. Both the directed-edge census and numerical comparison of stored upper-quartile roof heights passed. The remaining outlines are retained as on-ground GIS guides. See reports/footprints.json for per-source denominators. The 2015 and 2025 LiDAR generations have incomplete coverage. Five 2025 tiles contain 70,794,432 source returns.
+
+During this phase route segments were split exactly at triangle edges. The revised layer contains 494,815 vertices with maximum sampled vertical discrepancy 0.000181 m. GitHub HTTPS began returning upstream HTTP 503 during phase 02. Commits remain local until a successful retry is verified.
+
+**In progress** · Check landmark date conflicts and facade charts.
+**Next** · Vegetation, material and lighting, then LOD export.

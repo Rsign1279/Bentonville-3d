@@ -94,18 +94,77 @@ def mesh(step):
     Path(f'reports/ground{step}.json').write_text(json.dumps(report,indent=2)+'\n')
 
 
+def split_terrain_edges(xy, part, pitch=8):
+    """Insert surface crossings so a linear route stays on the terrain facets.
+
+    Each cell has a SW-to-NE diagonal. All edges therefore lie on x = k*s,
+    y = k*s or x - y = k*s. Crossing parameters are sorted along the source
+    lines. Keep original vertices even at narrow municipal boundary fragments.
+    """
+    edges = np.flatnonzero(part[1:] == part[:-1])
+    segments = [np.arange(len(xy))]
+    fractions = [np.zeros(len(xy))]
+    for projection in (xy[:,0], xy[:,1], xy[:,0]-xy[:,1]):
+        a, b = projection[edges], projection[edges+1]
+        first = np.floor(np.minimum(a,b)/pitch) + 1
+        last = np.ceil(np.maximum(a,b)/pitch) - 1
+        count = np.maximum(0, (last-first+1).astype(np.int64))
+        # Expand only the actual intersections, independent of segment length.
+        j = np.repeat(np.arange(len(edges)), count)
+        k = first[j] + np.arange(len(j)) - (count.cumsum()-count)[j]
+        t = (k*pitch - a[j]) / (b[j] - a[j])
+        assert np.all((t > 0) & (t < 1))
+        segments.append(edges[j])
+        fractions.append(t)
+    index = np.concatenate(segments)
+    weight = np.concatenate(fractions)
+    order = np.lexsort((weight, index))
+    index, weight = index[order], weight[order]
+    pts = xy[index].copy()
+    insert = weight > 0
+    i = index[insert]
+    pts[insert] += (xy[i+1]-xy[i])*weight[insert,None]
+    # A crossing at a corner can be found by more than one line family.
+    # Discard repeated inserted points after rounding to scene precision.
+    local = (pts-ORIGIN[:2]).astype('f')
+    same = (part[index[:-1]] == part[index[1:]]) & (local[:-1] == local[1:]).all(axis=1)
+    first = np.r_[True, ~same]
+    runs = np.cumsum(first)-1
+    has_original = np.bincount(runs[~insert], minlength=int(runs[-1])+1) > 0
+    keep = ~insert | (first & ~has_original[runs])
+    return pts[keep], part[index[keep]]
+
+
+def route_departure(v, counts):
+    """Measure subsegment departures after casting vertices to scene precision."""
+    edges = np.ones(len(v), dtype=bool)
+    edges[counts.cumsum()-1] = False
+    i = np.flatnonzero(edges)
+    a, b = v[i].astype(float)+ORIGIN, v[i+1].astype(float)+ORIGIN
+    worst = 0.
+    for t in (.25,.5,.75):
+        x,y,z = (a+(b-a)*t).T
+        worst = max(worst, float(np.max(np.abs(z-ground(x,y)))))
+    return worst
+
+
 def paths():
     df=gpd.read_parquet('derived/roads.parquet')
     kept=df[~df.highway.isin(['proposed','construction','corridor'])&df.tunnel.fillna('no').eq('no')]
-    xy,part=sh.get_coordinates(sh.segmentize(kept.geometry.array,6),return_index=True)
+    xy,part=sh.get_coordinates(kept.geometry.array,return_index=True)
+    raw_count=len(xy)
+    xy,part=split_terrain_edges(xy, part)
     v=np.column_stack((xy,ground(*xy.T))) - ORIGIN
     counts=np.bincount(part)
     assert (counts>=2).all() and len(counts)==len(kept)
     group=np.select([kept.highway.eq('cycleway'),kept.highway.isin(['path','footway','steps','pedestrian'])],[1,2],0)
+    delta=route_departure(v.astype('f'), counts)
+    assert delta < .005, 'Draped route departs from surface by 5 mm or more'
     np.savez('derived/routes.npz',v=v.astype('f'),counts=counts,group=group)
     report=dict(source_clipped=len(df),represented=len(kept),total_m=kept.length.sum(),
                 widths=int(kept.width.count()),lane_tags=int(kept.lanes.count()),
-                omitted=int(len(df)-len(kept)),vertices=len(v))
+                omitted=int(len(df)-len(kept)),vertices=len(v),source_vertices=raw_count,
+                inserted_terrain_crossings=len(v)-raw_count,max_sample_departure_m=delta)
     print(report)
     Path('reports/routes.json').write_text(json.dumps(report,indent=2)+'\n')
 

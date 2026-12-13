@@ -1,0 +1,47 @@
+{
+  "total": 19293,
+  "source": {
+    "OSM": 17049,
+    "MS": 1644,
+    "AGIO": 600
+  },
+  "heights": {
+    "lidar2015": 8460,
+    "microsoft": 5894,
+    "unknown": 3274,
+    "lidar": 1574,
+    "lidar2015_sparse": 33,
+    "levels": 29,
+    "microsoft_partial": 26,
+    "osm": 3
+  },
+  "area_m2": 7280490.54,
+  "reference": {
+    "osmbuildings": {
+      "polygons": 17053,
+      "positive_overlap": 17053,
+      "intersection_at_least_20pct_of_smaller": 17053,
+      "iou_at_least_50pct": 17049,
+      "iou_at_least_80pct": 17049,
+      "overlapping_height_available": 14513
+    },
+    "ms": {
+      "polygons": 17751,
+      "positive_overlap": 17751,
+      "intersection_at_least_20pct_of_smaller": 17751,
+      "iou_at_least_50pct": 17387,
+      "iou_at_least_80pct": 15947,
+      "overlapping_height_available": 15869
+    },
+    "agio": {
+      "polygons": 18027,
+      "positive_overlap": 18027,
+      "intersection_at_least_20pct_of_smaller": 18027,
+      "iou_at_least_50pct": 17625,
+      "iou_at_least_80pct": 16149,
+      "overlapping_height_available": 15681
+    }
+  },
+  "intersections_positive_area": 81,
+  "maximum_remaining_overlap_fraction": 0.1890565944659243
+}

@@ -1,0 +1,180 @@
+{
+  "footprints": 19293,
+  "solids": 16011,
+  "unresolved": 3282,
+  "sources": {
+    "lidar2015": 8451,
+    "microsoft": 5893,
+    "lidar": 1574,
+    "lidar2015_sparse": 33,
+    "levels": 29,
+    "microsoft_partial": 26,
+    "osm": 3,
+    "site_2015": 1,
+    "site_mixed": 1
+  },
+  "shaped_roofs": 4564,
+  "area_m2": 6028897.729469307,
+  "landmarks": [
+    {
+      "identifier": "w211198877",
+      "name": "Walmart Museum",
+      "vertices": 1060,
+      "source": "lidar",
+      "height_m": 13.282,
+      "roof_min": 402.92,
+      "roof_max": 410.17,
+      "front": 42,
+      "surface": true
+    },
+    {
+      "identifier": "w424950621",
+      "name": "Bentonville Public Library",
+      "vertices": 6360,
+      "source": "lidar",
+      "height_m": 5.541,
+      "roof_min": 398.13,
+      "roof_max": 403.4,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w577226262",
+      "name": "Benton County Courthouse",
+      "vertices": 4000,
+      "source": "lidar",
+      "height_m": 15.373,
+      "roof_min": 396.99,
+      "roof_max": 410.53,
+      "front": 48,
+      "surface": true
+    },
+    {
+      "identifier": "w577262580",
+      "name": "Courthouse Annex",
+      "vertices": 546,
+      "source": "lidar",
+      "height_m": 7.117,
+      "roof_min": 398.65,
+      "roof_max": 402.83,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w577262582",
+      "name": "21c Museum Hotel",
+      "vertices": 5990,
+      "source": "lidar",
+      "height_m": 15.326,
+      "roof_min": 398.5,
+      "roof_max": 412.0,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w896842909",
+      "name": "8th Street Market",
+      "vertices": 10132,
+      "source": "lidar",
+      "height_m": 4.211,
+      "roof_min": 396.41,
+      "roof_max": 400.29,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w896842916",
+      "name": "The Momentary",
+      "vertices": 6608,
+      "source": "lidar",
+      "height_m": 6.9,
+      "roof_min": 396.01,
+      "roof_max": 420.77,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w912841368",
+      "name": "Compton Gardens",
+      "vertices": 708,
+      "source": "lidar",
+      "height_m": 5.376,
+      "roof_min": 394.1,
+      "roof_max": 407.8,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w952075842",
+      "name": "Bentonville High School",
+      "vertices": 15628,
+      "source": "lidar2015",
+      "height_m": 11.24,
+      "roof_min": 401.4,
+      "roof_max": 418.63,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w1002587034",
+      "name": "Peel Mansion",
+      "vertices": 1104,
+      "source": "site_2015",
+      "height_m": 9.294,
+      "roof_min": 405.45,
+      "roof_max": 406.91,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w1072902859",
+      "name": "Thaden Library",
+      "vertices": 1383,
+      "source": "microsoft_partial",
+      "height_m": 4.872,
+      "roof_min": 398.19,
+      "roof_max": 398.19,
+      "front": 0,
+      "surface": false
+    },
+    {
+      "identifier": "r8240824",
+      "name": "Crystal Bridges",
+      "vertices": 19215,
+      "source": "site_mixed",
+      "height_m": 14.796,
+      "roof_min": 367.25,
+      "roof_max": 386.46,
+      "front": 0,
+      "surface": true
+    },
+    {
+      "identifier": "w751973534",
+      "name": "Bentonville Community Center",
+      "vertices": 13002,
+      "source": "lidar2015",
+      "height_m": 10.206,
+      "roof_min": 401.48,
+      "roof_max": 407.66,
+      "front": 0,
+      "surface": true
+    }
+  ],
+  "sites_without_heights": [
+    "Sam Walton Hall",
+    "8th & Plate",
+    "Alice Walton School of Medicine",
+    "Ol' Roy",
+    "Moon Pie",
+    "Hula",
+    "Cheer",
+    "Purpose",
+    "Trust",
+    "Maverick",
+    "Sparky",
+    "Together",
+    "Change",
+    "Upstream",
+    "Always"
+  ]
+}
