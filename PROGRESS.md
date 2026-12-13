@@ -56,3 +56,10 @@ A fresh factory-settings Blender process loaded both relative libraries, checked
 
 **In progress** · Check the portable LOD.
 **Next** · Validate exported files and compare the gallery with real imagery.
+
+### 08 · Optimized export
+
+The 44,282,464-byte binary glTF passed schema, accessor, face winding, image and connected-solid checks. A separate Trimesh read matched all 1,240,904 stored triangles, including 17 landmark meshes. There are 82,200 instances. Readback sampled 16,009 building bases for contact with the 32 m lattice. The embedded-image count is 316. This pass checks file structure and placement. Real-time frame rate remains device dependent.
+
+**In progress** · Review rendered views against the 30 USDA windows and record control residuals.
+**Next** · Verify a clean clone with Git LFS assets.

@@ -1,0 +1,62 @@
+{
+  "terrain_tiles": 151,
+  "terrain_triangles": 227856,
+  "buildings": 16009,
+  "footprint_rows": 16009,
+  "landmark_solids": 17,
+  "landmark_triangles": 542944,
+  "special": {
+    "w211198877": 4236,
+    "w424950621": 25436,
+    "w577226262": 15996,
+    "w577262580": 2180,
+    "w577262582": 23956,
+    "w896842909": 40524,
+    "w896842916": 26428,
+    "w912841368": 2828,
+    "w949466244": 100732,
+    "w952075842": 62508,
+    "w1002587034": 4412,
+    "w1072902859": 5528,
+    "w1209446797": 79404,
+    "w1209446798": 22132,
+    "w1209446799": 22188,
+    "r8240824": 52452,
+    "w751973534": 52004
+  },
+  "building_triangles": 936308,
+  "roof_sheets": 2,
+  "foundation_depth_m": 0.35000000000002274,
+  "roofs_below_all_sampled_corners": 0,
+  "furniture_triangles": 76584,
+  "tree_observations": 82200,
+  "tree_instances": 82200,
+  "readback": {
+    "bytes": 44282464,
+    "sha256": "7ca798b0c99129da70c732050ac2399d024bb073d82d738f33dcd3331c348772",
+    "schema": "glTF 2.0",
+    "nodes": 299,
+    "embedded_images": 316,
+    "tree_instances": 82200,
+    "closed_solids": {
+      "landmarks": 17,
+      "buildings": 15992,
+      "furniture": 2791,
+      "trees": 8,
+      "terrain": 1
+    },
+    "triangles": {
+      "terrain": 227856,
+      "landmarks": 542944,
+      "buildings": 393364,
+      "furniture": 76584,
+      "trees": 156
+    },
+    "trimesh_faces": 1240904,
+    "placement": {
+      "building_bases_sampled": 16009,
+      "minimum_depth_at_sample_m": 0.34999809361761436,
+      "max_tree_anchor_error_m": 3.814697265625e-06
+    }
+  }
+}
