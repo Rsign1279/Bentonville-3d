@@ -4,14 +4,16 @@ import os,sys,json,threading,statistics,math,time,hashlib,shutil
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 os.chdir(Path(__file__).resolve().parents[1])
-out=Path('docs/tide')
-out.mkdir(exist_ok=True)
-stage=sys.argv[1]
+repeat='--repeat' in sys.argv[1:]
+args=[a for a in sys.argv[1:] if a!='--repeat']
+out=Path('.tmp/p3/paired') if repeat else Path('docs/tide')
+out.mkdir(parents=True,exist_ok=True)
+stage=args[0]
 assert stage in ('before','after')
 tmp=Path('.tmp/p3/bench-'+stage).resolve()
 tmp.mkdir(exist_ok=True)
 os.environ.update(HOME=str(tmp),TMPDIR=str(tmp))
-html=Path(sys.argv[2] if len(sys.argv)>2 else 'packages/BentonvilleWalk.html')
+html=Path(args[1] if len(args)>1 else 'packages/BentonvilleWalk.html')
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path!='/':
@@ -90,7 +92,7 @@ with sync_playwright() as pw:
     run('crystal_bridges')
     assert not errors,errors
     report['median_ms']=statistics.median(x for c in report['camera'].values() for x in c['times'])
-    Path('reports/tide_'+stage+'.json').write_text(json.dumps(report,indent=2)+'\n')
+    Path('reports/tide_'+stage+('_repeat' if repeat else '')+'.json').write_text(json.dumps(report,indent=2)+'\n')
     print('PASS',stage,report['median_ms'],flush=True)
     browser.close()
 server.shutdown()

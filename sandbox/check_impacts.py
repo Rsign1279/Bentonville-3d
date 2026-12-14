@@ -118,7 +118,8 @@ def main():
             (ROOT / "reports/creeks.json").read_text())["sha256"]:
         raise RuntimeError("Creek GLB hash differs from the source report")
     with TemporaryDirectory(dir=folder) as name:
-        os.environ.update(TMPDIR=name, HOME=name)
+        # Keep Chromium singleton socket paths short in nested verification clones.
+        os.environ.update(TMPDIR=str(ROOT / ".tmp"), HOME=name)
         result = {"inputs": hashes, **run(Path(name))}
     if any(hashes[str(p.relative_to(ROOT))] != sha(p) for p in files):
         raise RuntimeError("Inputs changed during the run")

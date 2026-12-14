@@ -12,10 +12,22 @@ def check():
     assert before['html_sha256']==report('indoor_after')['html_sha256']==report('exterior_after')['html_sha256']
     assert before['html_sha256']!=after['html_sha256']
     assert set(before['camera'])==set(after['camera'])=={'lake','jackson','pool','crystal_bridges'}
-    for d in before,after:
+    repeated=[measurements('tide_'+phase+'_repeat',4) for phase in ('before','after')]
+    for original,repeat in zip((before,after),repeated):
+        for k in ('phase','browser','gl','html_sha256'):
+            assert repeat[k]==original[k], k
+        assert list(repeat['camera'])==list(original['camera'])
+    for d in (before,after,*repeated):
         samples=sorted(t for scene in d['camera'].values() for t in scene['times'])
         assert len(samples)==40
         print('Checked',d['phase'],len(samples),'water frames',statistics.median(samples),'ms median',samples[35],'ms p90')
+    for original,repeat in zip((before,after),repeated):
+        times=sorted(x for d in (original,repeat) for scene in d['camera'].values() for x in scene['times'])
+        assert len(times)==80
+        print('Combined',original['phase'],len(times),'frames',round(statistics.median(times),2),'ms median',times[71],'ms p90')
+    with Image.open('docs/memorial-lane.jpg') as lane:
+        assert lane.width>=1280 and lane.height>=400
+        lane.verify()
     with zipfile.ZipFile('sandbox/BentonvilleSandbox.zip') as z:
         page=z.read('BentonvilleWalk.html')
         assert digest(page)==after['html_sha256']

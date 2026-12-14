@@ -216,3 +216,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress at this checkpoint** · Scan the commit and publish to main, regenerate all four download archives, verify a fresh GitHub checkout with LFS in Blender and compare the rebuilt sandbox to the running preview. The local delivery receipt goes in packages/LOCAL_CHECKS.txt after the checks.
 
 **Next** · Measure on a hardware GPU and physical touch device when available. Depth and wildlife remain illustrative. The [scope of testing](BLOCKERS.md#realism-pass-3) leaves other possible routes and edge contacts unverified.
+
+### 27 · Memorial Park entry and repeat performance tests
+
+**Completed** · Phase 26 reached GitHub at `57892e2`. The new six-link preview check exposed a collision with a Memorial Park lane separator. Moved the start into a clear lane and oriented it along the pool. The [Rapier tests](sandbox/check_aquatic.mjs) passed all five outdoor entries and round-trip depth checks plus a 40 m lane traverse. The [six browser routes](sandbox/check_water_links.py) passed, including a forward swim, dive and return to the surface at [Memorial Park](docs/memorial-lane.jpg). The nested clone opened and rendered in Blender. Shortened the Chromium socket path after the impact test hit a Linux path limit there. The city and fixture impact results were identical after the harness change.
+
+**In progress at this checkpoint** · Retain measurements for both benchmark pairs, verify the corrected delivery and all prior checks, scan and push the follow-up commit. Check the archives, compare main against the new remote clone, render the fresh checkout and compare every rebuilt public asset against the running server. The local verification receipt records the commit and package hashes after those steps.
+
+**Next** · The [validation record](VALIDATION.md#14--realism-pass-3) distinguishes simulated depth and movement from the mapped geometry. Contact along other paths and hardware performance remain open for further sampling.

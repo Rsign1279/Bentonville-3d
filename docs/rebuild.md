@@ -212,7 +212,7 @@ python scripts/check_tide_gallery.py
 python scripts/stage_gallery.py
 ```
 
-Serve `.tmp/sandbox-public` locally as described in the [viewer guide](../sandbox/README.md). The new gallery is under `/gallery/tide.html`. The [impact course](impacts.md) uses test roads in a separate browser page. The [swimming tests](../sandbox/check_swimming.py) interact with the displayed controls. Capture without `--publish` uses `.tmp/p3/capture`. Supply `--shore` for a quick shoreline test.
+Serve `.tmp/sandbox-public` locally as described in the [viewer guide](../sandbox/README.md). Run `python sandbox/check_water_links.py --port 3000` against that preview for the six swim launch links and the outdoor lane. The new gallery is under `/gallery/tide.html`. The [impact course](impacts.md) uses test roads in a separate browser page. The [swimming tests](../sandbox/check_swimming.py) interact with the displayed controls. Capture without `--publish` uses `.tmp/p3/capture`. Supply `--shore` for a quick shoreline test.
 
 ### Reproduce the comparisons
 
@@ -224,6 +224,9 @@ git show 37626b0:sandbox/BentonvilleSandbox.zip | git lfs smudge >.tmp/p3/prior.
 unzip -p .tmp/p3/prior.zip BentonvilleWalk.html >.tmp/p3/prior.html
 python sandbox/benchmark_water.py before .tmp/p3/prior.html
 python sandbox/benchmark_water.py after
+# Repeat the matched pair sequentially with other rendering jobs idle.
+python sandbox/benchmark_water.py before .tmp/p3/prior.html --repeat
+python sandbox/benchmark_water.py after --repeat
 python sandbox/capture_water.py --publish
 python scripts/tide_gallery.py
 montage docs/tide/{pool,lake}_{before,after}.jpg -tile 2x -background '#192b2f' -geometry 560x350+2+2 docs/tide-comparison.jpg

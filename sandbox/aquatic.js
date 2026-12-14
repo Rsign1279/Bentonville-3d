@@ -99,12 +99,17 @@ function riverIndex(root,ground) {
  const destinations=[];
  function destination(x,z,name){
    const s=sample(x,z);
-   if(s)destinations.push({x,z,name,...s});
+   if(s)destinations.push({x,z,name,heading:s.pool?Math.atan2(2,49.74):0,...s});
  }
  destination(-312,1421,'Lake Bentonville');
  destination(-2088,-819,'Jackson Lake');
  destination(3003,1331,'East pond');
- for(const kind of ['pool','creek']){
+ // Midway between the fourth and fifth separators of the mapped
+ // Memorial Park pool. The largest face centroid intersects a lane float.
+ // The GLB lanes run 2 m east for 49.74 m north (see scripts/places.py).
+ destination(2557.90,-1060.60,'Memorial Park pool');
+ {
+   const kind='creek';
    let best=null;
    for(const {a,b,c,det,kind:k} of triangles){
      if(k!==kind)continue;
@@ -113,7 +118,7 @@ function riverIndex(root,ground) {
      const score=s.depth+Math.min(.2,det*.001);
      if(!best||score>best.score)best={x,z,score};
    }
-   if(best)destination(best.x,best.z,kind==='pool'?'Memorial Park pool':'Creek');
+   if(best)destination(best.x,best.z,'Creek');
  }
  return {sample,destinations,near,visible,edges,depthAt,triangles,stats};
 }

@@ -218,17 +218,26 @@ No tested high-speed approach passed through its target. This evidence applies t
 
 The [replay](sandbox/benchmark_water.py) ran on Chromium 156.0.8078.79 with SwiftShader software WebGL at 960 × 600. Each version performed two warm-up turns and ten measured turns at each of the four starting views. A one-pixel readback synchronized each frame. The lake tests reuse the Osage Park menu slot to set the same positions on both builds, so its name appears in the screenshots. Heading during a turn can vary with elapsed time. The before HTML matches the pass 2 build. The after HTML digest matches the new offline archive.
 
-| Frame time in ms | [Before](reports/tide_before.json) | [After](reports/tide_after.json) |
-|---|---:|---:|
-| Community Center pool median | 98.50 | 92.00 |
-| Lake Bentonville median | 403.05 | 432.65 |
-| Jackson Lake area median | 430.10 | 439.80 |
-| Crystal Bridges median | 744.50 | 616.20 |
-| **All 40 frames per run, median** | **421.25** | **435.25** |
-| **All 40 frames per run, nearest-rank p90** | **746.50** | **623.20** |
+| Frame time in ms | [Before](reports/tide_before.json) | [After](reports/tide_after.json) | [Repeat before](reports/tide_before_repeat.json) | [Repeat after](reports/tide_after_repeat.json) |
+|---|---:|---:|---:|---:|
+| Community Center pool median | 98.50 | 88.95 | 62.85 | 97.85 |
+| Lake Bentonville median | 403.05 | 437.85 | 396.05 | 419.55 |
+| Jackson Lake area median | 430.10 | 714.10 | 426.60 | 430.05 |
+| Crystal Bridges median | 744.50 | 667.15 | 753.70 | 657.85 |
+| **Median across 40 frames** | 421.25 | 470.80 | 412.75 | 427.05 |
+| **90th percentile** | 746.50 | 730.30 | 757.40 | 659.00 |
+| Time to first settled scene in seconds | 10.97 | 11.79 | 10.09 | 12.15 |
 
-The median rose 3.3% and the 90th percentile fell 16.5%. Both lake views were slower. Median submitted triangles fell from 347,369.5 to 243,676 and draw calls from 309 to 284. The [visibility check](sandbox/check_frustum.mjs) examined 329,064 vertices of 13,711 skipped instances across 40 camera poses. Time to the first settled view was 10.97 s before and 12.98 s after. These are single software-renderer runs. The observed frame times are slow. Performance on a physical phone or hardware GPU remains unmeasured.
+Across both runs combined, the 80 frames per build had a median of 418.25 ms before and 433.65 ms after (+3.7%). The nearest-rank 90th percentile went from 757.40 to 714.40 ms (-5.7%). Median submitted triangles changed from 347,369.5 to 243,676.0 and draw calls from 309.0 to 284.0.
+
+Jackson Lake had a slow stretch in the first after run during a local repository check. I repeated both builds sequentially with other project tests idle and kept both sets of readings. The captured screenshots accompany the first runs. The [visibility check](sandbox/check_frustum.mjs) examined 329,064 vertices of 13,711 skipped instances across 40 camera poses. These are slow software-renderer frame times. The tests do not establish smooth performance on a physical phone or hardware GPU.
 
 ### End-to-end checks
 
 [City navigation](sandbox/check_browser.py), [furnished visits](sandbox/check_visitors.py) and [swimming](sandbox/check_swimming.py) passed in desktop and emulated touch Chromium sessions on the final build. Both schools, the Community Center and library remained accessible. The swimmer changed strokes, moved forward, dived, consumed and recovered air, climbed out with wet sleeves, reentered the pool, returned to land and visited the lake. The desktop swimming run used the served model. The 390 × 810 touch run loaded the single-file HTML by itself over loopback. These checks do not exercise direct file URLs or real touch hardware. [Rebuild steps](docs/rebuild.md) include delivery, gallery, geometry and interaction checks.
+
+### Memorial Park entry regression
+
+The initial outdoor launch point, a triangle centroid, touched a lane separator and Rapier refused entry. The corrected start sits between separators four and five and faces along their measured axis in the mesh. [The outdoor tests](sandbox/check_aquatic.mjs) require a clear entry, dive and return for all five outdoor sites plus 40 m of clear forward sweeps at Memorial Park. [Browser checks](sandbox/check_water_links.py) opened all six links on the running preview and swam forward, dived and resurfaced in the outdoor pool. [See both Memorial Park views](docs/memorial-lane.jpg).
+
+The nested Git checkout exceeded the Linux path limit for Chromium's local socket on the first impact-test replay. Moving the socket higher in the project's temporary directory kept every case and measurement identical. Only the test script digest changed in the impact report.

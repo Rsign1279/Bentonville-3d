@@ -7,6 +7,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {createPhysics} from './physics.js';
 import {buildGround} from './ground.js';
 import {aquatic} from './aquatic.js';
 globalThis.self=globalThis;
@@ -55,6 +56,30 @@ assert.equal(triangles,water.stats.lake+water.stats.creek+water.stats.seasonal+w
 assert.equal(triangles,18400);
 assert(Math.abs(area-water.stats.squareMetres)<.001 && decks>0);
 assert.equal(water.destinations.length,5);
+// The launch point must also be physically clear after all layers load.
+const physics=await createPhysics(root,ground,{habitat:read('reports/habitat.bin').toString('base64')});
+const pool=water.destinations.find(p=>p.pool);
+assert.equal(pool?.name,'Memorial Park pool');
+for(const p of water.destinations){
+ const eye={x:p.x,y:p.surface+.18,z:p.z};
+ assert(physics.clear(eye,'swim'),p.name+' has a blocked entry');
+ const dive={...eye,y:p.surface-Math.min(1.25,p.depth-.36)};
+ assert.equal(physics.sweep(eye,dive,'swim'),null,p.name+' has a blocked dive');
+ assert.equal(physics.sweep(dive,eye,'swim'),null,p.name+' has a blocked return');
+ if(p.pool){
+   let last=eye;
+   for(let i=1;i<=40;i++){
+     const x=p.x+Math.sin(p.heading)*i,z=p.z-Math.cos(p.heading)*i;
+     const s=water.sample(x,z);
+     assert(s?.pool);
+     const to={x,y:s.surface+.18,z};
+     assert.equal(physics.sweep(last,to,'swim'),null,'Obstructed lane at '+i+' m');
+     last=to;
+   }
+ }
+}
+physics.dispose();
+console.log('LAUNCH PASS five outdoor entries and dives, 40 m clear in the Memorial Park lane');
 const bed=scene.getObjectByName('Shoal · illustrative depth');
 const habitats=scene.getObjectByName('Underwater habitat');
 for(const p of water.destinations){

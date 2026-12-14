@@ -536,7 +536,7 @@ function setupWater(){
       }
       area.jump({id:'water'});
       $('destination').textContent=dest.name;
-      yaw=0;pitch=-.22;detail();
+      yaw=dest.heading;pitch=-.22;detail();
     });
   }
 }
