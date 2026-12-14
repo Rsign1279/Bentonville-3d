@@ -192,3 +192,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress at commit** · Scan this checkpoint, publish main, regenerate the four archives and verify a fresh remote clone. The local delivery receipt in `packages/LOCAL_CHECKS.txt` records the resulting commit hash and post-commit checks.
 
 **Next** · Use the [rebuild guide](docs/rebuild.md#realism-pass-2) to reproduce validation. Actual room surveys, precise ceiling heights and hardware GPU timings remain unresolved. The earlier city coverage limitations still apply.
+
+### 24 · Water and collision baseline
+
+**Completed** · Resumed on main at `37626b0` with a clean working tree. The [replay](sandbox/benchmark_water.py) measured ten synchronized turns per view after two warm-up frames in the existing offline build. The [baseline](reports/tide_before.json) matches the pass 2 HTML digest. The pooled median was 421.25 ms on SwiftShader for the Community Center pool, Lake Bentonville, the Jackson Lake area and Crystal Bridges. Recorded all four entry views. Added Rapier 0.21.0 to the sandbox lockfile.
+
+**In progress** · Stream nearby Rapier geometry for city and interior sweeps, integrate a first-person swimmer, and add an aquatic layer to the master, real-time models and viewer. Preserve the original rendering and geometry checks.
+
+**Next** · Verify closed creek geometry, pool movement and collision behavior, then repeat the benchmark, rebuild packages and verify a clean remote clone.
