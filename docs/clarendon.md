@@ -1,0 +1,32 @@
+# Clarendon Heights · measured building envelopes
+
+The published plat for Clarendon Heights is recorded by the City of Bentonville as **Clarendon Subdivision**, object 855, subdivision 01029. None of the original 19,293 consolidated city footprints intersects this subdivision. The dedicated buildings in this layer come from additional airborne observations.
+
+## Sources and use
+
+* City of Bentonville GIS Department (#COBGIS), [subdivision boundaries](https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/108), [platted lots](https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/109) and [building permit locations and dates](https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/188). The city publishes these query services without a separate open redistribution license in their layer metadata. No raw municipal databases are included.
+* USGS 3DEP, [AR Western B24 block 1](https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/LPC/Projects/AR_Western_B24/AR_Western_1_B24/0_file_download_links.txt), public domain. Two additional airborne point-cloud tiles supply roof measurements. The [area report](../reports/clarendon.json) records dates and source digests. The cloud uses NAD83(2011) / UTM zone 15N and NAVD88 metres. The model follows the [project elevation convention](elevation.md).
+* Arkansas GIS Office bare-earth DEM, with attribution and conditions in the [source ledger](../SOURCES.md). The 1 m grid supplies heights above ground. Surface contact is checked on both exported terrain resolutions.
+* USDA FPAC-BC Geospatial Enterprise Operations, National Agriculture Imagery Program, 11 July 2025, 60 cm pixels. The imagery supplies visual checks and median roof colors. Reprojection, surface extraction and geometry processing were performed by this project. See [imagery credits and terms](refreshed_imagery.md). Government agencies do not endorse the resulting model.
+
+## Selection and processing
+
+The 74 recorded lots include 72 distinct lots with a single-family detached house permit marked **CO ISSUED**. Lot 37 has one additional expired permit. Neither a parcel outline nor a permit point determines a house shape or height. The dated occupancy records corroborate residential use and indicate possible construction changes between observations.
+
+The processor rejects withheld points, noise classes 7 and 18 and implausible elevations. Single-return observations between 2.05 and 16 m above the DEM are grouped within each platted lot. The normal roof extraction uses a 25 cm raster aligned with the plat or the principal orientation of oblique corner homes. A 1.75 m square density filter requires at least three observations per occupied pixel neighborhood. Morphological closing uses a 7, 9 or 13 pixel square to join adjacent samples, with larger windows where sampling is sparse. The largest supported cluster supplies the roof outline. Simplification and removal of sub-metre noise limit edge detail. Each modeled envelope requires over 200 returns and a connected footprint above 45 m².
+
+The survey on 2 January 2025 supports **71 roof surfaces and one standing frame**. The 11 July aerials show houses on all 72 residential lots. Lots 73 and 74 are outside the residential model.
+
+**Lot 37 was under construction at survey time.** Its occupancy record was finalized on 16 May 2025. After excluding the west fence and southwest corner, 371 observations support a rotated rectangular envelope of 202.83 m². A planar cap at the 95th percentile of measured elevations represents the frame at 398.69 m NAVD88, 7.338 m above median modeled grade. The final ridge height and shape remain unknown.
+
+The script samples the other roofs with a triangular mesh at target horizontal spacings of 1.40 m for real time and 0.72 m for the master. A distance-weighted local plane fitted to the nearest 17 laser elevations supplies each vertex. Large outliers are excluded. A localized median replaces poorly supported fits. Boundary walls follow the measured roof projection to a closed foundation below the lowest tested grade. These volumes include roof overhangs in plan. They do not locate structural walls precisely, reconstruct interiors or represent every opening. Five roof materials use grouped RGB medians observed inside the measured envelopes. Wall color is illustrative.
+
+The separate tree comparison evaluates the prior 86 canopy locations within platted lots. A tree needs elevated first returns from multiple-return pulses in at least four 1 m cells within 3 m, excluding measured roof footprints. The 90th percentile is a canopy height estimate. A modeled crown intersecting a newly measured roof is flagged for removal. The test flags 81 locations for removal and retains five. It cannot establish exact species or stem position.
+
+## Checks
+
+The accepted envelopes use 147,638 laser returns over 21,744.39 m². Both output files passed a separate readback using the project topology test. Each contains 72 disconnected closed solids with positive signed volume, three positive dimensions and paired edges. The optimized mesh has 93,672 triangles and the master has 351,892. Sampled foundations extend at least 0.499 m below terrain at their vertices. The minimum roof clearances at sampled vertices are 2.390 m and 2.442 m respectively. For all 71 fitted roofs, the per-roof 95th percentile distance from master vertices to the nearest laser sample in plan falls below 1 m. This measures sampling density. Independent survey errors remain unverified. A separate offline rebuild reproduced both mesh archives and the JSON audit byte for byte.
+
+## Rebuild
+
+Prepare the project terrain, original footprints and historical tree cache first. Run `python scripts/clarendon_roads.py --fetch` for the city plat and `python scripts/refreshed_imagery.py` for the local orthophoto. In the project Python environment, run `python scripts/clarendon.py` to fetch the missing public inputs and process both terrain versions, or `python scripts/clarendon.py --offline` with the cached data. The additional LiDAR and permit downloads remain in `raw/clarendon/`. The derived meshes are `derived/clarendon.npz` for 32 m terrain and `derived/clarendon8.npz` for 8 m terrain. The measured roof-projection outlines are in `derived/clarendon_footprints.geojson` in EPSG 26915. The script checks positive volume, oriented edge pairing and triangle area before exporting.

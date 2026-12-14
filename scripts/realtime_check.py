@@ -202,7 +202,7 @@ def validate(path, inventory=None):
                 f = remap[f]
             transforms=(tr,sc) if group=='trees' else None
             closed[group] += topology(v,f,
-                footings if group in ("buildings","landmarks","infill") else None,
+                footings if group in ("buildings","landmarks","infill","clarendon","bcc_shell") else None,
                 spans[group],measurements(group,node_idx,transforms))
     v,remap = np.unique(np.vstack(terrain_pts),axis=0,return_inverse=True)
     closed["terrain"] = topology(v,remap[np.vstack(terrain_tri)],dimensions=spans["terrain"],measure=measurements("terrain",-1))

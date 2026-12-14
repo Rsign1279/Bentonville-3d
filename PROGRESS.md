@@ -118,3 +118,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Assemble the detailed neighborhood and community center, remove superseded geometry and add the dated destinations to the viewer.
 
 **Next** · Export, recheck the entire building index, render the new cameras and verify the current files against GitHub.
+
+### 15 · Clarendon Heights and Bentonville Community Center
+
+**Completed** · Phase 14 reached GitHub at `8f8d702`. Added 72 measured homes, 74 numbered lots, sidewalk and driveway surfaces, and a new community center with its entrance, roof details and recreation grounds. The revised master passed Blender readback. The optimized file has 209,161 measured parts after instancing. All 17,159 entry points passed the [room test](reports/rooms.json). Desktop and touch navigation passed. The gallery now has 37 rendered views. Added a [portable sandbox](sandbox/BentonvilleSandbox.zip) through LFS.
+
+**In progress** · Validate delivery and provide access to the map locations of footprints without supported heights.
+
+**Next** · Check the remote branch, open the master from a clean GitHub checkout, repeat browser asset checks and verify the archives.

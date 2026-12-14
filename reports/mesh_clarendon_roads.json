@@ -1,0 +1,9 @@
+{
+  "asset": "clarendon_roads",
+  "vertices": 3676,
+  "faces": 6776,
+  "unpaired_edges": 0,
+  "repeated_pairs": 0,
+  "min_area_m2": 1.2222362529994425e-05,
+  "signed_m3": 4102.0902491437455
+}

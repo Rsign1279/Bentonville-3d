@@ -25,6 +25,10 @@ def region():
     tr=from_origin(left,top,CELL,CELL)
     active=rasterize([city.buffer(64)],out_shape=(int((top-y0)/CELL)+6,int((x1-left)/CELL)+6),
                      transform=tr,all_touched=True)
+    # Clarendon overlooks the irregular city edge. Extend the apron into the
+    # four already licensed DEM/photo tiles to keep its north horizon continuous.
+    ix,iy=left+CELL*(np.arange(active.shape[1])+.5),top-CELL*(np.arange(len(active))+.5)
+    active[np.ix_((iy>=4019200)&(iy<4021248),(ix>=389120)&(ix<391168))]=1
     # Eliminate corner-only contacts so the vertical shell has no pinched edges.
     for _ in range(12):
         a,b,c,d=active[:-1,:-1],active[1:,:-1],active[:-1,1:],active[1:,1:]

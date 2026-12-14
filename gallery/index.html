@@ -3,23 +3,23 @@
 <title>Bentonville · City survey</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152f31;font:16px/1.52 system-ui,sans-serif}main{max-width:1540px;margin:auto;padding:26px 4.5vw}header,.tools,.heading,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{border-bottom:1px solid #bac9c5;padding-bottom:15px}.eyebrow,.numeral,figcaption,small{font:bold 11px/1.5 ui-monospace,monospace;letter-spacing:.105em;text-transform:uppercase}.eyebrow{color:#006b62}header .eyebrow{font-size:13px}a{color:#00675d}h1{font:normal clamp(32px,3.6vw,64px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:8px 0}.heading{padding:26px 0 17px}.tools{gap:6px}button,select{background:#fffef9;cursor:pointer;color:inherit;border:1px solid #9baca6;border-radius:5px;padding:9px 12px;font:inherit}button:hover,button:focus-visible,select:focus-visible{background:#d7e9df}select{max-width:min(65vw,290px);text-overflow:ellipsis}.compare{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}figure{margin:0}figure img{display:block;width:100%;border-radius:3px}figcaption{padding:8px 0;letter-spacing:.08em;display:flex;justify-content:space-between;gap:6px}.mark{color:#006d64}.gap{color:#a2490d}.notes{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;border-top:1px solid #b7c3bb;margin:8px 0 20px;padding:15px 0 0}.notes p{margin:4px 0;font-size:clamp(15px,1.18vw,18px);max-width:75ch;padding-right:2em}.notes aside{font-size:14px;color:#435454}.notes aside div{margin:4px 0}nav{display:flex;gap:8px;overflow:auto;padding:7px 2px 13px}nav button{border:0;background:transparent;text-align:left;position:relative;padding:0;flex:none}nav img{height:82px;width:132px;display:block;border-radius:3px;object-fit:cover}nav .numeral{position:absolute;bottom:3px;left:4px;background:#13202dc9;color:#fff;padding:0 4px;border-radius:2px}nav button[aria-current=true]{outline:3px solid #087e71}footer{font-size:12px;color:#4d6060;border-top:1px solid #b7c3bb;margin-top:15px;padding-top:16px}#loc{font:13px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#506965}a:focus-visible{outline:3px solid #087e71}#source{margin-right:1em}.hint{font-size:12px;color:#506965}
-@media(max-width:760px){.compare,.notes{grid-template-columns:1fr}.heading{gap:10px;padding:19px 0}main{padding:16px}.notes p{padding:0}.tools{flex-wrap:nowrap}.compare{gap:3px}nav img{height:60px;width:96px}figcaption{font-size:10px}#loc{font-size:11px}}
+@media(max-width:760px){.compare,.notes{grid-template-columns:1fr}.heading{gap:10px;padding:19px 0}main{padding:16px}.notes p{padding:0}.tools{flex-wrap:nowrap;max-width:100%}.tools select{min-width:0}.compare{gap:3px}nav img{height:60px;width:96px}figcaption{font-size:10px}#loc{font-size:11px}}
 </style>
 <main>
 <header><div class="eyebrow">Bentonville &nbsp; / &nbsp; Arkansas</div><span id="loc"></span></header>
 <div class="heading"><div><div class="eyebrow" id="index"></div><h1 id="title"></h1></div>
 <div class="tools"><button id="back" aria-label="Previous view">←</button><select id="pick" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div></div>
 <section class="compare">
-<figure><a id="full"><img id="scene" width="1024" height="640" style="height:auto" alt=""></a><figcaption><span>Blender · Cycles</span><span id="pose"></span></figcaption></figure>
-<figure><a id="maplink"><img id="map" width="640" height="640" style="height:auto" alt=""></a><figcaption><span>USDA NAIP 2023</span><span>512 m · North up</span></figcaption></figure>
+<figure><a id="full"><img id="scene" width="1024" height="640" style="height:auto" alt=""></a><figcaption><span>3D model · July 2025 imagery</span><span id="pose"></span></figcaption></figure>
+<figure><a id="maplink"><img id="map" width="640" height="640" style="height:auto" alt=""></a><figcaption><span id="date"></span><span id="width"></span></figcaption></figure>
 </section>
 <section class="notes">
 <div><div class="eyebrow">Field comparison</div><p id="note"></p></div>
-<aside><div><strong class="mark">Cyan</strong> outlines mark modelled buildings. <strong class="gap">Orange</strong> marks missing heights. The white circle locates the reference site.</div><div id="shift"></div><a id="source" rel="noreferrer">Source image</a><a href="../reports/registration.csv">Registration data</a></aside>
+<aside><div><strong class="mark">Cyan</strong> outlines mark modelled buildings. <strong class="gap">Orange</strong> marks missing heights. The white circle locates the reference site.</div><div id="dates"></div><div id="shift"></div><a id="source" rel="noreferrer">Source image</a><a id="registration" href="../reports/registration.csv">2023 registration</a></aside>
 </section>
 <div class="hint">Use ← and → to browse. Select either image for full size. Overhead images can verify site context only for eye-level views.</div>
 <nav aria-label="Browse renders"></nav>
-<footer><span>© OpenStreetMap contributors · Arkansas GIS Office · USGS · USDA · Microsoft · Meta and WRI · Maxar</span><a href="../SOURCES.md">Data credits and terms</a></footer>
+<footer><span>© OpenStreetMap contributors · Arkansas GIS Office · USGS · USDA FPAC-BC GEO · Microsoft · Meta and WRI · Maxar</span><a href="../SOURCES.md">Data credits and terms</a></footer>
 </main>
 <script>
 const rows=[
@@ -44,14 +44,24 @@ const rows=[
       1088,
       680
     ],
-    "sha256": "c170ba33f85e0863416bf73ca07982b2a18575ae403cfe4423301e523a6ff2d3",
+    "sha256": "d616648a68b869dc39556649e6a122af872f2d043bc8491415173466214ddbf0",
     "review": "The circular paths and four surrounding blocks line up in plan. Raised crossings and parked cars now frame the plaza. The central profile follows a winter flight. Fewer trees are visible than in September.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391344,4025696,391856,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20843879,
+    "latitude": 36.37264686,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "25b6daea1845b1e738c7e7bd14621a6f69bf978e361b2c342e54b758d5bc4156",
+    "reference_bounds": [
+      391344,
+      4025696,
+      391856,
+      4026208
+    ],
     "shift": "0.957",
     "support": "sufficient",
-    "inliers": 72,
-    "longitude": -94.20843879,
-    "latitude": 36.37264686
+    "inliers": 72
   },
   {
     "name": "Benton County Courthouse",
@@ -74,14 +84,24 @@ const rows=[
       1088,
       680
     ],
-    "sha256": "7ecbbb44470afc0a9527e36a8aec430cdf9f1d84523d72994834bcb317f937c1",
+    "sha256": "c392c465e8be2cc97a8490354f6c4647ecc54ce338898e4ab937e53a255e6614",
     "review": "The building occupies the east side of the square. Two low rear sections appear in the roof measurements. Fine roof equipment and the relief of the west entrance remain approximate.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391408,4025696,391920,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.207706,
+    "latitude": 36.372576,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "2f959d8f34377889220bfea62e07fe5a98aeacb7aef1ba2e738a64fba47d138f",
+    "reference_bounds": [
+      391408,
+      4025696,
+      391920,
+      4026208
+    ],
     "shift": "1.032",
     "support": "sufficient",
-    "inliers": 66,
-    "longitude": -94.207706,
-    "latitude": 36.372576
+    "inliers": 66
   },
   {
     "name": "Crystal Bridges Museum of American Art",
@@ -104,14 +124,24 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "f3769666061998510ade619702bb16c767c6699ebc6af6c762a92bdd15efd822",
-    "review": "Both spans and the curved gallery sequence follow the pond. The new reflective water surface is brighter than the reference. Canopy cover is lighter. Northern excavation changed between flights and the unmeasured extension is missing.",
+    "sha256": "0e3c18970475311f03f0f2912d4953a3bf846a4c63a8aa57fdf8032c278d6cf8",
+    "review": "Both spans and curved galleries follow the pond. The July photo shows work north of the original museum. The expansion opened in June 2026, but the available roof survey predates it. The water shell has a brighter tone than the comparison.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391792,4026816,392304,4027328&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20353059,
+    "latitude": 36.3826642,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "d6b9f0906477c940b3d52a93ff2b709080e155c89f0eaa19ecb47c6eeb3ae32b",
+    "reference_bounds": [
+      391792,
+      4026816,
+      392304,
+      4027328
+    ],
     "shift": "0.796",
     "support": "sufficient",
-    "inliers": 14,
-    "longitude": -94.20353059,
-    "latitude": 36.3826642
+    "inliers": 14
   },
   {
     "name": "Walmart Home Office",
@@ -134,14 +164,24 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "0086684d3fb825e2a18169bcd8180dcf02e80990a1a7844ea8312622ca2217d2",
-    "review": "The street axis and grading are visible. The flights captured different stages of construction. Preconstruction elevations were rejected for the new buildings. The halls and much of the new campus are absent as solids.",
+    "sha256": "96fd3b605f0de1ab901b5764c76404935a4d41c904feefa5e63f2aff22c7ecac",
+    "review": "The July 2025 image shows considerably more construction than the older reference. Four campus buildings received occupancy records in January 2026. Their site note is visible in the sandbox. Most of the campus remains aerial imagery.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392688,4024640,393200,4025152&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.19335029,
+    "latitude": 36.36322671,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "10ec57779966e6879877c595b24d5e22287daf94a223a0744ac8ed3500964c5c",
+    "reference_bounds": [
+      392688,
+      4024640,
+      393200,
+      4025152
+    ],
     "shift": "",
     "support": "insufficient",
-    "inliers": 4,
-    "longitude": -94.19335029,
-    "latitude": 36.36322671
+    "inliers": 4
   },
   {
     "name": "Walmart Museum",
@@ -164,14 +204,24 @@ const rows=[
       1088,
       680
     ],
-    "sha256": "6ea12e575f2a858be6c621a7c5db795b769e9f800f0223c7111fdfc65d2faa8c",
+    "sha256": "42a8619a8d5d1ca7d8ec3d60332b59f34bd53565fed44de39ea728774a046091",
     "review": "The storefront occupies the west block. The projected facade and the measured changes in roof height are represented. Roof clutter, signs and the interior courtyard need closer reference.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391280,4025696,391792,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20908643,
+    "latitude": 36.37253927,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "9b2f99129b41646b0e10fc38ed9db0f7db541e2963957ef305e7aef34e8d8689",
+    "reference_bounds": [
+      391280,
+      4025696,
+      391792,
+      4026208
+    ],
     "shift": "0.886",
     "support": "sufficient",
-    "inliers": 69,
-    "longitude": -94.20908643,
-    "latitude": 36.37253927
+    "inliers": 69
   },
   {
     "name": "Bentonville High School",
@@ -194,14 +244,24 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "8d8deaf8a194796a6fe8eee0e5f8bdbe15c020c531933f89997d7e9893c46b7b",
+    "sha256": "e3ac15b84d0b70cdcd001b842f811e1555c851523524501ecfaf71758d0ea592",
     "review": "The connected white roofs and long wings occupy the expected site. The simplified roof surface misses mechanical detail and likely includes some tree returns. Athletic areas use the aerial texture.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392448,4023248,392960,4023760&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.1957332,
+    "latitude": 36.3506827,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "7fdf9e965eb25e509ab017719947d7c9f32a7b52d714e08a8f0361641d003b4f",
+    "reference_bounds": [
+      392448,
+      4023248,
+      392960,
+      4023760
+    ],
     "shift": "1.205",
     "support": "sufficient",
-    "inliers": 46,
-    "longitude": -94.1957332,
-    "latitude": 36.3506827
+    "inliers": 46
   },
   {
     "name": "8th Street Market",
@@ -224,14 +284,24 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "22f1c34eb49f9b2f3cbaf22ed9e99d606550720a67bcb675808fc84fff5cb45c",
+    "sha256": "4ba1a1e0e67bec8ad1bfcbd56954adf3a381eb7525c3d59e645cdd28301d1381",
     "review": "The primary halls, offset wing and adjacent parking aisles correspond. The eastern parcel has changed since the texture flight. Skylight geometry is represented through materials.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392096,4024880,392608,4025392&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.19991869,
+    "latitude": 36.36532415,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "8b00b26971115be734742d3f10de2bf4e29d651eea36b37cda2d25268cd08f7f",
+    "reference_bounds": [
+      392096,
+      4024880,
+      392608,
+      4025392
+    ],
     "shift": "1.15",
     "support": "sufficient",
-    "inliers": 67,
-    "longitude": -94.19991869,
-    "latitude": 36.36532415
+    "inliers": 67
   },
   {
     "name": "Razorback Greenway · Mile 35",
@@ -254,14 +324,24 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "14383610d75c012141f0ed55adb3b21a9257c612806f6871628dc2334d79e1cd",
+    "sha256": "ff3685188332b29fa0476174127c983f9f6df4bf9b57e9c82e2ffec37477a779",
     "review": "The path passes through the wooded ravine in both datasets. The leaf-on reference obscures portions of the trail. Small path edges and fittings remain unresolved.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391472,4026288,391984,4026800&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.2071017,
+    "latitude": 36.3778719,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "4fd7edee64eee2ad342015e9b1725bf2a803ca1bc96a21489aa65f7f801289b7",
+    "reference_bounds": [
+      391472,
+      4026288,
+      391984,
+      4026800
+    ],
     "shift": "0.728",
     "support": "sufficient",
-    "inliers": 20,
-    "longitude": -94.2071017,
-    "latitude": 36.3778719
+    "inliers": 20
   },
   {
     "name": "Compton Gardens",
@@ -284,14 +364,24 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "0bbe4a49eac02a38bb6853a9b8957c5bceb69c9b0ff6d5fcd074999c04b2f705",
+    "sha256": "89520c54c4fd435dd1fa01dadb6744c56e36f6a01b2c4bb5f5682255a8fb5762",
     "review": "The dark roof is visible through the canopy. An earlier roof peak came from a tree. The revised surface is capped at the maximum inset single return. The model has fewer mature crowns than NAIP.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391376,4026144,391888,4026656&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20816166,
+    "latitude": 36.37661195,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "c230e72ad8653386b3228c6310c129cc5720b1f365a9187e8392f02926d7f71d",
+    "reference_bounds": [
+      391376,
+      4026144,
+      391888,
+      4026656
+    ],
     "shift": "0.277",
     "support": "sufficient",
-    "inliers": 37,
-    "longitude": -94.20816166,
-    "latitude": 36.37661195
+    "inliers": 37
   },
   {
     "name": "Downtown Bentonville",
@@ -314,14 +404,24 @@ const rows=[
       1088,
       680
     ],
-    "sha256": "1fcf96ff6d9485988f51949cb5591d7007f67c6d845cfe6c9951231fae6cf266",
+    "sha256": "b3018729ba5351e7005210bfc4e845f9f64f7cbd52974aa6efeb9e8d901316ad",
     "review": "The square, cross streets and surrounding large blocks are recognizable. Service alleys and parking lots align more clearly than the building heights. The repeated window patterns lack street imagery.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391312,4025728,391824,4026240&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.208787,
+    "latitude": 36.3728608,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "5d490f184a35e4c73500a2bba9758500b55125a1a9a282821fbaa554d5cd2857",
+    "reference_bounds": [
+      391312,
+      4025728,
+      391824,
+      4026240
+    ],
     "shift": "0.89",
     "support": "sufficient",
-    "inliers": 68,
-    "longitude": -94.208787,
-    "latitude": 36.3728608
+    "inliers": 68
   },
   {
     "name": "The Momentary",
@@ -344,14 +444,24 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "f5c4e35640f0b1f9afb86be6c8aa1f7af90e67925ecbb1e2bb964f60e6015338",
+    "sha256": "136e1e6ea4c3ec72535b804e607ff8f96bd0d247fc59e2abbc0b12623d861885",
     "review": "The roof footprint and tower location are present. Returns around 421 m NAVD88 locate the high point. The relief around its base slopes where the survey cannot resolve the vertical transition. Landscaping differs across flights.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391856,4025024,392368,4025536&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20257985,
+    "latitude": 36.3666017,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "300f78a437824df270d535112c492001b12d382c260b1489f982504b0402ad6f",
+    "reference_bounds": [
+      391856,
+      4025024,
+      392368,
+      4025536
+    ],
     "shift": "1.145",
     "support": "sufficient",
-    "inliers": 60,
-    "longitude": -94.20257985,
-    "latitude": 36.3666017
+    "inliers": 60
   },
   {
     "name": "Osage Park",
@@ -374,14 +484,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "7f8f15bd1cbd2a74178fdcafe18af668d75a93d40125a7c12392a575320f4c62",
+    "sha256": "aece5c93b2eee33b7a8737e5362de4ba5d5acc51f448da754c4a9db53ce22985",
     "review": "The lobes of the pond and the sweeping paths agree in plan. The raised water surface has a different tone from the leaf-on photograph. The model has no lakebed survey.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=390400,4023584,390912,4024096&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.21863364,
+    "latitude": 36.35338009,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "ffa7a95bb082a7f8b7f03ec17fc378fb93946759f0f407ff000c2a939b4e9646",
+    "reference_bounds": [
+      390400,
+      4023584,
+      390912,
+      4024096
+    ],
     "shift": "0.128",
     "support": "sufficient",
-    "inliers": 24,
-    "longitude": -94.21863364,
-    "latitude": 36.35338009
+    "inliers": 24
   },
   {
     "name": "The Peel Mansion Museum & Heritage Gardens",
@@ -404,14 +524,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "f700b8f983046e25b0463e70784f7efd63d033aae71ba3c4e368607c428cac99",
+    "sha256": "85c27648ca82a6fbdcaa611dab64be350d0e6e4991078f8b7d4a5a114ba4f77a",
     "review": "The house occupies the mapped plot beside the drive. The present model is a block with approximate cladding. The roof profile and historic architectural detailing remain unresolved.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=390080,4025344,390592,4025856&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.22238382,
+    "latitude": 36.36922454,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "629112ecbef4e556706046a8573d1476d6914d3725de4e03c288debe7a0535b0",
+    "reference_bounds": [
+      390080,
+      4025344,
+      390592,
+      4025856
+    ],
     "shift": "0.8",
     "support": "sufficient",
-    "inliers": 15,
-    "longitude": -94.22238382,
-    "latitude": 36.36922454
+    "inliers": 15
   },
   {
     "name": "Coler South Gateway",
@@ -434,14 +564,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "7971a12215c2142cf60bd72daafe079a33ef3af636090ce9aa5f846b09c89a5d",
+    "sha256": "723523a380da26141ceedc24bda8ec1adb6eb6ec88cc92f7a6dee54e544b54e9",
     "review": "The approach drive, lot and crossing can be followed. The leaf-on photograph hides more of the surrounding trails. The canopy model misses parts of the woods.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=388816,4026176,389328,4026688&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.2366794,
+    "latitude": 36.3766763,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "7005257343d51a381d8039469d6fbae08d31a69be9d9b8f6ffb0ac82d079bd1e",
+    "reference_bounds": [
+      388816,
+      4026176,
+      389328,
+      4026688
+    ],
     "shift": "0.121",
     "support": "sufficient",
-    "inliers": 19,
-    "longitude": -94.2366794,
-    "latitude": 36.3766763
+    "inliers": 19
   },
   {
     "name": "Bentonville Public Library",
@@ -464,14 +604,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "b5ed0484cfc0db62b89d41ba6995c6251b14ae7c3dc00e8fc1e5c08c3130f070",
+    "sha256": "705a5c16601db0518584b5697ff73477eeeff3425ec6d369df227b912505a0e2",
     "review": "The main roof mass, parking and street grid are visible. Source dates differ around the addition and the model simplifies the roof ridges.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391344,4025184,391856,4025696&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20830023,
+    "latitude": 36.36798958,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "9001415c585f971fb5e8d36f5789cb72755f699cbaf1dd2a426e61111f3f8ef5",
+    "reference_bounds": [
+      391344,
+      4025184,
+      391856,
+      4025696
+    ],
     "shift": "0.553",
     "support": "sufficient",
-    "inliers": 41,
-    "longitude": -94.20830023,
-    "latitude": 36.36798958
+    "inliers": 41
   },
   {
     "name": "Memorial Park",
@@ -494,14 +644,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "baa1fc49287843c45985771a18fd3226bd7a733bac3079e72075628d93020525",
+    "sha256": "9278b13f1d3913cd1534494fe555042004f08a0cc4318995667a7a55274d794d",
     "review": "The two sets of ball diamonds and curved paths appear in both views. The field markings are textured. Backstops, fences and dugouts are incomplete.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=393408,4025936,393920,4026448&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.18538125,
+    "latitude": 36.37495242,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "543ba93b3588db0c83dd023e9a6537bd0b6f54cd5937377ffecebd9b50324126",
+    "reference_bounds": [
+      393408,
+      4025936,
+      393920,
+      4026448
+    ],
     "shift": "0.703",
     "support": "sufficient",
-    "inliers": 29,
-    "longitude": -94.18538125,
-    "latitude": 36.37495242
+    "inliers": 29
   },
   {
     "name": "Citizens Park",
@@ -524,14 +684,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "23ddba6f2531a746d07c31a8d030f9c86e7ca6de970d91e0485e75a9ecea63be",
-    "review": "The semicircular drive and angular roof are clear. The lawn is much paler than in the September view. The rendered facade is generic.",
+    "sha256": "a821f54712322b1f1090868c7ccb7ea3e050b14fbb16fb718d64c376c4f697a0",
+    "review": "The revised community center roof, east entrance and parking loop occupy the same site as the overhead outline. Mapped tree locations are visible around the drive. Vehicles and canopy density differ across flights.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=389760,4021056,390272,4021568&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.22549815,
+    "latitude": 36.33061312,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "62d21a23f95b4f3ad8c6838e3cddbc452a6328acf247533cfb314f520b3a54cd",
+    "reference_bounds": [
+      389760,
+      4021056,
+      390272,
+      4021568
+    ],
     "shift": "0.242",
     "support": "sufficient",
-    "inliers": 40,
-    "longitude": -94.22549815,
-    "latitude": 36.33061312
+    "inliers": 40
   },
   {
     "name": "Vaughn Elementary School",
@@ -554,14 +724,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "53c83f061f45702bab909aea813742459db4941284788e076b47dd17358ec329",
+    "sha256": "4eb0e67d6d635ad63726fc49aff68e448631cd1e6823b4b0dd858e2c0653a144",
     "review": "The school wings and approach correspond. The activity and completion of the pavement differ. The 1.85 m image-registration offset calls for a more recent control survey.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=383680,4020160,384192,4020672&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.2930855,
+    "latitude": 36.3217549,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "ceacaf97e34ffdcc7e2448f28d4716abc6a0f4859b467180ca9ca11f289969cb",
+    "reference_bounds": [
+      383680,
+      4020160,
+      384192,
+      4020672
+    ],
     "shift": "1.853",
     "support": "sufficient",
-    "inliers": 13,
-    "longitude": -94.2930855,
-    "latitude": 36.3217549
+    "inliers": 13
   },
   {
     "name": "Wishing Springs Trailhead",
@@ -584,14 +764,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "3511ac95785400da09c4d8e875f86a5946908e41ae72d925da0eaaa8b527b7b6",
+    "sha256": "2791ef326c0d064bdec8c57b02c08a9b7d5565932904d229eaeddc37249f4282",
     "review": "Parallel storage rows and the drainage corridor are visible. The valley has less canopy and some small roofs lack defensible heights.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=390320,4031088,390832,4031600&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.2205544,
+    "latitude": 36.42109,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "ad62ff0be6e6a858f86533460ccea7b9d94269c2107246baf683857e2ef8fa3e",
+    "reference_bounds": [
+      390320,
+      4031088,
+      390832,
+      4031600
+    ],
     "shift": "0.487",
     "support": "sufficient",
-    "inliers": 47,
-    "longitude": -94.2205544,
-    "latitude": 36.42109
+    "inliers": 47
   },
   {
     "name": "Razorback Greenway · Mile 32",
@@ -614,14 +804,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "af753ea560460b4b16f2f594cca3499961a32212853609bd66e75c40f9cd933e",
+    "sha256": "d6243e4d2d977a31454849219a6617ebab9f2da713f484e4a8db5a62a481e374",
     "review": "A diagonal route connects residential blocks and parking areas. The open ground in the model corresponds to dense summer foliage in the reference. Crossings are only partly resolved.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392976,4022928,393488,4023440&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.1898586,
+    "latitude": 36.3477652,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "99ccd6660fb116ec0e58f281374b22caa930db96fd7e4524f32d34bc71b97fc9",
+    "reference_bounds": [
+      392976,
+      4022928,
+      393488,
+      4023440
+    ],
     "shift": "0.697",
     "support": "sufficient",
-    "inliers": 31,
-    "longitude": -94.1898586,
-    "latitude": 36.3477652
+    "inliers": 31
   },
   {
     "name": "Handcut Hollow MTB Park",
@@ -644,14 +844,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "88dd382882269b5fc0b6b2f0ef135cb47cfdec2be78b8629851392d527e3358b",
+    "sha256": "f3188b3412d4fe8d643883bb2bba1207853e60e6bd25d6e0c2489beb6849654a",
     "review": "The cleared edge and wooded slope are visible. The path through the trees cannot be traced reliably in the reference. Registration has too few matches to establish a local shift.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=394192,4028464,394704,4028976&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.17714467,
+    "latitude": 36.39788712,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "941a678d642cbc0dab3044f8fc547d2125a8c4412ca4bcd080346d10e2a3b3f1",
+    "reference_bounds": [
+      394192,
+      4028464,
+      394704,
+      4028976
+    ],
     "shift": "",
     "support": "insufficient",
-    "inliers": 2,
-    "longitude": -94.17714467,
-    "latitude": 36.39788712
+    "inliers": 2
   },
   {
     "name": "Benton County Fairgrounds",
@@ -674,14 +884,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "34a417be342b77d8ab9024b4c0a30f263381d106045fc8d0fbf949c2b3759081",
+    "sha256": "89b7905f689e7000eaad6ed448429207e94adf8db7af037b17334fed21a918d0",
     "review": "The loop road and long perimeter buildings agree in plan. Paved access is visible around the buildings. Temporary vehicles, surface color and event occupancy differ between flights.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=383344,4019616,383856,4020128&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.29673113,
+    "latitude": 36.31686172,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "f8d0e0602179fed412cf31706a60c5e280f2ea349bf2e83eee7b267a9889188f",
+    "reference_bounds": [
+      383344,
+      4019616,
+      383856,
+      4020128
+    ],
     "shift": "0.571",
     "support": "sufficient",
-    "inliers": 10,
-    "longitude": -94.29673113,
-    "latitude": 36.31686172
+    "inliers": 10
   },
   {
     "name": "Skills Park at Slaughter Pen",
@@ -704,14 +924,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "319b86cd90dd4178669a9e2a0537b3cec84efe3bf03d7583323012fa5b5b0f9b",
+    "sha256": "22188ad007332e60abd1a8c3a5a53977ca917350d1fbd43e26761c7189b25b55",
     "review": "The open trail loop is discernible. Surrounding trees obscure the route in the comparison photo. The imagery does not support a reliable offset or jump geometry.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391568,4029408,392080,4029920&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20649028,
+    "latitude": 36.40599466,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "b7de98e1532a34f9a9c970f847348e9684972bf3e7a204d8d8120704aa811f56",
+    "reference_bounds": [
+      391568,
+      4029408,
+      392080,
+      4029920
+    ],
     "shift": "",
     "support": "insufficient",
-    "inliers": 3,
-    "longitude": -94.20649028,
-    "latitude": 36.40599466
+    "inliers": 3
   },
   {
     "name": "Thaden Library",
@@ -734,14 +964,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "7b595f13d2ae3371a286f9e3b26e3e12d5aeb3ac39a00998d6740d2cb8a9c025",
+    "sha256": "7fd8068741fd3049c7deb9732608071b897bbe2cd6ce4b74b73855dd080bf0b4",
     "review": "The angular library outline and paths are visible. A partial footprint match supplies an estimated height. The roof folds and neighboring campus work require better measurements.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391504,4024576,392016,4025088&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.2064146,
+    "latitude": 36.36255856,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "655165fc1b32259d56f3b7afb459aa1d1d92ff9427d86bea6f318848dd5db65b",
+    "reference_bounds": [
+      391504,
+      4024576,
+      392016,
+      4025088
+    ],
     "shift": "0.651",
     "support": "sufficient",
-    "inliers": 49,
-    "longitude": -94.2064146,
-    "latitude": 36.36255856
+    "inliers": 49
   },
   {
     "name": "Fly’s Eye Dome",
@@ -764,14 +1004,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "b322afb849c2940e0d6d76887d865073122542991f66272a66942ae0c3b4383a",
-    "review": "The perforated dome appears in the ground photograph. It has no independent modeled shell. Its OSM marker is displaced from the apparent image center, and the two photos have weak registration.",
+    "sha256": "06aa3b2971d30341a738deeb0890275a8bf771e3a74e0d23d16d2362cb79f74a",
+    "review": "The perforated dome appears in the ground imagery, without a separate shell. Its OSM marker is displaced from the apparent image center, and the historical images had weak registration.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391968,4026624,392480,4027136&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.2015583,
+    "latitude": 36.3810861,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "e2b97234c2b172d9c3d265f9dbe4d274cc1a6eae9be25f07084434b0ffd493d3",
+    "reference_bounds": [
+      391968,
+      4026624,
+      392480,
+      4027136
+    ],
     "shift": "",
     "support": "insufficient",
-    "inliers": 5,
-    "longitude": -94.2015583,
-    "latitude": 36.3810861
+    "inliers": 5
   },
   {
     "name": "Razorback Greenway · Mile 38",
@@ -794,14 +1044,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "18dc9b8aae22fb0018e67faeef91e8e77172ed67873c72a4171671a77ccc0c94",
+    "sha256": "d6814223147b72467bf4f9c0be953cd2bc01ce45d34811b5f18a2359e944718a",
     "review": "The turn beside the transport corridor can be followed. Sparse modeled trees reveal more of the path. Underpass clearance and guardrails lack an independent check.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=390576,4030064,391088,4030576&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.2175922,
+    "latitude": 36.411879,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "3645a931016c705c7e0ed4422ddbf9833de060e0474b23185bd860374acba6ff",
+    "reference_bounds": [
+      390576,
+      4030064,
+      391088,
+      4030576
+    ],
     "shift": "0.382",
     "support": "sufficient",
-    "inliers": 12,
-    "longitude": -94.2175922,
-    "latitude": 36.411879
+    "inliers": 12
   },
   {
     "name": "Orchards Park",
@@ -824,14 +1084,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "0746b0e788ceb2b6f089e45242d88915d6373d15bbce5e12f5116b655c4cb8f1",
+    "sha256": "d1c3d708b578deaa091b215aa56fe502a2770024d9f23b8b4ddbeaef9c7d8ddd",
     "review": "Radial paths and orchard rows are visible. The crowns are sparser than in the reference. Seasonal lawn color and small garden structures differ.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392528,4026144,393040,4026656&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.19527071,
+    "latitude": 36.37675123,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "592264181bf442076e093037222f5520a018874ac8599ea5ada078ad1928155d",
+    "reference_bounds": [
+      392528,
+      4026144,
+      393040,
+      4026656
+    ],
     "shift": "0.293",
     "support": "sufficient",
-    "inliers": 62,
-    "longitude": -94.19527071,
-    "latitude": 36.37675123
+    "inliers": 62
   },
   {
     "name": "Cornerstone Ridge Park",
@@ -854,14 +1124,24 @@ const rows=[
       928,
       580
     ],
-    "sha256": "7d40ef77c7e17995476abc607230b148a378cabede15cc313e6c8696fe5be72b",
+    "sha256": "84f77d6725cbc17201ab748970abf055e87138cd09aca33c80c13a919193794b",
     "review": "Both ponds have curved outlines in each dataset. The water shells follow the mapped shores. The southern bank and the adjacent housing differ between capture dates. Water depth is unknown.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=386992,4021408,387504,4021920&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.2563287,
+    "latitude": 36.33349689,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "53f6c15b2b22ebe09915ea5f033e2a501ac17da0bc36256d45bc9de40c33c3eb",
+    "reference_bounds": [
+      386992,
+      4021408,
+      387504,
+      4021920
+    ],
     "shift": "0.21",
     "support": "sufficient",
-    "inliers": 19,
-    "longitude": -94.2563287,
-    "latitude": 36.33349689
+    "inliers": 19
   },
   {
     "name": "21c Museum Hotel Bentonville",
@@ -884,14 +1164,24 @@ const rows=[
       1088,
       680
     ],
-    "sha256": "2090f9f015c6be29aaf9ff38a76972f2217e4b9d96bc3c0123eaf6c4a6145cd2",
+    "sha256": "4c3cd23c3da8921b0df474aa9e586a07b34f56417d319cc69b3aca2a28f0bc3f",
     "review": "The long block and adjoining street line are recognizable. Light rooftop equipment appears as generalized relief. The overhead reference cannot validate the gallery frontage.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391424,4025856,391936,4026368&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20761812,
+    "latitude": 36.37397758,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "70062c99d367732ec6c6d4203e0a1498d3954f758e369be8da56bd4fece8b73e",
+    "reference_bounds": [
+      391424,
+      4025856,
+      391936,
+      4026368
+    ],
     "shift": "0.815",
     "support": "sufficient",
-    "inliers": 61,
-    "longitude": -94.20761812,
-    "latitude": 36.37397758
+    "inliers": 61
   },
   {
     "name": "Alice Walton School of Medicine",
@@ -914,14 +1204,104 @@ const rows=[
       928,
       580
     ],
-    "sha256": "43d419a5c356e617fbaa67a405d90a224ea8e8b689bbe03ccdea69ad540596a8",
-    "review": "The site is graded in the texture and more advanced in the later NAIP view. A reliable height for the newer school is missing. The guide outline remains available.",
+    "sha256": "65e619667f6c1dd5e97065d0df1e09367268094ababbd36de2ee2a909ac8ced0",
+    "review": "The site is more advanced in the July 2025 imagery than in the 2023 reference. The new medical school lacks an independently verified roof height and the footprint guide remains.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392240,4026800,392752,4027312&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.19850867,
+    "latitude": 36.38269056,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "1c7239d657c49cdbf9efac69fd99820ab8c41704efb36ae0e564a51fe43be585",
+    "reference_bounds": [
+      392240,
+      4026800,
+      392752,
+      4027312
+    ],
     "shift": "0.596",
     "support": "sufficient",
-    "inliers": 8,
-    "longitude": -94.19850867,
-    "latitude": 36.38269056
+    "inliers": 8
+  },
+  {
+    "name": "Clarendon Heights",
+    "id": "clarendon",
+    "ref": "clarendon",
+    "position": [
+      -918.11782,
+      -5764.6707,
+      366.79332
+    ],
+    "target": [
+      -1000.0,
+      -5410.0,
+      41.55332
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 330.426,
+    "size": [
+      1120,
+      700
+    ],
+    "sha256": "020b8974ceaef494457e1594abc59ba6f33b89d574f41755180ec3b6e6e42a6b",
+    "review": "Rows of homes follow the street grid. All 72 occupied lots have a solid. The north side extends past the subdivision with an added terrain apron. Small roof offsets remain, especially at driveways. Lot 37 uses the height of its January frame.",
+    "source": "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=389670%2C4019328%2C390330%2C4019844&bboxSR=26915&imageSR=26915&size=1100%2C860&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image",
+    "longitude": -94.2253629999816,
+    "latitude": 36.31505926887366,
+    "reference_year": 2025,
+    "reference_date": "2025-07-11",
+    "reference_width_m": 504,
+    "reference_sha256": "134881570a6f3ff9fd6016c0307757db399ca6a129ae39e0f4bf644d89845d04",
+    "reference_bounds": [
+      389748,
+      4019338,
+      390252,
+      4019842
+    ],
+    "shift": null,
+    "support": "same flight",
+    "inliers": null
+  },
+  {
+    "name": "Bentonville Community Center",
+    "id": "bcc",
+    "ref": "bcc",
+    "position": [
+      -854.13573,
+      -3744.14611,
+      149.50538
+    ],
+    "target": [
+      -1000.0,
+      -3653.0,
+      48.86538
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 104.542,
+    "size": [
+      1120,
+      700
+    ],
+    "sha256": "e2bd00eeed8dcdd3a878ec15d11581e91e4d5b5ef34ce8bdb8a6b23ef76dc5fa",
+    "review": "The hall outlines and teal seams, visitor canopy and curving drive correspond with the air photo. Parking and vegetation depend on the capture date. The exact placement of trim and rooftop equipment remains approximate.",
+    "source": "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=389400%2C4020750%2C390600%2C4021950&bboxSR=26915&imageSR=26915&size=2000%2C2000&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image",
+    "longitude": -94.2256109799044,
+    "latitude": 36.330895796048615,
+    "reference_year": 2025,
+    "reference_date": "2025-07-11",
+    "reference_width_m": 504,
+    "reference_sha256": "5ec570f1b234a5861dd19f7090337d08be3ffaf5a6747b7c0878ccba5e5ed0e1",
+    "reference_bounds": [
+      389748,
+      4021095,
+      390252,
+      4021599
+    ],
+    "shift": null,
+    "support": "same flight",
+    "inliers": null
   },
   {
     "name": "Bentonville City Square",
@@ -944,14 +1324,24 @@ const rows=[
       1088,
       680
     ],
-    "sha256": "d7d3709357a30da1e50fc3735d1356cd3b3013e809b54d67f6d8ea96be2c181a",
+    "sha256": "b1a1cbb0eea32d2abae4f436941b418ac20520c4f89755e51118e9b3c92a8dfb",
     "review": "The camera now starts inside the parking row, with an unobstructed view of the plaza. The raised ring and central envelope reflect winter LiDAR. The overhead image cannot identify the central object or verify a permanent installation.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391344,4025696,391856,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20843879,
+    "latitude": 36.37264686,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "25b6daea1845b1e738c7e7bd14621a6f69bf978e361b2c342e54b758d5bc4156",
+    "reference_bounds": [
+      391344,
+      4025696,
+      391856,
+      4026208
+    ],
     "shift": "0.957",
     "support": "sufficient",
-    "inliers": 72,
-    "longitude": -94.20843879,
-    "latitude": 36.37264686
+    "inliers": 72
   },
   {
     "name": "Benton County Courthouse",
@@ -974,14 +1364,24 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "58395aed8e214367fddf51648284334fe4e796a6473cca1dfba3b85f6592a8b8",
+    "sha256": "f5209accbd5ce10f11977c42a2926d31c1654bb69d16c331ce584f7deea68983",
     "review": "The west entrance now has a stepped approach fitted to the survey slope. Projecting arches, window trim and a backing plate keep the inscription legible from the side. NAIP checks the site. The step dimensions and railings still lack street-level verification.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391408,4025696,391920,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.207706,
+    "latitude": 36.372576,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "2f959d8f34377889220bfea62e07fe5a98aeacb7aef1ba2e738a64fba47d138f",
+    "reference_bounds": [
+      391408,
+      4025696,
+      391920,
+      4026208
+    ],
     "shift": "1.032",
     "support": "sufficient",
-    "inliers": 66,
-    "longitude": -94.207706,
-    "latitude": 36.372576
+    "inliers": 66
   },
   {
     "name": "Walmart Museum",
@@ -1004,14 +1404,104 @@ const rows=[
       1024,
       640
     ],
-    "sha256": "3ca22a9ca69b712f563c7a9c5c96966c4ade282f29eb98eebdd605bf34485c54",
+    "sha256": "78e519ff98d0851602ac2667f7b7fb2b0929127a1a143d21440b24fc469398b6",
     "review": "A projecting canopy follows the airborne returns. Raised lettering on solid backing plates eliminates the doubled signs seen during review. The display panes and colors remain illustrative. The overhead photograph cannot establish frontage fidelity.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391280,4025696,391792,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
+    "longitude": -94.20908643,
+    "latitude": 36.37253927,
+    "reference_year": 2023,
+    "reference_date": null,
+    "reference_width_m": 512,
+    "reference_sha256": "9b2f99129b41646b0e10fc38ed9db0f7db541e2963957ef305e7aef34e8d8689",
+    "reference_bounds": [
+      391280,
+      4025696,
+      391792,
+      4026208
+    ],
     "shift": "0.886",
     "support": "sufficient",
-    "inliers": 69,
-    "longitude": -94.20908643,
-    "latitude": 36.37253927
+    "inliers": 69
+  },
+  {
+    "name": "Clarendon Heights",
+    "id": "clarendon_eye",
+    "ref": "clarendon",
+    "position": [
+      -1044.3,
+      -5404.0,
+      38.48909
+    ],
+    "target": [
+      -1025.0,
+      -5377.0,
+      40.35459
+    ],
+    "lens": 28,
+    "view": "eye level",
+    "agl_m": 1.65,
+    "size": [
+      1120,
+      700
+    ],
+    "sha256": "d26fc39c6bcdd90b7dc0e6824a09f7cca2dc1e172a9a4993ff7ef2f8bac8350b",
+    "review": "The sidewalk and aprons follow the July image. Seen from Twining Road, the roof silhouettes show the differences in measured heights. The aerial view does not verify wall finishes or openings.",
+    "source": "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=389670%2C4019328%2C390330%2C4019844&bboxSR=26915&imageSR=26915&size=1100%2C860&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image",
+    "longitude": -94.2253629999816,
+    "latitude": 36.31505926887366,
+    "reference_year": 2025,
+    "reference_date": "2025-07-11",
+    "reference_width_m": 504,
+    "reference_sha256": "134881570a6f3ff9fd6016c0307757db399ca6a129ae39e0f4bf644d89845d04",
+    "reference_bounds": [
+      389748,
+      4019338,
+      390252,
+      4019842
+    ],
+    "shift": null,
+    "support": "same flight",
+    "inliers": null
+  },
+  {
+    "name": "Bentonville Community Center",
+    "id": "bcc_eye",
+    "ref": "bcc",
+    "position": [
+      -919.0,
+      -3648.0,
+      48.48965
+    ],
+    "target": [
+      -945.53,
+      -3656.563,
+      50.46968
+    ],
+    "lens": 25,
+    "view": "eye level",
+    "agl_m": 1.65,
+    "size": [
+      1120,
+      700
+    ],
+    "sha256": "1da736c9ec79de801e97b0faaef489a6949d1accb97bba046415b56f466acd9d",
+    "review": "The visitor court meets a projecting canopy and a glazed entrance. The nearby sidewalk establishes the approach. The overhead photo supports the placement, while the doors and subdivision of the glazing are illustrative.",
+    "source": "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=389400%2C4020750%2C390600%2C4021950&bboxSR=26915&imageSR=26915&size=2000%2C2000&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image",
+    "longitude": -94.2256109799044,
+    "latitude": 36.330895796048615,
+    "reference_year": 2025,
+    "reference_date": "2025-07-11",
+    "reference_width_m": 504,
+    "reference_sha256": "5ec570f1b234a5861dd19f7090337d08be3ffaf5a6747b7c0878ccba5e5ed0e1",
+    "reference_bounds": [
+      389748,
+      4021095,
+      390252,
+      4021599
+    ],
+    "shift": null,
+    "support": "same flight",
+    "inliers": null
   }
 ];
 const id=x=>document.getElementById(x), nav=document.querySelector('nav'), pad=x=>String(x).padStart(2,'0');
@@ -1028,8 +1518,13 @@ function go(num){
  id('scene').src=id('full').href=r.id+'.jpg';id('map').src=id('maplink').href='maps/'+r.ref+'.jpg';
  id('scene').alt=r.name+' '+r.view+' render';id('map').alt='Annotated aerial comparison for '+r.name;
  id('pose').textContent=r.view+'   ·   '+r.agl_m.toFixed(2)+' m above ground';
- id('shift').textContent=r.support==='sufficient'?'State imagery and NAIP differ by '+Number(r.shift).toFixed(2)+' m at the fitted center. This is relative image alignment.':'Too few reliable matches to estimate the local image shift.';
- id('source').href=r.source;id('note').textContent=r.review;
+ const recent=r.reference_year===2025;
+ id('date').textContent=recent?'USDA NAIP · July 11, 2025':'USDA NAIP · 2023';
+ id('width').textContent=r.reference_width_m+' m · North up';
+ id('dates').textContent=recent?'The reference and the model use the same July 2025 flight. This comparison shows site context only.':'The model uses July 2025 photography. The 2023 reference predates it, so some differences may reflect construction or other changes.';
+ id('registration').hidden=recent;
+ id('shift').textContent=recent?'':r.support==='sufficient'?'Earlier comparison of 2023 state imagery with 2023 NAIP found a '+Number(r.shift).toFixed(2)+' m relative shift at this center.':'The two 2023 images had too few reliable matches to estimate a local shift.';
+ id('source').href=r.source;id('source').textContent=recent?'USDA source TIFF':'USGS source image';id('note').textContent=r.review;
  Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-current',String(index===i)));
  nav.scrollLeft=nav.children[index].offsetLeft-nav.offsetLeft-nav.clientWidth/2+66;
  history.replaceState(null,'','#'+r.id);

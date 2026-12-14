@@ -7,7 +7,8 @@ import { inspection } from './inspect.js';
 import { entrances } from './rooms.js';
 import { interior } from './inside.js';
 let updateForest, updateWalls, inspector, entryIndex, selected, room, outside;
-let glass = true;
+import { district } from './district.js';
+let glass = true, area;
 
 const $ = (id) => document.getElementById(id);
 const cfg = window.explorer,
@@ -19,7 +20,26 @@ const square = places.find((p) => p.id === 'square');
 square.position = [682, 879, 113];
 square.target = [589, 960, 48];
 const eye = new Map(cfg.sites.filter((s) => s.id.endsWith('_eye')).map((s) => [s.ref, s]));
-for (const p of places) $('place').add(new Option(p.name, p.id));
+const featured = ['clarendon','bcc','square'];
+function destinationGroup(title, items) {
+  const group=document.createElement('optgroup');
+  group.label=title;
+  for (const p of items) group.append(new Option(p.name,p.id));
+  $('place').append(group);
+}
+const neighborhood=places.find(p=>p.id==='clarendon');
+neighborhood.position = innerWidth<600 ? [-965,-5620,470] : [-946,-5660,285];
+neighborhood.target = [-1000, -5440, 42];
+destinationGroup('Featured',featured.map(id=>places.find(p=>p.id===id)));
+for (const year of [2027,2026]) {
+  const updates=cfg.changes.filter(c=>c.year===year).map((change,i)=>({
+    id:'project'+year+'_'+i, name:change.name,change,
+  }));
+  places.push(...updates);
+  destinationGroup(year===2027?'2027 · City estimates':'2026 · Project records',updates);
+}
+destinationGroup('Across Bentonville',places.filter(p=>!featured.includes(p.id) && !p.change));
+$('place').value='clarendon';
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(60, 1, 0.16, 16000);
 const pos = camera.position,
@@ -236,6 +256,15 @@ function mount(root) {
   updateWalls = cladding(root, T, ground);
   scene.add(root);
   entryIndex = entrances(root);
+  area = district(cfg,camera,ground,entryIndex,enter,()=> (dirty=true));
+  for (const p of places.filter(row=>row.change)) {
+    const [x,n] = p.change.local;
+    const y = ground.terrain(x,-n);
+    const offset = [[138,-162],[-138,162],[-138,-162],[138,162],[0,0]]
+      .find(([dx,dn])=>ground.terrain(x+dx,-n-dn)!==null);
+    p.target=[x,n,y+2];
+    p.position=[x+offset[0],n+offset[1],y+178];
+  }
   inspector = inspection(root, scene, camera, () => (dirty = true), (hit) => {
     selected = hit ? entryIndex.fromHit(hit) : null;
     $('enter').hidden = !selected;
@@ -372,6 +401,7 @@ function enter(s) {
   pitch = -.08;
   $('shellName').textContent = s.name;
   $('shellArea').textContent = Math.round(room.area).toLocaleString('en-US')+' m² · North up';
+  $('shellNote').textContent = s.lot === 37 ? 'Measured construction frame. Finished roof and rooms unverified.' : 'Walk the footprint. Room layouts and finishes are unverified.';
   $('inside').hidden = false;
   document.body.classList.add('indoors');
   dirty = true;
@@ -395,6 +425,7 @@ function jump() {
   clearMotion();
   inspector.clear();
   place = places.find((p) => p.id === $('place').value) || places[0];
+  area.jump(place);
   $('destination').textContent = place.name;
   if (walking && !walkStart(place)) {
     setMode(false);
@@ -467,7 +498,7 @@ function controls() {
   addEventListener('resize', resize);
   addEventListener('blur', clearMotion);
   addEventListener('keydown', (e) => {
-    if (e.metaKey || e.altKey || e.ctrlKey || $('info').open || e.target === $('place')) return;
+    if (e.metaKey || e.altKey || e.ctrlKey || $('info').open || e.target.tagName === 'SELECT') return;
     if (e.key === '?') $('help').click();
     if (!ready) return;
     const k = e.key.toLowerCase();
@@ -651,6 +682,7 @@ function draw(t) {
   if (updateWalls?.(pos)) renderer.shadowMap.needsUpdate = true;
   if (!room || glass) renderer.render(scene, camera);
   if (room) room.draw(renderer,camera,yaw,glass);
+  area.draw(!!room);
   dirty = false;
 }
 function tick(t) {
@@ -678,7 +710,7 @@ async function main() {
     ready = true;
     jump();
     $('progress').value = 95;
-    $('status').textContent = 'Drawing Bentonville City Square…';
+    $('status').textContent = 'Drawing Clarendon Heights…';
     await new Promise((r) => setTimeout(r, 16));
     draw(performance.now());
     $('load').hidden = true;

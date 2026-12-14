@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { buildGround } from './ground.js';
+import { numberHomes } from './district.js';
 import { entrances, makeRoom } from './rooms.js';
 const path = f => new URL('../'+f,import.meta.url);
 globalThis.self = globalThis;
@@ -14,12 +15,22 @@ const sha256 = createHash('sha256').update(data).digest('hex');
 assert.equal(sha256, report.readback.sha256);
 const {scene} = await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');
 const ground = buildGround(scene), index = entrances(scene);
+const lots = JSON.parse(readFileSync(path('reports/clarendon_roads.json'))).overlay.lots;
+assert.equal(lots.length,74);
+const homes = numberHomes(index,lots);
+assert.deepEqual([...homes.keys()].sort((a,b)=>a-b),Array.from({length:72},(_,i)=>i+1));
+const bcc = index.list.filter(s => s.type==='bcc_shell');
+assert.equal(bcc.length,1);
+const community = makeRoom(bcc[0],ground);
+assert.equal(community.eye,1.68);
+assert(Math.abs(community.area-5462.15)<.1);
+assert.equal(index.nearest(-945.53,3656.563,4),bcc[0]);
 const tally = {}, failed = [];
 let short=0, steps=0, minRadius=Infinity, minEye=Infinity;
 for (const s of index.list) {
   try {
     const a=makeRoom(s,ground);
-    assert(a.floor>s.low && a.eye+a.floor<a.bottom);
+    assert(a.eye>1 && a.floor>s.low && a.eye+a.floor<a.bottom);
     const [x,z]=a.start;
     assert(!a.allows(s.x0-1,z) && !a.allows(x,s.z1+1));
     assert(a.allows(x+a.margin*.5,z) && a.allows(x,z-a.margin*.5));
@@ -29,7 +40,7 @@ for (const s of index.list) {
     steps+=2; tally[s.type]=(tally[s.type]||0)+1;
   } catch(e) {failed.push([s.id,s.type,s.x0,s.z0,e.message]);}
 }
-const result={sha256,buildings:index.list.length,tally,short,steps,minRadius,minEye,failures:failed.length};
+const result={sha256,clarendonLots:lots.length,clarendonHomes:homes.size,bccArea:community.area,bccEyeHeight:community.eye,buildings:index.list.length,tally,short,steps,minRadius,minEye,failures:failed.length};
 console.log(result);
 if (failed.length) console.log(failed.slice(0,8));
 assert.equal(failed.length,0);

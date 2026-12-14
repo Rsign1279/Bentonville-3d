@@ -5,7 +5,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-LAYERS=('paving','water','markings','facade_depth','infill')
+LAYERS=('paving','water','markings','facade_depth','infill','bcc_shell','bcc','bcc_site','clarendon','clarendon_roads','clarendon_trim')
 
 
 def layers():

@@ -1,0 +1,1963 @@
+{
+  "survey": {
+    "389000_4019000": {
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/AR_Western_B24/AR_Western_1_B24/LAZ/USGS_LPC_AR_Western_B24_15SUA890190.laz",
+      "sha256": "60beafdde9d1f75ce48ce880037b02db50f9c3bbcee7bf2e3b7e2c33cb7e0b06",
+      "points": 12499865,
+      "selected_single": 776751,
+      "start": "2025-01-02",
+      "end": "2025-01-02"
+    },
+    "390000_4019000": {
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/AR_Western_B24/AR_Western_1_B24/LAZ/USGS_LPC_AR_Western_B24_15SUA900190.laz",
+      "sha256": "fc9ad9d76170ddf9a569f887e3536a7ae5160904e21e9283f3f472a6e490f176",
+      "points": 12859398,
+      "selected_single": 423843,
+      "start": "2025-01-02",
+      "end": "2025-01-02"
+    }
+  },
+  "permits": {
+    "url": "https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/188/query?f=geojson&geometryType=esriGeometryEnvelope&geometry=389795%2C4019453%2C390204%2C4019723&inSR=26915&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=OBJECTID%2CSTATUS%2CPERMIT_TYPE%2CPERMIT_SUBTYPE%2CISSUED%2CFINALED&outSR=26915",
+    "sha256": "a8020f3116b01fe2a806f76acb83d02ddfa6f2cf2c45eeed89cda76949d7af5b",
+    "occupancies": 72
+  },
+  "lots": 74,
+  "homes": 72,
+  "measured_plan_m2": 21744.39,
+  "unresolved": [],
+  "meshes": {
+    "32": {
+      "count": 72,
+      "vertices": 46980,
+      "triangles": 93672,
+      "volume_m3": 168251.808,
+      "min_triangle_area_m2": 0.051647335290908813,
+      "unpaired_edges": 0
+    },
+    "8": {
+      "count": 72,
+      "vertices": 176090,
+      "triangles": 351892,
+      "volume_m3": 164772.087,
+      "min_triangle_area_m2": 0.007535994052886963,
+      "unpaired_edges": 0
+    }
+  },
+  "buildings": [
+    {
+      "lot": 1,
+      "occupancy_date": "2024-06-28",
+      "samples": 4220,
+      "basis": "measured roof",
+      "footprint_m2": 300.25,
+      "roof_median_rgb": [
+        171.0,
+        164.5,
+        166.0
+      ],
+      "roof_z_min_m": 395.139,
+      "roof_z_max_m": 402.122,
+      "nearest_p95_m": 0.287,
+      "nearest_max_m": 0.728,
+      "height_from_median_grade_m": 10.071
+    },
+    {
+      "lot": 2,
+      "occupancy_date": "2024-06-28",
+      "samples": 1982,
+      "basis": "measured roof",
+      "footprint_m2": 300.72,
+      "roof_median_rgb": [
+        125.0,
+        122.0,
+        144.0
+      ],
+      "roof_z_min_m": 394.769,
+      "roof_z_max_m": 401.682,
+      "nearest_p95_m": 0.448,
+      "nearest_max_m": 1.005,
+      "height_from_median_grade_m": 10.155
+    },
+    {
+      "lot": 3,
+      "occupancy_date": "2024-07-24",
+      "samples": 1928,
+      "basis": "measured roof",
+      "footprint_m2": 322.13,
+      "roof_median_rgb": [
+        121.0,
+        116.0,
+        141.0
+      ],
+      "roof_z_min_m": 394.204,
+      "roof_z_max_m": 401.626,
+      "nearest_p95_m": 0.427,
+      "nearest_max_m": 0.808,
+      "height_from_median_grade_m": 10.885
+    },
+    {
+      "lot": 4,
+      "occupancy_date": "2024-07-24",
+      "samples": 2452,
+      "basis": "measured roof",
+      "footprint_m2": 306.69,
+      "roof_median_rgb": [
+        123.0,
+        118.0,
+        141.0
+      ],
+      "roof_z_min_m": 393.103,
+      "roof_z_max_m": 399.966,
+      "nearest_p95_m": 0.408,
+      "nearest_max_m": 1.119,
+      "height_from_median_grade_m": 10.063
+    },
+    {
+      "lot": 5,
+      "occupancy_date": "2021-08-20",
+      "samples": 3925,
+      "basis": "measured roof",
+      "footprint_m2": 319.22,
+      "roof_median_rgb": [
+        127.0,
+        123.0,
+        144.0
+      ],
+      "roof_z_min_m": 392.752,
+      "roof_z_max_m": 399.154,
+      "nearest_p95_m": 0.285,
+      "nearest_max_m": 0.62,
+      "height_from_median_grade_m": 9.477
+    },
+    {
+      "lot": 6,
+      "occupancy_date": "2021-08-11",
+      "samples": 1853,
+      "basis": "measured roof",
+      "footprint_m2": 309.81,
+      "roof_median_rgb": [
+        130.0,
+        127.0,
+        147.0
+      ],
+      "roof_z_min_m": 392.501,
+      "roof_z_max_m": 399.762,
+      "nearest_p95_m": 0.379,
+      "nearest_max_m": 0.59,
+      "height_from_median_grade_m": 10.205
+    },
+    {
+      "lot": 7,
+      "occupancy_date": "2021-09-09",
+      "samples": 1672,
+      "basis": "measured roof",
+      "footprint_m2": 332.66,
+      "roof_median_rgb": [
+        130.5,
+        127.0,
+        147.0
+      ],
+      "roof_z_min_m": 392.871,
+      "roof_z_max_m": 398.775,
+      "nearest_p95_m": 0.455,
+      "nearest_max_m": 0.935,
+      "height_from_median_grade_m": 9.485
+    },
+    {
+      "lot": 8,
+      "occupancy_date": "2021-09-09",
+      "samples": 1832,
+      "basis": "measured roof",
+      "footprint_m2": 338.28,
+      "roof_median_rgb": [
+        128.0,
+        123.0,
+        145.0
+      ],
+      "roof_z_min_m": 392.595,
+      "roof_z_max_m": 399.494,
+      "nearest_p95_m": 0.414,
+      "nearest_max_m": 0.673,
+      "height_from_median_grade_m": 10.498
+    },
+    {
+      "lot": 9,
+      "occupancy_date": "2021-09-24",
+      "samples": 1208,
+      "basis": "measured roof",
+      "footprint_m2": 264.56,
+      "roof_median_rgb": [
+        128.0,
+        126.0,
+        144.0
+      ],
+      "roof_z_min_m": 392.356,
+      "roof_z_max_m": 399.396,
+      "nearest_p95_m": 0.463,
+      "nearest_max_m": 0.824,
+      "height_from_median_grade_m": 10.774
+    },
+    {
+      "lot": 10,
+      "occupancy_date": "2021-10-07",
+      "samples": 1241,
+      "basis": "measured roof",
+      "footprint_m2": 281.0,
+      "roof_median_rgb": [
+        128.0,
+        126.0,
+        146.0
+      ],
+      "roof_z_min_m": 392.124,
+      "roof_z_max_m": 398.304,
+      "nearest_p95_m": 0.489,
+      "nearest_max_m": 0.903,
+      "height_from_median_grade_m": 9.742
+    },
+    {
+      "lot": 11,
+      "occupancy_date": "2021-11-09",
+      "samples": 1031,
+      "basis": "measured roof",
+      "footprint_m2": 328.16,
+      "roof_median_rgb": [
+        118.0,
+        111.0,
+        137.0
+      ],
+      "roof_z_min_m": 391.024,
+      "roof_z_max_m": 398.921,
+      "nearest_p95_m": 0.606,
+      "nearest_max_m": 1.035,
+      "height_from_median_grade_m": 10.679
+    },
+    {
+      "lot": 12,
+      "occupancy_date": "2021-11-12",
+      "samples": 792,
+      "basis": "measured roof",
+      "footprint_m2": 269.87,
+      "roof_median_rgb": [
+        119.0,
+        115.0,
+        138.0
+      ],
+      "roof_z_min_m": 390.733,
+      "roof_z_max_m": 397.552,
+      "nearest_p95_m": 0.64,
+      "nearest_max_m": 1.157,
+      "height_from_median_grade_m": 10.282
+    },
+    {
+      "lot": 13,
+      "occupancy_date": "2021-12-06",
+      "samples": 732,
+      "basis": "measured roof",
+      "footprint_m2": 284.97,
+      "roof_median_rgb": [
+        121.0,
+        116.0,
+        139.0
+      ],
+      "roof_z_min_m": 389.273,
+      "roof_z_max_m": 396.015,
+      "nearest_p95_m": 0.704,
+      "nearest_max_m": 1.002,
+      "height_from_median_grade_m": 10.438
+    },
+    {
+      "lot": 14,
+      "occupancy_date": "2022-03-29",
+      "samples": 805,
+      "basis": "measured roof",
+      "footprint_m2": 303.06,
+      "roof_median_rgb": [
+        124.0,
+        121.0,
+        141.0
+      ],
+      "roof_z_min_m": 387.81,
+      "roof_z_max_m": 394.681,
+      "nearest_p95_m": 0.693,
+      "nearest_max_m": 1.185,
+      "height_from_median_grade_m": 10.268
+    },
+    {
+      "lot": 15,
+      "occupancy_date": "2021-08-16",
+      "samples": 1715,
+      "basis": "measured roof",
+      "footprint_m2": 340.03,
+      "roof_median_rgb": [
+        171.0,
+        164.0,
+        166.0
+      ],
+      "roof_z_min_m": 387.847,
+      "roof_z_max_m": 394.229,
+      "nearest_p95_m": 0.486,
+      "nearest_max_m": 0.751,
+      "height_from_median_grade_m": 9.742
+    },
+    {
+      "lot": 16,
+      "occupancy_date": "2022-05-09",
+      "samples": 1088,
+      "basis": "measured roof",
+      "footprint_m2": 302.25,
+      "roof_median_rgb": [
+        122.0,
+        117.0,
+        139.0
+      ],
+      "roof_z_min_m": 388.827,
+      "roof_z_max_m": 395.29,
+      "nearest_p95_m": 0.62,
+      "nearest_max_m": 1.109,
+      "height_from_median_grade_m": 10.254
+    },
+    {
+      "lot": 17,
+      "occupancy_date": "2022-06-08",
+      "samples": 1130,
+      "basis": "measured roof",
+      "footprint_m2": 319.53,
+      "roof_median_rgb": [
+        123.0,
+        118.0,
+        139.0
+      ],
+      "roof_z_min_m": 388.747,
+      "roof_z_max_m": 395.445,
+      "nearest_p95_m": 0.595,
+      "nearest_max_m": 1.066,
+      "height_from_median_grade_m": 10.861
+    },
+    {
+      "lot": 18,
+      "occupancy_date": "2022-06-08",
+      "samples": 1129,
+      "basis": "measured roof",
+      "footprint_m2": 343.88,
+      "roof_median_rgb": [
+        120.0,
+        114.0,
+        136.0
+      ],
+      "roof_z_min_m": 386.87,
+      "roof_z_max_m": 394.981,
+      "nearest_p95_m": 0.835,
+      "nearest_max_m": 1.443,
+      "height_from_median_grade_m": 10.714
+    },
+    {
+      "lot": 19,
+      "occupancy_date": "2022-07-07",
+      "samples": 1209,
+      "basis": "measured roof",
+      "footprint_m2": 314.97,
+      "roof_median_rgb": [
+        119.5,
+        114.0,
+        136.0
+      ],
+      "roof_z_min_m": 386.79,
+      "roof_z_max_m": 393.575,
+      "nearest_p95_m": 0.533,
+      "nearest_max_m": 1.108,
+      "height_from_median_grade_m": 10.009
+    },
+    {
+      "lot": 20,
+      "occupancy_date": "2022-02-22",
+      "samples": 900,
+      "basis": "measured roof",
+      "footprint_m2": 298.28,
+      "roof_median_rgb": [
+        115.5,
+        111.0,
+        136.0
+      ],
+      "roof_z_min_m": 386.69,
+      "roof_z_max_m": 393.441,
+      "nearest_p95_m": 0.744,
+      "nearest_max_m": 1.456,
+      "height_from_median_grade_m": 10.671
+    },
+    {
+      "lot": 21,
+      "occupancy_date": "2021-10-21",
+      "samples": 887,
+      "basis": "measured roof",
+      "footprint_m2": 318.53,
+      "roof_median_rgb": [
+        122.0,
+        116.0,
+        140.0
+      ],
+      "roof_z_min_m": 385.663,
+      "roof_z_max_m": 391.894,
+      "nearest_p95_m": 0.99,
+      "nearest_max_m": 1.651,
+      "height_from_median_grade_m": 9.471
+    },
+    {
+      "lot": 22,
+      "occupancy_date": "2021-12-15",
+      "samples": 1615,
+      "basis": "measured roof",
+      "footprint_m2": 326.84,
+      "roof_median_rgb": [
+        176.0,
+        170.0,
+        171.0
+      ],
+      "roof_z_min_m": 386.501,
+      "roof_z_max_m": 393.528,
+      "nearest_p95_m": 0.477,
+      "nearest_max_m": 1.03,
+      "height_from_median_grade_m": 10.398
+    },
+    {
+      "lot": 23,
+      "occupancy_date": "2022-01-07",
+      "samples": 782,
+      "basis": "measured roof",
+      "footprint_m2": 277.5,
+      "roof_median_rgb": [
+        126.0,
+        122.0,
+        141.0
+      ],
+      "roof_z_min_m": 386.888,
+      "roof_z_max_m": 393.136,
+      "nearest_p95_m": 0.932,
+      "nearest_max_m": 1.756,
+      "height_from_median_grade_m": 9.357
+    },
+    {
+      "lot": 24,
+      "occupancy_date": "2022-02-11",
+      "samples": 704,
+      "basis": "measured roof",
+      "footprint_m2": 239.53,
+      "roof_median_rgb": [
+        116.0,
+        110.0,
+        138.0
+      ],
+      "roof_z_min_m": 387.45,
+      "roof_z_max_m": 394.457,
+      "nearest_p95_m": 0.671,
+      "nearest_max_m": 1.27,
+      "height_from_median_grade_m": 10.354
+    },
+    {
+      "lot": 25,
+      "occupancy_date": "2022-03-25",
+      "samples": 896,
+      "basis": "measured roof",
+      "footprint_m2": 267.38,
+      "roof_median_rgb": [
+        127.0,
+        124.0,
+        142.0
+      ],
+      "roof_z_min_m": 388.044,
+      "roof_z_max_m": 394.683,
+      "nearest_p95_m": 0.674,
+      "nearest_max_m": 1.288,
+      "height_from_median_grade_m": 10.595
+    },
+    {
+      "lot": 26,
+      "occupancy_date": "2022-04-19",
+      "samples": 1009,
+      "basis": "measured roof",
+      "footprint_m2": 322.66,
+      "roof_median_rgb": [
+        125.0,
+        119.0,
+        139.0
+      ],
+      "roof_z_min_m": 388.321,
+      "roof_z_max_m": 395.18,
+      "nearest_p95_m": 0.623,
+      "nearest_max_m": 1.117,
+      "height_from_median_grade_m": 10.935
+    },
+    {
+      "lot": 27,
+      "occupancy_date": "2022-05-09",
+      "samples": 1557,
+      "basis": "measured roof",
+      "footprint_m2": 305.41,
+      "roof_median_rgb": [
+        172.0,
+        166.0,
+        167.0
+      ],
+      "roof_z_min_m": 388.07,
+      "roof_z_max_m": 396.051,
+      "nearest_p95_m": 0.439,
+      "nearest_max_m": 0.801,
+      "height_from_median_grade_m": 10.979
+    },
+    {
+      "lot": 28,
+      "occupancy_date": "2022-11-01",
+      "samples": 1026,
+      "basis": "measured roof",
+      "footprint_m2": 291.78,
+      "roof_median_rgb": [
+        126.0,
+        123.0,
+        143.0
+      ],
+      "roof_z_min_m": 390.499,
+      "roof_z_max_m": 397.708,
+      "nearest_p95_m": 0.58,
+      "nearest_max_m": 1.05,
+      "height_from_median_grade_m": 10.505
+    },
+    {
+      "lot": 29,
+      "occupancy_date": "2022-12-19",
+      "samples": 1336,
+      "basis": "measured roof",
+      "footprint_m2": 310.66,
+      "roof_median_rgb": [
+        125.0,
+        121.0,
+        142.0
+      ],
+      "roof_z_min_m": 391.31,
+      "roof_z_max_m": 398.451,
+      "nearest_p95_m": 0.522,
+      "nearest_max_m": 0.829,
+      "height_from_median_grade_m": 10.506
+    },
+    {
+      "lot": 30,
+      "occupancy_date": "2022-12-07",
+      "samples": 1265,
+      "basis": "measured roof",
+      "footprint_m2": 310.88,
+      "roof_median_rgb": [
+        121.0,
+        116.0,
+        139.0
+      ],
+      "roof_z_min_m": 391.99,
+      "roof_z_max_m": 397.647,
+      "nearest_p95_m": 0.675,
+      "nearest_max_m": 1.201,
+      "height_from_median_grade_m": 9.142
+    },
+    {
+      "lot": 31,
+      "occupancy_date": "2022-11-10",
+      "samples": 2045,
+      "basis": "measured roof",
+      "footprint_m2": 282.72,
+      "roof_median_rgb": [
+        176.0,
+        171.0,
+        172.0
+      ],
+      "roof_z_min_m": 393.177,
+      "roof_z_max_m": 399.851,
+      "nearest_p95_m": 0.29,
+      "nearest_max_m": 0.78,
+      "height_from_median_grade_m": 10.569
+    },
+    {
+      "lot": 32,
+      "occupancy_date": "2022-10-13",
+      "samples": 1890,
+      "basis": "measured roof",
+      "footprint_m2": 276.25,
+      "roof_median_rgb": [
+        125.0,
+        119.0,
+        141.0
+      ],
+      "roof_z_min_m": 393.404,
+      "roof_z_max_m": 399.587,
+      "nearest_p95_m": 0.507,
+      "nearest_max_m": 0.972,
+      "height_from_median_grade_m": 9.438
+    },
+    {
+      "lot": 33,
+      "occupancy_date": "2021-12-13",
+      "samples": 3713,
+      "basis": "measured roof",
+      "footprint_m2": 360.09,
+      "roof_median_rgb": [
+        127.0,
+        124.0,
+        144.0
+      ],
+      "roof_z_min_m": 393.36,
+      "roof_z_max_m": 400.958,
+      "nearest_p95_m": 0.364,
+      "nearest_max_m": 0.895,
+      "height_from_median_grade_m": 10.186
+    },
+    {
+      "lot": 34,
+      "occupancy_date": "2023-12-12",
+      "samples": 2186,
+      "basis": "measured roof",
+      "footprint_m2": 277.31,
+      "roof_median_rgb": [
+        124.0,
+        121.0,
+        143.0
+      ],
+      "roof_z_min_m": 394.2,
+      "roof_z_max_m": 401.245,
+      "nearest_p95_m": 0.436,
+      "nearest_max_m": 0.8,
+      "height_from_median_grade_m": 10.187
+    },
+    {
+      "lot": 35,
+      "occupancy_date": "2024-03-14",
+      "samples": 4635,
+      "basis": "measured roof",
+      "footprint_m2": 309.75,
+      "roof_median_rgb": [
+        173.0,
+        167.0,
+        171.0
+      ],
+      "roof_z_min_m": 394.233,
+      "roof_z_max_m": 400.309,
+      "nearest_p95_m": 0.261,
+      "nearest_max_m": 1.017,
+      "height_from_median_grade_m": 8.924
+    },
+    {
+      "lot": 36,
+      "occupancy_date": "2024-09-19",
+      "samples": 2341,
+      "basis": "measured roof",
+      "footprint_m2": 203.0,
+      "roof_median_rgb": [
+        126.0,
+        120.0,
+        144.0
+      ],
+      "roof_z_min_m": 394.614,
+      "roof_z_max_m": 399.785,
+      "nearest_p95_m": 0.36,
+      "nearest_max_m": 0.904,
+      "height_from_median_grade_m": 8.362
+    },
+    {
+      "lot": 37,
+      "occupancy_date": "2025-05-16",
+      "samples": 371,
+      "basis": "standing frame, planar upper cap",
+      "footprint_m2": 202.83,
+      "roof_median_rgb": [
+        121.0,
+        117.0,
+        140.0
+      ],
+      "roof_z_min_m": 398.69,
+      "roof_z_max_m": 398.69,
+      "nearest_p95_m": 1.65,
+      "nearest_max_m": 2.239,
+      "height_from_median_grade_m": 7.338
+    },
+    {
+      "lot": 38,
+      "occupancy_date": "2023-12-12",
+      "samples": 4582,
+      "basis": "measured roof",
+      "footprint_m2": 305.03,
+      "roof_median_rgb": [
+        175.0,
+        168.0,
+        172.0
+      ],
+      "roof_z_min_m": 395.029,
+      "roof_z_max_m": 401.285,
+      "nearest_p95_m": 0.235,
+      "nearest_max_m": 0.603,
+      "height_from_median_grade_m": 9.425
+    },
+    {
+      "lot": 39,
+      "occupancy_date": "2023-12-07",
+      "samples": 2586,
+      "basis": "measured roof",
+      "footprint_m2": 282.13,
+      "roof_median_rgb": [
+        124.0,
+        118.0,
+        143.0
+      ],
+      "roof_z_min_m": 394.885,
+      "roof_z_max_m": 401.802,
+      "nearest_p95_m": 0.31,
+      "nearest_max_m": 0.729,
+      "height_from_median_grade_m": 10.055
+    },
+    {
+      "lot": 40,
+      "occupancy_date": "2024-01-18",
+      "samples": 4744,
+      "basis": "measured roof",
+      "footprint_m2": 315.0,
+      "roof_median_rgb": [
+        173.0,
+        168.0,
+        171.0
+      ],
+      "roof_z_min_m": 394.87,
+      "roof_z_max_m": 400.507,
+      "nearest_p95_m": 0.233,
+      "nearest_max_m": 0.579,
+      "height_from_median_grade_m": 8.882
+    },
+    {
+      "lot": 41,
+      "occupancy_date": "2024-01-12",
+      "samples": 3130,
+      "basis": "measured roof",
+      "footprint_m2": 329.69,
+      "roof_median_rgb": [
+        123.0,
+        118.0,
+        144.0
+      ],
+      "roof_z_min_m": 394.09,
+      "roof_z_max_m": 401.423,
+      "nearest_p95_m": 0.322,
+      "nearest_max_m": 0.575,
+      "height_from_median_grade_m": 9.771
+    },
+    {
+      "lot": 42,
+      "occupancy_date": "2024-01-09",
+      "samples": 2572,
+      "basis": "measured roof",
+      "footprint_m2": 305.78,
+      "roof_median_rgb": [
+        122.0,
+        117.0,
+        142.0
+      ],
+      "roof_z_min_m": 394.81,
+      "roof_z_max_m": 400.929,
+      "nearest_p95_m": 0.332,
+      "nearest_max_m": 0.755,
+      "height_from_median_grade_m": 9.319
+    },
+    {
+      "lot": 43,
+      "occupancy_date": "2023-11-14",
+      "samples": 4201,
+      "basis": "measured roof",
+      "footprint_m2": 299.81,
+      "roof_median_rgb": [
+        176.0,
+        171.0,
+        174.0
+      ],
+      "roof_z_min_m": 393.137,
+      "roof_z_max_m": 400.322,
+      "nearest_p95_m": 0.267,
+      "nearest_max_m": 0.52,
+      "height_from_median_grade_m": 11.247
+    },
+    {
+      "lot": 44,
+      "occupancy_date": "2023-11-16",
+      "samples": 4538,
+      "basis": "measured roof",
+      "footprint_m2": 321.0,
+      "roof_median_rgb": [
+        178.0,
+        173.0,
+        176.0
+      ],
+      "roof_z_min_m": 393.162,
+      "roof_z_max_m": 399.804,
+      "nearest_p95_m": 0.249,
+      "nearest_max_m": 0.606,
+      "height_from_median_grade_m": 10.135
+    },
+    {
+      "lot": 45,
+      "occupancy_date": "2023-11-14",
+      "samples": 2633,
+      "basis": "measured roof",
+      "footprint_m2": 312.94,
+      "roof_median_rgb": [
+        122.0,
+        116.0,
+        141.0
+      ],
+      "roof_z_min_m": 393.558,
+      "roof_z_max_m": 399.984,
+      "nearest_p95_m": 0.389,
+      "nearest_max_m": 0.732,
+      "height_from_median_grade_m": 9.786
+    },
+    {
+      "lot": 46,
+      "occupancy_date": "2023-11-08",
+      "samples": 2982,
+      "basis": "measured roof",
+      "footprint_m2": 336.09,
+      "roof_median_rgb": [
+        127.0,
+        123.0,
+        143.0
+      ],
+      "roof_z_min_m": 393.795,
+      "roof_z_max_m": 401.159,
+      "nearest_p95_m": 0.315,
+      "nearest_max_m": 0.612,
+      "height_from_median_grade_m": 10.463
+    },
+    {
+      "lot": 47,
+      "occupancy_date": "2023-07-17",
+      "samples": 2889,
+      "basis": "measured roof",
+      "footprint_m2": 326.75,
+      "roof_median_rgb": [
+        128.0,
+        121.0,
+        143.0
+      ],
+      "roof_z_min_m": 393.919,
+      "roof_z_max_m": 400.613,
+      "nearest_p95_m": 0.335,
+      "nearest_max_m": 0.643,
+      "height_from_median_grade_m": 9.813
+    },
+    {
+      "lot": 48,
+      "occupancy_date": "2024-02-28",
+      "samples": 2378,
+      "basis": "measured roof",
+      "footprint_m2": 287.81,
+      "roof_median_rgb": [
+        126.0,
+        121.0,
+        142.0
+      ],
+      "roof_z_min_m": 393.775,
+      "roof_z_max_m": 401.129,
+      "nearest_p95_m": 0.373,
+      "nearest_max_m": 1.094,
+      "height_from_median_grade_m": 10.31
+    },
+    {
+      "lot": 49,
+      "occupancy_date": "2023-08-11",
+      "samples": 4655,
+      "basis": "measured roof",
+      "footprint_m2": 293.16,
+      "roof_median_rgb": [
+        171.0,
+        165.0,
+        168.0
+      ],
+      "roof_z_min_m": 393.414,
+      "roof_z_max_m": 400.548,
+      "nearest_p95_m": 0.243,
+      "nearest_max_m": 0.375,
+      "height_from_median_grade_m": 10.504
+    },
+    {
+      "lot": 50,
+      "occupancy_date": "2021-10-29",
+      "samples": 5019,
+      "basis": "measured roof",
+      "footprint_m2": 325.69,
+      "roof_median_rgb": [
+        175.0,
+        167.0,
+        171.0
+      ],
+      "roof_z_min_m": 393.12,
+      "roof_z_max_m": 399.672,
+      "nearest_p95_m": 0.245,
+      "nearest_max_m": 0.575,
+      "height_from_median_grade_m": 10.015
+    },
+    {
+      "lot": 51,
+      "occupancy_date": "2023-08-15",
+      "samples": 3388,
+      "basis": "measured roof",
+      "footprint_m2": 310.75,
+      "roof_median_rgb": [
+        124.5,
+        118.0,
+        140.0
+      ],
+      "roof_z_min_m": 392.534,
+      "roof_z_max_m": 399.433,
+      "nearest_p95_m": 0.329,
+      "nearest_max_m": 0.674,
+      "height_from_median_grade_m": 10.602
+    },
+    {
+      "lot": 52,
+      "occupancy_date": "2023-08-28",
+      "samples": 3334,
+      "basis": "measured roof",
+      "footprint_m2": 312.28,
+      "roof_median_rgb": [
+        115.0,
+        110.0,
+        136.0
+      ],
+      "roof_z_min_m": 391.544,
+      "roof_z_max_m": 397.073,
+      "nearest_p95_m": 0.431,
+      "nearest_max_m": 1.204,
+      "height_from_median_grade_m": 8.888
+    },
+    {
+      "lot": 53,
+      "occupancy_date": "2023-08-23",
+      "samples": 4248,
+      "basis": "measured roof",
+      "footprint_m2": 335.13,
+      "roof_median_rgb": [
+        117.0,
+        110.0,
+        137.0
+      ],
+      "roof_z_min_m": 390.642,
+      "roof_z_max_m": 397.115,
+      "nearest_p95_m": 0.264,
+      "nearest_max_m": 0.459,
+      "height_from_median_grade_m": 9.306
+    },
+    {
+      "lot": 54,
+      "occupancy_date": "2023-09-20",
+      "samples": 3120,
+      "basis": "measured roof",
+      "footprint_m2": 291.0,
+      "roof_median_rgb": [
+        123.0,
+        116.5,
+        140.0
+      ],
+      "roof_z_min_m": 391.063,
+      "roof_z_max_m": 398.258,
+      "nearest_p95_m": 0.352,
+      "nearest_max_m": 1.021,
+      "height_from_median_grade_m": 10.291
+    },
+    {
+      "lot": 55,
+      "occupancy_date": "2023-05-23",
+      "samples": 1565,
+      "basis": "measured roof",
+      "footprint_m2": 293.06,
+      "roof_median_rgb": [
+        130.0,
+        126.0,
+        145.0
+      ],
+      "roof_z_min_m": 390.758,
+      "roof_z_max_m": 397.389,
+      "nearest_p95_m": 0.425,
+      "nearest_max_m": 0.739,
+      "height_from_median_grade_m": 9.981
+    },
+    {
+      "lot": 56,
+      "occupancy_date": "2023-05-25",
+      "samples": 1605,
+      "basis": "measured roof",
+      "footprint_m2": 309.28,
+      "roof_median_rgb": [
+        121.0,
+        116.0,
+        144.0
+      ],
+      "roof_z_min_m": 389.91,
+      "roof_z_max_m": 396.057,
+      "nearest_p95_m": 0.45,
+      "nearest_max_m": 0.814,
+      "height_from_median_grade_m": 9.465
+    },
+    {
+      "lot": 57,
+      "occupancy_date": "2023-08-15",
+      "samples": 1453,
+      "basis": "measured roof",
+      "footprint_m2": 298.44,
+      "roof_median_rgb": [
+        126.0,
+        122.0,
+        141.5
+      ],
+      "roof_z_min_m": 389.741,
+      "roof_z_max_m": 396.106,
+      "nearest_p95_m": 0.513,
+      "nearest_max_m": 0.844,
+      "height_from_median_grade_m": 9.82
+    },
+    {
+      "lot": 58,
+      "occupancy_date": "2023-07-31",
+      "samples": 1769,
+      "basis": "measured roof",
+      "footprint_m2": 313.88,
+      "roof_median_rgb": [
+        128.0,
+        123.0,
+        142.0
+      ],
+      "roof_z_min_m": 390.502,
+      "roof_z_max_m": 396.384,
+      "nearest_p95_m": 0.408,
+      "nearest_max_m": 0.827,
+      "height_from_median_grade_m": 9.77
+    },
+    {
+      "lot": 59,
+      "occupancy_date": "2023-07-11",
+      "samples": 2562,
+      "basis": "measured roof",
+      "footprint_m2": 335.31,
+      "roof_median_rgb": [
+        177.0,
+        172.0,
+        173.0
+      ],
+      "roof_z_min_m": 391.137,
+      "roof_z_max_m": 397.352,
+      "nearest_p95_m": 0.303,
+      "nearest_max_m": 0.647,
+      "height_from_median_grade_m": 10.043
+    },
+    {
+      "lot": 60,
+      "occupancy_date": "2023-06-22",
+      "samples": 1627,
+      "basis": "measured roof",
+      "footprint_m2": 284.41,
+      "roof_median_rgb": [
+        131.0,
+        127.0,
+        145.0
+      ],
+      "roof_z_min_m": 391.112,
+      "roof_z_max_m": 397.921,
+      "nearest_p95_m": 0.455,
+      "nearest_max_m": 0.97,
+      "height_from_median_grade_m": 10.467
+    },
+    {
+      "lot": 61,
+      "occupancy_date": "2023-02-17",
+      "samples": 1150,
+      "basis": "measured roof",
+      "footprint_m2": 288.0,
+      "roof_median_rgb": [
+        120.0,
+        114.0,
+        138.0
+      ],
+      "roof_z_min_m": 388.997,
+      "roof_z_max_m": 396.16,
+      "nearest_p95_m": 0.627,
+      "nearest_max_m": 1.228,
+      "height_from_median_grade_m": 10.71
+    },
+    {
+      "lot": 62,
+      "occupancy_date": "2023-03-13",
+      "samples": 1966,
+      "basis": "measured roof",
+      "footprint_m2": 313.28,
+      "roof_median_rgb": [
+        173.0,
+        167.0,
+        168.0
+      ],
+      "roof_z_min_m": 388.578,
+      "roof_z_max_m": 395.822,
+      "nearest_p95_m": 0.376,
+      "nearest_max_m": 0.735,
+      "height_from_median_grade_m": 10.717
+    },
+    {
+      "lot": 63,
+      "occupancy_date": "2023-03-30",
+      "samples": 1099,
+      "basis": "measured roof",
+      "footprint_m2": 299.19,
+      "roof_median_rgb": [
+        123.0,
+        117.0,
+        139.0
+      ],
+      "roof_z_min_m": 388.265,
+      "roof_z_max_m": 394.995,
+      "nearest_p95_m": 0.554,
+      "nearest_max_m": 1.245,
+      "height_from_median_grade_m": 9.938
+    },
+    {
+      "lot": 64,
+      "occupancy_date": "2023-04-05",
+      "samples": 1054,
+      "basis": "measured roof",
+      "footprint_m2": 332.59,
+      "roof_median_rgb": [
+        114.0,
+        107.0,
+        134.0
+      ],
+      "roof_z_min_m": 388.77,
+      "roof_z_max_m": 396.123,
+      "nearest_p95_m": 0.621,
+      "nearest_max_m": 0.962,
+      "height_from_median_grade_m": 10.554
+    },
+    {
+      "lot": 65,
+      "occupancy_date": "2023-04-19",
+      "samples": 1524,
+      "basis": "measured roof",
+      "footprint_m2": 326.34,
+      "roof_median_rgb": [
+        117.0,
+        111.0,
+        136.0
+      ],
+      "roof_z_min_m": 389.742,
+      "roof_z_max_m": 396.035,
+      "nearest_p95_m": 0.459,
+      "nearest_max_m": 0.757,
+      "height_from_median_grade_m": 9.397
+    },
+    {
+      "lot": 66,
+      "occupancy_date": "2023-04-17",
+      "samples": 1491,
+      "basis": "measured roof",
+      "footprint_m2": 285.12,
+      "roof_median_rgb": [
+        120.0,
+        113.0,
+        137.0
+      ],
+      "roof_z_min_m": 390.684,
+      "roof_z_max_m": 397.343,
+      "nearest_p95_m": 0.457,
+      "nearest_max_m": 0.943,
+      "height_from_median_grade_m": 9.847
+    },
+    {
+      "lot": 67,
+      "occupancy_date": "2022-08-11",
+      "samples": 1569,
+      "basis": "measured roof",
+      "footprint_m2": 297.66,
+      "roof_median_rgb": [
+        176.0,
+        170.0,
+        171.0
+      ],
+      "roof_z_min_m": 390.2,
+      "roof_z_max_m": 397.156,
+      "nearest_p95_m": 0.46,
+      "nearest_max_m": 0.816,
+      "height_from_median_grade_m": 10.446
+    },
+    {
+      "lot": 68,
+      "occupancy_date": "2022-09-29",
+      "samples": 990,
+      "basis": "measured roof",
+      "footprint_m2": 306.94,
+      "roof_median_rgb": [
+        125.0,
+        122.0,
+        142.0
+      ],
+      "roof_z_min_m": 390.029,
+      "roof_z_max_m": 396.542,
+      "nearest_p95_m": 0.663,
+      "nearest_max_m": 1.246,
+      "height_from_median_grade_m": 10.315
+    },
+    {
+      "lot": 69,
+      "occupancy_date": "2022-09-12",
+      "samples": 918,
+      "basis": "measured roof",
+      "footprint_m2": 268.0,
+      "roof_median_rgb": [
+        127.0,
+        124.0,
+        144.0
+      ],
+      "roof_z_min_m": 388.916,
+      "roof_z_max_m": 395.149,
+      "nearest_p95_m": 0.77,
+      "nearest_max_m": 1.446,
+      "height_from_median_grade_m": 9.834
+    },
+    {
+      "lot": 70,
+      "occupancy_date": "2022-08-05",
+      "samples": 763,
+      "basis": "measured roof",
+      "footprint_m2": 277.16,
+      "roof_median_rgb": [
+        114.0,
+        110.0,
+        135.0
+      ],
+      "roof_z_min_m": 386.948,
+      "roof_z_max_m": 393.53,
+      "nearest_p95_m": 0.93,
+      "nearest_max_m": 1.496,
+      "height_from_median_grade_m": 10.211
+    },
+    {
+      "lot": 71,
+      "occupancy_date": "2022-07-27",
+      "samples": 1718,
+      "basis": "measured roof",
+      "footprint_m2": 302.84,
+      "roof_median_rgb": [
+        171.0,
+        163.0,
+        165.0
+      ],
+      "roof_z_min_m": 387.131,
+      "roof_z_max_m": 392.498,
+      "nearest_p95_m": 0.448,
+      "nearest_max_m": 0.883,
+      "height_from_median_grade_m": 9.041
+    },
+    {
+      "lot": 72,
+      "occupancy_date": "2022-07-22",
+      "samples": 714,
+      "basis": "measured roof",
+      "footprint_m2": 259.44,
+      "roof_median_rgb": [
+        120.0,
+        115.0,
+        139.0
+      ],
+      "roof_z_min_m": 386.55,
+      "roof_z_max_m": 393.812,
+      "nearest_p95_m": 0.912,
+      "nearest_max_m": 1.801,
+      "height_from_median_grade_m": 9.909
+    }
+  ],
+  "trees": [
+    {
+      "index": 14349,
+      "current_height_m": 21.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 15563,
+      "current_height_m": 22.332,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 16367,
+      "current_height_m": 21.753,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 18185,
+      "current_height_m": 18.0,
+      "lidar_height_m": null,
+      "multi_cells": 2,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 18828,
+      "current_height_m": 22.005,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 19670,
+      "current_height_m": 19.24,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 19695,
+      "current_height_m": 17.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 19752,
+      "current_height_m": 16.953,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 19769,
+      "current_height_m": 16.929,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 21757,
+      "current_height_m": 18.234,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 21916,
+      "current_height_m": 17.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 21932,
+      "current_height_m": 15.889,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 22147,
+      "current_height_m": 18.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 22957,
+      "current_height_m": 17.656,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 23245,
+      "current_height_m": 13.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 23543,
+      "current_height_m": 15.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 23817,
+      "current_height_m": 17.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 23818,
+      "current_height_m": 17.0,
+      "lidar_height_m": null,
+      "multi_cells": 1,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 24092,
+      "current_height_m": 18.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 24660,
+      "current_height_m": 18.853,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 25140,
+      "current_height_m": 14.055,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 25214,
+      "current_height_m": 14.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 25515,
+      "current_height_m": 16.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 25602,
+      "current_height_m": 15.984,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 25627,
+      "current_height_m": 9.285,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 26735,
+      "current_height_m": 18.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 27157,
+      "current_height_m": 14.527,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 27819,
+      "current_height_m": 15.149,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 27885,
+      "current_height_m": 15.096,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 28006,
+      "current_height_m": 15.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 28008,
+      "current_height_m": 15.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 28345,
+      "current_height_m": 17.0,
+      "lidar_height_m": null,
+      "multi_cells": 1,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 28349,
+      "current_height_m": 17.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 28350,
+      "current_height_m": 17.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 28353,
+      "current_height_m": 17.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 29342,
+      "current_height_m": 14.259,
+      "lidar_height_m": null,
+      "multi_cells": 2,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 29403,
+      "current_height_m": 12.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 29407,
+      "current_height_m": 12.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 34034,
+      "current_height_m": 12.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 34036,
+      "current_height_m": 12.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 34039,
+      "current_height_m": 12.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 35424,
+      "current_height_m": 11.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 35746,
+      "current_height_m": 13.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 35748,
+      "current_height_m": 13.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 36789,
+      "current_height_m": 10.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 36790,
+      "current_height_m": 10.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 36793,
+      "current_height_m": 10.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 36937,
+      "current_height_m": 11.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 37103,
+      "current_height_m": 12.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 37105,
+      "current_height_m": 12.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 37277,
+      "current_height_m": 11.852,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 38244,
+      "current_height_m": 5.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 38249,
+      "current_height_m": 5.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 38303,
+      "current_height_m": 5.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 39159,
+      "current_height_m": 11.64,
+      "lidar_height_m": null,
+      "multi_cells": 1,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 39171,
+      "current_height_m": 11.613,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 39398,
+      "current_height_m": 7.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 39597,
+      "current_height_m": 4.648,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 39815,
+      "current_height_m": 10.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 39847,
+      "current_height_m": 11.035,
+      "lidar_height_m": 16.881,
+      "multi_cells": 11,
+      "exclude": false,
+      "reason": "supported crown"
+    },
+    {
+      "index": 39848,
+      "current_height_m": 11.035,
+      "lidar_height_m": null,
+      "multi_cells": 1,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 39929,
+      "current_height_m": 11.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 40347,
+      "current_height_m": 6.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 40611,
+      "current_height_m": 8.0,
+      "lidar_height_m": null,
+      "multi_cells": 1,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 41298,
+      "current_height_m": 11.555,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 41397,
+      "current_height_m": 7.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 41627,
+      "current_height_m": 9.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 41813,
+      "current_height_m": 10.604,
+      "lidar_height_m": null,
+      "multi_cells": 1,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 41952,
+      "current_height_m": 6.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 42037,
+      "current_height_m": 7.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 42639,
+      "current_height_m": 7.0,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 49606,
+      "current_height_m": 12.671,
+      "lidar_height_m": 13.721,
+      "multi_cells": 17,
+      "exclude": false,
+      "reason": "supported crown"
+    },
+    {
+      "index": 49859,
+      "current_height_m": 19.189,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 49899,
+      "current_height_m": 15.828,
+      "lidar_height_m": null,
+      "multi_cells": 1,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 52885,
+      "current_height_m": 17.585,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 54795,
+      "current_height_m": 16.698,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 54876,
+      "current_height_m": 12.22,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 55885,
+      "current_height_m": 13.987,
+      "lidar_height_m": null,
+      "multi_cells": 1,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 56687,
+      "current_height_m": 15.856,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 57698,
+      "current_height_m": 15.425,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 59804,
+      "current_height_m": 10.096,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 65086,
+      "current_height_m": 8.122,
+      "lidar_height_m": 5.554,
+      "multi_cells": 22,
+      "exclude": false,
+      "reason": "supported crown"
+    },
+    {
+      "index": 67774,
+      "current_height_m": 11.672,
+      "lidar_height_m": 4.266,
+      "multi_cells": 11,
+      "exclude": false,
+      "reason": "supported crown"
+    },
+    {
+      "index": 68983,
+      "current_height_m": 11.278,
+      "lidar_height_m": null,
+      "multi_cells": 0,
+      "exclude": true,
+      "reason": "too few elevated return cells"
+    },
+    {
+      "index": 74785,
+      "current_height_m": 6.841,
+      "lidar_height_m": null,
+      "multi_cells": 3,
+      "exclude": true,
+      "reason": "crown overlaps measured envelope"
+    },
+    {
+      "index": 75491,
+      "current_height_m": 8.755,
+      "lidar_height_m": 2.712,
+      "multi_cells": 4,
+      "exclude": false,
+      "reason": "supported crown"
+    }
+  ]
+}

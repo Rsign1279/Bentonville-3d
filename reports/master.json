@@ -1,6 +1,36 @@
 {
-  "cameras": 33,
+  "cameras": 37,
   "geometry": {
+    "bcc8": {
+      "faces": 5828,
+      "sha256": "f76c63d6d748950ea390e60bc0b4da95327eb147a4d03795aad8da34b5dad449",
+      "vertices": 3884
+    },
+    "bcc_shell8": {
+      "faces": 92,
+      "sha256": "e8a80e86ac64de15abf9cc3ca39f4ac966e0eee20a7a023d219b97000a141ba2",
+      "vertices": 48
+    },
+    "bcc_site8": {
+      "faces": 114280,
+      "sha256": "dbe1f58da6b8303806c3bdc31d4a7d1d6006a759f07d03b640761c1791b04b52",
+      "vertices": 64296
+    },
+    "clarendon8": {
+      "faces": 351892,
+      "sha256": "8f04ea62499c28e5994ae931a11ee37efdce5ac59aeaf0b37190e38f60ccac68",
+      "vertices": 176090
+    },
+    "clarendon_roads8": {
+      "faces": 15104,
+      "sha256": "6e748af260ca4b447097f8596edc7038cf48c22c27543c9ceb9869b7b50b8436",
+      "vertices": 7840
+    },
+    "clarendon_trim8": {
+      "faces": 364932,
+      "sha256": "d91409c3ece95766ef0137916abf12939f887790565b02e936198f7012df10ec",
+      "vertices": 243288
+    },
     "facade_depth8": {
       "faces": 14208,
       "sha256": "792710652ef5223012d7a0273a66a49cf4af8e15ea18491f5639c29ee14d2679",
@@ -12,9 +42,9 @@
       "vertices": 45222
     },
     "ground8": {
-      "faces": 3472212,
-      "sha256": "2124115f25b5a21c81bbfd2c53b385a4a44d0d3604363de512b9ce931d3e3463",
-      "vertices": 1736070
+      "faces": 3514356,
+      "sha256": "5482da8476c98e6468f761aab3ef1347e29660d3eb3216c256e19f151c3eb9da",
+      "vertices": 1757142
     },
     "infill8": {
       "faces": 79236,
@@ -31,15 +61,15 @@
       "sha256": "c33d7178aa2a894c7bf39ac1a9a1587bbca9f6a443ce9b40dc9595bc1d1b4ce6",
       "vertices": 739044
     },
+    "standing": {
+      "faces": 1856648,
+      "sha256": "96794bbc46055642542f9624c2cf4fc885f91595570300f58bff55b2679905db",
+      "vertices": 960330
+    },
     "streets8": {
       "faces": 2849680,
       "sha256": "539a0e545542bc3a8219c935dc1ba2c6c8d6ec8948f630967bf57b75c8c91681",
       "vertices": 1417876
-    },
-    "structures": {
-      "faces": 1908652,
-      "sha256": "d5fae6d280f524207d5310f808c9bd42f9a3ae95ea31b204e99e8171bc36541d",
-      "vertices": 986334
     },
     "tree0": {
       "faces": 73672,
@@ -73,5 +103,5 @@
     }
   },
   "images": 317,
-  "trees": 82200
+  "trees": 82119
 }

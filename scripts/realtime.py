@@ -280,6 +280,8 @@ def buildings(model, imagery, table):
     if "height" in active:
         active = active.loc[active.height>0]
     assert active.crs.to_epsg()==26915 and len(active)
+    # The old BCC is replaced by a dedicated survey shell and assemblies.
+    active = active.loc[active.identifier!='w751973534']
     selected = active.identifier.isin(styles)
     special = landmarks(model,active.loc[selected],styles)
     active = active.loc[~selected]
@@ -363,7 +365,7 @@ def furniture(model):
 
 
 def trees(model):
-    with np.load("derived/trees.npz") as data:
+    with np.load("derived/current_trees.npz") as data:
         xy,h = data["v"][:,:2].astype(float),data["h"].ravel().astype(float)
         r,c = data["r"].ravel(),data["c"].ravel()
     assert len(xy)==len(h) and np.isfinite(h).all() and h.min()>0
@@ -487,9 +489,9 @@ def main():
     from depth import layers, pack
     report['added_layers']={key:pack(model,key) for key in layers()}
     report['buildings_before_infill']=report['buildings']
-    if 'infill' in report['added_layers']:
-        report['buildings']+=report['added_layers']['infill']['solids']
-        report['building_triangles']+=report['added_layers']['infill']['triangles']
+    for layer in ('infill','bcc_shell','clarendon'):
+        report['buildings']+=report['added_layers'][layer]['solids']
+        report['building_triangles']+=report['added_layers'][layer]['triangles']
     print(report,flush=True)
     TARGET.parent.mkdir(exist_ok=True)
     temp = Path("derived/Bentonville.candidate.glb")

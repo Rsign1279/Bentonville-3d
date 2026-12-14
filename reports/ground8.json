@@ -1,10 +1,10 @@
 {
   "area_m2": 92722644.51453467,
-  "terrain_plan_area_m2": 109264896.0,
+  "terrain_plan_area_m2": 110628864.0,
   "missing_m2": 0.0,
   "pitch_m": 8,
   "apron_min_m": 64,
-  "vertices": 1736070,
-  "faces": 3472212,
+  "vertices": 1757142,
+  "faces": 3514356,
   "tiles": 151
 }

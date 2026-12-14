@@ -21,6 +21,8 @@ for (let i = 0; i < model.length; i += 6 * 1024 * 1024)
 const fonts = ['@fontsource-variable/manrope', '@fontsource/ibm-plex-mono'];
 const licenses = ['three', ...fonts].map((x) => str('node_modules/' + x + '/LICENSE')).join('\n');
 const config = {
+  plat: JSON.parse(read('reports/clarendon_roads.json')).overlay,
+  changes: JSON.parse(read('reports/changes.json')),
   sites: JSON.parse(read('reports/cameras.json')),
   credit: read('SOURCES.md').toString() + '\n' + licenses,
   prefix: 'city-' + createHash('sha256').update(model).digest('hex').slice(0, 12) + '-',
@@ -38,7 +40,7 @@ const result = await build({
   legalComments: 'inline',
 });
 const page = str('index.html')
-  .replace('{{poster}}', read('gallery/square.jpg').toString('base64'))
+  .replace('{{poster}}', read('gallery/clarendon.jpg').toString('base64'))
   .replace(
     '{{font}}',
     readFileSync('node_modules/' + fonts[0] + '/files/manrope-latin-wght-normal.woff2').toString(
@@ -67,11 +69,12 @@ parts.forEach((chunk, i) => writeFileSync(output + '/' + config.prefix + i + '.b
 writeFileSync(output + '/index.html', render({}));
 if (process.argv.includes('--offline')) {
   mkdirSync(root + '/packages', { recursive: true });
-  const tile = '391168_4025344';
-  const hd = read('master/tiles/' + tile + '.jpg');
+  const hd = {};
+  for (const tile of ['391168_4025344','389120_4019200','390144_4019200','389120_4021248','390144_4021248'])
+    hd[tile] = read('master/tiles/' + tile + '.jpg').toString('base64');
   writeFileSync(
     root + '/packages/BentonvilleWalk.html',
-    render({ blobs: parts.map((p) => p.toString('base64')), tiles: { [tile]: hd.toString('base64') } }),
+    render({ blobs: parts.map((p) => p.toString('base64')), tiles: hd }),
   );
 }
 console.log('Ready in ' + output);

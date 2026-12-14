@@ -1,0 +1,12 @@
+{
+  "architecture": {
+    "original_count": 16009,
+    "retained": 16008,
+    "removed": "w751973534"
+  },
+  "forest": {
+    "stems": 82119,
+    "removed": 81,
+    "examined": 86
+  }
+}

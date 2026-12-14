@@ -9,6 +9,7 @@ PYTHON=${PYTHON:-.venv/bin/python}
 render_views() {
     "${BLENDER:-blender}" -b -t "${THREADS:-4}" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/render.py -- "$@"
 }
+render_views --width 1120 --samples 12 bcc bcc_eye clarendon clarendon_eye
 render_views --width 1088 --samples 12 square_eye square downtown courthouse walmart_museum museum_hotel
 render_views --width 1024 --samples 10 courthouse_eye walmart_museum_eye crystal_bridges momentary eighth_street high_school compton_gardens home_office greenway
 render_views --width 928 --samples 7 citizens_park coler cornerstone_ridge dome fairgrounds greenway_north greenway_south handcut_hollow library medicine memorial_park orchards_park osage_park peel_mansion slaughter_pen thaden vaughn wishing_springs

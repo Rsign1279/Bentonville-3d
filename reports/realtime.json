@@ -1,10 +1,10 @@
 {
   "terrain_tiles": 151,
-  "terrain_triangles": 227856,
-  "buildings": 17087,
+  "terrain_triangles": 230400,
+  "buildings": 17159,
   "footprint_rows": 16009,
-  "landmark_solids": 17,
-  "landmark_triangles": 542944,
+  "landmark_solids": 16,
+  "landmark_triangles": 490940,
   "special": {
     "w211198877": 4236,
     "w424950621": 25436,
@@ -21,17 +21,16 @@
     "w1209446797": 79404,
     "w1209446798": 22132,
     "w1209446799": 22188,
-    "r8240824": 52452,
-    "w751973534": 52004
+    "r8240824": 52452
   },
-  "building_triangles": 1534480,
+  "building_triangles": 1576240,
   "ordinary_roofs_with_relief": 4540,
   "roof_sheets": 2,
   "foundation_depth_m": 0.35000000000002274,
   "roofs_below_all_sampled_corners": 0,
   "furniture_triangles": 79272,
-  "tree_observations": 82200,
-  "tree_instances": 82200,
+  "tree_observations": 82119,
+  "tree_instances": 82119,
   "added_layers": {
     "paving": {
       "solids": 3044,
@@ -57,18 +56,48 @@
       "solids": 1078,
       "triangles": 79236,
       "batches": 1
+    },
+    "bcc_shell": {
+      "solids": 1,
+      "triangles": 92,
+      "batches": 1
+    },
+    "bcc": {
+      "solids": 485,
+      "triangles": 5828,
+      "batches": 1
+    },
+    "bcc_site": {
+      "solids": 3626,
+      "triangles": 103508,
+      "batches": 1
+    },
+    "clarendon": {
+      "solids": 72,
+      "triangles": 93672,
+      "batches": 1
+    },
+    "clarendon_roads": {
+      "solids": 145,
+      "triangles": 6776,
+      "batches": 1
+    },
+    "clarendon_trim": {
+      "solids": 14829,
+      "triangles": 177948,
+      "batches": 2
     }
   },
-  "buildings_before_infill": 16009,
+  "buildings_before_infill": 16008,
   "readback": {
-    "bytes": 80374472,
-    "sha256": "384a894d6d76a706f1553029e41cd4cdf37a141b1f8d0a0d325cc8ac1d77aeb0",
+    "bytes": 82822576,
+    "sha256": "a181944a4b54baa00d9e92980457ea565bd51653063f9405d6c7061a3d2696ca",
     "schema": "glTF 2.0",
-    "nodes": 311,
+    "nodes": 317,
     "embedded_images": 316,
-    "tree_instances": 82200,
+    "tree_instances": 82119,
     "closed_solids": {
-      "landmarks": 17,
+      "landmarks": 16,
       "buildings": 15992,
       "furniture": 2794,
       "trees": 8,
@@ -77,6 +106,12 @@
       "markings": 2080,
       "facade_depth": 583,
       "infill": 1078,
+      "bcc_shell": 1,
+      "bcc": 485,
+      "bcc_site": 3626,
+      "clarendon": 72,
+      "clarendon_roads": 145,
+      "clarendon_trim": 14829,
       "terrain": 1
     },
     "min_span_east_up_south_m": {
@@ -125,6 +160,36 @@
         2.013082504272461,
         2.191741943359375
       ],
+      "bcc_shell": [
+        102.91204833984375,
+        13.64337158203125,
+        86.07080078125
+      ],
+      "bcc": [
+        0.0836181640625,
+        0.05500030517578125,
+        0.05810546875
+      ],
+      "bcc_site": [
+        0.01397705078125,
+        0.012996673583984375,
+        0.013916015625
+      ],
+      "clarendon": [
+        15.88385009765625,
+        8.279415130615234,
+        15.48779296875
+      ],
+      "clarendon_roads": [
+        0.429931640625,
+        0.3429412841796875,
+        0.25
+      ],
+      "clarendon_trim": [
+        0.05224609375,
+        0.04599761962890625,
+        0.05224609375
+      ],
       "terrain": [
         15680.0,
         130.36846923828125,
@@ -132,8 +197,8 @@
       ]
     },
     "triangles": {
-      "terrain": 227856,
-      "landmarks": 542944,
+      "terrain": 230400,
+      "landmarks": 490940,
       "buildings": 912300,
       "furniture": 79272,
       "trees": 156,
@@ -141,11 +206,17 @@
       "water": 27236,
       "markings": 49496,
       "facade_depth": 14208,
-      "infill": 79236
+      "infill": 79236,
+      "bcc_shell": 92,
+      "bcc": 5828,
+      "bcc_site": 103508,
+      "clarendon": 93672,
+      "clarendon_roads": 6776,
+      "clarendon_trim": 177948
     },
-    "trimesh_faces": 3443836,
+    "trimesh_faces": 3782200,
     "placement": {
-      "building_bases_sampled": 17087,
+      "building_bases_sampled": 17159,
       "minimum_depth_at_sample_m": 0.34999809361761436,
       "max_tree_anchor_error_m": 3.814697265625e-06
     }

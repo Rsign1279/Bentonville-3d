@@ -7,11 +7,15 @@ from limits import ORIGIN
 from ground import ground
 
 EYES={
+    'bcc':(390081,4021352,390054.47,4021343.437,3.1,25),
+    'clarendon':(389955.7,4019596,389975,4019623,3.5,28),
     'courthouse':(391629,4025968,391651,4025956,7.0,19),
     'walmart_museum':(391581,4025956,391553.5,4025949,5.8,29),
     'square':(391592,4025941,391590,4025960,4.,25),
 }
 TUNE={
+    'bcc':(390000,4021347,302,172,.62),
+    'clarendon':(390000,4019590,347,364,.91),
     'crystal_bridges': (392052,4027000,210,287,1.08),
     'square':(391599,4025957,335,145,.88),
     'courthouse': (391669,4025952,65,99,.71),
@@ -30,7 +34,7 @@ def camera_at(site, eye=False):
         cx,cy,x,y,z,lens=EYES[key]
         pos=[cx,cy,float(ground(cx,cy))+1.65]
     else:
-        x,y,az,distance,slope=TUNE.get(key,(site['x'],site['y'],site['bearing'],site['range'],.91))
+        x,y,az,distance,slope=TUNE[key] if key in TUNE else (site['x'],site['y'],site['bearing'],site['range'],.91)
         rad=np.radians(az)
         cx=x-distance*np.sin(rad)
         cy=y-distance*np.cos(rad)
@@ -46,6 +50,10 @@ def camera_at(site, eye=False):
 
 if __name__=='__main__':
     sites=json.loads(Path('derived/landmarks.json').read_text())
+    sites.extend([
+        dict(id='clarendon',name='Clarendon Heights'),
+        dict(id='bcc',name='Bentonville Community Center'),
+    ])
     rows=[camera_at(s) for s in sites]+[camera_at(s,True) for s in sites if s['id'] in EYES]
     assert len({s['id'] for s in rows})==len(rows)
     assert min(s['agl_m'] for s in rows)>=1.65

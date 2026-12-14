@@ -1,9 +1,9 @@
 {
   "asset": "ground32",
-  "vertices": 113892,
-  "faces": 227856,
+  "vertices": 115164,
+  "faces": 230400,
   "unpaired_edges": 0,
   "repeated_pairs": 0,
   "min_area_m2": 314.6240234375,
-  "signed_m3": 10440379809.0
+  "signed_m3": 10580539894.90625
 }

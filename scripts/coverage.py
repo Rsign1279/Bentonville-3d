@@ -56,12 +56,48 @@ def complete_model():
     result=pd.concat((model[['identifier','base_z','top_z','geometry']],
                       add[['identifier','base_z','top_z','geometry']]),ignore_index=True)
     assert result.identifier.is_unique and len(result)==data['total']
-    return result
+    # Replace just the surveyed community center and add the new subdivision.
+    with np.load('derived/bcc_shell8.npz') as data:
+        v,t=data['v'].astype(float)+ORIGIN,data['f']
+        tri=v[t]
+        up=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])[:,2]>0
+        outline=sh.union_all(sh.polygons(tri[up,:,:2]))
+        assert outline.geom_type=='Polygon' and outline.is_valid
+        bcc=result.identifier=='w751973534'
+        assert bcc.sum()==1
+        result.loc[bcc,'geometry']=outline
+        result.loc[bcc,'top_z']=v[:,2].max()
+        result.loc[bcc,'base_z']=v[:,2].min()
+    new=clarendon()
+    with np.load('derived/clarendon8.npz') as data:
+        v=data['v'].astype(float)+ORIGIN
+        f=data['f']
+        edges=coo_matrix((np.ones(f.size,dtype=np.uint8),(f.ravel(),np.roll(f,1,axis=1).ravel())),shape=(len(v),)*2)
+        count,labels=connected_components(edges,directed=False)
+        points=sh.points(v[:,:2])
+        assert count==len(new)
+        tree=sh.STRtree(new.geometry.array)
+        group=np.array([tree.nearest(points[i]) for i in np.unique(labels,return_index=True)[1]])
+        assert len(np.unique(group))==count
+        base,peak=np.full(count,np.inf),np.full(count,-np.inf)
+        np.minimum.at(base,group[labels],v[:,2])
+        np.maximum.at(peak,group[labels],v[:,2])
+        new['base_z'],new['top_z']=base,peak
+        assert (peak>base).all()
+    return pd.concat((result,new),ignore_index=True)
+
+
+def clarendon():
+    add=gpd.read_file('derived/clarendon_footprints.geojson')
+    add['identifier']='CL-'+add['Lot_Number'].astype(str)
+    return add[['identifier','geometry']]
 
 
 def footprints():
     model=complete_model()
     fused=gpd.read_parquet('derived/buildings.parquet')
+    import pandas as pd
+    fused=pd.concat((fused,clarendon()),ignore_index=True)
     assert model.identifier.is_unique and fused.identifier.is_unique
     assert set(model.identifier)<=set(fused.identifier)
     unknown=np.load('derived/remaining.npz')

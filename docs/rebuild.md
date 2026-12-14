@@ -1,6 +1,10 @@
 # Rebuilding the Bentonville model
 
-The [build driver](../scripts/rebuild.sh) runs the source processors, assembles the linked Blender master, writes the real-time GLB and computes numeric checks. Run it from a dedicated project copy. It replaces generated files in that copy and keeps the source cache between runs. It does not install packages, remove files, reset Git, commit changes or upload anything. Gallery renders and inspection of a fresh clone are separate steps.
+The [build driver](../scripts/rebuild.sh) runs the source processors, assembles the linked Blender master, writes the real-time GLB and computes numeric checks. Run it from a dedicated project copy. It replaces generated files in that copy and keeps the source cache between runs. It does not install packages, remove files, reset Git, commit changes or upload anything. Gallery renders, the sandbox and inspection of a fresh clone are separate steps.
+
+The depth stage runs `changes.py` for the [dated register](changes.md), `clarendon_roads.py --fetch` to cache the municipal layers, `clarendon.py` for the homes and `clarendon_roads.py` to fit the paving. Next it runs `bcc.py`, `bcc_site.py` and `clarendon_trim.py`. The script `refresh.py` removes the superseded center and 81 old tree positions before `depth.py` validates the solids. Preserve the site-specific LAZ, municipal and NAIP caches for offline builds.
+
+After exporting the GLB and gallery, follow [the sandbox instructions](../sandbox/README.md). Run `node sandbox/check_rooms.mjs --report` to update the indoor audit and `node sandbox/check_inspect.mjs` to check the dimension picks. The portable archive generator writes `packages/BentonvilleSandbox.zip`. The checked-in copy is in `sandbox/`.
 
 ## Environment
 
@@ -19,7 +23,7 @@ For a fresh source build allow at least 12 GB free and start on a filesystem wit
 
 ## Reuse or regenerate textures
 
-The texture generator validates and reuses existing files in `master/tiles/`. In a normal checkout, fetch LFS files first with `git lfs pull`. To regenerate every tile, including the roughness masks after a source change, use a clean working directory with only the scripts, requirements and three selection manifests. This example runs from the repository root and keeps the published assets intact. It uses files from the current commit.
+The texture generator rewrites aerial JPEGs from July 2025 NAIP and reuses existing roughness masks in `master/tiles/`. In a normal checkout, fetch LFS files first with `git lfs pull`. To regenerate every tile, including the roughness masks after a source change, use a clean working directory with only the scripts, requirements and three selection manifests. This example runs from the repository root and keeps the published assets intact. It uses files from the current commit.
 
 ```bash
 mkdir -p .tmp
@@ -44,7 +48,7 @@ Use `--from` and `--through` with the following names. Both endpoints are includ
 | `buildings` | Reconcile [footprints and height sources](buildings.md), check GIS overlap and inspect orthophoto coverage. |
 | `landmarks` | Apply [measured roof zones and facade artwork](landmarks.md), generate the full set of building solids and unresolved guides, audit the mesh and verify UV placement. |
 | `vegetation` | Build the [selected canopy observations](forest.md) and run exclusion, height, spacing and grounding tests. |
-| `materials` | Prepare aerial tiles, roughness masks, wall textures, five tree prototypes and camera poses. Check prototype meshes. |
+| `materials` | Fetch the [2025 imagery](refreshed_imagery.md) with `refreshed_imagery.py --city`. Prepare aerial tiles, roughness masks, wall textures, five tree prototypes and camera poses. Check prototype meshes. |
 | `depth` | Generate solid paving, water, vehicle, marking and architectural meshes at both grid spacings, process the [additional point clouds](infill.md), update guide lines, split streets into a separate library and verify the solids. |
 | `master` | Bake the Nishita sky, write the relief, street and architecture libraries, then link the master in a separate Blender process. |
 | `realtime` | Assemble the GLB, validate it before publication in the working copy, then reopen the saved binary for a second check. |

@@ -72,7 +72,10 @@ export function measure(hit, terrain) {
     for (let i = 0; i < p.count; i++) {
       if (labels[i] === part) box.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld));
     }
-    if (type === 'buildings' || type === 'infill') {
+    if (type === 'bcc_shell' || type === 'clarendon') {
+      title = type === 'bcc_shell' ? 'Bentonville Community Center' : 'Clarendon Heights home';
+      note = 'Model bounds · includes foundation';
+    } else if (type === 'buildings' || type === 'infill') {
       title = 'Building';
       note = 'Model bounds · includes foundation';
     } else if (type === 'paving') {

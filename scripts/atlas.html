@@ -3,23 +3,23 @@
 <title>Bentonville · City survey</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152f31;font:16px/1.52 system-ui,sans-serif}main{max-width:1540px;margin:auto;padding:26px 4.5vw}header,.tools,.heading,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{border-bottom:1px solid #bac9c5;padding-bottom:15px}.eyebrow,.numeral,figcaption,small{font:bold 11px/1.5 ui-monospace,monospace;letter-spacing:.105em;text-transform:uppercase}.eyebrow{color:#006b62}header .eyebrow{font-size:13px}a{color:#00675d}h1{font:normal clamp(32px,3.6vw,64px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:8px 0}.heading{padding:26px 0 17px}.tools{gap:6px}button,select{background:#fffef9;cursor:pointer;color:inherit;border:1px solid #9baca6;border-radius:5px;padding:9px 12px;font:inherit}button:hover,button:focus-visible,select:focus-visible{background:#d7e9df}select{max-width:min(65vw,290px);text-overflow:ellipsis}.compare{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}figure{margin:0}figure img{display:block;width:100%;border-radius:3px}figcaption{padding:8px 0;letter-spacing:.08em;display:flex;justify-content:space-between;gap:6px}.mark{color:#006d64}.gap{color:#a2490d}.notes{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;border-top:1px solid #b7c3bb;margin:8px 0 20px;padding:15px 0 0}.notes p{margin:4px 0;font-size:clamp(15px,1.18vw,18px);max-width:75ch;padding-right:2em}.notes aside{font-size:14px;color:#435454}.notes aside div{margin:4px 0}nav{display:flex;gap:8px;overflow:auto;padding:7px 2px 13px}nav button{border:0;background:transparent;text-align:left;position:relative;padding:0;flex:none}nav img{height:82px;width:132px;display:block;border-radius:3px;object-fit:cover}nav .numeral{position:absolute;bottom:3px;left:4px;background:#13202dc9;color:#fff;padding:0 4px;border-radius:2px}nav button[aria-current=true]{outline:3px solid #087e71}footer{font-size:12px;color:#4d6060;border-top:1px solid #b7c3bb;margin-top:15px;padding-top:16px}#loc{font:13px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#506965}a:focus-visible{outline:3px solid #087e71}#source{margin-right:1em}.hint{font-size:12px;color:#506965}
-@media(max-width:760px){.compare,.notes{grid-template-columns:1fr}.heading{gap:10px;padding:19px 0}main{padding:16px}.notes p{padding:0}.tools{flex-wrap:nowrap}.compare{gap:3px}nav img{height:60px;width:96px}figcaption{font-size:10px}#loc{font-size:11px}}
+@media(max-width:760px){.compare,.notes{grid-template-columns:1fr}.heading{gap:10px;padding:19px 0}main{padding:16px}.notes p{padding:0}.tools{flex-wrap:nowrap;max-width:100%}.tools select{min-width:0}.compare{gap:3px}nav img{height:60px;width:96px}figcaption{font-size:10px}#loc{font-size:11px}}
 </style>
 <main>
 <header><div class="eyebrow">Bentonville &nbsp; / &nbsp; Arkansas</div><span id="loc"></span></header>
 <div class="heading"><div><div class="eyebrow" id="index"></div><h1 id="title"></h1></div>
 <div class="tools"><button id="back" aria-label="Previous view">←</button><select id="pick" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div></div>
 <section class="compare">
-<figure><a id="full"><img id="scene" width="1024" height="640" style="height:auto" alt=""></a><figcaption><span>Blender · Cycles</span><span id="pose"></span></figcaption></figure>
-<figure><a id="maplink"><img id="map" width="640" height="640" style="height:auto" alt=""></a><figcaption><span>USDA NAIP 2023</span><span>512 m · North up</span></figcaption></figure>
+<figure><a id="full"><img id="scene" width="1024" height="640" style="height:auto" alt=""></a><figcaption><span>3D model · July 2025 imagery</span><span id="pose"></span></figcaption></figure>
+<figure><a id="maplink"><img id="map" width="640" height="640" style="height:auto" alt=""></a><figcaption><span id="date"></span><span id="width"></span></figcaption></figure>
 </section>
 <section class="notes">
 <div><div class="eyebrow">Field comparison</div><p id="note"></p></div>
-<aside><div><strong class="mark">Cyan</strong> outlines mark modelled buildings. <strong class="gap">Orange</strong> marks missing heights. The white circle locates the reference site.</div><div id="shift"></div><a id="source" rel="noreferrer">Source image</a><a href="../reports/registration.csv">Registration data</a></aside>
+<aside><div><strong class="mark">Cyan</strong> outlines mark modelled buildings. <strong class="gap">Orange</strong> marks missing heights. The white circle locates the reference site.</div><div id="dates"></div><div id="shift"></div><a id="source" rel="noreferrer">Source image</a><a id="registration" href="../reports/registration.csv">2023 registration</a></aside>
 </section>
 <div class="hint">Use ← and → to browse. Select either image for full size. Overhead images can verify site context only for eye-level views.</div>
 <nav aria-label="Browse renders"></nav>
-<footer><span>© OpenStreetMap contributors · Arkansas GIS Office · USGS · USDA · Microsoft · Meta and WRI · Maxar</span><a href="../SOURCES.md">Data credits and terms</a></footer>
+<footer><span>© OpenStreetMap contributors · Arkansas GIS Office · USGS · USDA FPAC-BC GEO · Microsoft · Meta and WRI · Maxar</span><a href="../SOURCES.md">Data credits and terms</a></footer>
 </main>
 <script>
 const rows=/*DATA*/;
@@ -37,8 +37,13 @@ function go(num){
  id('scene').src=id('full').href=r.id+'.jpg';id('map').src=id('maplink').href='maps/'+r.ref+'.jpg';
  id('scene').alt=r.name+' '+r.view+' render';id('map').alt='Annotated aerial comparison for '+r.name;
  id('pose').textContent=r.view+'   ·   '+r.agl_m.toFixed(2)+' m above ground';
- id('shift').textContent=r.support==='sufficient'?'State imagery and NAIP differ by '+Number(r.shift).toFixed(2)+' m at the fitted center. This is relative image alignment.':'Too few reliable matches to estimate the local image shift.';
- id('source').href=r.source;id('note').textContent=r.review;
+ const recent=r.reference_year===2025;
+ id('date').textContent=recent?'USDA NAIP · July 11, 2025':'USDA NAIP · 2023';
+ id('width').textContent=r.reference_width_m+' m · North up';
+ id('dates').textContent=recent?'The reference and the model use the same July 2025 flight. This comparison shows site context only.':'The model uses July 2025 photography. The 2023 reference predates it, so some differences may reflect construction or other changes.';
+ id('registration').hidden=recent;
+ id('shift').textContent=recent?'':r.support==='sufficient'?'Earlier comparison of 2023 state imagery with 2023 NAIP found a '+Number(r.shift).toFixed(2)+' m relative shift at this center.':'The two 2023 images had too few reliable matches to estimate a local shift.';
+ id('source').href=r.source;id('source').textContent=recent?'USDA source TIFF':'USGS source image';id('note').textContent=r.review;
  Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-current',String(index===i)));
  nav.scrollLeft=nav.children[index].offsetLeft-nav.offsetLeft-nav.clientWidth/2+66;
  history.replaceState(null,'','#'+r.id);

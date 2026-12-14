@@ -26,6 +26,9 @@ export function entrances(root) {
         s.low = Math.min(s.low, p[a + 1], p[b + 1], p[c + 1]);
         const det = (p[b+2]-p[a+2])*(p[c]-p[a]) - (p[b]-p[a])*(p[c+2]-p[a+2]);
         if (det <= 0) continue;
+        // The BCC union has stepped underground footings. One 0.0025 m²
+        // foundation bevel has a positive projection but is not a ceiling.
+        if (type === 'bcc_shell' && Math.max(p[a+1],p[b+1],p[c+1]) < 42) continue;
         for (let k = i; k < i + 3; k++) {
           const v = 3*f[k], x = p[v], z = p[v+2];
           s.roof.push(x, p[v+1], z);
@@ -57,7 +60,7 @@ export function entrances(root) {
     const data = owners.get(hit.object);
     if (data) return data.shells.get(data.labels ? data.labels[hit.face.a] : 0);
     const group = hit.object.userData.group || hit.object.parent.userData.group;
-    if (hit.object.name === 'Facade relief' || ['facade_depth', 'bcc'].includes(group))
+    if (hit.object.name === 'Facade relief' || ['facade_depth', 'bcc', 'clarendon_trim'].includes(group))
       return nearest(hit.point.x, hit.point.z, 12);
     return null;
   }

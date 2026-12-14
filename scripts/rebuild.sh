@@ -155,9 +155,9 @@ inputs = {
     'landmarks': 'buildings.parquet ground8.npz dem.tif dsm.tif dsm2015.tif landmarks.json',
     'vegetation': 'buildings.parquet chm.tif dem.tif dsm.json references/index.json roads.parquet',
     'materials': 'ground8.npz ortho.tif roads.parquet water.parquet landmarks.json dem.tif',
-    'depth': 'ground8.npz ground32.npz ortho.tif structures.npz modeled.parquet trees.npz dsm.tif',
-    'master': 'paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
-    'realtime': 'paving.npz water.npz markings.npz facade_depth.npz infill.npz ground32.npz structures.npz modeled.parquet trees.npz styles.json',
+    'depth': 'clarendon_2025.tif community_2025.tif ground8.npz ground32.npz ortho.tif structures.npz modeled.parquet trees.npz dsm.tif',
+    'master': 'standing.npz current_trees.npz bcc8.npz bcc_shell8.npz bcc_site8.npz clarendon8.npz clarendon_roads8.npz clarendon_trim8.npz paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
+    'realtime': 'current_trees.npz bcc.npz bcc_shell.npz bcc_site.npz clarendon.npz clarendon_roads.npz clarendon_trim.npz paving.npz water.npz markings.npz facade_depth.npz infill.npz ground32.npz structures.npz modeled.parquet trees.npz styles.json',
     'controls': 'ground8.npz ground32.npz structures.npz modeled.parquet routes.npz ortho.tif references/index.json',
 }
 for name in inputs.get(first,'').split():
@@ -266,6 +266,7 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             ;;
         materials)
             disk_guard 500000000
+            run_py refreshed_imagery --city
             run_py texture_tiles
             run_py procedural
             run_py audit tree0 tree1 tree2 tree3 tree4
@@ -277,6 +278,14 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             run_py markings
             run_py facade_depth
             if ((offline)); then run_py infill --offline; else run_py infill; fi
+            if ((offline)); then run_py changes --offline; else run_py changes; fi
+            run_py clarendon_roads --fetch
+            if ((offline)); then run_py clarendon --offline; else run_py clarendon; fi
+            run_py clarendon_roads
+            run_py bcc
+            run_py bcc_site
+            run_py clarendon_trim
+            run_py refresh
             run_py depth
             ;;
         master)

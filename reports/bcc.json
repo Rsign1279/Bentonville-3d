@@ -1,0 +1,327 @@
+{
+  "origin_utm_m": [
+    390000,
+    4021300
+  ],
+  "rotation_cw_deg": 1.98,
+  "sources": [
+    {
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/AR_Western_B24/AR_Western_1_B24/LAZ/USGS_LPC_AR_Western_B24_15SUA890210.laz",
+      "sha256": "a9c53de59da885d72bdfeb7923ed31f836df13ebe4343b370fb93bb302d4a4b5",
+      "bytes": 44071643,
+      "dates": [
+        "2025-01-02",
+        "2025-01-02"
+      ]
+    },
+    {
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/AR_Western_B24/AR_Western_1_B24/LAZ/USGS_LPC_AR_Western_B24_15SUA900210.laz",
+      "sha256": "b544ede58ace22c849fc8956e959125b18d32f48aa878592ab1f57dbde1b7de4",
+      "bytes": 41398785,
+      "dates": [
+        "2025-01-02",
+        "2025-01-02"
+      ]
+    }
+  ],
+  "survey_window_returns": 196195,
+  "roofs": {
+    "west hall": {
+      "box": [
+        -47,
+        17,
+        8,
+        57
+      ],
+      "interval": [
+        399.0,
+        406.0
+      ],
+      "count": 19192,
+      "median_absolute_residual_m": 0.013631035102207534,
+      "p95_absolute_residual_m": 0.03557052753587869,
+      "plane": [
+        397.8147876993272,
+        4.1430212018428335e-05,
+        0.12442528594558724
+      ]
+    },
+    "east hall": {
+      "box": [
+        15,
+        9,
+        39,
+        57
+      ],
+      "interval": [
+        401.0,
+        406.0
+      ],
+      "count": 10154,
+      "median_absolute_residual_m": 0.006783875206565426,
+      "p95_absolute_residual_m": 0.01915073434274177,
+      "plane": [
+        407.0933174417297,
+        -0.12499432892814193,
+        0.0003034891232328863
+      ]
+    },
+    "north hall": {
+      "box": [
+        21,
+        63,
+        43,
+        90
+      ],
+      "interval": [
+        401.0,
+        406.0
+      ],
+      "count": 5219,
+      "median_absolute_residual_m": 0.005668882936276987,
+      "p95_absolute_residual_m": 0.016034489998725115,
+      "plane": [
+        407.0761410567963,
+        -0.12450576921178995,
+        0.00021381112996884488
+      ]
+    },
+    "entry": {
+      "box": [
+        42,
+        31.5,
+        52,
+        50
+      ],
+      "interval": [
+        402.0,
+        405.0
+      ],
+      "count": 1610,
+      "median_absolute_residual_m": 0.005341013596677158,
+      "p95_absolute_residual_m": 0.015467927079663468,
+      "plane": [
+        397.96694080179026,
+        0.1235995260942426,
+        -0.00046947028671199886
+      ]
+    }
+  },
+  "footprint_m2": 5462.1455000000005,
+  "bounds_utm_m": [
+    [
+      389951.2374573569,
+      4021305.2263933523
+    ],
+    [
+      390054.14949217846,
+      4021391.2971184403
+    ]
+  ],
+  "plant": [
+    {
+      "box": [
+        -40.8,
+        5.36,
+        -29.1,
+        8.67
+      ],
+      "samples": 369,
+      "top_m": 396.6
+    },
+    {
+      "box": [
+        -14.88,
+        5.5,
+        -3.2,
+        8.8
+      ],
+      "samples": 356,
+      "top_m": 396.59000000000003
+    },
+    {
+      "box": [
+        22.2,
+        96.1,
+        25.65,
+        104.0
+      ],
+      "samples": 197,
+      "top_m": 396.86
+    },
+    {
+      "box": [
+        29.1,
+        96.3,
+        32.6,
+        104.2
+      ],
+      "samples": 198,
+      "top_m": 396.23
+    }
+  ],
+  "ducts": [
+    {
+      "span": [
+        -37.85718904073915,
+        -37.21973142444966
+      ],
+      "top": 398.67,
+      "count": 41
+    },
+    {
+      "span": [
+        -12.503360170991954,
+        -11.397611170771798
+      ],
+      "top": 398.8,
+      "count": 72
+    }
+  ],
+  "shell_32": {
+    "solids": 1,
+    "vertices": 48,
+    "triangles": 92,
+    "min_area_m2": 0.005184313748031855,
+    "volume_m3": 59728.803807337805,
+    "categories": {
+      "Community Center": 1
+    }
+  },
+  "parts_32": {
+    "solids": 485,
+    "vertices": 3884,
+    "triangles": 5828,
+    "min_area_m2": 0.0021847926545888186,
+    "volume_m3": 2659.5320732722575,
+    "categories": {
+      "door rail": 6,
+      "door stile": 4,
+      "east elevation glazing": 3,
+      "east elevation mullion": 15,
+      "east elevation sill": 3,
+      "east elevation transom": 6,
+      "east enclosure": 2,
+      "entrance clerestory glazing": 1,
+      "entrance clerestory mullion": 3,
+      "entrance clerestory sill": 1,
+      "entrance clerestory transom": 3,
+      "entrance deck": 1,
+      "entrance door": 2,
+      "entrance edge": 4,
+      "entrance grip": 2,
+      "entrance standing seam": 35,
+      "entry header": 1,
+      "lobby deck": 1,
+      "lobby edge": 4,
+      "lobby glazing": 2,
+      "lobby mullion": 9,
+      "lobby sill": 2,
+      "lobby standing seam": 49,
+      "lobby transom": 8,
+      "north deck": 1,
+      "north edge": 4,
+      "north elevation glazing": 3,
+      "north elevation mullion": 19,
+      "north elevation sill": 3,
+      "north elevation transom": 9,
+      "north plant court": 3,
+      "north screen cap": 3,
+      "north standing seam": 54,
+      "plant court cap": 4,
+      "plant court casing": 4,
+      "plant court intake": 4,
+      "service spine": 1,
+      "south deck": 1,
+      "south edge": 4,
+      "south elevation glazing": 3,
+      "south elevation mullion": 22,
+      "south elevation sill": 3,
+      "south elevation transom": 6,
+      "south plant court": 3,
+      "south standing seam": 38,
+      "south supply": 4,
+      "spine cap": 1,
+      "supply flange": 10,
+      "west elevation glazing": 6,
+      "west elevation mullion": 63,
+      "west elevation sill": 6,
+      "west elevation transom": 30,
+      "west fascia": 5,
+      "west hall deck": 1
+    }
+  },
+  "shell_8": {
+    "solids": 1,
+    "vertices": 48,
+    "triangles": 92,
+    "min_area_m2": 0.005184313748031855,
+    "volume_m3": 58286.25597693684,
+    "categories": {
+      "Community Center": 1
+    }
+  },
+  "parts_8": {
+    "solids": 485,
+    "vertices": 3884,
+    "triangles": 5828,
+    "min_area_m2": 0.0021847926545888186,
+    "volume_m3": 2659.5320732722575,
+    "categories": {
+      "door rail": 6,
+      "door stile": 4,
+      "east elevation glazing": 3,
+      "east elevation mullion": 15,
+      "east elevation sill": 3,
+      "east elevation transom": 6,
+      "east enclosure": 2,
+      "entrance clerestory glazing": 1,
+      "entrance clerestory mullion": 3,
+      "entrance clerestory sill": 1,
+      "entrance clerestory transom": 3,
+      "entrance deck": 1,
+      "entrance door": 2,
+      "entrance edge": 4,
+      "entrance grip": 2,
+      "entrance standing seam": 35,
+      "entry header": 1,
+      "lobby deck": 1,
+      "lobby edge": 4,
+      "lobby glazing": 2,
+      "lobby mullion": 9,
+      "lobby sill": 2,
+      "lobby standing seam": 49,
+      "lobby transom": 8,
+      "north deck": 1,
+      "north edge": 4,
+      "north elevation glazing": 3,
+      "north elevation mullion": 19,
+      "north elevation sill": 3,
+      "north elevation transom": 9,
+      "north plant court": 3,
+      "north screen cap": 3,
+      "north standing seam": 54,
+      "plant court cap": 4,
+      "plant court casing": 4,
+      "plant court intake": 4,
+      "service spine": 1,
+      "south deck": 1,
+      "south edge": 4,
+      "south elevation glazing": 3,
+      "south elevation mullion": 22,
+      "south elevation sill": 3,
+      "south elevation transom": 6,
+      "south plant court": 3,
+      "south standing seam": 38,
+      "south supply": 4,
+      "spine cap": 1,
+      "supply flange": 10,
+      "west elevation glazing": 6,
+      "west elevation mullion": 63,
+      "west elevation sill": 6,
+      "west elevation transom": 30,
+      "west fascia": 5,
+      "west hall deck": 1
+    }
+  }
+}

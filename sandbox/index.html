@@ -580,10 +580,33 @@
         #inside {top:auto;left:auto;right:var(--space);bottom:var(--space)}
         #plan {display:none}
       }
+      #mapInk {pointer-events:none}
+      #context {
+        position:fixed; left:var(--space); top:calc(var(--space) + 72px);
+        width:min(255px, calc(100vw - 2 * var(--space)));
+      }
+      #context .glass {padding:13px 15px; width:fit-content}
+      #context .caption {color:var(--accent); margin:1px 0 9px;}
+      #context .row {gap:6px;}
+      #context button, #context select {
+        padding:9px; font-size:12px; border-radius:8px; border:1px solid var(--line);
+      }
+      #context select {background:#293338; max-width:130px}
+      #context a {color:var(--accent); font-size:12px}
+      #note {margin:5px 0 10px; font-size:13px;line-height:1.45;}
+      .indoors #context, body:has(#measure:not([hidden])) #context {display:none}
+      @media(max-width:730px) {
+        #context {top:calc(var(--space) + 111px)}
+        #context .glass {padding:10px 12px;}
+        #context .caption {font-size:10px;}
+        #context button, #context select {padding:8px 6px;}
+        #msg {top:auto;bottom:135px}
+      }
     </style>
   </head>
   <body>
     <canvas id="world" aria-label="3D Bentonville. Drag to look around. Use WASD to move."></canvas>
+    <canvas id="mapInk" aria-hidden="true" hidden></canvas>
     <div id="backdrop"></div>
     <div class="cover"></div>
     <header>
@@ -601,7 +624,7 @@
           <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
           <circle cx="12" cy="10" r="2.8" />
         </svg>
-        <span id="destination">Bentonville City Square</span>
+        <span id="destination">Clarendon Heights</span>
         <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg>
         <select id="place" aria-label="Jump to a landmark" disabled></select
       ></label>
@@ -666,6 +689,24 @@
         ><span id="vertical"><kbd>Q E</kbd>Height</span><span><kbd>Click</kbd>Dimensions</span>
       </div>
     </section>
+    <aside id="context">
+      <div class="glass" id="plat" hidden>
+        <div class="caption">74 LOTS · 72 HOMES</div>
+        <div class="row">
+          <button id="lots" aria-pressed="false">Show lots</button>
+          <select id="lot" aria-label="Enter a home by lot"></select>
+        </div>
+      </div>
+      <div class="glass" id="center" hidden>
+        <div class="caption">COMMUNITY CENTER</div>
+        <button id="enterBcc" class="active">Enter building</button>
+      </div>
+      <div class="glass" id="record" hidden>
+        <div id="year" class="caption"></div>
+        <p id="note"></p>
+        <a id="source" target="_blank" rel="noreferrer noopener">View source ↗</a>
+      </div>
+    </aside>
     <aside id="measure" class="glass" aria-label="Model dimensions" aria-live="polite" hidden>
       <div class="row">
         <svg viewBox="0 0 24 24">
@@ -692,7 +733,7 @@
       <strong id="shellName"></strong>
       <canvas id="plan" width="302" height="302" aria-label="North-up outline and your position"></canvas>
       <div id="shellArea"></div>
-      <p>Walk the footprint. Room layouts and finishes are unverified.</p>
+      <p id="shellNote">Walk the footprint. Room layouts and finishes are unverified.</p>
       <div class="row">
         <button id="glass" aria-pressed="true">X-ray on</button>
         <button id="leave" class="active">Exit</button>
@@ -712,7 +753,7 @@
         </button>
       </div>
       <p>
-        Pick a landmark at the top to jump across town. Switch to Walk to land on nearby open terrain.
+        Pick a landmark or dated project at the top. The map uses July 2025 aerial imagery. The 2027 entries are city estimates. Switch to Walk to land on nearby open terrain.
         Fly lifts you back above the same spot. Click or tap a 3D part to see its bounding box.
         The readout gives east–west, north–south and vertical spans in the model. Joined roads
         can span several blocks. An object visible only in the aerial photograph selects the terrain beneath it.
@@ -756,7 +797,7 @@
         block movement.
       </p>
       <p>
-        © OpenStreetMap contributors · Arkansas GIS Office · City of Bentonville GIS · USGS · USDA ·
+        © OpenStreetMap contributors · Arkansas GIS Office · City of Bentonville GIS · USGS · USDA NAIP FPAC-BC GEO ·
         Microsoft · Meta and WRI · Maxar
       </p>
       <details>

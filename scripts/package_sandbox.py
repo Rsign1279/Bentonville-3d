@@ -21,6 +21,10 @@ The page includes the city model and works offline. Give it a moment to load.
 Choose a place from the menu at the top. Select Walk to explore at street level or
 Fly for an aerial view. Drag to look around. Move with WASD or the touch joystick.
 In flight, use Q to descend and E to climb. Press R to reset the selected view.
+Select a building and choose Enter building. Use Exit or Escape to return.
+The interiors show walkable shells. Real rooms and private layouts are unknown.
+The lot menu gives direct access to all 72 homes at Clarendon Heights.
+The four city projects listed for 2027 are estimates. Aerial photography is from July 2025.
 Click or tap a modeled part to inspect its dimensions in meters.
 
 The dimensions describe the model. Some details are approximate or missing.
@@ -44,8 +48,10 @@ def check(label, cfg, expected):
     if (cfg['size'], cfg['prefix'], cfg['parts']) != (size, prefix, count):
         raise ValueError(f'{label} metadata differs from the GLB report')
     places = [p['id'] for p in cfg['sites'] if p['view'] == 'aerial']
-    if len(places) != 30 or len(set(places)) != 30:
-        raise ValueError(f'{label} needs 30 unique aerial destinations')
+    if len(cfg['plat']['lots'])!=74 or len(cfg['changes'])!=12:
+        raise ValueError('Missing update records')
+    if len(places) != 32 or len(set(places)) != 32:
+        raise ValueError(f'{label} needs 32 unique aerial destinations')
     offline = label == 'portable'
     if offline and len(cfg['blobs']) != count:
         raise ValueError('Missing embedded chunks')

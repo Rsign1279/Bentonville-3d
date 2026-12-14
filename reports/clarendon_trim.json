@@ -1,0 +1,719 @@
+{
+  "32": {
+    "solids": 14829,
+    "triangles": 177948,
+    "vertices": 118632,
+    "attachments": 14829,
+    "xyz_min_m": [
+      0.05224609375,
+      0.05224609375,
+      0.04599761962890625
+    ],
+    "min_signed_m3": 0.00521307435099061,
+    "min_triangle_m2": 0.0031546921070823297,
+    "min_inset_m": 0.021443519814343823,
+    "min_wall_margin_m": 0.053999999999997106,
+    "counts": {
+      "fascia": 4428,
+      "plinth": 1595,
+      "casing": 1610,
+      "blue panel": 1610,
+      "sill": 1610,
+      "rail": 1610,
+      "stile": 1586,
+      "garage surround": 65,
+      "garage field": 65,
+      "garage course": 325,
+      "garage accent": 260,
+      "garage cap": 65
+    },
+    "driveway_panels": [
+      {
+        "lot": 1,
+        "width_m": 5.6,
+        "drive_edge_m": -0.271
+      },
+      {
+        "lot": 2,
+        "width_m": 5.6,
+        "drive_edge_m": 0.055
+      },
+      {
+        "lot": 3,
+        "width_m": 5.6,
+        "drive_edge_m": 0.252
+      },
+      {
+        "lot": 4,
+        "width_m": 5.6,
+        "drive_edge_m": 0.181
+      },
+      {
+        "lot": 5,
+        "width_m": 5.6,
+        "drive_edge_m": -0.09
+      },
+      {
+        "lot": 6,
+        "width_m": 5.48,
+        "drive_edge_m": -0.117
+      },
+      {
+        "lot": 7,
+        "width_m": 5.6,
+        "drive_edge_m": 0.172
+      },
+      {
+        "lot": 8,
+        "width_m": 5.6,
+        "drive_edge_m": 0.807
+      },
+      {
+        "lot": 9,
+        "width_m": 5.6,
+        "drive_edge_m": 0.096
+      },
+      {
+        "lot": 10,
+        "width_m": 5.485,
+        "drive_edge_m": 0.552
+      },
+      {
+        "lot": 11,
+        "width_m": 5.6,
+        "drive_edge_m": 0.177
+      },
+      {
+        "lot": 12,
+        "width_m": 5.6,
+        "drive_edge_m": 0.223
+      },
+      {
+        "lot": 13,
+        "width_m": 5.6,
+        "drive_edge_m": -0.084
+      },
+      {
+        "lot": 14,
+        "width_m": 5.6,
+        "drive_edge_m": 0.307
+      },
+      {
+        "lot": 15,
+        "width_m": 3.91,
+        "drive_edge_m": 0.71
+      },
+      {
+        "lot": 16,
+        "width_m": 4.579,
+        "drive_edge_m": 1.082
+      },
+      {
+        "lot": 17,
+        "width_m": 4.985,
+        "drive_edge_m": 1.259
+      },
+      {
+        "lot": 20,
+        "width_m": 5.517,
+        "drive_edge_m": 1.965
+      },
+      {
+        "lot": 21,
+        "width_m": 5.6,
+        "drive_edge_m": 1.478
+      },
+      {
+        "lot": 22,
+        "width_m": 5.6,
+        "drive_edge_m": 0.482
+      },
+      {
+        "lot": 23,
+        "width_m": 5.252,
+        "drive_edge_m": 0.533
+      },
+      {
+        "lot": 24,
+        "width_m": 5.235,
+        "drive_edge_m": 0.777
+      },
+      {
+        "lot": 26,
+        "width_m": 5.6,
+        "drive_edge_m": 1.162
+      },
+      {
+        "lot": 27,
+        "width_m": 5.6,
+        "drive_edge_m": 1.588
+      },
+      {
+        "lot": 28,
+        "width_m": 5.6,
+        "drive_edge_m": 0.726
+      },
+      {
+        "lot": 29,
+        "width_m": 5.485,
+        "drive_edge_m": 0.677
+      },
+      {
+        "lot": 30,
+        "width_m": 5.6,
+        "drive_edge_m": 1.204
+      },
+      {
+        "lot": 31,
+        "width_m": 5.235,
+        "drive_edge_m": 0.208
+      },
+      {
+        "lot": 32,
+        "width_m": 5.6,
+        "drive_edge_m": 0.382
+      },
+      {
+        "lot": 33,
+        "width_m": 5.6,
+        "drive_edge_m": 0.292
+      },
+      {
+        "lot": 36,
+        "width_m": 5.6,
+        "drive_edge_m": -0.743
+      },
+      {
+        "lot": 37,
+        "width_m": 5.6,
+        "drive_edge_m": -0.503
+      },
+      {
+        "lot": 38,
+        "width_m": 5.6,
+        "drive_edge_m": -0.824
+      },
+      {
+        "lot": 39,
+        "width_m": 5.6,
+        "drive_edge_m": -1.064
+      },
+      {
+        "lot": 40,
+        "width_m": 5.6,
+        "drive_edge_m": -1.159
+      },
+      {
+        "lot": 41,
+        "width_m": 5.6,
+        "drive_edge_m": -0.867
+      },
+      {
+        "lot": 42,
+        "width_m": 5.6,
+        "drive_edge_m": -0.901
+      },
+      {
+        "lot": 43,
+        "width_m": 5.6,
+        "drive_edge_m": 0.779
+      },
+      {
+        "lot": 44,
+        "width_m": 4.856,
+        "drive_edge_m": 0.69
+      },
+      {
+        "lot": 45,
+        "width_m": 5.6,
+        "drive_edge_m": 0.833
+      },
+      {
+        "lot": 46,
+        "width_m": 4.736,
+        "drive_edge_m": 1.129
+      },
+      {
+        "lot": 47,
+        "width_m": 4.256,
+        "drive_edge_m": 1.032
+      },
+      {
+        "lot": 48,
+        "width_m": 5.6,
+        "drive_edge_m": 1.21
+      },
+      {
+        "lot": 49,
+        "width_m": 5.23,
+        "drive_edge_m": -1.004
+      },
+      {
+        "lot": 50,
+        "width_m": 5.6,
+        "drive_edge_m": -0.824
+      },
+      {
+        "lot": 51,
+        "width_m": 5.6,
+        "drive_edge_m": -1.108
+      },
+      {
+        "lot": 52,
+        "width_m": 5.6,
+        "drive_edge_m": -0.966
+      },
+      {
+        "lot": 53,
+        "width_m": 5.23,
+        "drive_edge_m": -1.356
+      },
+      {
+        "lot": 54,
+        "width_m": 4.486,
+        "drive_edge_m": -1.611
+      },
+      {
+        "lot": 55,
+        "width_m": 5.6,
+        "drive_edge_m": 1.569
+      },
+      {
+        "lot": 56,
+        "width_m": 5.6,
+        "drive_edge_m": 2.118
+      },
+      {
+        "lot": 59,
+        "width_m": 5.48,
+        "drive_edge_m": 0.699
+      },
+      {
+        "lot": 60,
+        "width_m": 5.6,
+        "drive_edge_m": 0.853
+      },
+      {
+        "lot": 61,
+        "width_m": 4.486,
+        "drive_edge_m": -1.517
+      },
+      {
+        "lot": 62,
+        "width_m": 5.6,
+        "drive_edge_m": -1.493
+      },
+      {
+        "lot": 63,
+        "width_m": 5.6,
+        "drive_edge_m": -1.128
+      },
+      {
+        "lot": 64,
+        "width_m": 4.289,
+        "drive_edge_m": -1.147
+      },
+      {
+        "lot": 65,
+        "width_m": 5.6,
+        "drive_edge_m": -0.24
+      },
+      {
+        "lot": 66,
+        "width_m": 5.6,
+        "drive_edge_m": -0.279
+      },
+      {
+        "lot": 67,
+        "width_m": 5.6,
+        "drive_edge_m": 1.432
+      },
+      {
+        "lot": 68,
+        "width_m": 5.6,
+        "drive_edge_m": 1.68
+      },
+      {
+        "lot": 69,
+        "width_m": 5.23,
+        "drive_edge_m": 2.047
+      },
+      {
+        "lot": 70,
+        "width_m": 4.665,
+        "drive_edge_m": 0.925
+      },
+      {
+        "lot": 71,
+        "width_m": 5.6,
+        "drive_edge_m": -0.572
+      },
+      {
+        "lot": 72,
+        "width_m": 5.6,
+        "drive_edge_m": -0.96
+      }
+    ],
+    "geometry_bytes_u16": 2491272
+  },
+  "8": {
+    "solids": 30411,
+    "triangles": 364932,
+    "vertices": 243288,
+    "attachments": 30411,
+    "xyz_min_m": [
+      0.05224609375,
+      0.0517578125,
+      0.04599761962890625
+    ],
+    "min_signed_m3": 0.00431677072583625,
+    "min_triangle_m2": 0.0031546921070823297,
+    "min_inset_m": 0.02047367872268213,
+    "min_wall_margin_m": 0.04801983233175093,
+    "counts": {
+      "fascia": 8160,
+      "drip edge": 8160,
+      "plinth": 2293,
+      "casing": 1574,
+      "blue panel": 1574,
+      "sill": 1574,
+      "rail": 1574,
+      "stile": 1574,
+      "header": 1574,
+      "reveal": 1574,
+      "garage surround": 65,
+      "garage field": 65,
+      "garage course": 325,
+      "garage accent": 260,
+      "garage cap": 65
+    },
+    "driveway_panels": [
+      {
+        "lot": 1,
+        "width_m": 5.6,
+        "drive_edge_m": -0.271
+      },
+      {
+        "lot": 2,
+        "width_m": 5.6,
+        "drive_edge_m": 0.055
+      },
+      {
+        "lot": 3,
+        "width_m": 5.6,
+        "drive_edge_m": 0.252
+      },
+      {
+        "lot": 4,
+        "width_m": 5.6,
+        "drive_edge_m": 0.181
+      },
+      {
+        "lot": 5,
+        "width_m": 5.6,
+        "drive_edge_m": -0.09
+      },
+      {
+        "lot": 6,
+        "width_m": 5.48,
+        "drive_edge_m": -0.117
+      },
+      {
+        "lot": 7,
+        "width_m": 5.6,
+        "drive_edge_m": 0.172
+      },
+      {
+        "lot": 8,
+        "width_m": 5.6,
+        "drive_edge_m": 0.807
+      },
+      {
+        "lot": 9,
+        "width_m": 5.6,
+        "drive_edge_m": 0.096
+      },
+      {
+        "lot": 10,
+        "width_m": 5.485,
+        "drive_edge_m": 0.552
+      },
+      {
+        "lot": 11,
+        "width_m": 5.6,
+        "drive_edge_m": 0.177
+      },
+      {
+        "lot": 12,
+        "width_m": 5.6,
+        "drive_edge_m": 0.223
+      },
+      {
+        "lot": 13,
+        "width_m": 5.6,
+        "drive_edge_m": -0.084
+      },
+      {
+        "lot": 14,
+        "width_m": 5.6,
+        "drive_edge_m": 0.307
+      },
+      {
+        "lot": 15,
+        "width_m": 3.91,
+        "drive_edge_m": 0.71
+      },
+      {
+        "lot": 16,
+        "width_m": 4.579,
+        "drive_edge_m": 1.082
+      },
+      {
+        "lot": 17,
+        "width_m": 4.985,
+        "drive_edge_m": 1.259
+      },
+      {
+        "lot": 20,
+        "width_m": 5.517,
+        "drive_edge_m": 1.965
+      },
+      {
+        "lot": 21,
+        "width_m": 5.6,
+        "drive_edge_m": 1.478
+      },
+      {
+        "lot": 22,
+        "width_m": 5.6,
+        "drive_edge_m": 0.482
+      },
+      {
+        "lot": 23,
+        "width_m": 5.252,
+        "drive_edge_m": 0.533
+      },
+      {
+        "lot": 24,
+        "width_m": 5.235,
+        "drive_edge_m": 0.777
+      },
+      {
+        "lot": 26,
+        "width_m": 5.6,
+        "drive_edge_m": 1.162
+      },
+      {
+        "lot": 27,
+        "width_m": 5.6,
+        "drive_edge_m": 1.588
+      },
+      {
+        "lot": 28,
+        "width_m": 5.6,
+        "drive_edge_m": 0.726
+      },
+      {
+        "lot": 29,
+        "width_m": 5.485,
+        "drive_edge_m": 0.677
+      },
+      {
+        "lot": 30,
+        "width_m": 5.6,
+        "drive_edge_m": 1.204
+      },
+      {
+        "lot": 31,
+        "width_m": 5.235,
+        "drive_edge_m": 0.208
+      },
+      {
+        "lot": 32,
+        "width_m": 5.6,
+        "drive_edge_m": 0.382
+      },
+      {
+        "lot": 33,
+        "width_m": 5.6,
+        "drive_edge_m": 0.292
+      },
+      {
+        "lot": 36,
+        "width_m": 5.6,
+        "drive_edge_m": -0.743
+      },
+      {
+        "lot": 37,
+        "width_m": 5.6,
+        "drive_edge_m": -0.503
+      },
+      {
+        "lot": 38,
+        "width_m": 5.6,
+        "drive_edge_m": -0.824
+      },
+      {
+        "lot": 39,
+        "width_m": 5.6,
+        "drive_edge_m": -1.064
+      },
+      {
+        "lot": 40,
+        "width_m": 5.6,
+        "drive_edge_m": -1.159
+      },
+      {
+        "lot": 41,
+        "width_m": 5.6,
+        "drive_edge_m": -0.867
+      },
+      {
+        "lot": 42,
+        "width_m": 5.6,
+        "drive_edge_m": -0.901
+      },
+      {
+        "lot": 43,
+        "width_m": 5.6,
+        "drive_edge_m": 0.779
+      },
+      {
+        "lot": 44,
+        "width_m": 4.856,
+        "drive_edge_m": 0.69
+      },
+      {
+        "lot": 45,
+        "width_m": 5.6,
+        "drive_edge_m": 0.833
+      },
+      {
+        "lot": 46,
+        "width_m": 4.736,
+        "drive_edge_m": 1.129
+      },
+      {
+        "lot": 47,
+        "width_m": 4.256,
+        "drive_edge_m": 1.032
+      },
+      {
+        "lot": 48,
+        "width_m": 5.6,
+        "drive_edge_m": 1.21
+      },
+      {
+        "lot": 49,
+        "width_m": 5.23,
+        "drive_edge_m": -1.004
+      },
+      {
+        "lot": 50,
+        "width_m": 5.6,
+        "drive_edge_m": -0.824
+      },
+      {
+        "lot": 51,
+        "width_m": 5.6,
+        "drive_edge_m": -1.108
+      },
+      {
+        "lot": 52,
+        "width_m": 5.6,
+        "drive_edge_m": -0.966
+      },
+      {
+        "lot": 53,
+        "width_m": 5.23,
+        "drive_edge_m": -1.356
+      },
+      {
+        "lot": 54,
+        "width_m": 4.486,
+        "drive_edge_m": -1.611
+      },
+      {
+        "lot": 55,
+        "width_m": 5.6,
+        "drive_edge_m": 1.569
+      },
+      {
+        "lot": 56,
+        "width_m": 5.6,
+        "drive_edge_m": 2.118
+      },
+      {
+        "lot": 59,
+        "width_m": 5.48,
+        "drive_edge_m": 0.699
+      },
+      {
+        "lot": 60,
+        "width_m": 5.6,
+        "drive_edge_m": 0.853
+      },
+      {
+        "lot": 61,
+        "width_m": 4.486,
+        "drive_edge_m": -1.517
+      },
+      {
+        "lot": 62,
+        "width_m": 5.6,
+        "drive_edge_m": -1.493
+      },
+      {
+        "lot": 63,
+        "width_m": 5.6,
+        "drive_edge_m": -1.128
+      },
+      {
+        "lot": 64,
+        "width_m": 4.289,
+        "drive_edge_m": -1.147
+      },
+      {
+        "lot": 65,
+        "width_m": 5.6,
+        "drive_edge_m": -0.24
+      },
+      {
+        "lot": 66,
+        "width_m": 5.6,
+        "drive_edge_m": -0.279
+      },
+      {
+        "lot": 67,
+        "width_m": 5.6,
+        "drive_edge_m": 1.432
+      },
+      {
+        "lot": 68,
+        "width_m": 5.6,
+        "drive_edge_m": 1.68
+      },
+      {
+        "lot": 69,
+        "width_m": 5.23,
+        "drive_edge_m": 2.047
+      },
+      {
+        "lot": 70,
+        "width_m": 4.665,
+        "drive_edge_m": 0.925
+      },
+      {
+        "lot": 71,
+        "width_m": 5.6,
+        "drive_edge_m": -0.572
+      },
+      {
+        "lot": 72,
+        "width_m": 5.6,
+        "drive_edge_m": -0.96
+      }
+    ],
+    "geometry_bytes_u16": 5109048
+  }
+}

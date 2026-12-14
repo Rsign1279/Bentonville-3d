@@ -1,21 +1,27 @@
-![Aerial view of Bentonville Square and downtown from the Blender model](gallery/square.jpg)
+![Clarendon Heights in the interactive viewer with numbered lots](docs/lots.jpg)
 
 # Bentonville, Arkansas · 3D city model
 
-This georeferenced reconstruction covers the full 92.72 km² municipal terrain. It combines 2023 aerial photography, elevation data, mapped features and roof observations from different years. One scene unit equals one projected metre.
+This georeferenced reconstruction covers the full 92.72 km² municipal terrain. It combines [July 2025 USDA aerial photography](docs/refreshed_imagery.md), mapped features and roof observations from several years. The [dated site register](docs/changes.md) links eight 2026 records and four 2027 municipal estimates. These estimates describe planned work. A verified 2027 survey is unavailable. One scene unit equals one projected metre.
 
-**Acceptance remains partial.** Of 19,293 consolidated footprints, 17,087 have modeled volumes. Missing heights leave gaps, especially around recent construction. Street, sidewalk, cycling and trail surfaces have solid profiles. Most widths are estimates. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
+**Acceptance remains partial.** Of 19,365 consolidated footprints, 17,159 have modeled volumes. Missing heights leave gaps, especially around recent construction. Street, sidewalk, cycling and trail surfaces have solid profiles. Most widths are estimates. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
 
 ## Explore the city
 
-[Walk or fly through the 3D sandbox](sandbox/README.md) with a keyboard, mouse or touch controls. The viewer starts at City Square and includes 30 landmark shortcuts. Click or tap a modeled part to see its three dimensions. The linked guide describes both a local preview and a portable single-file version.
+**[Download the offline sandbox](https://github.com/Rsign1279/Bentonville-3d/raw/refs/heads/main/sandbox/BentonvilleSandbox.zip)**. Extract the ZIP and open `BentonvilleWalk.html` in a WebGL 2 browser. See the [controls and local server guide](sandbox/README.md) for other options.
+
+* The starting view shows [Clarendon Heights](docs/clarendon.md). Select **Show lots** for all 74 parcels or **Enter a home…** for any of the 72 residential lots. Lot 37 uses a measured construction frame. Inspect the [sidewalks and driveways](docs/clarendon_roads.md) and [illustrative exterior trim](docs/clarendon_trim.md) up close.
+* Choose **Bentonville Community Center** to see the [roof and entry](docs/bcc.md), [courts, parking and planting](docs/bcc_site.md). The menu includes 32 places and 12 dated project records.
+* Click a building to see its dimensions and choose **Enter building**. Each of the 17,159 modeled buildings has a walkable [open interior](docs/entry.md) in the sandbox. The floor and wall display illustrate the measured envelope. Real rooms, doors and private floor plans are unverified. **Exit** or **Esc** returns you outside.
+
+![Community center viewed from the air](gallery/bcc.jpg)
 
 | File | What to do |
 |---|---|
 | [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
-| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 80.4 MB model uses a 32 m terrain grid, measured roof relief where supported and 82,200 tree instances. [Compatibility and checks](docs/realtime.md). |
+| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 82.8 MB model uses a 32 m terrain grid, measured roof relief where supported and 82,119 tree instances. [Compatibility and checks](docs/realtime.md). |
 | [Dimensions in metres](reports/dimensions.csv) | Read the axis spans and volume of each connected part in the optimized model, including separate tree trunks and crowns. See the [measurement guide](docs/volumes.md). |
-| [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 30 aerial and three eye-level renders with annotated USDA imagery at 30 locations. The references look down from above, including for the three eye-level views. |
+| [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 32 aerial and five eye-level renders with annotated USDA imagery at 32 locations. All reference images look down from above. |
 | [Landmark register](docs/landmarks.md) | Inspect the mapped sites, roof traces, facade references and construction-date exclusions. |
 | [Acceptance report](VALIDATION.md) | Inspect coverage, individual residuals, view reviews, topology and file checks. |
 | [Progress log](PROGRESS.md) | Review the phase checkpoints and delivery status. |
@@ -70,8 +76,8 @@ For recovery from the separate history ZIP, extract it and run `python3 History/
 Keep these credits and the [complete source, license and modification ledger](SOURCES.md) with the model and its views. The sources have different licenses and survey dates.
 
 * © OpenStreetMap contributors via Geofabrik, [ODbL 1.0](https://www.openstreetmap.org/copyright). OSM-derived databases retain applicable share-alike terms.
-* City of Bentonville GIS Department (#COBGIS), limits, transport, inventory and survey comparisons. The public services specify no separate open redistribution license.
+* City of Bentonville GIS Department (#COBGIS), limits, plats, permitting, planning, transport, inventory and survey comparisons. The public services specify no separate open redistribution license.
 * Arkansas GIS Office, ADOP 2023 photography with free reuse, elevation and composite structures with contributions from FEMA, ORNL, Microsoft and USGS. The Arkansas GIS Hub links to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Individual elevation and structure service terms are unspecified.
-* USGS 3DEP and The National Map, public-domain elevation and LiDAR. USDA National Agriculture Imagery Program, public-domain imagery with attribution.
+* USGS 3DEP and The National Map, public-domain elevation and LiDAR. USDA FPAC-BC GEO, National Agriculture Imagery Program, public-domain imagery with attribution. The 2025 imagery was resampled, tiled and applied to surfaces for illustration.
 * Microsoft Global ML Building Footprints, [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/).
 * Meta and World Resources Institute, 2024, High Resolution Canopy Height Maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source imagery for CHM © 2016 Maxar. Accessed 13 December 2026. Derived canopy peaks, heights and radii were combined with airborne returns.

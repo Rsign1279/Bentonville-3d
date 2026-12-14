@@ -171,7 +171,7 @@ def relief():
 
 def buildings():
     coll=group('02   Architecture')
-    data=np.load('derived/structures.npz')
+    data=np.load('derived/standing.npz')
     v,f,mat,uv,labels=[data[k] for k in ('v','f','mat','uv','labels')]
     mats=ground_materials(np.load('derived/ground8.npz')['tiles'])
     styles=json.loads(Path('derived/styles.json').read_text())
@@ -196,7 +196,7 @@ def buildings():
                        mask=FINISH/(kind+'_r.png'),tint=True,bump=.055)
         mats.append(m)
     obj=add('Roof survey & envelopes',make_mesh('Buildings',v,f,mats,mat,uv),coll)
-    obj['count']=json.loads(Path('reports/structures.json').read_text())['solids']
+    obj['count']=json.loads(Path('reports/refresh.json').read_text())['architecture']['retained']
     return 'Architecture'
 
 
@@ -241,7 +241,7 @@ def furniture():
 
 def forest():
     trees=group('04   Canopy')
-    data=np.load('derived/trees.npz')
+    data=np.load('derived/current_trees.npz')
     points,h,r,c=[data[k] for k in ('v','h','r','c')]
     rng=np.random.default_rng(123)
     species=np.where(c,4,rng.integers(0,4,len(c)))
@@ -344,7 +344,8 @@ def cameras():
 
 def details(roads=False):
     coll=group('06   Streets' if roads else '07   Paths, water and architectural relief')
-    names=['streets8'] if roads else ['paths8','water8','markings8','facade_depth8','infill8']
+    names=['streets8'] if roads else ['paths8']+[
+        k for k in json.loads(Path('reports/depth.json').read_text()) if k.endswith('8') and k!='paving8']
     for key in names:
         with np.load('derived/'+key+'.npz') as src:
             mats=[]

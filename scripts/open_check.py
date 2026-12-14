@@ -33,7 +33,7 @@ cam=sorted(o.name for o in scene.objects if o.type=='CAMERA')
 assert cam==sorted(i['id'] for i in json.loads((report.parent/'cameras.json').read_text()))
 assert sum(o.type=='LIGHT' for o in scene.objects)>=1
 stats=dict(cameras=len(cam),images=len(images),geometry={},trees=0)
-names={'Ground':'ground8','Buildings':'structures','Furniture':'furniture',**{f'Crown {i}':f'tree{i}' for i in range(5)}}
+names={'Ground':'ground8','Buildings':'standing','Furniture':'furniture',**{f'Crown {i}':f'tree{i}' for i in range(5)}}
 for key in json.loads((report.parent/'depth.json').read_text()):
     if key.endswith('8') and key!='paving8': names[key]=key
 names.update(streets8='streets8',paths8='paths8')
@@ -64,7 +64,7 @@ for mesh in bpy.data.meshes:
     dig.update(ids.tobytes())
     stats['geometry'][model]=dict(vertices=count,faces=nf,sha256=dig.hexdigest())
 assert len(stats['geometry'])==len(names)
-assert stats['trees']==json.loads((report.parent/'forest.json').read_text())['stems']
+assert stats['trees']==json.loads((report.parent/'refresh.json').read_text())['forest']['stems']
 for o in scene.objects:
     if o.name.startswith('Canopy sites'):
         assert o.modifiers[0].show_render

@@ -540,6 +540,42 @@
     "agl_m": 208.644
   },
   {
+    "name": "Clarendon Heights",
+    "id": "clarendon",
+    "ref": "clarendon",
+    "position": [
+      -918.11782,
+      -5764.6707,
+      366.79332
+    ],
+    "target": [
+      -1000.0,
+      -5410.0,
+      41.55332
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 330.426
+  },
+  {
+    "name": "Bentonville Community Center",
+    "id": "bcc",
+    "ref": "bcc",
+    "position": [
+      -854.13573,
+      -3744.14611,
+      149.50538
+    ],
+    "target": [
+      -1000.0,
+      -3653.0,
+      48.86538
+    ],
+    "lens": 44,
+    "view": "aerial",
+    "agl_m": 104.542
+  },
+  {
     "name": "Bentonville City Square",
     "id": "square_eye",
     "ref": "square",
@@ -590,6 +626,42 @@
       50.914
     ],
     "lens": 29,
+    "view": "eye level",
+    "agl_m": 1.65
+  },
+  {
+    "name": "Clarendon Heights",
+    "id": "clarendon_eye",
+    "ref": "clarendon",
+    "position": [
+      -1044.3,
+      -5404.0,
+      38.48909
+    ],
+    "target": [
+      -1025.0,
+      -5377.0,
+      40.35459
+    ],
+    "lens": 28,
+    "view": "eye level",
+    "agl_m": 1.65
+  },
+  {
+    "name": "Bentonville Community Center",
+    "id": "bcc_eye",
+    "ref": "bcc",
+    "position": [
+      -919.0,
+      -3648.0,
+      48.48965
+    ],
+    "target": [
+      -945.53,
+      -3656.563,
+      50.46968
+    ],
+    "lens": 25,
     "view": "eye level",
     "agl_m": 1.65
   }
