@@ -39,7 +39,8 @@ def check():
     with zipfile.ZipFile('sandbox/BentonvilleSandbox.zip') as archive:
         html = archive.read('BentonvilleWalk.html')
         assert after['html_sha256'] == report('world_before')['html_sha256']
-        assert digest(html) == report('world_after')['html_sha256'] != after['html_sha256']
+        assert report('entries_before')['html_sha256'] == report('world_after')['html_sha256'] != after['html_sha256']
+        assert digest(html) == report('entries_after')['html_sha256'] != report('entries_before')['html_sha256']
         viewer = config(html)
         for key in ['campus','campusView','campusLight','campusEnter','campusDock','buildings','swim']:
             assert f'id="{key}"'.encode() in html, key

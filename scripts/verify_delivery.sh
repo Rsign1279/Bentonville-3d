@@ -60,6 +60,10 @@ test -z "$(git status --porcelain)"
 "$py" scripts/ridge.py --check
 "$py" scripts/world_glb.py --check
 "$py" scripts/world_delivery.py
+"$py" scripts/volume6.py --check
+"$py" scripts/entries_glb.py --check
+"$py" scripts/entries_check.py
+"$py" scripts/stream_package.py
 "$py" scripts/assemble_building.py --check
 open_master() {
     "${BLENDER:-blender}" -b -t "${THREADS:-3}" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 "$@"

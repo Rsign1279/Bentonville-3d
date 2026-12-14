@@ -343,3 +343,51 @@ See [open limitations](BLOCKERS.md#realism-pass-5) and [data credits](CREDITS.md
 These comparisons use the previous and current renders. No camera calibration or photographic accuracy score was derived from the supplied example.
 
 The [visibility test](sandbox/check_visibility.mjs) executes the viewer's tree code in a separate JavaScript environment. The clean rebuild exposed a missing graphics setting in that test environment. The original 640 m High setting now drives all 99 camera poses. The test additionally probes just inside, on and outside the reach of each preset at ground level, 30 m and 4,000 m, including the 4,850 m cap. All 36 boundary samples and the original 17,997,123 face checks passed.
+
+## 17 · Buildings and streaming
+
+### Coverage
+
+The [register](reports/volume6.json) assigns a source key, exterior, height and working entry to every consolidated building in the city inventory. City totals exclude the West High campus in Centerton and the north addition at Crystal Bridges. The previous 17,411 city shells plus 1,954 newly modeled city footprints account for **19,365 of 19,365**. Adding the two supplemental records yields 19,367 sites for testing.
+
+The 1,955 new estimates include 876 gables, 669 hips, 230 flat roofs and 180 shed roofs. A flat roof has a full volume underneath. Holding out 1,147 eligible existing buildings gave a median absolute height error of 0.612 m and a 90th percentile error of 2.352 m against modeled peaks. The [method](docs/volume6.md) does not establish current survey accuracy for the additions. The historical evidence and original height gaps remain in earlier sections.
+
+### Pressure and clearance
+
+Six concurrent subagents used the six available worker slots. They split registry and plan validation, facade geometry, interiors, movement and placement, tile geometry and game compatibility. Repeated runs covered affected systems as defects were repaired. The exhaustive coverage comes from code executing the production movement and geometry functions. It does not represent six independent browser visits to each building after every edit.
+
+| Check | Result | Scope |
+|---|---:|---|
+| [Movement and placement by use](docs/pressure6.md) | 19,367 / 19,367 | 20 assigned uses and 37 source tags, including unclassified buildings |
+| Entrance approaches | 77,468 / 77,468 | 3.4, 9.01, 30 and 90 m/s with a 50 ms timestep |
+| Outdoor wall, roof and door probes | 77,468 per category | Rapier contacts and vehicle sweeps. Only a walking player triggers an entrance. |
+| Room exits | 244,348 / 244,348 | 61,087 fitted rooms, four speeds |
+| Room and stair connections | 56,564 | 51,308 other links and 5,256 stair flights |
+| Stair climbs and descents | 21,024 each way | Both landings and all 18 treads per flight |
+| Terrain support | 1,797,669 / 1,797,669 | Boundary samples no more than 1 m apart |
+| Exposed streets and paths | 0 positive-area contacts | 224,493 street triangles and 164,257 path triangles checked before clipping |
+| Tree trunks | 0 remaining intersections | 115,000 woodland trees and 8,880 retained municipal bark triangles |
+| [Graphics and collision alignment](docs/tiles6.md) | 294,478 / 294,478 | All exported entrance, shell and landing triangles including winding |
+
+The first exterior pass found 84 obstructed approaches. The final pass uses a shorter starting distance at 171 sites. The original Crystal Bridges low edge failed the terrain check at 77 boundary points. Correcting the joined roof and wall positions cleared all 119,247 intersection samples against the terrain, with a minimum margin of 0.138 m. Those repairs apply to the sandbox terrain and derived game representations.
+
+[The complete ledger](reports/pressure6.json) includes separate diagnostics for 63 original pairs with plan overlap, 483 sites beneath projected crowns, and 24 low entry edges. A passed trial tests a particular route or sweep. It does not certify every approach angle or moving vehicle interaction. [Room dimensions and scaling](docs/rooms6.md) include 95 reduced horizontal fits and 1,584 reduced vertical envelopes. Private layouts, real door accessibility and correspondence between room windows and actual exterior windows remain unverified.
+
+### Assets and port
+
+The master reopened in Blender 4.3.2 with the new 11-batch, 294,178-face layer fitted to the 8 m surface. The standalone packed glTF has 524 nodes and 381 embedded images. The [game package](streaming/distribution/release.json) contains 155 spatial tiles with two visual levels, 632 collision meshes with 2,938,256 triangles, 15,067 road segments, 31,353 lanes, 16,782 sidewalk segments, 527 controls, 18,402 water records and 19,367 door records. All five compatibility tests passed, including 22 cross-tile doorway cases. Chromium rendered all eight spawn points using the actual loader. See [the integration plan](docs/BTA6.md) for the remaining host application work. BTA was inspected read-only.
+
+### Interactive checks and performance
+
+The [six street and room walks](gallery/entries.html) started in the portable High viewer. Browser automation approached each doorway with forward input, tested its light switch, and backed out without choosing a room. A second desktop run exercised 2863, 19256, 3, 8574, 19313 and 19367 on the served Low build. Touch input covered 17493, 17508, 17971, 17424, 8574 and 19313. The [19 captures](reports/entries_gallery.json) are from the final portable HTML. The gallery passed at four screen widths. The older galleries, water and campus launch links, swimming, driving, walking, flying, mobile layouts and scene controls have separate regression checks.
+
+Chromium 156.0.8078.79 used ANGLE SwiftShader on the same four-core cloud CPU allocation. The [baseline](reports/entries_before.json) is the unmodified portable viewer at `46009f8`. The [new measurements](reports/entries_after.json) use the released viewer. We ran them serially after browser checks. Each row covers 60 synchronized frames per version, ten at each of three drive views, two walks and one aerial view. The short samples measure software rendering, including GPU synchronization. They do not predict frame times on a dedicated GPU.
+
+| Preset and resolution | Median before | Median after | Change | P90 before | P90 after | Peak draw calls after | Peak triangles after |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Automatic Low, 576 × 360 | 153.15 ms | 149.00 ms | -2.7% | 187.30 ms | 181.10 ms | 278 | 459,274 |
+| High, 960 × 600 | 1,014.00 ms | 1,006.00 ms | -0.8% | 1,583.00 ms | 1,663.30 ms | 565 | 598,402 |
+
+Both measurements retain the previous draw limits of 1,550 calls and 1,350,000 triangles. The software renderer remains below an interactive game frame rate even at Low. Try automatic quality first on a hardware-accelerated WebGL 2 device. These outdoor samples do not measure every street, room or a running BTA game.
+
+The [reproduction steps](docs/entries6.md) include the paired measurements, package assembly and tests. The full raw acquisition preflight declines a new download when the disk already exceeds 70% usage. The cached offline preflight from the world stage passed. The release uses the existing source inventory.

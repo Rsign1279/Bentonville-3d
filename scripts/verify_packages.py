@@ -41,9 +41,13 @@ with zipfile.ZipFile(root/'BentonvilleGallery.zip') as z:
  photos.update('docs/world/cycles/'+key+'.jpg' for key in ('twining','central','square','hills'))
  assert {n for n in z.namelist() if n.startswith('Bentonville/docs/world/') and n.endswith('.jpg')}=={'Bentonville/'+p for p in photos}
  assert len(photos)==16
+ entries=list(Path('docs/entries').glob('*.jpg'))
+ assert len(entries)==19
+ for shot in entries:
+  assert z.read('Bentonville/'+str(shot))==shot.read_bytes(),shot
  for p in photos:
   assert z.read('Bentonville/'+p)==Path(p).read_bytes(),p
- for file in ['gallery/world.html','reports/world_before.json','reports/world_after.json','gallery/campuses.html','gallery/tide.html','gallery/interiors.html','gallery/pass1.html','CREDITS.md','SOURCES.md','VALIDATION.md','docs/reference_review.md']:
+ for file in ['gallery/entries.html','docs/entries-comparison.jpg','reports/pressure6.json','reports/entries_gallery.json','reports/entries_before.json','reports/entries_after.json','gallery/world.html','reports/world_before.json','reports/world_after.json','gallery/campuses.html','gallery/tide.html','gallery/interiors.html','gallery/pass1.html','CREDITS.md','SOURCES.md','VALIDATION.md','docs/reference_review.md']:
   assert z.read('Bentonville/'+file)==Path(file).read_bytes()
 print('Gallery archive passed')
 with zipfile.ZipFile(root/'BentonvilleSandbox.zip') as z:
@@ -53,12 +57,14 @@ with zipfile.ZipFile(root/'BentonvilleSandbox.zip') as z:
  assert json.loads(Path('reports/indoor_before.json').read_text())['html_sha256']==json.loads(Path('reports/benchmark_after.json').read_text())['html_sha256']
  assert json.loads(Path('reports/campus_before.json').read_text())['html_sha256']==json.loads(Path('reports/tide_after.json').read_text())['html_sha256']
  assert json.loads(Path('reports/world_before.json').read_text())['html_sha256']==json.loads(Path('reports/campus_after.json').read_text())['html_sha256']
- assert hashlib.sha256(z.read('BentonvilleWalk.html')).hexdigest()==json.loads(Path('reports/world_after.json').read_text())['html_sha256']
+ before=json.loads(Path('reports/entries_before.json').read_text())['html_sha256']
+ assert before==json.loads(Path('reports/world_after.json').read_text())['html_sha256']
+ assert hashlib.sha256(z.read('BentonvilleWalk.html')).hexdigest()==json.loads(Path('reports/entries_after.json').read_text())['html_sha256']!=before
  assert json.loads(Path('reports/tide_before.json').read_text())['html_sha256']==json.loads(Path('reports/indoor_after.json').read_text())['html_sha256']==json.loads(Path('reports/exterior_after.json').read_text())['html_sha256']
 assert digest(root/'BentonvilleSandbox.zip')==digest('sandbox/BentonvilleSandbox.zip')
 print('Sandbox archive passed')
 model=check_world_model()
-for name in ('BentonvilleSandbox.zip','BentonvilleGallery.zip','BentonvilleReplica.zip','BentonvilleHistory.zip',model.name):
+for name in ('BentonvilleSandbox.zip','BentonvilleGallery.zip','BentonvilleReplica.zip','BentonvilleHistory.zip','BentonvilleEntries.glb','BentonvilleStream.zip',model.name):
  f=root/name
  identity=digest(f)
  assert identity==stats['packages'][name]['sha256']

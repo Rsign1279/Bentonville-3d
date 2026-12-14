@@ -80,7 +80,8 @@ def check():
         benchmark(data, label)
     with zipfile.ZipFile('sandbox/BentonvilleSandbox.zip') as z:
         page = z.read('BentonvilleWalk.html')
-        assert digest(page) == after['html_sha256']
+        assert report('entries_before')['html_sha256'] == after['html_sha256']
+        assert digest(page) == report('entries_after')['html_sha256'] != report('entries_before')['html_sha256']
         for control in ('quality', 'settings', 'graphics', 'chase', 'place', 'walk', 'drive', 'fly', 'swim', 'campus', 'buildings'):
             assert f'id="{control}"'.encode() in page, control
         for credit in ('CREDITS.md', 'SOURCES.md'):

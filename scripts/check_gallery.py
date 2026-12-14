@@ -20,7 +20,7 @@ def check(page, root):
         if name=='index':
             assert page.locator('nav button').count()==count
             links=page.locator('header a').evaluate_all("nodes=>nodes.map(a=>a.getAttribute('href'))")
-            assert links==['pass1.html','interiors.html','tide.html','campuses.html','world.html']
+            assert links==['pass1.html','interiors.html','tide.html','campuses.html','world.html','entries.html']
         else:
             assert page.locator('article').count()==count
             assert page.locator('input[type=range]').count()==(6 if name=='pass1' else 8)

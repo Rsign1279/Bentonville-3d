@@ -1,0 +1,124 @@
+{
+  "photos": [
+    {
+      "id": 17493,
+      "outside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "161f63d25fa554fc36f2b48e07cfba2a33d2e04d36300b1e9c688b5a6c05b45d"
+      },
+      "street": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "ac0b213b8ccf6e8a31f7e06a98984dfc2af9789b98a534fc9c5ec368c0bdac39"
+      },
+      "type": "cafe",
+      "inside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "26cbf96f52bba92304d8639057abb409ea41e5471f5859ac019f202e72be549f"
+      },
+      "lights": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "5db51d96c35f98a666bf700b494b70385fac47db8dce10fa4bdf7bcb10153c20"
+      }
+    },
+    {
+      "id": 17424,
+      "outside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "7c3d7f5e2c7fba841433428f5801d54b5c8c18e771ede7a7077e329ddcd6669a"
+      },
+      "street": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "5a6497f0dda80eed4b90f41132aa15d3d40f79fcc7f82d4d6b5414c1e2ef909d"
+      },
+      "type": "mail",
+      "inside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "a2b35e34c4aa9b0a672a8a1e00ec4825568f840d8e2c1606f1ef8d9404240b88"
+      }
+    },
+    {
+      "id": 17508,
+      "outside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "a8f896152c6277868ee727ff5ad8909ea06895e256f355f43b84bdcacdff35e6"
+      },
+      "street": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "4d8c25ff7624d382b89cf100458a2daf112f0d69ef5154580469fa193b903180"
+      },
+      "type": "classroom",
+      "inside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "600e3b4241f17459b08584d60ba705238e3a284dccb4a4e72866685e422c2638"
+      }
+    },
+    {
+      "id": 17526,
+      "outside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "29ad44be2ded999eda3c5101578e911765fe5316dd1b66dde7a98a9f42c18649"
+      },
+      "street": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "de680c1a65e16d514aa4873ade659ae17380ceafcf731378f8031681f31d6cb7"
+      },
+      "type": "work",
+      "inside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "80525e4f8204047fbedd937f3f3d10a815b0199d9173572d93b0e021c289ba5a"
+      }
+    },
+    {
+      "id": 17971,
+      "outside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "08873c343831c580742cba4437cea3350cb2db6249ba0fb680e5844b927cc7db"
+      },
+      "street": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "8e53bb56d4b517897f41c5c8222c45701cc7e833db36a34ee09d6c4c08193fb0"
+      },
+      "type": "shop",
+      "inside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "9df578a99ad7b4fda764d13b89a0d5cd55a04803f0f42a49dffb7ea55e53180d"
+      }
+    },
+    {
+      "id": 18115,
+      "outside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "96967610c40b46abe8b785b2ed516b22b74c59fb26d04839f7390a1a9281a0ae"
+      },
+      "street": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "4f5536ed8cfd3fcab8a42a53d28ad073fa675636e78d05283c2e75a2ba9a576e"
+      },
+      "type": "living",
+      "inside": {
+        "width": 1184,
+        "height": 666,
+        "sha256": "5bcea6fcdfee2f9dfd1ccabebb20b34dc803af2cac23f59730b7254e81ce3ad1"
+      }
+    }
+  ],
+  "html": "3201771c7eea8948296364c258e78d1b859b816ed0ac6ccb16d4e92dec67e98b"
+}

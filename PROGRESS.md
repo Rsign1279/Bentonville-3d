@@ -296,3 +296,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Verify the final offline and split builds on touch and desktop. Collect the six gallery walks and compare frame times with the previous sandbox under the same conditions.
 
 **Next** · Publish the measured release, clone it independently, render a verification frame and compare the rebuilt files with the served preview.
+
+### 36 · Paired measurements, gallery and delivery
+
+**Completed** · Six High desktop walks, six served Low desktop walks and six Low touch walks passed. All seven landmark links, six water links, both campus tours, swimming, shoreline return, driving, lighting, HDR water and visitor checks passed. The new gallery contains 19 captures from six formerly flat buildings. Both gallery copies passed at four widths. Each version of the sandbox was timed on its own with six synchronized views and two quality settings. Median frame times on SwiftShader moved from 153.15 to 149.00 ms on Low and from 1,014 to 1,006 ms on High. High P90 rose from 1,583 to 1,663.3 ms. The [results](VALIDATION.md) link to both sets of raw data.
+
+**Release verification** · The signed-off runtime inputs are recorded by hash in the [exterior and room report](reports/pressure6.json), [viewer measurements](reports/entries_after.json), [gallery record](reports/entries_gallery.json) and [streaming manifest index](streaming/distribution/release.json). After publication, verify the remote checkout, open the linked Blender master, render a frame, reproduce the browser assets and create the release archives. The generated `packages/LOCAL_CHECKS.txt` records post-commit evidence, including the final Git revision. See [the delivery guide](docs/entries6.md).
+
+**Next** · BTA integration belongs to a future change in its own repository. Retain the known geometry, height and performance limits in [BLOCKERS.md](BLOCKERS.md).

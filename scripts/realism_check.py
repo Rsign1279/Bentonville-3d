@@ -162,7 +162,8 @@ def portable():
     assert read('tide_before')['html_sha256']==read('indoor_after')['html_sha256']==read('exterior_after')['html_sha256']
     assert read('campus_before')['html_sha256']==read('tide_after')['html_sha256']
     assert read('campus_after')['html_sha256']==read('world_before')['html_sha256']
-    assert sha(html)==read('world_after')['html_sha256']!=read('campus_after')['html_sha256']
+    assert read('entries_before')['html_sha256']==read('world_after')['html_sha256']!=read('campus_after')['html_sha256']
+    assert sha(html) == read('entries_after')['html_sha256'] != read('entries_before')['html_sha256']
     for name in ['sandbox','packages']:
         with zipfile.ZipFile(name+'/BentonvilleSandbox.zip') as z:
             assert z.testzip() is None

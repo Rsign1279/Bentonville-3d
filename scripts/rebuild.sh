@@ -70,7 +70,7 @@ if selected sources || selected controls; then
     command -v pdftotext >/dev/null || fail 'Missing Poppler pdftotext'
 fi
 if selected master; then command -v "$BLENDER" >/dev/null || fail "Missing $BLENDER"; fi
-if selected world || selected sandbox; then
+if selected world || selected master || selected sandbox; then
     command -v node >/dev/null || fail 'Missing Node.js. See docs/WORLD_BUILD.md.'
     (cd sandbox && node --input-type=module - <<'JS'
 import {crc32} from 'node:zlib';
@@ -379,6 +379,13 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             node sandbox/check_ozarks.mjs --layer
             node sandbox/check_ozarks.mjs
             node sandbox/check_ozarks.mjs --packed
+            mkdir -p .tmp/p2
+            node sandbox/shells.mjs
+            run_py volume6
+            run_py pressure6 --build
+            node sandbox/export6.mjs
+            run_py entries_glb --pack
+            run_py entries_glb --check --pack
             ;;
         master)
             # A full realtime build already created both sets of campus layers.
@@ -390,10 +397,13 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             run_blender scripts/blend_interiors.py -- build
             run_blender scripts/blend_landmark4.py -- build
             run_blender scripts/blend_world5.py -- build
+            node sandbox/export6.mjs --master
+            run_blender scripts/blend_entries6.py -- build
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_interiors.py -- attach
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_water.py -- attach
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_landmark4.py -- attach
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_world5.py -- attach
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_entries6.py -- attach
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py -- --reference
             ;;
         controls)

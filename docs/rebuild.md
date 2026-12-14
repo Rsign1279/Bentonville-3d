@@ -281,3 +281,7 @@ python scripts/stage_gallery.py
 ```
 
 The contact sheets need ImageMagick and DejaVu Sans. The authored screenshots use fitted lenses. The older browser has a fixed 58° lens, so its screenshot uses a centered crop. The performance test instead drives the same daylight camera and uncropped 960 × 600 browser in both versions. Earlier release timings describe historical builds. Recreating those historical snapshots requires the corresponding release's HTML, including its original attribution text.
+
+## Pass 6 · Entrances and streaming
+
+Use the [building and tile instructions](entries6.md) for a checkout with LFS files. The world stage now builds the register and entrance model after the street and vegetation layers. The master stage needs Node and the sandbox dependencies for the 8 m version. Keep the original survey and room reports. The sampler, geometry patches and entry checks depend on their order and source keys. Check [the standalone BTA loader](BTA6.md) separately after re-exporting any tiles.

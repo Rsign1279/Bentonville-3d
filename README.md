@@ -1,10 +1,16 @@
-[![East Central Avenue from the chase camera](docs/world/central_after.jpg)](gallery/world.html#central)
+[![Street and room views from newly modeled buildings](docs/entries-comparison.jpg)](gallery/entries.html)
 
 # Bentonville, Arkansas · 3D city model
 
 This georeferenced reconstruction covers the full 92.72 km² municipal terrain. It combines [July 2025 USDA aerial photography](docs/refreshed_imagery.md), mapped features and roof observations from several years. The [dated site register](docs/changes.md) links eight 2026 records and four 2027 municipal estimates. These estimates describe planned work. A verified 2027 survey is unavailable. One scene unit equals one projected metre.
 
-**Acceptance remains partial.** Of 19,365 consolidated footprints, 17,411 have modeled volumes. Missing heights leave gaps, especially around recent construction. Street, sidewalk, cycling and trail surfaces have solid profiles. Most widths are estimates. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
+**All 19,365 city footprints have 3D models and walk-in entrances.** The [building register](docs/volume6.md) distinguishes 17,411 previous models and 1,954 additions with estimated heights. Two supplemental entries cover West High in Centerton and the Crystal Bridges north addition. Roofs, doors and furnished layouts include design estimates. Street, sidewalk, cycling and trail surfaces have solid profiles. Most widths are estimates. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
+
+## Walk in or load the map
+
+[Play offline](https://github.com/Rsign1279/Bentonville-3d/raw/refs/heads/main/sandbox/BentonvilleSandbox.zip) · [Six building tours](gallery/entries.html) · [Pressure tests by type](docs/pressure6.md) · [BTA 6ix integration](docs/BTA6.md) · [Build and verification](docs/entries6.md)
+
+For the streaming package, pull the Git LFS files and run `python scripts/stream_package.py` from the repository root. Extract `packages/BentonvilleStream.zip` and serve the extracted directory over HTTP. The [loader](streaming/BentonvilleStream.ts) uses metre coordinates, two visual levels, Rapier collision meshes, navigation graphs and room entry metadata. The BTA repository remains separate.
 
 ## Explore the city
 
@@ -12,8 +18,8 @@ This georeferenced reconstruction covers the full 92.72 km² municipal terrain. 
 
 * The starting view shows [Clarendon Heights](docs/clarendon.md). Select **Show lots** for all 74 parcels or **Enter a home…** for any of the 72 residential lots. Lot 37 uses a measured construction frame. Inspect the [sidewalks and driveways](docs/clarendon_roads.md) and [illustrative exterior trim](docs/clarendon_trim.md) up close.
 * Choose **Bentonville Community Center** to see the [roof and entry](docs/bcc.md), [courts, parking and planting](docs/bcc_site.md). The menu includes 48 places and 12 dated project records.
-* Select a building and choose **Enter building**. Each of the 17,411 city volumes and the [West High building](docs/west.md) has [furnished rooms](docs/entry.md). Switch rooms from the menu, walk with WASD or the joystick, drag to look and press **Esc** or **Exit** to return. **Open shell** shows the complete footprint.
-* Press **B** or the building icon to jump to any inventory number. The 1,954 sites without supported heights and the Crystal Bridges north addition retain their original [ground visits](docs/ground_visits.md) within their mapped outlines. Choose **See from above** to locate the site in the surrounding neighborhood.
+* Walk toward a door with **W** or the joystick. Cross the threshold to enter. Follow the signs inside, walk back out, or press **Esc**. Use **I** for lights. The [room guide](docs/rooms6.md) covers stairs, furniture and clearance. You can still pick a building or use **Open shell** to inspect the plan.
+* Press **G** for a nearby entrance or **B** to enter a directory number and select **Go to front door**. Try 17493 for a café or 17508 for a classroom. The [street and room gallery](gallery/entries.html) pairs six approaches with their interiors. The original [ground visits](docs/ground_visits.md) remain available as a survey view.
 * Select **Drive** or press **V**. Hold **W** to accelerate, use **A** and **D** to choose turns, **S** to reverse and **Space** to brake. The **I-49** button jumps to the interstate. The car follows [mapped roads](docs/driving.md). Press **N** or select the moon for night lighting.
 * Open [the district gallery](gallery/pass1.html) locally for 16 new views, six before-and-after sliders and three night scenes. [Photo credits](CREDITS.md) identify the photographers, licenses and the features visible in each reference.
 
@@ -64,7 +70,8 @@ In Blender, use the scene selector and search for **Interior study**. Press Nump
 
 | File | What to do |
 |---|---|
-| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Aquatics.blend`, `Architecture.blend`, `Campuses.blend`, `Interiors.blend`, `Ozarks.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Aquatics.blend`, `Architecture.blend`, `Campuses.blend`, `Interiors.blend`, `Ozarks.blend`, `Portals.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [Full exterior with new buildings and doors](realtime/BentonvilleEntries.gltf) | Keep the complete `realtime/` directory. Run `.venv/bin/python scripts/entries_glb.py --pack` for a single GLB. Interiors and game logic run in the sandbox. |
 | [World model with the street layer](realtime/BentonvilleWorld.gltf) | Use the complete `realtime/` folder with a glTF 2.0 loader supporting `EXT_mesh_gpu_instancing`. The seven buffers include the four campuses, water city, street layer and material data. |
 | [City with all four campuses](realtime/BentonvilleCampuses.gltf) | Keep the `realtime/` folder intact. The glTF references `BentonvilleWater.glb` and [four separate GLB files](realtime/campuses). Use a glTF 2.0 loader with `EXT_mesh_gpu_instancing`. The sandbox handles interaction, room loading and changing illumination. |
 | [Exterior city GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 92.6 MB model uses a 32 m terrain grid, measured roof relief where supported and 115,000 tree instances. [Compatibility and checks](docs/realtime.md). |

@@ -40,6 +40,10 @@ def main():
     assert shutil.disk_usage('.').free>3e9
     OUT.mkdir(exist_ok=True)
     model=check_world_model()
+    entries=OUT/'BentonvilleEntries.glb'
+    py=Path('.venv/bin/python')
+    sp.run([str(py) if py.is_file() else sys.executable,'scripts/entries_glb.py','--check','--pack'],check=True)
+    sp.run([sys.executable,'scripts/stream_package.py','check'],check=True)
     git('lfs','fsck')
     oid=git('rev-parse','main')
     assert git('rev-parse','HEAD')==oid
@@ -64,6 +68,7 @@ def main():
                 'requirements.txt','master/finishes/walmart_museum.png','master/finishes/canvas.png'):
                 z.write(path,'Bentonville/'+str(path))
         z.writestr('Bentonville/START.txt',
+            'Open gallery/entries.html to see six newly modeled buildings outside and inside.\n'
             'Open gallery/world.html for six street and landscape comparisons and four Blender renders.\n'
             'Open gallery/campuses.html for seven landmark views, render comparisons and local photo review.\n'
             'Open gallery/tide.html for swimming, the underwater scenes and comparisons.\n'
@@ -88,10 +93,11 @@ def main():
         z.write('scripts/restore.py','History/restore.py')
         z.writestr('History/HEAD.txt',oid+'\n')
     stats=dict(head=oid,files=len(paths),objects=len(hashes),packages={})
-    for p in [work,backup,archive,gallery]:
+    for p in [work,backup,archive,gallery,OUT/'BentonvilleStream.zip']:
         with zipfile.ZipFile(p) as z:assert z.testzip() is None
         stats['packages'][p.name]={'size':p.stat().st_size,'sha256':digest(p)}
     stats['packages'][model.name]={'size':model.stat().st_size,'sha256':digest(model)}
+    stats['packages'][entries.name]=dict(size=entries.stat().st_size,sha256=digest(entries))
     (OUT/'checksums.json').write_text(json.dumps(stats,indent=2)+'\n')
     print(stats)
 

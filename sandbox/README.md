@@ -52,6 +52,10 @@ The surface samples the rendered image for refraction and reflections, with an a
 
 ## Explore indoors
 
+Walk up to a door and continue forward. **G** positions you at a nearby entrance. In the directory (**B**), **Go to front door** moves to a specific threshold. For a direct start, append `#door=17493` to the URL before loading the page. The street stays loaded behind the current room. **I** switches room lighting, and **S** backs out from the entry pose. To leave from elsewhere, follow **EXIT** or press **Esc**. The [room guide](../docs/rooms6.md) explains the procedural furniture, stairs and size limits. The numbered [building register](../docs/volume6.md) includes the 1,954 city footprints previously shown only in survey mode.
+
+### Other ways to explore
+
 Press **B** or tap the building icon. Choose a featured interior or enter a number. Visit a school (10 or 17412), pool (17339) or home (17397). Walk with WASD or the joystick. Use the room menu to switch scenes. Select **Open shell** to see the whole outline and toggle X-ray. The same menu takes you back into furnished rooms. **See from above** takes you to the exterior. The [indoor guide](../docs/entry.md) explains the limits of these illustrative spaces. To open a room on launch, append `#inside=10/classroom`, `#inside=17412/gym` or `#inside=17339/pool` to the viewer URL.
 
 ## Outside

@@ -49,7 +49,8 @@ def check():
         assert new['html_sha256']==report('tide_before')['html_sha256']
         assert report('campus_before')['html_sha256']==report('tide_after')['html_sha256']
         assert report('campus_after')['html_sha256']==report('world_before')['html_sha256']
-        assert digest(html)==report('world_after')['html_sha256']!=report('campus_after')['html_sha256']
+        assert report('entries_before')['html_sha256']==report('world_after')['html_sha256']!=report('campus_after')['html_sha256']
+        assert digest(html) == report('entries_after')['html_sha256'] != report('entries_before')['html_sha256']
         for src in ['SOURCES.md','CREDITS.md']:
             assert z.read(src)==Path(src).read_bytes()
         assert b'id="rooms"' in html and b'id="venue"' in html
