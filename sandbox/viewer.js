@@ -6,6 +6,8 @@ import { cladding } from './cladding.js';
 import { inspection } from './inspect.js';
 import { entrances } from './rooms.js';
 import { interior } from './inside.js';
+import { groundSites, walkSite } from './visits.js';
+let surveys;
 let updateForest, updateWalls, inspector, entryIndex, selected, room, outside;
 import { district } from './district.js';
 let glass = true, area;
@@ -256,6 +258,32 @@ function mount(root) {
   updateWalls = cladding(root, T, ground);
   scene.add(root);
   entryIndex = entrances(root);
+  surveys = groundSites(cfg.survey,ground,entryIndex.list.length);
+  const allSites = [...entryIndex.list,...surveys.sites];
+  const format = n=>n.toLocaleString('en-US');
+  const volumeCount = entryIndex.list.length;
+  $('inventory').textContent = '1–'+format(volumeCount)+' have walkable shells. '+
+    format(volumeCount+1)+'–'+format(allSites.length)+' are ground visits, including the Crystal Bridges north wing.';
+  $('number').max = String(allSites.length);
+  function visit(s) {
+    $('directory').close();
+    if (!s) return;
+    leave();
+    enter(s);
+  }
+  $('lookup').onsubmit=e=>{
+    e.preventDefault();
+    visit(allSites[$('number').valueAsNumber-1]);
+  };
+  $('nearest').onclick=()=>visit(entryIndex.nearest(pos.x,pos.z,Infinity));
+  $('survey').onclick=()=>visit(surveys.nearest(pos.x,pos.z,Infinity));
+  $('dismiss').onclick=()=>$('directory').close();
+  $('buildings').onclick=()=>{
+    clearMotion();
+    const here=room?.shell || selected || entryIndex.nearest(pos.x,pos.z,Infinity);
+    $('number').value=String(here?.id || 1);
+    $('directory').showModal();
+  };
   area = district(cfg,camera,ground,entryIndex,enter,()=> (dirty=true));
   for (const p of places.filter(row=>row.change)) {
     const [x,n] = p.change.local;
@@ -267,7 +295,11 @@ function mount(root) {
   }
   inspector = inspection(root, scene, camera, () => (dirty = true), (hit) => {
     selected = hit ? entryIndex.fromHit(hit) : null;
+    if (hit && !selected && hit.object.material?.name?.startsWith('Ortho '))
+      selected=surveys.nearest(hit.point.x,hit.point.z,.001);
     $('enter').hidden = !selected;
+    $('enter').lastChild.textContent=selected?.type==='survey'?' Walk footprint':' Enter building';
+    return selected;
   });
 }
 let loading = 0;
@@ -390,7 +422,8 @@ function enter(s) {
   if (!ready || room) return;
   if (!s) return hud('Select a building or walk closer to one');
   outside = { pos:pos.clone(), yaw, pitch, walking };
-  room = interior(s,ground,pos,$('plan'));
+  const survey = s.type==='survey';
+  room = survey ? walkSite(s,ground,pos,$('plan'),scene) : interior(s,ground,pos,$('plan'));
   clearMotion();
   setMode(true);
   pos.set(room.start[0],room.floor+room.eye,room.start[1]);
@@ -398,10 +431,13 @@ function enter(s) {
   yaw = s.x1-s.x0 > s.z1-s.z0 ?
     (pos.x < (s.x1+s.x0)/2 ? 1.35 : -1.35) :
     (pos.z < (s.z1+s.z0)/2 ? Math.PI-.21 : .21);
-  pitch = -.08;
+  pitch = survey ? -.34 : -.08;
+  $('insideType').textContent = (survey?'GROUND VISIT':'OPEN SHELL')+' · '+s.id.toLocaleString('en-US');
+  $('glass').hidden = survey;
   $('shellName').textContent = s.name;
+  detail();
   $('shellArea').textContent = Math.round(room.area).toLocaleString('en-US')+' m² · North up';
-  $('shellNote').textContent = s.lot === 37 ? 'Measured construction frame. Finished roof and rooms unverified.' : 'Walk the footprint. Room layouts and finishes are unverified.';
+  $('shellNote').textContent = survey ? 'Walk the mapped site. Height unknown. The line marks the footprint.' : s.lot === 37 ? 'Measured construction frame. Finished roof and rooms unverified.' : 'Walk the footprint. Room layouts and finishes are unverified.';
   $('inside').hidden = false;
   document.body.classList.add('indoors');
   dirty = true;
@@ -468,6 +504,22 @@ function clearMotion() {
 function controls() {
   $('enter').onclick = () => enter(selected);
   $('leave').onclick = leave;
+  $('aerial').onclick = () => {
+    if (!room) return;
+    const site=room.shell, [x,z]=room.start;
+    const surface=room.top ?? ground(x,z);
+    const width=Math.max(site.x1-site.x0,site.z1-site.z0);
+    const altitude=Math.max(28,1.75*width/Math.min(1,camera.aspect));
+    leave();
+    setMode(false);
+    const dz=ground(x,z+.19*altitude)===null ? 0 : .19*altitude;
+    pos.set(x,surface+altitude,z+dz);
+    face(new T.Vector3(x,surface,z));
+    // Keep the destination in the menu available as a reset point.
+    area.jump({id:'aerial'});
+    detail();
+    hud(site.name);
+  };
   $('glass').onclick = () => {
     glass = !glass;
     $('glass').textContent = glass ? 'X-ray on' : 'X-ray off';
@@ -498,6 +550,7 @@ function controls() {
   addEventListener('resize', resize);
   addEventListener('blur', clearMotion);
   addEventListener('keydown', (e) => {
+    if ($('directory').open) return;
     if (e.metaKey || e.altKey || e.ctrlKey || $('info').open || e.target.tagName === 'SELECT') return;
     if (e.key === '?') $('help').click();
     if (!ready) return;
@@ -506,8 +559,9 @@ function controls() {
     if (k === 'enter' && !e.repeat && e.target.tagName !== 'BUTTON') {
       e.preventDefault();
       if (room) leave();
-      else enter(selected || entryIndex.nearest(pos.x,pos.z,9));
+      else enter(selected || surveys.nearest(pos.x,pos.z,.001) || entryIndex.nearest(pos.x,pos.z,9) || surveys.nearest(pos.x,pos.z,9));
     }
+    if (k === 'b' && !e.repeat) $('buildings').click();
     if (k === 'r') jump();
     if (k === 'f') changeMode(false);
     if (k === 'g') changeMode(true);
@@ -642,7 +696,7 @@ function move(dt) {
     }
   }
   const h = ground(pos.x, pos.z);
-  pos.y = room ? room.floor + room.eye : walking ? h + eyeLevel : clamp(pos.y + dt * speed * vertical, h + 3, h + 3400);
+  pos.y = room ? (room.type==='survey'?h:room.floor) + room.eye : walking ? h + eyeLevel : clamp(pos.y + dt * speed * vertical, h + 3, h + 3400);
   dirty = true;
 }
 let lx = Infinity,
@@ -680,7 +734,7 @@ function draw(t) {
   }
   if (updateForest?.(pos)) renderer.shadowMap.needsUpdate = true;
   if (updateWalls?.(pos)) renderer.shadowMap.needsUpdate = true;
-  if (!room || glass) renderer.render(scene, camera);
+  if (!room || glass || room.type==='survey') renderer.render(scene, camera);
   if (room) room.draw(renderer,camera,yaw,glass);
   area.draw(!!room);
   dirty = false;
@@ -715,6 +769,7 @@ async function main() {
     draw(performance.now());
     $('load').hidden = true;
     $('place').disabled = false;
+    $('buildings').disabled = false;
     $('backdrop').style.opacity = 0;
     if (getComputedStyle($('joy')).display !== 'none')
       hud('Use the stick to move. Drag the scene to look.');

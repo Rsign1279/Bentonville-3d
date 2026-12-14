@@ -6,7 +6,6 @@ from pathlib import Path
 import hashlib
 import json
 import shutil
-import time
 
 import geopandas as gpd
 import laspy
@@ -48,27 +47,10 @@ def fetch(key):
     if dest.is_file():
         return dest
     assert shutil.disk_usage('.').free>1_000_000_000
-    for i in range(4):
-        try:
-            print('Fetching',key,flush=True)
-            r=requests.get(url(key),stream=True,timeout=75)
-            if r.status_code==429:
-                print('Waiting on throttled source',key,flush=True)
-                time.sleep(float(r.headers.get('Retry-After','8')))
-                continue
-            r.raise_for_status()
-            data=bytearray()
-            for c in r.iter_content(512*1024):
-                data.extend(c)
-                if len(data)%(8*1024**2)==0:print('Transferred',key,len(data),flush=True)
-            assert data[:4]==b'LASF' and len(data)==int(r.headers.get('Content-Length',len(data)))
-            dest.write_bytes(data)
-            print('Finished',key,len(data),flush=True)
-            return dest
-        except requests.RequestException as err:
-            print('Retry',key,err,flush=True)
-            time.sleep(3*(i+1))
-    raise RuntimeError('3DEP tile unavailable '+key)
+    from usgs_laz import fetch_tile
+    payload=fetch_tile(url(key))
+    dest.write_bytes(payload)
+    return dest
 
 
 def download():

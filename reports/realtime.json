@@ -1,7 +1,7 @@
 {
   "terrain_tiles": 151,
   "terrain_triangles": 230400,
-  "buildings": 17159,
+  "buildings": 17411,
   "footprint_rows": 16009,
   "landmark_solids": 16,
   "landmark_triangles": 490940,
@@ -23,7 +23,7 @@
     "w1209446799": 22188,
     "r8240824": 52452
   },
-  "building_triangles": 1576240,
+  "building_triangles": 1606712,
   "ordinary_roofs_with_relief": 4540,
   "roof_sheets": 2,
   "foundation_depth_m": 0.35000000000002274,
@@ -53,8 +53,8 @@
       "batches": 1
     },
     "infill": {
-      "solids": 1078,
-      "triangles": 79236,
+      "solids": 1330,
+      "triangles": 109708,
       "batches": 1
     },
     "bcc_shell": {
@@ -90,8 +90,8 @@
   },
   "buildings_before_infill": 16008,
   "readback": {
-    "bytes": 82822576,
-    "sha256": "a181944a4b54baa00d9e92980457ea565bd51653063f9405d6c7061a3d2696ca",
+    "bytes": 83194284,
+    "sha256": "decdedfe32996dc6e75bb873bb04b01370a90c179f9d2b2dbc8f5e9328c9817e",
     "schema": "glTF 2.0",
     "nodes": 317,
     "embedded_images": 316,
@@ -105,7 +105,7 @@
       "water": 177,
       "markings": 2080,
       "facade_depth": 583,
-      "infill": 1078,
+      "infill": 1330,
       "bcc_shell": 1,
       "bcc": 485,
       "bcc_site": 3626,
@@ -206,7 +206,7 @@
       "water": 27236,
       "markings": 49496,
       "facade_depth": 14208,
-      "infill": 79236,
+      "infill": 109708,
       "bcc_shell": 92,
       "bcc": 5828,
       "bcc_site": 103508,
@@ -214,9 +214,9 @@
       "clarendon_roads": 6776,
       "clarendon_trim": 177948
     },
-    "trimesh_faces": 3782200,
+    "trimesh_faces": 3812672,
     "placement": {
-      "building_bases_sampled": 17159,
+      "building_bases_sampled": 17411,
       "minimum_depth_at_sample_m": 0.34999809361761436,
       "max_tree_anchor_error_m": 3.814697265625e-06
     }

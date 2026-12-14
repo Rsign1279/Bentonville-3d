@@ -7,12 +7,10 @@ import hashlib
 import io
 import json
 import shutil
-import time
 
 import geopandas as gpd
 import laspy
 import numpy as np
-import requests
 import shapely as sh
 import rasterio as rio
 
@@ -84,21 +82,22 @@ def fetch(keys):
         dest=CACHE/f'{key}.npz'
         if dest.exists(): return
         if shutil.disk_usage('.').free < 5_000_000_000: raise RuntimeError('Insufficient space')
-        for i in range(3):
-            try:
-                resp=requests.get(links[key],timeout=80)
-                if resp.status_code==429:
-                    time.sleep(float(resp.headers.get('Retry-After','10')))
-                    continue
-                resp.raise_for_status()
-                assert resp.content[:4]==b'LASF'
-                reduce_laz(resp.content,dest)
-                print('Reduced',key,len(resp.content),dest.stat().st_size,flush=True)
-                return
-            except requests.RequestException as exc:
-                print('Retry',key,exc,flush=True)
-                time.sleep(5*(1+i))
-        print('Unavailable',key,flush=True)
+        from usgs_laz import fetch_tile
+        # Four supplemental tiles also supply the detailed site processors.
+        common={'389000_4021000':'bcc','390000_4021000':'bcc',
+                '389000_4019000':'clarendon','390000_4019000':'clarendon'}
+        site=Path('raw')/common[key]/(key+'.laz') if key in common else None
+        digest=keys[key]['sha256'] if isinstance(keys,dict) else None
+        if site and site.is_file():
+            data=site.read_bytes()
+            if digest:assert hashlib.sha256(data).hexdigest()==digest
+        else:
+            data=fetch_tile(links[key],digest)
+            if site:
+                site.parent.mkdir(parents=True,exist_ok=True)
+                site.write_bytes(data)
+        reduce_laz(data,dest)
+        print('Reduced',key,len(data),dest.stat().st_size,flush=True)
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(download,keys))
 

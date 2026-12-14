@@ -4,12 +4,14 @@
 
 [Download the portable ZIP](https://github.com/Rsign1279/Bentonville-3d/raw/refs/heads/main/sandbox/BentonvilleSandbox.zip), extract it and open `BentonvilleWalk.html`. Choose **Show lots** or **Enter a home…** to explore Clarendon Heights. Select **Bentonville Community Center** in the top menu and then **Enter building** for direct access to the center.
 
-Click or tap a part to show a box around it and read its east–west, north–south and vertical spans. The numbers describe the displayed geometry. A building includes the foundation. Joined pavement can cover multiple streets, so the panel gives the modeled layer thickness separately when available. If a feature only appears in the aerial image, selecting it reports the terrain or pavement below it.
+Click or tap a part to show a box around it and read its east–west, north–south and vertical spans. The numbers describe the displayed geometry. A building includes the foundation. Joined pavement can cover multiple streets, so the panel gives the modeled layer thickness separately when available. Where an inventory footprint lacks a supported height, select its ground and press **Walk footprint**. [Ground visits](../docs/ground_visits.md) follow the mapped edges and show the missing height as unknown. Other aerial details select the terrain or pavement underneath.
 
 Drag the scene to look around. Select **Walk** for a pedestrian view or **Fly** to rise above the same spot. The menu at the top jumps to 32 places, including Crystal Bridges and the Walmart Museum. It also locates eight [2026 records and four 2027 estimates](../docs/changes.md). The aerial layer dates to July 2025. Your movements stay in the browser. Reloading resets the scene.
 
 | Action | Keyboard and mouse | Touch |
 |---|---|---|
+| Find by number or proximity | B or the building icon | Building icon |
+| View an entered site from the air | See from above | See from above |
 | Enter a building | Select it, then Enter, or press Enter nearby | Tap building, then Enter building |
 | Leave the building | Escape | Exit |
 | Inspect a part | Click | Tap |
@@ -56,3 +58,7 @@ python3 scripts/package_sandbox.py
 ```
 
 The first command checks sample picks against [the dimension table](../reports/dimensions.csv). The second checks the entry position and movement for every modeled building. The last command reassembles both copies, checks their model digests and writes `packages/BentonvilleSandbox.zip`. Extract it and open `BentonvilleWalk.html` to explore without an internet connection.
+
+## Browser checks
+
+Install Python Playwright and a Chromium browser for the optional [navigation test](check_browser.py). Tests used Playwright 1.62.0. Set `CHROMIUM` to the browser executable if it is outside PATH. After running the offline build, use `python3 sandbox/check_browser.py` and `python3 sandbox/check_browser.py --touch`. Both tests serve only local files over loopback and write screenshots to `.tmp/browser-tests/`. The second uses the packaged HTML at a 390 × 810 touch viewport.

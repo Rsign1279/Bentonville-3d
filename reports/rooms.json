@@ -1,19 +1,21 @@
 {
-  "sha256": "a181944a4b54baa00d9e92980457ea565bd51653063f9405d6c7061a3d2696ca",
+  "sha256": "decdedfe32996dc6e75bb873bb04b01370a90c179f9d2b2dbc8f5e9328c9817e",
+  "siteVisits": 1955,
+  "surveySteps": 7820,
   "clarendonLots": 74,
   "clarendonHomes": 72,
   "bccArea": 5462.150942854583,
   "bccEyeHeight": 1.68,
-  "buildings": 17159,
+  "buildings": 17411,
   "tally": {
     "landmarks": 16,
     "buildings": 15992,
-    "infill": 1078,
+    "infill": 1330,
     "bcc_shell": 1,
     "clarendon": 72
   },
-  "short": 341,
-  "steps": 34318,
+  "short": 338,
+  "steps": 34822,
   "minRadius": 0.7189956312510497,
   "minEye": 1.0611050262451192,
   "failures": 0

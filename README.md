@@ -4,7 +4,7 @@
 
 This georeferenced reconstruction covers the full 92.72 km² municipal terrain. It combines [July 2025 USDA aerial photography](docs/refreshed_imagery.md), mapped features and roof observations from several years. The [dated site register](docs/changes.md) links eight 2026 records and four 2027 municipal estimates. These estimates describe planned work. A verified 2027 survey is unavailable. One scene unit equals one projected metre.
 
-**Acceptance remains partial.** Of 19,365 consolidated footprints, 17,159 have modeled volumes. Missing heights leave gaps, especially around recent construction. Street, sidewalk, cycling and trail surfaces have solid profiles. Most widths are estimates. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
+**Acceptance remains partial.** Of 19,365 consolidated footprints, 17,411 have modeled volumes. Missing heights leave gaps, especially around recent construction. Street, sidewalk, cycling and trail surfaces have solid profiles. Most widths are estimates. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
 
 ## Explore the city
 
@@ -12,14 +12,15 @@ This georeferenced reconstruction covers the full 92.72 km² municipal terrain. 
 
 * The starting view shows [Clarendon Heights](docs/clarendon.md). Select **Show lots** for all 74 parcels or **Enter a home…** for any of the 72 residential lots. Lot 37 uses a measured construction frame. Inspect the [sidewalks and driveways](docs/clarendon_roads.md) and [illustrative exterior trim](docs/clarendon_trim.md) up close.
 * Choose **Bentonville Community Center** to see the [roof and entry](docs/bcc.md), [courts, parking and planting](docs/bcc_site.md). The menu includes 32 places and 12 dated project records.
-* Click a building to see its dimensions and choose **Enter building**. Each of the 17,159 modeled buildings has a walkable [open interior](docs/entry.md) in the sandbox. The floor and wall display illustrate the measured envelope. Real rooms, doors and private floor plans are unverified. **Exit** or **Esc** returns you outside.
+* Click a building to see its dimensions and choose **Enter building**. Each of the 17,411 modeled buildings has a walkable [open interior](docs/entry.md) in the sandbox. The floor and wall display illustrate the measured envelope. Real rooms, doors and private floor plans are unverified. **Exit** or **Esc** returns you outside.
+* Press **B** or the building icon to jump to any inventory number. The 1,954 sites without supported heights and the Crystal Bridges north addition offer [ground visits](docs/ground_visits.md) within their mapped outlines. Choose **See from above** to locate the site in the surrounding neighborhood.
 
 ![Community center viewed from the air](gallery/bcc.jpg)
 
 | File | What to do |
 |---|---|
 | [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
-| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 82.8 MB model uses a 32 m terrain grid, measured roof relief where supported and 82,119 tree instances. [Compatibility and checks](docs/realtime.md). |
+| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 83.2 MB model uses a 32 m terrain grid, measured roof relief where supported and 82,119 tree instances. [Compatibility and checks](docs/realtime.md). |
 | [Dimensions in metres](reports/dimensions.csv) | Read the axis spans and volume of each connected part in the optimized model, including separate tree trunks and crowns. See the [measurement guide](docs/volumes.md). |
 | [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 32 aerial and five eye-level renders with annotated USDA imagery at 32 locations. All reference images look down from above. |
 | [Landmark register](docs/landmarks.md) | Inspect the mapped sites, roof traces, facade references and construction-date exclusions. |

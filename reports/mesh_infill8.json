@@ -1,9 +1,9 @@
 {
   "asset": "infill8",
-  "vertices": 41766,
-  "faces": 79236,
+  "vertices": 57506,
+  "faces": 109708,
   "unpaired_edges": 0,
   "repeated_pairs": 0,
   "min_area_m2": 0.12392821907997131,
-  "signed_m3": 1272180.5541591728
+  "signed_m3": 2036615.2091631866
 }

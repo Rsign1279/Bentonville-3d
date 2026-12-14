@@ -91,16 +91,7 @@ export function interior(shell, ground, position, map) {
   surface(floor,0);
   surface(ceiling,2);
   const wall = surface(walls,1,wallData);
-  const ctx = map.getContext('2d');
-  const scale = 258/Math.max(shell.x1-shell.x0,shell.z1-shell.z0);
-  const px = x => 151+(x-(shell.x1+shell.x0)/2)*scale;
-  const pz = z => 151+(z-(shell.z1+shell.z0)/2)*scale;
-  const plan = new Path2D();
-  for (let i=0; i<r.length; i+=9) {
-    plan.moveTo(px(r[i]),pz(r[i+2]));
-    plan.lineTo(px(r[i+3]),pz(r[i+5]));
-    plan.lineTo(px(r[i+6]),pz(r[i+8])); plan.closePath();
-  }
+  const updateMap = drawPlan(shell,room,position,map);
   function draw(renderer,camera,yaw,glass) {
     wall.material.uniforms.ghost.value=glass ? 1 : 0;
     renderer.autoClear=false;
@@ -108,6 +99,33 @@ export function interior(shell, ground, position, map) {
     renderer.clearDepth();
     renderer.render(scene,camera);
     renderer.autoClear=true;
+    updateMap(yaw);
+  }
+  function dispose() {
+    for (const obj of scene.children) {obj.material.dispose();obj.geometry.dispose();}
+  }
+  return {...room,draw,dispose};
+}
+
+export function drawPlan(shell, room, position, map) {
+  const r = shell.roof;
+  const ctx = map.getContext('2d');
+  const scale = 258/Math.max(shell.x1-shell.x0,shell.z1-shell.z0);
+  const px = x => 151+(x-(shell.x1+shell.x0)/2)*scale;
+  const pz = z => 151+(z-(shell.z1+shell.z0)/2)*scale;
+  const plan = new Path2D();
+  if (shell.rings) {
+    for (const ring of shell.rings) {
+      plan.moveTo(px(ring[0][0]),pz(ring[0][1]));
+      for (const [x,z] of ring.slice(1)) plan.lineTo(px(x),pz(z));
+      plan.closePath();
+    }
+  } else for (let i=0; i<r.length; i+=9) {
+    plan.moveTo(px(r[i]),pz(r[i+2]));
+    plan.lineTo(px(r[i+3]),pz(r[i+5]));
+    plan.lineTo(px(r[i+6]),pz(r[i+8])); plan.closePath();
+  }
+  return function update(yaw) {
     ctx.clearRect(0,0,302,302);
     ctx.fillStyle='#e3eedd30'; ctx.fill(plan);
     ctx.strokeStyle='#edeedb'; ctx.lineWidth=2.6;
@@ -118,8 +136,4 @@ export function interior(shell, ground, position, map) {
     ctx.beginPath();ctx.moveTo(0,-18);ctx.lineTo(11,11);ctx.lineTo(0,6);ctx.lineTo(-11,11);
     ctx.closePath();ctx.fillStyle='#d2fe79';ctx.strokeStyle='#152016';ctx.stroke();ctx.fill();ctx.restore();
   }
-  function dispose() {
-    for (const obj of scene.children) {obj.material.dispose();obj.geometry.dispose();}
-  }
-  return {...room,draw,dispose};
 }

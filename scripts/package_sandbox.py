@@ -23,6 +23,8 @@ Fly for an aerial view. Drag to look around. Move with WASD or the touch joystic
 In flight, use Q to descend and E to climb. Press R to reset the selected view.
 Select a building and choose Enter building. Use Exit or Escape to return.
 The interiors show walkable shells. Real rooms and private layouts are unknown.
+Use the building icon or B to visit by number or enter the nearest building.
+Where no reliable height exists, walk the mapped outline on the actual terrain.
 The lot menu gives direct access to all 72 homes at Clarendon Heights.
 The four city projects listed for 2027 are estimates. Aerial photography is from July 2025.
 Click or tap a modeled part to inspect its dimensions in meters.
@@ -47,6 +49,13 @@ def check(label, cfg, expected):
     prefix = 'city-' + digest[:12] + '-'
     if (cfg['size'], cfg['prefix'], cfg['parts']) != (size, prefix, count):
         raise ValueError(f'{label} metadata differs from the GLB report')
+    records=json.loads((ROOT/'reports/ground_visits.json').read_bytes())['sites']
+    rooms=json.loads((ROOT/'reports/rooms.json').read_bytes())
+    coverage=json.loads((ROOT/'reports/coverage.json').read_bytes())['footprints']
+    if (cfg['survey']!=records or len(records)!=coverage['unknown']+1 or
+            len(records)!=rooms['siteVisits'] or rooms['sha256']!=digest or
+            rooms['buildings']!=coverage['solid_count'] or rooms['failures']):
+        raise ValueError(f'{label} visit records disagree with the saved model')
     places = [p['id'] for p in cfg['sites'] if p['view'] == 'aerial']
     if len(cfg['plat']['lots'])!=74 or len(cfg['changes'])!=12:
         raise ValueError('Missing update records')

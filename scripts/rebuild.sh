@@ -287,6 +287,8 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             run_py clarendon_trim
             run_py refresh
             run_py depth
+            run_py verify_infill
+            run_py ground_visits
             ;;
         master)
             run_blender scripts/sky.py

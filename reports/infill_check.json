@@ -1,0 +1,16 @@
+{
+  "infill": {
+    "closed_meshes": 1330,
+    "paired_vertices": 28753,
+    "min_embedment_m": 0.499941382673569,
+    "min_roof_clearance_m": 0.863398143206723,
+    "volume_m3": 2086947.9549836267
+  },
+  "infill8": {
+    "closed_meshes": 1330,
+    "paired_vertices": 28753,
+    "min_embedment_m": 0.4999335054308176,
+    "min_roof_clearance_m": 0.9461976236198097,
+    "volume_m3": 2036615.2091631873
+  }
+}

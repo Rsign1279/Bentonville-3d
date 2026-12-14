@@ -126,3 +126,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Validate delivery and provide access to the map locations of footprints without supported heights.
 
 **Next** · Check the remote branch, open the master from a clean GitHub checkout, repeat browser asset checks and verify the archives.
+
+### 16 · Building finder and additional survey coverage
+
+**Completed** · GitHub main received phase 15 at `767afde`. Reprocessed the four site clouds and recovered the complete USGS 15SUA860190 point cloud after interrupted downloads. Compared with phase 15, 253 buildings gained solid survey models, 16 changed and one older estimate lost support. Rebuilt the master, GLB, texture checks, 209,413-part inventory and six affected renders. The remaining cameras retained their phase 15 views. The [gallery](gallery/index.html) passed 37-view navigation and width checks. The [entry report](reports/rooms.json) covers 17,411 shells, 1,954 ground-only building footprints and the additional Crystal Bridges north wing. The [building finder](docs/directory.jpg) opens by number or proximity. The terrain-only fallback preserves unknown heights. Both portable and network builds reconstructed the saved model.
+
+**In progress** · Publish this checkpoint and verify the final commit in a new GitHub checkout. Use [the remote verification script](scripts/verify_delivery.sh) to repeat the checkout and Blender test. Final archive digests and verification results accompany the delivery outside Git.
+
+**Next** · Future revisions need citywide point coverage, verified interiors, surveyed control data and post-construction observation before claiming 2027 conditions. The dated register preserves the city’s estimates.

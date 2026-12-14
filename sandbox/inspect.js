@@ -62,7 +62,7 @@ export function measure(hit, terrain) {
     note = 'Full terrain · includes base and apron';
     box.copy(terrain);
   } else if (type === 'landmarks') {
-    // The 17 landmark nodes each contain one solid split at UV seams.
+    // The 16 landmark nodes each contain one solid split at UV seams.
     title = pretty(node.userData.name || node.name);
     note = 'Model bounds · includes foundation';
     box.setFromObject(node, true);
@@ -115,6 +115,7 @@ export function inspection(root, scene, camera, redraw, select) {
   }
   $('unpick').onclick = clear;
   function pick(x, y) {
+    camera.updateMatrixWorld();
     ray.setFromCamera(new T.Vector2(2 * x / innerWidth - 1, 1 - 2 * y / innerHeight), camera);
     ray.near = camera.near;
     ray.far = camera.far;
@@ -132,8 +133,20 @@ export function inspection(root, scene, camera, redraw, select) {
     if (Math.min(size.x, size.y, size.z) <= 0) return clear();
     frame.box.copy(box);
     frame.visible = true;
-    select(hit);
-    $('piece').textContent = title;
+    const site=select(hit);
+    if (site?.type==='survey') {
+      frame.visible=false;
+      $('piece').textContent=site.name;
+      $('spanX').textContent=metre(site.x1-site.x0);
+      $('spanZ').textContent=metre(site.z1-site.z0);
+      $('spanY').textContent='Unknown';
+      $('basis').textContent='Mapped outline · ground visit only';
+      $('msg').hidden=true;
+      $('measure').hidden=false;
+      redraw();
+      return;
+    }
+    $('piece').textContent = site?.lot ? site.name : title;
     $('spanX').textContent = metre(size.x);
     $('spanZ').textContent = metre(size.z);
     $('spanY').textContent = metre(size.y);

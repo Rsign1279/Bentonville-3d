@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { buildGround } from './ground.js';
+import { groundSites } from './visits.js';
 import { numberHomes } from './district.js';
 import { entrances, makeRoom } from './rooms.js';
 const path = f => new URL('../'+f,import.meta.url);
@@ -40,7 +41,25 @@ for (const s of index.list) {
     steps+=2; tally[s.type]=(tally[s.type]||0)+1;
   } catch(e) {failed.push([s.id,s.type,s.x0,s.z0,e.message]);}
 }
-const result={sha256,clarendonLots:lots.length,clarendonHomes:homes.size,bccArea:community.area,bccEyeHeight:community.eye,buildings:index.list.length,tally,short,steps,minRadius,minEye,failures:failed.length};
+const records=JSON.parse(readFileSync(path('reports/ground_visits.json'))).sites;
+const coverage=JSON.parse(readFileSync(path('reports/coverage.json'))).footprints;
+const survey=groundSites(records,ground,index.list.length);
+const siteVisits=survey.sites.length;
+assert.equal(siteVisits,coverage.unknown+1);
+assert.equal(coverage.merged,siteVisits+index.list.length-1);
+let surveySteps=0;
+for (const s of survey.sites) {
+  const [x,z]=s.start;
+  assert(s.allows(x,z) && Number.isFinite(s.floor) && s.margin>0 && s.area>0);
+  assert(!s.allows(s.x0-1,z) && !s.allows(x,s.z1+1));
+  assert(survey.nearest(x,z,.001));
+  const before=surveySteps;
+  for (const [dx,dz] of [[1,0],[0,1],[-1,0],[0,-1]])
+    if (s.allows(x+s.margin*dx,z+s.margin*dz)) surveySteps++;
+  assert(surveySteps-before>=2);
+}
+assert(surveySteps>=2*siteVisits);
+const result={sha256,siteVisits,surveySteps,clarendonLots:lots.length,clarendonHomes:homes.size,bccArea:community.area,bccEyeHeight:community.eye,buildings:index.list.length,tally,short,steps,minRadius,minEye,failures:failed.length};
 console.log(result);
 if (failed.length) console.log(failed.slice(0,8));
 assert.equal(failed.length,0);

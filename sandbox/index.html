@@ -569,6 +569,8 @@
       #inside .row {gap:6px}
       #glass {border:1px solid var(--line);flex:1;}
       #leave {flex:1}
+      #aerial {width:100%;margin-top:7px;border-radius:9px;border:1px solid var(--line);padding:8px;font-size:12px}
+      #aerial:hover {background:#ffffff15}
       .indoors .modes, .indoors .hints {display:none}
       @media(max-width:730px), (max-height:550px) {
         #inside {top:calc(var(--space) + 110px); width:205px; padding:10px 12px;}
@@ -602,6 +604,17 @@
         #context button, #context select {padding:8px 6px;}
         #msg {top:auto;bottom:135px}
       }
+      #directory {width:min(394px,93vw)}
+      #directory form {margin:16px 0 0}
+      #directory label {display:block; font-size:13px; margin-bottom:7px}
+      #directory .row {gap:10px}
+      #directory input {min-width:0;width:100%;background:#0f181b;color:white;border:1px solid var(--line);padding:12px 14px;border-radius:10px;font:500 16px Plex,monospace}
+      #directory button:not(.close){padding:12px 14px;font-size:14px;border-radius:10px;white-space:nowrap}
+      #directory .outline {width:100%;margin-top:9px;border:1px solid var(--line)}
+      #directory .outline:hover {background:#ffffff12}
+      #directory .caption {color:var(--accent);margin:14px 0 6px}
+      #directory p {margin:8px 0}
+      @media (max-width:375px) {.tools button{width:32px} .brand{padding:0 9px}.brand .emblem{display:none}}
     </style>
   </head>
   <body>
@@ -629,6 +642,9 @@
         <select id="place" aria-label="Jump to a landmark" disabled></select
       ></label>
       <div class="row glass tools">
+        <button id="buildings" title="Find a building (B)" aria-label="Find a building" disabled>
+          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h9v18M14 9h5v12M8.5 7h2M8.5 11h2M8.5 15h2"/></svg>
+        </button>
         <button id="reset" title="Reset this view (R)" aria-label="Reset view">
           <svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.8 10A8.5 8.5 0 1 1 6 18" /></svg>
         </button>
@@ -729,7 +745,7 @@
       </button>
     </aside>
     <aside id="inside" class="glass" hidden>
-      <div class="caption">INSIDE · OPEN SHELL</div>
+      <div id="insideType" class="caption">INSIDE · OPEN SHELL</div>
       <strong id="shellName"></strong>
       <canvas id="plan" width="302" height="302" aria-label="North-up outline and your position"></canvas>
       <div id="shellArea"></div>
@@ -738,6 +754,7 @@
         <button id="glass" aria-pressed="true">X-ray on</button>
         <button id="leave" class="active">Exit</button>
       </div>
+      <button id="aerial">See from above</button>
     </aside>
     <div id="load" class="glass">
       <strong id="loadingTitle">Opening Bentonville</strong>
@@ -745,6 +762,26 @@
       <progress id="progress" max="100" value="3"></progress>
     </div>
     <div id="msg" class="glass" role="status" hidden></div>
+    <dialog id="directory" class="glass">
+      <div class="row">
+        <h2>Find a building</h2>
+        <button class="close" id="dismiss" aria-label="Close directory">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <div class="caption">CITY INVENTORY</div>
+      <p id="inventory"></p>
+      <form id="lookup">
+        <label for="number">Model number in this version</label>
+        <div class="row">
+          <input id="number" type="number" min="1" required inputmode="numeric" step="1">
+          <button type="submit" class="active">Visit</button>
+        </div>
+      </form>
+      <button id="nearest" class="outline">Enter nearest modeled building</button>
+      <button id="survey" class="outline">Walk nearest footprint without a roof</button>
+      <p>Ground visits follow the mapped outline and terrain. Roof heights and room layouts are unknown.</p>
+    </dialog>
     <dialog id="info" class="glass">
       <div class="row">
         <h2>Explore Bentonville</h2>
@@ -756,7 +793,7 @@
         Pick a landmark or dated project at the top. The map uses July 2025 aerial imagery. The 2027 entries are city estimates. Switch to Walk to land on nearby open terrain.
         Fly lifts you back above the same spot. Click or tap a 3D part to see its bounding box.
         The readout gives east–west, north–south and vertical spans in the model. Joined roads
-        can span several blocks. An object visible only in the aerial photograph selects the terrain beneath it.
+        can span several blocks. Use the building icon or B to visit a numbered building. Where a mapped footprint lacks a height, select its ground to walk the outline. Other aerial details select the terrain beneath them.
       </p>
       <dl>
         <div>

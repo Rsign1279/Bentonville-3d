@@ -21,6 +21,7 @@ for (let i = 0; i < model.length; i += 6 * 1024 * 1024)
 const fonts = ['@fontsource-variable/manrope', '@fontsource/ibm-plex-mono'];
 const licenses = ['three', ...fonts].map((x) => str('node_modules/' + x + '/LICENSE')).join('\n');
 const config = {
+  survey: JSON.parse(read('reports/ground_visits.json')).sites,
   plat: JSON.parse(read('reports/clarendon_roads.json')).overlay,
   changes: JSON.parse(read('reports/changes.json')),
   sites: JSON.parse(read('reports/cameras.json')),

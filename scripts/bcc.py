@@ -3,11 +3,9 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
-import time
 
 import laspy
 import numpy as np
-import requests
 from scipy.optimize import least_squares
 from scipy.spatial import cKDTree
 import shapely as sh
@@ -43,14 +41,8 @@ def fetch():
         if not path.exists():
             if shutil.disk_usage('.').free<500_000_000:
                 raise RuntimeError('BCC source and processing require 500 MB of free space.')
-            for _ in range(5):
-                r=requests.get(url, timeout=120)
-                if r.status_code!=429:
-                    break
-                time.sleep(int(r.headers.get('Retry-After','10')))
-            r.raise_for_status()
-            assert hashlib.sha256(r.content).hexdigest()==sha
-            path.write_bytes(r.content)
+            from usgs_laz import fetch_tile
+            path.write_bytes(fetch_tile(url,sha))
         assert hashlib.sha256(path.read_bytes()).hexdigest()==sha
         REPORT['sources'].append(dict(url=url,sha256=sha,bytes=path.stat().st_size))
         paths.append(path)
