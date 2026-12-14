@@ -553,6 +553,33 @@
       @media (max-height: 510px) {
         #measure { top: calc(var(--space) + 56px); left: auto; width: 260px; }
       }
+      #enter, #leave, #glass {
+        padding: 10px 12px; border-radius: 9px; font-size: 13px;
+      }
+      #enter { width: 100%; margin-top: 12px; }
+      #inside {
+        position: fixed; top: calc(var(--space) + 70px); left: var(--space);
+        width: 218px; padding: 14px; box-sizing: border-box;
+      }
+      #plan {display:block;position:static;width:145px;height:145px;margin:6px auto 4px;cursor:default}
+      #inside strong { display:block; margin:5px 0; font-size:16px; }
+      #shellArea { font: 500 12px Plex, monospace; color:var(--dim); line-height:1.6; }
+      #inside .caption { color:var(--accent); }
+      #inside p { font-size:12px; color:var(--dim); line-height:1.45; margin:6px 0 12px; }
+      #inside .row {gap:6px}
+      #glass {border:1px solid var(--line);flex:1;}
+      #leave {flex:1}
+      .indoors .modes, .indoors .hints {display:none}
+      @media(max-width:730px), (max-height:550px) {
+        #inside {top:calc(var(--space) + 110px); width:205px; padding:10px 12px;}
+        #plan {width:79px;height:79px}
+        #inside strong {font-size:13px}
+        #inside p {margin:4px 0 8px;font-size:11px}
+      }
+      @media(max-height:550px) {
+        #inside {top:auto;left:auto;right:var(--space);bottom:var(--space)}
+        #plan {display:none}
+      }
     </style>
   </head>
   <body>
@@ -655,6 +682,21 @@
         <span>Height<b id="spanY"></b></span>
       </div>
       <div id="basis"></div>
+      <button id="enter" class="active" hidden>
+        <svg viewBox="0 0 24 24"><path d="M12 3h8v18h-8M3 12h13M10 6l6 6-6 6"/></svg>
+        Enter building
+      </button>
+    </aside>
+    <aside id="inside" class="glass" hidden>
+      <div class="caption">INSIDE · OPEN SHELL</div>
+      <strong id="shellName"></strong>
+      <canvas id="plan" width="302" height="302" aria-label="North-up outline and your position"></canvas>
+      <div id="shellArea"></div>
+      <p>Walk the footprint. Room layouts and finishes are unverified.</p>
+      <div class="row">
+        <button id="glass" aria-pressed="true">X-ray on</button>
+        <button id="leave" class="active">Exit</button>
+      </div>
     </aside>
     <div id="load" class="glass">
       <strong id="loadingTitle">Opening Bentonville</strong>
@@ -676,6 +718,14 @@
         can span several blocks. An object visible only in the aerial photograph selects the terrain beneath it.
       </p>
       <dl>
+        <div>
+          <dt>Enter a building</dt>
+          <dd>Select it or press Enter nearby</dd>
+        </div>
+        <div>
+          <dt>Leave a building</dt>
+          <dd>Exit or Escape</dd>
+        </div>
         <div>
           <dt>Look around</dt>
           <dd>Drag or use arrow keys</dd>
@@ -702,8 +752,7 @@
         </div>
       </dl>
       <p>
-        Height is above the modeled ground. This is a partial outdoor reconstruction. Buildings have no
-        interiors, and some buildings and street features are missing. The walk camera follows the paving and steps. Trees and small street fixtures do not
+        Height is above the modeled ground. This is a partial outdoor reconstruction. Interiors show the modeled shell with a walkable plane. Some buildings and street features are missing. The walk camera follows the paving and steps. Trees and small street fixtures do not
         block movement.
       </p>
       <p>

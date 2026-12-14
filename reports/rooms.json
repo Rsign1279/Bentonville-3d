@@ -1,0 +1,14 @@
+{
+  "sha256": "384a894d6d76a706f1553029e41cd4cdf37a141b1f8d0a0d325cc8ac1d77aeb0",
+  "buildings": 17087,
+  "tally": {
+    "landmarks": 17,
+    "buildings": 15992,
+    "infill": 1078
+  },
+  "short": 341,
+  "steps": 34174,
+  "minRadius": 0.7189956312510497,
+  "minEye": 1.0611050262451192,
+  "failures": 0
+}

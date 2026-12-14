@@ -102,3 +102,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Additional evidence for unsupported buildings and local street detail remains outstanding. Photography alone cannot supply verified depth for every visible object.
 
 **Next** · Use [the delivery check](scripts/verify_delivery.sh) after each publication to verify the remote tip, LFS files, GLB, linked Blender master and a test render from a new checkout. New independent surveys are needed to resolve the remaining 2,206 building heights and the positional outliers.
+
+### 13 · Walkable parts of building models
+
+**Completed** · [Indoor mode](docs/entry.md) passed the entry, floor, movement and outside-wall rejection checks for all 17,087 existing buildings in the phase 12 export. A desktop browser test selected the Walmart Museum, entered the shell, moved, switched X-ray, exited, re-entered with the keyboard and restored the outside view. No private interior layouts were assumed.
+
+**In progress** · Replace dated aerial coverage, model Clarendon Heights, improve Bentonville Community Center and identify dated 2026 changes and 2027 plans.
+
+**Next** · Check all entry points again with the new meshes and verify both deliverable formats from GitHub.

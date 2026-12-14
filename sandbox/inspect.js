@@ -3,7 +3,7 @@
 import * as T from 'three';
 
 const partLabels = new WeakMap();
-function connected(mesh) {
+export function connected(mesh) {
   const p = mesh.geometry.attributes.position;
   if (partLabels.has(p)) return partLabels.get(p);
   const parent = new Int32Array(p.count);
@@ -89,7 +89,7 @@ export function measure(hit, terrain) {
   return { box, title, note };
 }
 
-export function inspection(root, scene, camera, redraw) {
+export function inspection(root, scene, camera, redraw, select) {
   const ray = new T.Raycaster();
   const terrain = new T.Box3();
   root.traverse((o) => {
@@ -107,6 +107,7 @@ export function inspection(root, scene, camera, redraw) {
   function clear() {
     frame.visible = false;
     $('measure').hidden = true;
+    select(null);
     redraw();
   }
   $('unpick').onclick = clear;
@@ -128,6 +129,7 @@ export function inspection(root, scene, camera, redraw) {
     if (Math.min(size.x, size.y, size.z) <= 0) return clear();
     frame.box.copy(box);
     frame.visible = true;
+    select(hit);
     $('piece').textContent = title;
     $('spanX').textContent = metre(size.x);
     $('spanZ').textContent = metre(size.z);

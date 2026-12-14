@@ -16,8 +16,9 @@ export function buildGround(scene) {
     }
     if (group === 'terrain') terrain.push(mesh);
     const name = mesh.material.name;
-    if (group === 'buildings' || group === 'landmarks' || group === 'infill' || /enamel/i.test(name))
+    if (group === 'buildings' || group === 'landmarks' || ['infill', 'bcc_shell', 'clarendon'].includes(group) || (group === 'markings' && /enamel/i.test(name)))
       buildings.push(mesh);
+    if (['bcc_site', 'clarendon_roads'].includes(group) && /walk|paving|plaza|concrete|asphalt|court surface|apron|driveway|parking surface/i.test(name)) decks.push(mesh);
     if ((group === 'paving' && !/curb|edge/i.test(name)) || /Entry stair|Crossing/i.test(name))
       decks.push(mesh);
     if (group === 'water' && name.startsWith('Water tone')) ponds.push(mesh);

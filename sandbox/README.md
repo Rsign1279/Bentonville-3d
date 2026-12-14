@@ -8,6 +8,8 @@ Start at City Square. Drag the scene to look around. Select **Walk** for a pedes
 
 | Action | Keyboard and mouse | Touch |
 |---|---|---|
+| Enter a building | Select it, then Enter, or press Enter nearby | Tap building, then Enter building |
+| Leave the building | Escape | Exit |
 | Inspect a part | Click | Tap |
 | Clear selection | Escape or close | Close |
 | Move forward, back or sideways | W, S, A, D | Left joystick |
@@ -18,7 +20,7 @@ Start at City Square. Drag the scene to look around. Select **Walk** for a pedes
 | Reset selected view | R | Circular arrow |
 | Help and attribution | ? | Question mark |
 
-This is an outdoor viewer of the optimized GLB. Walking follows the terrain at an eye height of 1.68 m. Pavement, steps and markings supply the walking height. Building roof projections, the 51 modeled car bodies and open water without a mapped crossing block walking. Trees, railings and street furniture do not. Flying allows free exploration and can enter a solid. Reset the view if needed. Full interiors, street photographs and some recent buildings are absent. See the [validation results](../VALIDATION.md).
+The [indoor mode](../docs/entry.md) lets you walk inside the exterior envelope. Open floor areas and display finishes are illustrative. Walking follows the terrain at an eye height of 1.68 m. Pavement, steps and markings supply the walking height. Building roof projections, the 51 modeled car bodies and open water without a mapped crossing block walking. Trees, railings and street furniture do not. Flying allows free exploration and can enter a solid. Reset the view if needed. Full interiors, street photographs and some recent buildings are absent. See the [validation results](../VALIDATION.md).
 
 ## Run locally
 
@@ -45,6 +47,7 @@ After the offline build, run the following from the checkout root.
 
 ```sh
 node sandbox/check_inspect.mjs
+node sandbox/check_rooms.mjs
 python3 scripts/package_sandbox.py
 ```
 

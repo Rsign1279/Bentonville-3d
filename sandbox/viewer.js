@@ -4,7 +4,10 @@ import { buildGround } from './ground.js';
 import { detailForest } from './forest.js';
 import { cladding } from './cladding.js';
 import { inspection } from './inspect.js';
-let updateForest, updateWalls, inspector;
+import { entrances } from './rooms.js';
+import { interior } from './inside.js';
+let updateForest, updateWalls, inspector, entryIndex, selected, room, outside;
+let glass = true;
 
 const $ = (id) => document.getElementById(id);
 const cfg = window.explorer,
@@ -232,7 +235,11 @@ function mount(root) {
   updateForest = detailForest(root, T);
   updateWalls = cladding(root, T, ground);
   scene.add(root);
-  inspector = inspection(root, scene, camera, () => (dirty = true));
+  entryIndex = entrances(root);
+  inspector = inspection(root, scene, camera, () => (dirty = true), (hit) => {
+    selected = hit ? entryIndex.fromHit(hit) : null;
+    $('enter').hidden = !selected;
+  });
 }
 let loading = 0;
 function detail() {
@@ -350,7 +357,40 @@ function walkStart(site) {
   pitch = clamp(pitch, -0.08, 0.08);
   return true;
 }
+function enter(s) {
+  if (!ready || room) return;
+  if (!s) return hud('Select a building or walk closer to one');
+  outside = { pos:pos.clone(), yaw, pitch, walking };
+  room = interior(s,ground,pos,$('plan'));
+  clearMotion();
+  setMode(true);
+  pos.set(room.start[0],room.floor+room.eye,room.start[1]);
+  // Look along the longer dimension toward the more distant end.
+  yaw = s.x1-s.x0 > s.z1-s.z0 ?
+    (pos.x < (s.x1+s.x0)/2 ? 1.35 : -1.35) :
+    (pos.z < (s.z1+s.z0)/2 ? Math.PI-.21 : .21);
+  pitch = -.08;
+  $('shellName').textContent = s.name;
+  $('shellArea').textContent = Math.round(room.area).toLocaleString('en-US')+' m² · North up';
+  $('inside').hidden = false;
+  document.body.classList.add('indoors');
+  dirty = true;
+}
+function leave() {
+  if (!room) return;
+  room.dispose();
+  room = null;
+  pos.copy(outside.pos);
+  yaw=outside.yaw;
+  pitch=outside.pitch;
+  clearMotion();
+  setMode(outside.walking);
+  document.body.classList.remove('indoors');
+  $('inside').hidden = true;
+  dirty = true;
+}
 function jump() {
+  leave();
   if (!ready) return;
   clearMotion();
   inspector.clear();
@@ -368,6 +408,7 @@ function jump() {
   detail();
 }
 function changeMode(walk) {
+  leave();
   if (!ready || walking === walk) return;
   if (walk) {
     if (pos.distanceTo(point(place.position)) < 5 && walkStart(place)) {
@@ -394,6 +435,14 @@ function clearMotion() {
   $('lever').style.transform = '';
 }
 function controls() {
+  $('enter').onclick = () => enter(selected);
+  $('leave').onclick = leave;
+  $('glass').onclick = () => {
+    glass = !glass;
+    $('glass').textContent = glass ? 'X-ray on' : 'X-ray off';
+    $('glass').setAttribute('aria-pressed',String(glass));
+    dirty=true;
+  };
   $('walk').onclick = () => changeMode(true);
   $('fly').onclick = () => changeMode(false);
   $('reset').onclick = jump;
@@ -422,7 +471,12 @@ function controls() {
     if (e.key === '?') $('help').click();
     if (!ready) return;
     const k = e.key.toLowerCase();
-    if (k === 'escape') inspector.clear();
+    if (k === 'escape') room ? leave() : inspector.clear();
+    if (k === 'enter' && !e.repeat && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      if (room) leave();
+      else enter(selected || entryIndex.nearest(pos.x,pos.z,9));
+    }
     if (k === 'r') jump();
     if (k === 'f') changeMode(false);
     if (k === 'g') changeMode(true);
@@ -464,7 +518,7 @@ function controls() {
     if (look?.id !== e.pointerId) return;
     const tap = look.button === 0 && look.travel < 6;
     look = null;
-    if (tap) inspector.pick(e.clientX, e.clientY);
+    if (tap && !room) inspector.pick(e.clientX, e.clientY);
   };
   canvas.onlostpointercapture = (e) => {
     if (look?.id === e.pointerId) look = null;
@@ -541,11 +595,14 @@ function move(dt) {
   const speed =
     (walking ? 3.4 : clamp(alt * 0.66, 15, 550)) * (keys.has('shift') ? (walking ? 2.65 : 3) : 1);
   const dist = (dt * speed) / Math.max(1, Math.hypot(side, forward));
-  const count = Math.max(1, Math.ceil(dist / (walking ? 0.21 : 8)));
+  const count = Math.max(1, Math.ceil(dist / (room ? room.margin*.7 : walking ? 0.21 : 8)));
   const dx = ((Math.sin(yaw) * forward + Math.cos(yaw) * side) * dist) / count;
   const dz = ((Math.sin(yaw) * side - Math.cos(yaw) * forward) * dist) / count;
   for (let i = 0; i < count; i++) {
-    if (walking) {
+    if (room) {
+      if (room.allows(pos.x+dx,pos.z)) pos.x+=dx;
+      if (room.allows(pos.x,pos.z+dz)) pos.z+=dz;
+    } else if (walking) {
       if (free(pos.x + dx, pos.z)) pos.x += dx;
       if (free(pos.x, pos.z + dz)) pos.z += dz;
     } else if (ground(pos.x + dx, pos.z + dz) !== null) {
@@ -554,7 +611,7 @@ function move(dt) {
     }
   }
   const h = ground(pos.x, pos.z);
-  pos.y = walking ? h + eyeLevel : clamp(pos.y + dt * speed * vertical, h + 3, h + 3400);
+  pos.y = room ? room.floor + room.eye : walking ? h + eyeLevel : clamp(pos.y + dt * speed * vertical, h + 3, h + 3400);
   dirty = true;
 }
 let lx = Infinity,
@@ -564,7 +621,7 @@ function draw(t) {
   pitch = clamp(pitch, -1.52, 1.5);
   camera.rotation.set(pitch, -yaw, 0, 'YXZ');
   let heading = ((Math.round((yaw * 180) / Math.PI) % 360) + 360) % 360;
-  const agl = pos.y - ground(pos.x, pos.z);
+  const agl = room ? room.eye : pos.y - ground(pos.x, pos.z);
   // Keep millimetre-thick crossing paint distinct in the aerial depth buffer.
   const near = Math.max(0.11, Math.min(20, agl * 0.024));
   if (Math.abs(camera.near - near) > 0.012) {
@@ -592,7 +649,8 @@ function draw(t) {
   }
   if (updateForest?.(pos)) renderer.shadowMap.needsUpdate = true;
   if (updateWalls?.(pos)) renderer.shadowMap.needsUpdate = true;
-  renderer.render(scene, camera);
+  if (!room || glass) renderer.render(scene, camera);
+  if (room) room.draw(renderer,camera,yaw,glass);
   dirty = false;
 }
 function tick(t) {
