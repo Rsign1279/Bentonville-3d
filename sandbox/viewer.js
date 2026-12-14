@@ -1,12 +1,19 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { buildGround } from './ground.js';
+import { detailForest } from './forest.js';
+import { cladding } from './cladding.js';
+let updateForest, updateWalls;
 
 const $ = (id) => document.getElementById(id);
 const cfg = window.explorer,
   canvas = $('world');
 $('credits').textContent = cfg.credit;
 const places = cfg.sites.filter((s) => s.view === 'aerial');
+// Start obliquely above East Central so the street elevations are legible.
+const square = places.find((p) => p.id === 'square');
+square.position = [682, 879, 113];
+square.target = [589, 960, 48];
 const eye = new Map(cfg.sites.filter((s) => s.id.endsWith('_eye')).map((s) => [s.ref, s]));
 for (const p of places) $('place').add(new Option(p.name, p.id));
 const scene = new T.Scene(),
@@ -113,9 +120,13 @@ async function readCity() {
         for (let j = 0; j < raw.length; j++) data[j] = raw.charCodeAt(j);
         cfg.blobs[i] = null;
       } else {
-        const res = await fetch('city-' + i + '.bin');
+        const res = await fetch(cfg.prefix + i + '.bin');
         if (!res.ok) throw Error(res.status);
         data = new Uint8Array(await res.arrayBuffer());
+      }
+      if (data[0] === 31 && data[1] === 139) {
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+        data = new Uint8Array(await new Response(stream).arrayBuffer());
       }
       bytes.set(data, i * 6291456);
       received += data.length;
@@ -162,6 +173,33 @@ function batchTrees(root) {
     src.dispose();
   }
 }
+// Project fine-grain aggregate on the entire sidewalk and road slabs,
+// including their narrow vertical curb faces. Colour only, no displacement.
+function stone(material) {
+  material.customProgramCacheKey = () => 'aggregate';
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'varying vec3 surfacePos;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nsurfacePos=position;',
+      );
+    shader.fragmentShader =
+      'varying vec3 surfacePos;\n' +
+      shader.fragmentShader.replace(
+        '#include <color_fragment>',
+        `
+      #include <color_fragment>
+      vec2 cell=surfacePos.xz+surfacePos.y*vec2(0.0,0.57);
+      float nit=fract(52.982*fract(dot(floor(cell*24.),vec2(.06711056,.00583715))));
+      float grain=1.-smoothstep(.04,.10,length(fwidth(cell)));
+      float fine=1.-smoothstep(.01,.027,length(fwidth(cell)));
+      float tone=sin(cell.x*1.9+sin(cell.y*1.48))*sin(cell.y*1.51);
+      diffuseColor.rgb*=1.+(nit-.5)*.31*fine+tone*.046*grain;
+      `,
+      );
+  };
+}
 function mount(root) {
   ground = buildGround(root);
   const materials = new Set();
@@ -171,8 +209,17 @@ function mount(root) {
     obj.receiveShadow = true;
     obj.material.shadowSide = T.FrontSide;
     const m = obj.material;
+    if (/Crossing/i.test(m.name)) {
+      m.polygonOffset = true;
+      m.polygonOffsetUnits = -2;
+      m.polygonOffsetFactor = -1;
+    }
     if (materials.has(m)) return;
     materials.add(m);
+    if (/Street pavement|Walk and sidewalk|Bicycle path|Pavement edge|Sidewalk curb/.test(m.name))
+      stone(m);
+    if (m.name.startsWith('Water tone')) m.color.lerp(new T.Color(0x47757a), 0.32);
+
     if (m.map) m.map.anisotropy = 4;
     const match = /^Ortho (\d+) E (\d+) N$/.exec(m.name);
     if (match) {
@@ -181,6 +228,8 @@ function mount(root) {
     }
   });
   batchTrees(root);
+  updateForest = detailForest(root, T);
+  updateWalls = cladding(root, T, ground);
   scene.add(root);
 }
 let loading = 0;
@@ -271,7 +320,7 @@ function setMode(walk) {
 // existing aerial sightline and stop outside the projected roof edges.
 function walkStart(site) {
   const p = eye.get(site.id) || site;
-  const start = point(p.position),
+  const start = p.id === 'square_eye' ? point([592, 941, p.position[2]]) : point(p.position),
     goal = point(p.target);
   let landing = null;
   if (eye.has(site.id)) {
@@ -504,6 +553,12 @@ function draw(t) {
   camera.rotation.set(pitch, -yaw, 0, 'YXZ');
   let heading = ((Math.round((yaw * 180) / Math.PI) % 360) + 360) % 360;
   const agl = pos.y - ground(pos.x, pos.z);
+  // Keep millimetre-thick crossing paint distinct in the aerial depth buffer.
+  const near = Math.max(0.11, Math.min(20, agl * 0.024));
+  if (Math.abs(camera.near - near) > 0.012) {
+    camera.near = near;
+    camera.updateProjectionMatrix();
+  }
   $('bearing').textContent = String(heading).padStart(3, '0') + '°';
   $('needle').style.transform = 'rotate(' + -heading + 'deg)';
   $('agl').textContent = (agl < 10 ? agl.toFixed(1) : Math.round(agl)) + ' m';
@@ -512,7 +567,7 @@ function draw(t) {
     lz = pos.z;
     const y = ground(lx, lz);
     sun.target.position.set(lx, y, lz);
-    sun.position.set(lx - 510, y + 826, lz + 530);
+    sun.position.set(lx + 355, y + 753, lz + 735);
     renderer.shadowMap.needsUpdate = true;
   }
   const reach = Math.min(5300, 1550 + agl * 1.7);
@@ -523,6 +578,8 @@ function draw(t) {
     lastTiles = t;
     detail();
   }
+  if (updateForest?.(pos)) renderer.shadowMap.needsUpdate = true;
+  if (updateWalls?.(pos)) renderer.shadowMap.needsUpdate = true;
   renderer.render(scene, camera);
   dirty = false;
 }

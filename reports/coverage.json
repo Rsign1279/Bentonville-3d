@@ -15,29 +15,29 @@
   },
   "footprints": {
     "merged": 19293,
-    "solid_count": 16009,
-    "count_pct": 82.97828227854663,
-    "area_pct": 82.50390533353014,
-    "unknown": 3284,
-    "guide_rings": 3285,
+    "solid_count": 17087,
+    "count_pct": 88.56580106774477,
+    "area_pct": 85.49299719534169,
+    "unknown": 2206,
+    "guide_rings": 2207,
     "reference": {
       "osmbuildings": {
         "reference_count": 17053,
-        "any_positive_overlap": 14511,
-        "iou_ge_50pct": 14499,
-        "iou_ge_80pct": 14498
+        "any_positive_overlap": 15428,
+        "iou_ge_50pct": 15413,
+        "iou_ge_80pct": 15412
       },
       "ms": {
         "reference_count": 17751,
-        "any_positive_overlap": 15876,
-        "iou_ge_50pct": 15602,
-        "iou_ge_80pct": 14198
+        "any_positive_overlap": 16612,
+        "iou_ge_50pct": 16286,
+        "iou_ge_80pct": 14859
       },
       "agio": {
         "reference_count": 18027,
-        "any_positive_overlap": 15687,
-        "iou_ge_50pct": 15372,
-        "iou_ge_80pct": 13942
+        "any_positive_overlap": 16467,
+        "iou_ge_50pct": 16098,
+        "iou_ge_80pct": 14638
       }
     }
   }

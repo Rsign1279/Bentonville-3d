@@ -13,7 +13,7 @@ assert folder.name=='master' and bpy.data.filepath.endswith('Bentonville.blend')
 assert tuple(scene['origin'])==(391000.,4025000.,350.)
 assert scene.unit_settings.system=='METRIC' and scene.unit_settings.scale_length==1
 assert scene.render.engine=='CYCLES'
-assert sorted(x.name for x in bpy.data.libraries)==['Architecture.blend','Relief.blend']
+assert sorted(x.name for x in bpy.data.libraries)==['Architecture.blend','Relief.blend','Streets.blend']
 for lib in bpy.data.libraries:
     assert lib.filepath.startswith('//') and (folder/lib.filepath[2:]).is_file()
 images=set()
@@ -34,6 +34,9 @@ assert cam==sorted(i['id'] for i in json.loads((report.parent/'cameras.json').re
 assert sum(o.type=='LIGHT' for o in scene.objects)>=1
 stats=dict(cameras=len(cam),images=len(images),geometry={},trees=0)
 names={'Ground':'ground8','Buildings':'structures','Furniture':'furniture',**{f'Crown {i}':f'tree{i}' for i in range(5)}}
+for key in json.loads((report.parent/'depth.json').read_text()):
+    if key.endswith('8') and key!='paving8': names[key]=key
+names.update(streets8='streets8',paths8='paths8')
 for mesh in bpy.data.meshes:
     if mesh.name.startswith('Canopy sites'):
         stats['trees']+=len(mesh.vertices)

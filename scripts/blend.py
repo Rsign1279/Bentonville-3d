@@ -204,7 +204,7 @@ def guides():
     coll=group('05   Survey guides   ·   toggle to inspect')
     coll.hide_render=True
     coll.hide_viewport=True
-    for name in ('routes','unresolved'):
+    for name in ('routes','remaining'):
         data=np.load('derived/'+name+'.npz')
         v,n=data['v'],data['counts']
         ends=n.cumsum()-1
@@ -342,8 +342,28 @@ def cameras():
         if site['id']=='square': scene.camera=obj
 
 
+def details(roads=False):
+    coll=group('06   Streets' if roads else '07   Paths, water and architectural relief')
+    names=['streets8'] if roads else ['paths8','water8','markings8','facade_depth8','infill8']
+    for key in names:
+        with np.load('derived/'+key+'.npz') as src:
+            mats=[]
+            for label,rgb in zip(src['names'],src['colors']):
+                code='#'+bytes(rgb.astype('uint8')).hex()
+                glossy=str(label).startswith('Water tone') or 'glazing' in str(label).lower()
+                mats.append(material(str(label),code,.19 if glossy else .84,.12 if glossy else 0.))
+            m=make_mesh(key,src['v'],src['f'],mats,src['mat'])
+            add(key[:-1].replace('_',' ').title(),m,coll)
+
+
+def pavement():
+    details(roads=True)
+    return 'Streets'
+
+
 def main():
-    for part in ['Relief','Architecture']:
+    details()
+    for part in ['Relief','Architecture','Streets']:
         with bpy.data.libraries.load(str(ROOT/(part+'.blend')),link=True) as (src,dst):
             dst.collections=src.collections
         for coll in dst.collections: scene.collection.children.link(coll)
@@ -367,7 +387,7 @@ def main():
 
 if __name__=='__main__':
     job=sys.argv[-1]
-    name={'relief':relief,'buildings':buildings,'main':main}[job]()
+    name={'relief':relief,'buildings':buildings,'pavement':pavement,'main':main}[job]()
     dest=ROOT/(name+'.blend')
     for lib in bpy.data.libraries:
         lib.filepath='//'+Path(lib.filepath).name

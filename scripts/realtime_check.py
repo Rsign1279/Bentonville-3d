@@ -14,7 +14,7 @@ from scipy.sparse.csgraph import connected_components
 import trimesh
 
 
-def topology(v,f, footings=None):
+def topology(v,f, footings=None, dimensions=None):
     """Check every oriented edge and the signed volume of every connected solid."""
     f = f.astype(np.int64)
     assert f.min()>=0 and f.max()<len(v) and np.isfinite(v).all()
@@ -26,10 +26,24 @@ def topology(v,f, footings=None):
     assert (pairs[1::2]-pairs[::2]==1).all() and np.diff(pairs[::2]).min()>0
     graph = coo_matrix((np.ones(len(head),dtype=np.uint8),(head,tail)),shape=(len(v),len(v)))
     count, labels = connected_components(graph,directed=False)
-    tri = v[f].astype(float)
-    cross = np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
-    assert np.linalg.norm(cross,axis=1).min()>0
-    vols = np.bincount(labels[f[:,0]],weights=np.sum(tri[:,0]*cross,axis=1)/6,minlength=count)
+    # Measure every connected part, including the small marking and trim solids.
+    # Integrate relative to a local point to avoid cancellation in thin shells.
+    bounds=np.full((count,3),np.inf)
+    upper=np.full((count,3),-np.inf)
+    np.minimum.at(bounds,labels,v)
+    np.maximum.at(upper,labels,v)
+    spans=upper-bounds
+    assert (spans>0).all()
+    if dimensions is not None:
+        dimensions.append(spans)
+    vols=np.zeros(count)
+    for k in range(0,len(f),100000):
+        face=f[k:k+100000]
+        ids=labels[face[:,0]]
+        tri=v[face]-bounds[ids,None,:]
+        cross=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+        assert np.linalg.norm(cross,axis=1).min()>0
+        vols += np.bincount(ids,weights=np.sum(tri[:,0]*cross,axis=1)/6,minlength=count)
     assert (vols>0).all(),(vols.min(),count)
     if footings is not None:
         # Lowest elevation vertex on each connected structure.
@@ -96,6 +110,7 @@ def validate(path):
     terrain_pts,terrain_tri = [],[]
     used_images = set()
     closed,faces = defaultdict(int),defaultdict(int)
+    spans = defaultdict(list)
     instances = 0
     footings,tree_positions = [],[]
     offset = 0
@@ -133,7 +148,14 @@ def validate(path):
                     uv = accessors[attr["TEXCOORD_0"]]
                     sampler = doc["samplers"][doc["textures"][material[name]["index"]]["sampler"]]
                     if sampler["wrapS"]!=10497:
-                        assert 0<=uv.min() and uv.max()<=1
+                        if doc["materials"][primitive["material"]]["name"] in ("courthouse","walmart_museum"):
+                            # Surveyed elevations extend below grade. Validate
+                            # the clamp sampler and the bounded foundation band.
+                            assert sampler['wrapS']==sampler['wrapT']==33071
+                            assert -.02<=uv[:,0].min() and uv[:,0].max()<=1.02
+                            assert -1e-5<=uv[:,1].min() and uv[:,1].max()<=1.25
+                        else:
+                            assert 0<=uv.min() and uv.max()<=1
             faces[group] += len(f)
             if group=="terrain":
                 terrain_pts.append(v)
@@ -150,9 +172,9 @@ def validate(path):
                 # Restore vertices across UV seams and material boundaries.
                 v,remap = np.unique(v,axis=0,return_inverse=True)
                 f = remap[f]
-            closed[group] += topology(v,f,footings if group in ("buildings","landmarks") else None)
+            closed[group] += topology(v,f,footings if group in ("buildings","landmarks","infill") else None,spans[group])
     v,remap = np.unique(np.vstack(terrain_pts),axis=0,return_inverse=True)
-    closed["terrain"] = topology(v,remap[np.vstack(terrain_tri)])
+    closed["terrain"] = topology(v,remap[np.vstack(terrain_tri)],dimensions=spans["terrain"])
     placement = support(v,np.vstack(footings),np.vstack(tree_positions))
     assert len(used_images)==len(doc["images"])
     # Separate user-facing loader, independent of our buffer decoder. The
@@ -162,7 +184,7 @@ def validate(path):
     assert loaded==sum(faces.values()), (loaded,faces)
     report = dict(bytes=size,sha256=hashlib.sha256(raw).hexdigest(),schema="glTF 2.0",
                   nodes=len(nodes),embedded_images=len(used_images),tree_instances=instances,
-                  closed_solids=dict(closed),triangles=dict(faces),trimesh_faces=loaded,placement=placement)
+                  closed_solids=dict(closed),min_span_east_up_south_m={k:np.vstack(rows).min(axis=0).tolist() for k,rows in spans.items()},triangles=dict(faces),trimesh_faces=loaded,placement=placement)
     print(report,flush=True)
     return report
 

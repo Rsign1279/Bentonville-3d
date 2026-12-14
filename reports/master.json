@@ -1,6 +1,11 @@
 {
   "cameras": 33,
   "geometry": {
+    "facade_depth8": {
+      "faces": 14208,
+      "sha256": "792710652ef5223012d7a0273a66a49cf4af8e15ea18491f5639c29ee14d2679",
+      "vertices": 8242
+    },
     "furniture": {
       "faces": 79272,
       "sha256": "e99a2b82d99b44b34c719dc7ffdc6c36a5bf2d075cce98b1cdfd199b051b7cc5",
@@ -10,6 +15,26 @@
       "faces": 3472212,
       "sha256": "2124115f25b5a21c81bbfd2c53b385a4a44d0d3604363de512b9ce931d3e3463",
       "vertices": 1736070
+    },
+    "infill8": {
+      "faces": 79236,
+      "sha256": "b8c8e58d5e799d6e90f056f811f21deda16c3184348869eb2f4ac56b13baeb7d",
+      "vertices": 41766
+    },
+    "markings8": {
+      "faces": 60248,
+      "sha256": "829821bc3d73de5e51013cec75b92e3d97be53d6611a065ca099f53b3b00ad95",
+      "vertices": 34284
+    },
+    "paths8": {
+      "faces": 1468072,
+      "sha256": "c33d7178aa2a894c7bf39ac1a9a1587bbca9f6a443ce9b40dc9595bc1d1b4ce6",
+      "vertices": 739044
+    },
+    "streets8": {
+      "faces": 2849680,
+      "sha256": "539a0e545542bc3a8219c935dc1ba2c6c8d6ec8948f630967bf57b75c8c91681",
+      "vertices": 1417876
     },
     "structures": {
       "faces": 1908652,
@@ -40,6 +65,11 @@
       "faces": 116308,
       "sha256": "9dfb727add3cef4832cfe4ca671da9693b66ae57da5d5276c370fa7f6f3cd51e",
       "vertices": 64996
+    },
+    "water8": {
+      "faces": 95884,
+      "sha256": "f85d6ecdef70a9f3ac03cc37c35feecda4144c35256a9192ecafe51afcd3ef2e",
+      "vertices": 48294
     }
   },
   "images": 317,

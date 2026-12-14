@@ -1,7 +1,7 @@
 {
   "terrain_tiles": 151,
   "terrain_triangles": 227856,
-  "buildings": 16009,
+  "buildings": 17087,
   "footprint_rows": 16009,
   "landmark_solids": 17,
   "landmark_triangles": 542944,
@@ -24,18 +24,47 @@
     "r8240824": 52452,
     "w751973534": 52004
   },
-  "building_triangles": 936308,
+  "building_triangles": 1534480,
+  "ordinary_roofs_with_relief": 4540,
   "roof_sheets": 2,
   "foundation_depth_m": 0.35000000000002274,
   "roofs_below_all_sampled_corners": 0,
   "furniture_triangles": 79272,
   "tree_observations": 82200,
   "tree_instances": 82200,
+  "added_layers": {
+    "paving": {
+      "solids": 3044,
+      "triangles": 1511132,
+      "batches": 8
+    },
+    "water": {
+      "solids": 177,
+      "triangles": 27236,
+      "batches": 1
+    },
+    "markings": {
+      "solids": 2080,
+      "triangles": 49496,
+      "batches": 1
+    },
+    "facade_depth": {
+      "solids": 583,
+      "triangles": 14208,
+      "batches": 1
+    },
+    "infill": {
+      "solids": 1078,
+      "triangles": 79236,
+      "batches": 1
+    }
+  },
+  "buildings_before_infill": 16009,
   "readback": {
-    "bytes": 44316712,
-    "sha256": "06b8b19ec2ce445bfd8a0a3e2def501b75e7396089eb028878ab200f69a01f29",
+    "bytes": 80374472,
+    "sha256": "384a894d6d76a706f1553029e41cd4cdf37a141b1f8d0a0d325cc8ac1d77aeb0",
     "schema": "glTF 2.0",
-    "nodes": 299,
+    "nodes": 311,
     "embedded_images": 316,
     "tree_instances": 82200,
     "closed_solids": {
@@ -43,18 +72,80 @@
       "buildings": 15992,
       "furniture": 2794,
       "trees": 8,
+      "paving": 3044,
+      "water": 177,
+      "markings": 2080,
+      "facade_depth": 583,
+      "infill": 1078,
       "terrain": 1
+    },
+    "min_span_east_up_south_m": {
+      "landmarks": [
+        20.24957275390625,
+        5.983158111572266,
+        24.17327880859375
+      ],
+      "buildings": [
+        1.9830322265625,
+        2.3418655395507812,
+        1.45703125
+      ],
+      "furniture": [
+        0.0281982421875,
+        0.0149993896484375,
+        0.0309600830078125
+      ],
+      "trees": [
+        0.10854101926088333,
+        0.559999980032444,
+        0.1141267791390419
+      ],
+      "paving": [
+        0.20001220703125,
+        0.3377532958984375,
+        0.1500244140625
+      ],
+      "water": [
+        3.39599609375,
+        0.16484451293945312,
+        1.85400390625
+      ],
+      "markings": [
+        0.19189453125,
+        0.006282806396484375,
+        0.1650390625
+      ],
+      "facade_depth": [
+        0.07501220703125,
+        0.04953765869140625,
+        0.0394287109375
+      ],
+      "infill": [
+        2.13067626953125,
+        2.013082504272461,
+        2.191741943359375
+      ],
+      "terrain": [
+        15680.0,
+        130.36846923828125,
+        20352.0
+      ]
     },
     "triangles": {
       "terrain": 227856,
       "landmarks": 542944,
-      "buildings": 393364,
+      "buildings": 912300,
       "furniture": 79272,
-      "trees": 156
+      "trees": 156,
+      "paving": 1511132,
+      "water": 27236,
+      "markings": 49496,
+      "facade_depth": 14208,
+      "infill": 79236
     },
-    "trimesh_faces": 1243592,
+    "trimesh_faces": 3443836,
     "placement": {
-      "building_bases_sampled": 16009,
+      "building_bases_sampled": 17087,
       "minimum_depth_at_sample_m": 0.34999809361761436,
       "max_tree_anchor_error_m": 3.814697265625e-06
     }

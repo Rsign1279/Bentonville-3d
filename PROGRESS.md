@@ -86,3 +86,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · The remaining geographic and visual limitations are tracked in [VALIDATION.md](VALIDATION.md).
 
 **Next** · Incorporate additional survey evidence before claiming broader geographic accuracy.
+
+### 11 · Volumetric reconstruction
+
+**Completed** · All 12,076 mapped route midpoints touch a modeled surface. Both detail levels contain solid pavement, water surfaces, street markings, parked vehicles, architectural relief and 1,078 additional airborne-survey building volumes. The optimized model preserves 4,540 ordinary roofs with nonconstant height. Its 25,774 stored connected components, including plant prototypes, passed positive X, Y and Z span, nonzero triangle area, paired-edge and signed-volume tests. The readback sampled the bases of all 17,087 structures. A third linked Blender library keeps streets below the GitHub file size limit. A fresh Blender process read all three libraries and 317 images.
+
+**In progress** · Regenerate the 33 camera views and annotated comparison maps. Validate delivery of the current viewer and models.
+
+**Next** · Recheck the new GitHub checkpoint and portable downloads.

@@ -1,4 +1,5 @@
 import { build } from 'esbuild';
+import { gzipSync } from 'node:zlib';
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -16,16 +17,18 @@ if (
   throw Error('Check the GLB and its readback report');
 const parts = [];
 for (let i = 0; i < model.length; i += 6 * 1024 * 1024)
-  parts.push(model.subarray(i, i + 6 * 1024 * 1024));
+  parts.push(gzipSync(model.subarray(i, i + 6 * 1024 * 1024), { level: 5 }));
 const fonts = ['@fontsource-variable/manrope', '@fontsource/ibm-plex-mono'];
 const licenses = ['three', ...fonts].map((x) => str('node_modules/' + x + '/LICENSE')).join('\n');
 const config = {
   sites: JSON.parse(read('reports/cameras.json')),
   credit: read('SOURCES.md').toString() + '\n' + licenses,
+  prefix: 'city-' + createHash('sha256').update(model).digest('hex').slice(0, 12) + '-',
   size: model.length,
   parts: parts.length,
 };
 const result = await build({
+  absWorkingDir: process.cwd(),
   entryPoints: ['viewer.js'],
   bundle: true,
   minify: true,
@@ -60,7 +63,7 @@ mkdirSync(output + '/tiles', { recursive: true });
 for (const file of readdirSync(root + '/master/tiles'))
   if (/^\d+_\d+\.jpg$/.test(file))
     copyFileSync(root + '/master/tiles/' + file, output + '/tiles/' + file);
-parts.forEach((chunk, i) => writeFileSync(output + '/city-' + i + '.bin', chunk));
+parts.forEach((chunk, i) => writeFileSync(output + '/' + config.prefix + i + '.bin', chunk));
 writeFileSync(output + '/index.html', render({}));
 if (process.argv.includes('--offline')) {
   mkdirSync(root + '/packages', { recursive: true });

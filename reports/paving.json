@@ -1,0 +1,176 @@
+{
+  "route_segments": 12076,
+  "length_m": 1548109.17,
+  "bridge_segments": 196,
+  "widths": {
+    "deck_median": 3958,
+    "two_lane_median": 3485,
+    "lane_median": 1652,
+    "one_lane_median": 1147,
+    "osm_width": 966,
+    "trail_surface_median": 459,
+    "class_lane_median": 353,
+    "class_median": 54,
+    "city_width": 2
+  },
+  "lanes_city": 1412,
+  "by_deck": {
+    "bike": {
+      "count": 1198,
+      "median_width_m": 3.05,
+      "length_m": 112148.964
+    },
+    "road": {
+      "count": 7109,
+      "median_width_m": 8.0,
+      "length_m": 1044935.026
+    },
+    "trail": {
+      "count": 552,
+      "median_width_m": 0.3,
+      "length_m": 140685.176
+    },
+    "walk": {
+      "count": 3217,
+      "median_width_m": 1.2,
+      "length_m": 250340.004
+    }
+  },
+  "models": [
+    {
+      "pitch": 32,
+      "vertices": 753608,
+      "triangles": 1511132,
+      "surfaces": [
+        {
+          "kind": "road",
+          "triangles": 850004,
+          "projected_m2": 8122337.064,
+          "top_m": 0.065,
+          "burial_m": 0.18,
+          "removed_slivers": 20,
+          "separated_contacts": 2,
+          "max_centroid_height_error_m": 6.693870983781602e-05
+        },
+        {
+          "kind": "walk",
+          "triangles": 285184,
+          "projected_m2": 279645.96,
+          "top_m": 0.145,
+          "burial_m": 0.21,
+          "removed_slivers": 5,
+          "separated_contacts": 0,
+          "max_centroid_height_error_m": 4.13467149837643e-05
+        },
+        {
+          "kind": "bike",
+          "triangles": 145148,
+          "projected_m2": 322950.644,
+          "top_m": 0.095,
+          "burial_m": 0.24,
+          "removed_slivers": 4,
+          "separated_contacts": 0,
+          "max_centroid_height_error_m": 4.1373103131264743e-05
+        },
+        {
+          "kind": "trail",
+          "triangles": 230796,
+          "projected_m2": 79088.914,
+          "top_m": 0.05,
+          "burial_m": 0.27,
+          "removed_slivers": 8,
+          "separated_contacts": 0,
+          "max_centroid_height_error_m": 0.00011974490876127952
+        }
+      ],
+      "qa": {
+        "unpaired_edges": 0,
+        "duplicate_edge_pairs": 0,
+        "min_area_m2": 4.769944748358245e-07,
+        "signed_m3": 2222743.1632057647
+      },
+      "bytes": 14204258,
+      "readback": {
+        "connected_solids": 3044,
+        "min_signed_volume_m3": 0.01182652673787743,
+        "perimeter_m": 2924101.4184,
+        "tile_boundary_perimeter_m": 2.1399,
+        "midpoint_hits_any": 12076,
+        "midpoint_hits_same_material": 10849,
+        "midpoint_misses": 0,
+        "midpoints_tested": 12076
+      }
+    },
+    {
+      "pitch": 8,
+      "vertices": 2156920,
+      "triangles": 4317752,
+      "surfaces": [
+        {
+          "kind": "road",
+          "triangles": 2849680,
+          "projected_m2": 8122338.722,
+          "top_m": 0.065,
+          "burial_m": 0.18,
+          "removed_slivers": 124,
+          "separated_contacts": 6,
+          "max_centroid_height_error_m": 8.529930874828784e-05
+        },
+        {
+          "kind": "walk",
+          "triangles": 669592,
+          "projected_m2": 279646.216,
+          "top_m": 0.145,
+          "burial_m": 0.21,
+          "removed_slivers": 52,
+          "separated_contacts": 0,
+          "max_centroid_height_error_m": 0.0004111991978174856
+        },
+        {
+          "kind": "bike",
+          "triangles": 337564,
+          "projected_m2": 322950.973,
+          "top_m": 0.095,
+          "burial_m": 0.24,
+          "removed_slivers": 29,
+          "separated_contacts": 1,
+          "max_centroid_height_error_m": 7.672477235473596e-05
+        },
+        {
+          "kind": "trail",
+          "triangles": 460916,
+          "projected_m2": 79088.427,
+          "top_m": 0.05,
+          "burial_m": 0.27,
+          "removed_slivers": 48,
+          "separated_contacts": 2,
+          "max_centroid_height_error_m": 6.254246615071402e-05
+        }
+      ],
+      "qa": {
+        "unpaired_edges": 0,
+        "duplicate_edge_pairs": 0,
+        "min_area_m2": 4.76837158203125e-07,
+        "signed_m3": 2222741.463701155
+      },
+      "bytes": 40022037,
+      "readback": {
+        "connected_solids": 3046,
+        "min_signed_volume_m3": 0.011826571628006377,
+        "perimeter_m": 2924208.6424,
+        "tile_boundary_perimeter_m": 2.1399,
+        "midpoint_hits_any": 12076,
+        "midpoint_hits_same_material": 10849,
+        "midpoint_misses": 0,
+        "midpoints_tested": 12076
+      }
+    }
+  ],
+  "plan_intersections": {
+    "affected_lines": 911,
+    "affected_buildings": 562,
+    "pairs": 1044,
+    "service_pairs": 672,
+    "summed_pairwise_area_m2": 35461.094
+  }
+}

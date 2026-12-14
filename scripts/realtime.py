@@ -293,14 +293,37 @@ def buildings(model, imagery, table):
     base = np.minimum(active.base_z.to_numpy(),terrain_min-.35)-ORIGIN[2]
     top = active.top_z.to_numpy()-ORIGIN[2]
     assert (base<top).all()
+    # The master supplies relief samples. Keep its triangulation including
+    # concavities, courtyards and all interior height changes at survey sites.
+    with np.load("derived/structures.npz") as master:
+        shape,faces=master["v"],master["f"]
+    limits=np.maximum.accumulate(faces[:,0])
     groups = {}
-    for lo,hi,kind,geom in zip(base,top,active.get("type",["unknown"]*len(active)),local):
-        xy,cap,side = cap_mesh(geom)
+    varied=0
+    for lo,hi,info,geom in zip(base,top,active.itertuples(),local):
+        if info.measured_roof:
+            i=int(info.v0)
+            n=int(info.n_roof)
+            a,b=np.searchsorted(limits,[i,i+2*n])
+            f=faces[a:b]-i
+            assert f.min()==0 and f.max()==2*n-1
+            section=shape[i:i+2*n].copy()
+            xy=section[:n,:2].astype(float)
+            # A few coarse cells dip below the footprint corners.
+            bottom=min(lo,ground(*(xy+ORIGIN[:2]).T,PITCH).min()-.35-ORIGIN[2])
+            section[n:,2]=bottom
+            roof_faces=f.max(axis=1)<n
+            cap,side=f[roof_faces],f[~roof_faces]
+            if np.ptp(section[:n,2])>.001:
+                varied+=1
+        else:
+            xy,cap,side=cap_mesh(geom)
+            section=np.column_stack((np.tile(xy,(2,1)),np.repeat([lo,hi],len(xy))))
         mat,uv = imagery.roof(xy+ORIGIN[:2])
         group = groups.setdefault(mat,dict(pos=[],uv=[],color=[],roof=[],wall=[],n=0))
-        group["pos"].append(np.column_stack((np.tile(xy,(2,1)),np.repeat([lo,hi],len(xy)))))
+        group["pos"].append(section)
         group["uv"].append(np.tile(uv,(2,1)))
-        group["color"].append(np.tile(facade(kind),(2*len(xy),1)))
+        group["color"].append(np.tile(facade(info.type),(2*len(xy),1)))
         group["roof"].append(cap+group["n"])
         group["wall"].append(side+group["n"])
         group["n"] += 2*len(xy)
@@ -320,7 +343,7 @@ def buildings(model, imagery, table):
     return dict(buildings=len(active)+selected.sum().item(), footprint_rows=len(table),
                 landmark_solids=len(special),landmark_triangles=sum(special.values()),special=special,
                 building_triangles=triangles+sum(special.values()),
-                roof_sheets=len(imagery.sheets),
+                ordinary_roofs_with_relief=varied, roof_sheets=len(imagery.sheets),
                 foundation_depth_m=float((terrain_min-ORIGIN[2]-base).min()),
                 roofs_below_all_sampled_corners=int((top+ORIGIN[2]<=terrain_min).sum()))
 
@@ -434,8 +457,16 @@ def landmarks(model,rows,styles):
             if custom or panel:
                 xyz = points[face].reshape(-1,3)
                 tex = uv[a:b][selected].reshape(-1,2).copy()
+                if custom:
+                    # The projected front extends below the street. Keep the
+                    # negative chart V at those vertices for correct interpolation.
+                    # The GLB sampler clamps only after interpolation.
+                    old_z=v[start:stop,2][face].ravel()
+                    floor=tex[:,1]<0
+                    scale=tex[floor,1]/(old_z[floor]-(row.grade_z-ORIGIN[2]))
+                    tex[floor,1]+=(xyz[floor,2]-old_z[floor])*scale
                 tex[:,1] = 1-tex[:,1]
-                components.append(model.primitive(xyz,np.arange(len(xyz)).reshape(-1,3),materials[label],tex if panel else tex.clip(0,1),repeat=panel))
+                components.append(model.primitive(xyz,np.arange(len(xyz)).reshape(-1,3),materials[label],tex,repeat=True))
             else:
                 xyz,tri,_ = subset(points,face)
                 components.append(model.primitive(xyz,tri,materials[label]))
@@ -453,6 +484,12 @@ def main():
                       (furniture,()),(trees,())]:
         report.update(func(model,*args))
         print(func.__name__,len(model.data),"binary bytes",flush=True)
+    from depth import layers, pack
+    report['added_layers']={key:pack(model,key) for key in layers()}
+    report['buildings_before_infill']=report['buildings']
+    if 'infill' in report['added_layers']:
+        report['buildings']+=report['added_layers']['infill']['solids']
+        report['building_triangles']+=report['added_layers']['infill']['triangles']
     print(report,flush=True)
     TARGET.parent.mkdir(exist_ok=True)
     temp = Path("derived/Bentonville.candidate.glb")

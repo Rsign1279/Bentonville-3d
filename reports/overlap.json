@@ -1,7 +1,7 @@
 {
-  "intersecting_pairs": 96,
-  "shared_wall_pairs": 45,
-  "shared_wall_m": 924.4512203472601,
+  "intersecting_pairs": 158,
+  "shared_wall_pairs": 107,
+  "shared_wall_m": 2003.603263132486,
   "positive_area_pairs": 49,
   "sum_area_m2": 703.4090044196057,
   "same_nominal_top_within_1cm": 0,

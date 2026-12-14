@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
-stages=(sources terrain buildings landmarks vegetation materials master realtime controls)
+stages=(sources terrain buildings landmarks vegetation materials depth master realtime controls)
 first=sources
 last=controls
 check=0
@@ -14,7 +14,7 @@ usage() {
 Usage: bash scripts/rebuild.sh [--offline] [--preflight] [--pbf raw/FILE.osm.pbf]
                                [--from STAGE] [--through STAGE]
 Stages in order:
-  sources terrain buildings landmarks vegetation materials master realtime controls
+  sources terrain buildings landmarks vegetation materials depth master realtime controls
 The selected range is inclusive. Start with --preflight to check the environment
 without rebuilding. Use --offline only with a populated project cache.
 An actual rebuild replaces generated models and reports in this working copy.
@@ -155,8 +155,9 @@ inputs = {
     'landmarks': 'buildings.parquet ground8.npz dem.tif dsm.tif dsm2015.tif landmarks.json',
     'vegetation': 'buildings.parquet chm.tif dem.tif dsm.json references/index.json roads.parquet',
     'materials': 'ground8.npz ortho.tif roads.parquet water.parquet landmarks.json dem.tif',
-    'master': 'ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
-    'realtime': 'ground32.npz structures.npz modeled.parquet trees.npz styles.json',
+    'depth': 'ground8.npz ground32.npz ortho.tif structures.npz modeled.parquet trees.npz dsm.tif',
+    'master': 'paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
+    'realtime': 'paving.npz water.npz markings.npz facade_depth.npz infill.npz ground32.npz structures.npz modeled.parquet trees.npz styles.json',
     'controls': 'ground8.npz ground32.npz structures.npz modeled.parquet routes.npz ortho.tif references/index.json',
 }
 for name in inputs.get(first,'').split():
@@ -270,9 +271,17 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             run_py audit tree0 tree1 tree2 tree3 tree4
             run_py cameras
             ;;
+        depth)
+            run_py paving
+            run_py water
+            run_py markings
+            run_py facade_depth
+            if ((offline)); then run_py infill --offline; else run_py infill; fi
+            run_py depth
+            ;;
         master)
             run_blender scripts/sky.py
-            for part in relief buildings main; do run_blender scripts/blend.py -- "$part"; done
+            for part in relief buildings pavement main; do run_blender scripts/blend.py -- "$part"; done
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py -- --reference
             ;;
         realtime)

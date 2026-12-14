@@ -2,7 +2,9 @@
 export function buildGround(scene) {
   scene.updateMatrixWorld(true);
   const terrain = [],
-    buildings = [];
+    buildings = [],
+    decks = [],
+    ponds = [];
   scene.traverse((mesh) => {
     if (!mesh.isMesh || mesh.isInstancedMesh) return;
     // GLTFLoader attaches node extras to the parent of multi-material primitives.
@@ -13,18 +15,38 @@ export function buildGround(scene) {
       if (!group && /^Buildings[ _]/.test(node.name)) group = 'buildings';
     }
     if (group === 'terrain') terrain.push(mesh);
-    if (group === 'buildings' || group === 'landmarks') buildings.push(mesh);
+    const name = mesh.material.name;
+    if (group === 'buildings' || group === 'landmarks' || group === 'infill' || /enamel/i.test(name))
+      buildings.push(mesh);
+    if ((group === 'paving' && !/curb|edge/i.test(name)) || /Entry stair|Crossing/i.test(name))
+      decks.push(mesh);
+    if (group === 'water' && name.startsWith('Water tone')) ponds.push(mesh);
   });
-  const ground = makeGrid(terrain, 32, false);
-  ground.blocked = makeGrid(buildings, 12, true);
+  const base = makeGrid(terrain, 32, false);
+  const solid = makeGrid(buildings, 12, true);
+  const dry = decks.length ? makeGrid(decks, 16, false) : () => null;
+  const wet = makeGrid(ponds, 24, true);
+  // Use the highest actual supporting surface. A bridge deck permits a
+  // crossing even where the underlying water polygon is continuous.
+  function ground(x, z) {
+    const y = base(x, z),
+      top = dry(x, z);
+    return y === null || top === null ? y : Math.max(y, top);
+  }
+  ground.blocked = (x, z) => solid(x, z) || (wet(x, z) && dry(x, z) === null);
+  ground.terrain = base;
   return ground;
 }
 
 function makeGrid(meshes, size, collision) {
+  const offsets = new Map();
   let vertices = 0,
     indices = 0;
   for (const { geometry: g } of meshes) {
-    vertices += g.attributes.position.count;
+    if (!offsets.has(g.attributes.position)) {
+      offsets.set(g.attributes.position, vertices * 3);
+      vertices += g.attributes.position.count;
+    }
     indices += g.index?.count ?? g.attributes.position.count;
   }
   const v = new Float64Array(3 * vertices),
@@ -35,25 +57,28 @@ function makeGrid(meshes, size, collision) {
     z1 = -Infinity,
     base = 0,
     n = 0;
+  const stored = new Set();
   for (const mesh of meshes) {
     const {
       index,
       attributes: { position: p },
     } = mesh.geometry;
+    base = offsets.get(p);
     const m = mesh.matrixWorld.elements;
-    for (let i = 0; i < p.count; i++) {
-      const a = base + 3 * i,
-        x = p.getX(i),
-        y = p.getY(i),
-        z = p.getZ(i);
-      v[a] = m[0] * x + m[4] * y + m[8] * z + m[12];
-      v[a + 1] = m[1] * x + m[5] * y + m[9] * z + m[13];
-      v[a + 2] = m[2] * x + m[6] * y + m[10] * z + m[14];
-      x0 = Math.min(x0, v[a]);
-      x1 = Math.max(x1, v[a]);
-      z0 = Math.min(z0, v[a + 2]);
-      z1 = Math.max(z1, v[a + 2]);
-    }
+    if (!stored.has(p))
+      for (let i = 0; i < p.count; i++) {
+        const a = base + 3 * i,
+          x = p.getX(i),
+          y = p.getY(i),
+          z = p.getZ(i);
+        v[a] = m[0] * x + m[4] * y + m[8] * z + m[12];
+        v[a + 1] = m[1] * x + m[5] * y + m[9] * z + m[13];
+        v[a + 2] = m[2] * x + m[6] * y + m[10] * z + m[14];
+        x0 = Math.min(x0, v[a]);
+        x1 = Math.max(x1, v[a]);
+        z0 = Math.min(z0, v[a + 2]);
+        z1 = Math.max(z1, v[a + 2]);
+      }
     // Upward-facing triangles exclude the terrain skirt, footing caps and walls.
     // Projected roofs preserve concavities and open courtyards.
     for (let i = 0; i < (index?.count ?? p.count); i += 3) {
@@ -65,7 +90,7 @@ function makeGrid(meshes, size, collision) {
       faces[n++] = b;
       faces[n++] = c;
     }
-    base += 3 * p.count;
+    stored.add(p);
   }
   if (!n && collision) return () => false;
   if (!n) throw new Error('No terrain surfaces in the city model');
@@ -98,6 +123,7 @@ function makeGrid(meshes, size, collision) {
   return function query(x, z) {
     if (!(x >= x0 && x <= x1 && z >= z0 && z <= z1)) return collision ? false : null;
     const k = Math.floor((z - z0) / size) * width + Math.floor((x - x0) / size);
+    let highest = null;
     for (let i = start[k]; i < start[k + 1]; i++) {
       const t = entries[i],
         a = faces[t],
@@ -115,8 +141,9 @@ function makeGrid(meshes, size, collision) {
       const eps = d * 1e-10;
       if (u < -eps || w < -eps || u + w > d + eps) continue;
       if (collision) return true;
-      return v[a + 1] + (u * (v[b + 1] - v[a + 1]) + w * (v[c + 1] - v[a + 1])) / d;
+      const y = v[a + 1] + (u * (v[b + 1] - v[a + 1]) + w * (v[c + 1] - v[a + 1])) / d;
+      if (highest === null || y > highest) highest = y;
     }
-    return collision ? false : null;
+    return collision ? false : highest;
   };
 }

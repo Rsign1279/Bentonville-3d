@@ -31,12 +31,40 @@ def streets():
                 within_m={str(k):round(100*weights[d<=k].sum()/weights.sum(),3) for k in (2,5,10,20)})
 
 
-def footprints():
+def complete_model():
+    import pandas as pd
     model=gpd.read_parquet('derived/modeled.parquet')
+    fused=gpd.read_parquet('derived/buildings.parquet')
+    data=json.loads(Path('reports/infill.json').read_text())
+    ids=[r['id'] for r in data['buildings']]
+    add=fused.set_index('identifier').loc[ids].reset_index()
+    with np.load('derived/infill8.npz') as d:
+        vertices=d['v']
+    # Each mesh section begins with roof points and ends with a down-facing
+    # foundation cap. Locate that section by its connected vertex labels.
+    from scipy.sparse.csgraph import connected_components
+    from scipy.sparse import coo_matrix
+    f=np.load('derived/infill8.npz')['f']
+    edges=coo_matrix((np.ones(f.size,dtype=np.uint8),(f.ravel(),np.roll(f,1,axis=1).ravel())),shape=(len(vertices),)*2)
+    count,labels=connected_components(edges,directed=False)
+    assert count==len(ids) and np.all(np.diff(labels)>=0)
+    bottom=np.full(count,np.inf)
+    np.minimum.at(bottom,labels,vertices[:,2])
+    add['base_z']=bottom+ORIGIN[2]
+    add['top_z']=[r['z_max_m'] for r in data['buildings']]
+    assert (add.top_z>add.base_z).all()
+    result=pd.concat((model[['identifier','base_z','top_z','geometry']],
+                      add[['identifier','base_z','top_z','geometry']]),ignore_index=True)
+    assert result.identifier.is_unique and len(result)==data['total']
+    return result
+
+
+def footprints():
+    model=complete_model()
     fused=gpd.read_parquet('derived/buildings.parquet')
     assert model.identifier.is_unique and fused.identifier.is_unique
     assert set(model.identifier)<=set(fused.identifier)
-    unknown=np.load('derived/unresolved.npz')
+    unknown=np.load('derived/remaining.npz')
     assert len(unknown['counts'])>=len(fused)-len(model)
     detail={}
     t=sh.STRtree(model.geometry.array)

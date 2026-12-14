@@ -1,0 +1,96 @@
+{
+  "positive_source_overlaps": 172,
+  "shortest_plan_width_m": 0.8184571543326774,
+  "longest_plan_length_m": 801.1437589838041,
+  "modeling_thickness_m": 0.125,
+  "osm_parts": 172,
+  "osm_ids": 172,
+  "area_before_union_m2": 612246.7301246101,
+  "area_after_union_m2": 608818.7115192483,
+  "overlapping_buildings": 11,
+  "clipped_plan_m2": 605511.1682480562,
+  "intermittent_parts": 19,
+  "output_shells": 177,
+  "top_offset_m": 0.025,
+  "lower_offset_m": -0.1,
+  "palette": {
+    "Water tone 1": [
+      60,
+      68,
+      75
+    ],
+    "Water tone 2": [
+      72,
+      81,
+      84
+    ],
+    "Water tone 3": [
+      83,
+      94,
+      93
+    ],
+    "Water tone 4": [
+      106,
+      114,
+      102
+    ],
+    "Water tone 5": [
+      140,
+      142,
+      122
+    ],
+    "Water tone 6": [
+      200,
+      193,
+      154
+    ],
+    "Intermittent basin": [
+      135,
+      124,
+      111
+    ],
+    "Water bank": [
+      56,
+      62,
+      70
+    ]
+  },
+  "grid_32m": {
+    "vertices": 13970,
+    "triangles": 27236,
+    "top_triangles": 7238,
+    "minimum_xyz_extents_m": [
+      3.39599609375,
+      1.85400390625,
+      0.16484451293945312
+    ],
+    "min_face_m2": 1.8650581128284173e-06,
+    "volume_m3": 75688.89836264083,
+    "watertight_consistently_wound_positive_shells": 177,
+    "surface_probes": 50666,
+    "clearance_range_m": [
+      0.024966230615973473,
+      0.025024810573086143
+    ],
+    "bytes": 203270
+  },
+  "grid_8m": {
+    "vertices": 48294,
+    "triangles": 95884,
+    "top_triangles": 33222,
+    "minimum_xyz_extents_m": [
+      3.39599609375,
+      1.85400390625,
+      0.14774322509765625
+    ],
+    "min_face_m2": 1.7957091618252762e-06,
+    "volume_m3": 75688.9091291971,
+    "watertight_consistently_wound_positive_shells": 177,
+    "surface_probes": 232554,
+    "clearance_range_m": [
+      0.024968781508505344,
+      0.02504434809088707
+    ],
+    "bytes": 660152
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "stair": {
+    "cheeks": [
+      {
+        "flight_points": 15,
+        "block_points": 13,
+        "rise_m": 0.8989277613169959,
+        "end_grade_m": 3.1471918829089987,
+        "span_m": [
+          6.336788646316637,
+          5.545186995658171
+        ]
+      },
+      {
+        "flight_points": 12,
+        "block_points": 10,
+        "rise_m": 0.8815868211725784,
+        "end_grade_m": 3.142191882909003,
+        "span_m": [
+          16.893665195576578,
+          17.57496700382229
+        ]
+      }
+    ],
+    "samples": 324,
+    "residual_rms_m": 0.032745915424404165,
+    "span_m": [
+      6.256788646316637,
+      16.973665195576576
+    ],
+    "along_normal_m": [
+      3.205061211160689,
+      3.464741804127158,
+      3.7244223970936265,
+      3.9841029900600953,
+      4.243783583026564,
+      4.503464175993033,
+      4.763144768959501,
+      5.02282536192597,
+      5.282505954892439,
+      5.542186547858908,
+      5.801867140825376,
+      6.061547733791845,
+      6.321228326758314,
+      6.5809089197247825
+    ],
+    "top_navd88_m": [
+      396.31577458373505,
+      396.2091556636863,
+      396.10253674363753,
+      395.9959178235888,
+      395.88929890354,
+      395.7826799834913,
+      395.6760610634425,
+      395.56944214339376,
+      395.46282322334497,
+      395.35620430329624,
+      395.24958538324745,
+      395.1429664631987,
+      395.03634754314993,
+      394.92972862310114
+    ],
+    "base_navd88_m": 394.2005904505057
+  },
+  "awning": {
+    "samples": 203,
+    "residual_rms_m": 0.029559989451656842,
+    "span_m": [
+      11.062925302229996,
+      25.28678687291235
+    ],
+    "projection_m": 1.552089321773266,
+    "plane": [
+      3.0807040247654602,
+      -0.4656631315164755,
+      0.014378444868790329
+    ],
+    "grade_navd88_m": 395.14354998031644
+  },
+  "attachment": {
+    "wall_contact_solids": {
+      "courthouse": 323,
+      "walmart_museum": 259
+    },
+    "valance_seam_vertices": 2,
+    "minimum_seam_inset_m": 0.022002249634624604
+  },
+  "min_triangle_m2": 6.310675579818942e-05,
+  "solids": 583,
+  "vertices": 8242,
+  "triangles": 14208,
+  "min_xyz_extent_m": [
+    0.07501220703125,
+    0.0394287109375,
+    0.04953765869140625
+  ],
+  "counts": {
+    "court ledge": 28,
+    "court sash": 75,
+    "court sill": 25,
+    "court muntin": 44,
+    "court pilaster": 26,
+    "court fanlight": 55,
+    "court arcade": 3,
+    "court door": 6,
+    "court keystone": 3,
+    "court pier": 24,
+    "court signboard": 2,
+    "courthouse lettering": 29,
+    "court stair flight": 1,
+    "court stair cheek": 2,
+    "museum cornice": 9,
+    "museum corbel": 54,
+    "museum pier": 4,
+    "museum sash": 64,
+    "museum muntin": 32,
+    "museum sill": 16,
+    "museum lintel": 16,
+    "museum transom": 3,
+    "museum storefront": 21,
+    "museum pull": 6,
+    "museum fascia": 6,
+    "museum signboard": 2,
+    "walmart_museum lettering": 25,
+    "museum awning": 2
+  }
+}

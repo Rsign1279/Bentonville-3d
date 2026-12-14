@@ -1,11 +1,12 @@
 """Evaluate exposure to coplanar geometry between distinct structure meshes."""
 import json
+from coverage import complete_model
 from pathlib import Path
 import geopandas as gpd
 import shapely as sh
 import numpy as np
 
-df=gpd.read_parquet('derived/modeled.parquet')
+df=complete_model()
 g=df.geometry.array
 a,b=sh.STRtree(g).query(g,predicate='intersects')
 a,b=a[a<b],b[a<b]

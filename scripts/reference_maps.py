@@ -1,6 +1,7 @@
 """Plot an annotated USGS/USDA reference map for each camera target."""
 from pathlib import Path
 import json
+from coverage import complete_model
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -19,7 +20,7 @@ OUT.mkdir(parents=True,exist_ok=True)
 def main():
     references={r['id']:r for r in json.loads((BASE/'index.json').read_text())}
     df=gpd.read_parquet('derived/buildings.parquet')
-    model=gpd.read_parquet('derived/modeled.parquet')
+    model=complete_model()
     gaps=df[~df.identifier.isin(model.identifier)]
     sites={s['id']:s for s in json.loads(Path('derived/landmarks.json').read_text())}
     for key,ref in references.items():
