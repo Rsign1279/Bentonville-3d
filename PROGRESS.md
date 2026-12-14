@@ -256,3 +256,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Integrate the street and traffic data, instanced trees, graphics profiles and chase view into the project. Build the new 8 m and 32 m presentations from matching sources.
 
 **Next** · Verify controls, benchmark the release, compare the same camera starts, render, scan, publish and rebuild the GitHub checkout.
+
+### 32 · Shared streets, vegetation and exterior models
+
+**Completed** · Verified the phase 31 push at `7dcb9eb`. Repeated the entire baseline after moving the East Central start 12 m west for a clear lane. Rebuilt both terrain variants of the street layer. The 32 m layer has 115,000 trees, 65,202 fitting and lamp instances and 182 parked-car inserts. Verified 511 nodes and 381 images in the linked city and the 150,039,988-byte single-file export. The new Blender master passed its full opening check, including linked studies and material bindings.
+
+**In progress** · Test the browser integration. A detail swap revealed missing bounds during a graphics preset change. The corrected instance renderer passed the regression and the original frustum checks.
+
+**Next** · Finish matched browser and Cycles shots, validate the four profiles, benchmark and check the historical tours. Rebuild downloads, publish the final viewer and validate from a fresh clone.

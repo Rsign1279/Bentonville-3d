@@ -1,0 +1,50 @@
+{
+  "sha256": "c48eaed5782cbe687936c3ec9a123db547f4363e063fa6a7aa0d1da15bb19ed0",
+  "bytes": 977024,
+  "stride": 16,
+  "kinds": [
+    "pole",
+    "tower",
+    "wire",
+    "hydrant",
+    "lid",
+    "lamp",
+    "marker",
+    "mail",
+    "hedge",
+    "stucco",
+    "stone",
+    "gate",
+    "apron",
+    "porch",
+    "garage",
+    "brow"
+  ],
+  "counts": {
+    "pole": 476,
+    "tower": 85,
+    "wire": 477,
+    "hydrant": 2238,
+    "gate": 15,
+    "lid": 10504,
+    "marker": 1105,
+    "lamp": 4772,
+    "apron": 7291,
+    "garage": 5028,
+    "porch": 6886,
+    "mail": 7243,
+    "hedge": 4028,
+    "stone": 1415,
+    "stucco": 1389,
+    "brow": 8112
+  },
+  "sources": {
+    "OSM": 1039,
+    "OSM gate side": 15,
+    "station": 18618,
+    "NAIP inferred": 12319,
+    "residential elevation": 14998,
+    "apron accent": 7243,
+    "front garden": 6832
+  }
+}

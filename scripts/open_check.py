@@ -13,7 +13,7 @@ assert folder.name=='master' and bpy.data.filepath.endswith('Bentonville.blend')
 assert tuple(scene['origin'])==(391000.,4025000.,350.)
 assert scene.unit_settings.system=='METRIC' and scene.unit_settings.scale_length==1
 assert scene.render.engine=='CYCLES'
-assert sorted(x.name for x in bpy.data.libraries)==['Aquatics.blend','Architecture.blend','Campuses.blend','Interiors.blend','Relief.blend','Streets.blend']
+assert sorted(x.name for x in bpy.data.libraries)==['Aquatics.blend','Architecture.blend','Campuses.blend','Interiors.blend','Ozarks.blend','Relief.blend','Streets.blend']
 for lib in bpy.data.libraries:
     assert lib.filepath.startswith('//') and (folder/lib.filepath[2:]).is_file()
 images=set()
@@ -79,6 +79,8 @@ import blend_grove
 import blend_interiors
 import blend_water
 import blend_landmark4
+import blend_world5
+blend_world5.check(scene)
 blend_landmark4.check(scene)
 blend_water.check(scene)
 blend_interiors.check(folder.parent,scene)

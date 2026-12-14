@@ -11,3 +11,6 @@
 *.hdr filter=lfs diff=lfs merge=lfs -text
 sandbox/BentonvilleSandbox.zip filter=lfs diff=lfs merge=lfs -text
 reports/habitat.bin filter=lfs diff=lfs merge=lfs -text
+realtime/Finishes.bin filter=lfs diff=lfs merge=lfs -text
+reports/verges.bin filter=lfs diff=lfs merge=lfs -text
+reports/ridge.bin filter=lfs diff=lfs merge=lfs -text
