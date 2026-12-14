@@ -168,3 +168,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · At this checkpoint the final archive generation, remote verification and independent rebuild follow the commit. The [delivery check](scripts/verify_delivery.sh) requires a clean tree and the exact remote revision. The final local receipt at `packages/LOCAL_CHECKS.txt` records the tested revision, archive hashes and fresh checkout evidence outside the tracked tree.
 
 **Next** · Preserve the dated coverage distinctions and the inspection list in [BLOCKERS.md](BLOCKERS.md). Further visual work needs more recent elevation observations and licensed facade references. The present measurements do not establish smooth GPU performance or uniform photographic fidelity.
+
+### 21 · Interior baseline and room design
+
+**Completed** · Resumed on GitHub main at `277c2e1`. Extracted 17,412 envelopes from the shipped GLB. Captured eight original entry views and used six for ten synchronized turns each, with two additional warm-up turns per site. The original portable HTML matches the phase 20 timing record. Median entry-view frame time was 1,343.5 ms on CPU WebGL.
+
+**In progress** · Fit interpretive room studies to the public building outlines. Use public place and land-use evidence for programs, and keep actual private layouts unknown. Use original furniture, positive activities and procedural finishes. Keep the original full footprint available for inspection.
+
+**Next** · Verify the room footprints, optimize the visitor, build the Blender and GLB room assets, then repeat the browser, performance, gallery and checkout tests.
