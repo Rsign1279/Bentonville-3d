@@ -79,3 +79,9 @@ The four [procedural layers](scripts/landmark4) reuse the project coordinate ori
 
 * [Crystal Bridges](docs/crystal4.md) uses the 2025 orthophoto, elevation data, historic shell and © OpenStreetMap contributors' [north addition outline](https://www.openstreetmap.org/relation/8240824) under ODbL 1.0. Both cameras show the expanded campus despite the different dates of the photographs.
 * The [Community Center](docs/bcc4.md), [Bentonville High School](docs/bhs4.md) and [West High School](docs/west4.md) studies identify the site controls and judgment calls for the entrances, roof equipment, grounds and architectural materials. The photographs provide no calibrated camera or survey. These layers do not replace the dated height inventory.
+
+## World rendering
+
+[USGS 3D Elevation Program](https://www.usgs.gov/3d-elevation-program), [3DEP elevation service](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer), United States Geological Survey, public domain. The [request and digests](reports/ridge.json) describe a 64.16 km square in NAD83 / UTM 15N, sampled in metres at 160 m with bilinear interpolation. The [backdrop generator](scripts/ridge.py) keeps every other sample and depresses overlap below the existing surveyed terrain. This supports the distant horizon only. It does not extend the traversable street network. The original terrain remains the authority for elevations and collision.
+
+The [procedural material library](scripts/ozark_maps.py) derives aggregate, sealant, joints, plaster and brushed metal from mathematical fields with a fixed seed. No image input is required. The street detail uses the previously credited city and state GIS, OpenStreetMap and ortho layers. Simulated lane occupation, walkers, signal phases, furniture and weathering are illustrative. See [credits](CREDITS.md#world-rendering).

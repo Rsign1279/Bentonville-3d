@@ -248,3 +248,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress at this checkpoint** · Replay desktop and touch tours, recheck water launches and bank exits, scan and push main. Verify the expanded downloads, open the remote checkout with Blender and rebuild the web files from that exact commit. The delivery process records these post-commit results in `packages/LOCAL_CHECKS.txt` alongside the downloadable archives.
 
 **Next** · Hardware GPU measurements, calibrated photography and an independent site survey would resolve the [remaining limitations](BLOCKERS.md#realism-pass-4). The seven private references remain outside the repository.
+
+### 31 · Citywide material and terrain inputs
+
+**Completed** · Verified main at `d9133b5` locally and remotely and preserved the exact portable page for a six-camera baseline. Recovered 3 GB from temporary verification products. Measured 60 software-rendered frames, recorded the six prior views and checked twelve original PBR maps. The USGS 3DEP horizon contains 40,401 samples. It recesses 1,593 locations where it would interfere with the surveyed city relief.
+
+**In progress** · Integrate the street and traffic data, instanced trees, graphics profiles and chase view into the project. Build the new 8 m and 32 m presentations from matching sources.
+
+**Next** · Verify controls, benchmark the release, compare the same camera starts, render, scan, publish and rebuild the GitHub checkout.

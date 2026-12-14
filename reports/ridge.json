@@ -1,0 +1,15 @@
+{
+  "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=358920,3992920,423080,4057080&bboxSR=26915&imageSR=26915&size=401,401&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image",
+  "source": "d4f2679a8dd497a6cc7129e20d0fd8844659721d9e0cf0f93092a6d6b4baafa9",
+  "sha256": "6acd19946fce6ab91eeb2d44ff987d002856c9d8a2032953a2a8c765c653478c",
+  "spacing_m": 320,
+  "samples": 40401,
+  "origin": [
+    391000,
+    4025000,
+    350
+  ],
+  "original_min_m": 235.7412872314453,
+  "original_max_m": 536.50732421875,
+  "recessed": 1593
+}
