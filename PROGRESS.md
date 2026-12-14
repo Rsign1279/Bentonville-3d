@@ -142,3 +142,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Expand GIS-based roadside, landmark and plant detail, add drive and night modes, and optimize drawing of existing geometry.
 
 **Next** · Measure the same routes again. Check licenses and rebuild all assets and gallery images from the enhanced scene.
+
+### 18 · District details, field evidence and measured extensions
+
+**Completed** · Repeated the baseline from a clean pre-pass build at idle. Verified 13 attributed photos, 8 aerial windows and 65 sampled colors. Reconstructed the West High roof and both missing additions from 2025 returns on a separate Centerton terrain patch. Added surveyed planting sites, habitat samples, two levels of detailed corridors, park fixtures, landmark relief and a routable street network. Cross-checked 30 duplicate parked vehicles and six repeated BCC amenities against the existing model and removed them from the additions. Blender verified all 80,000 ground cover placements and the city canopy now totals 115,000 tree instances. Depth audits passed on both grids.
+
+**In progress** · Review the new camera views, fine-tune materials and finish the Blender, GLB and viewer builds.
+
+**Next** · Repeat browser controls, render checks, matched frame measurements, GitHub verification and portable package checks.

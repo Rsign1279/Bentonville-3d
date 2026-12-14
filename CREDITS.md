@@ -1,0 +1,65 @@
+# Landmark photograph credits and comparison guide
+
+The 13 original photographs below informed visual checks and small color samples. Open each title to see its author, source file and rights on Wikimedia Commons. The gallery links point to model views. These are visual comparisons across different viewpoints and dates. They cannot establish surveyed dimensions, current signage or sub-meter placement. Some features listed here remain unresolved in the model.
+
+## Photographs
+
+| Original title and source | Author | Date | Rights | Comparison |
+|---|---|---|---|---|
+| [Amazeum Building.jpg](https://commons.wikimedia.org/wiki/File:Amazeum_Building.jpg) | Amazeum | 2022-04-15 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Amazeum. Inspect the deep wood soffit resting on narrow silver posts, the orange entrance and the cedar screen to its right. Use the NAIP frame below for the roof plan. The baseline gallery lacks an entrance view. |
+| [Crystal Bridges Museum of American Art, in Bentonville, Arkansas, with walkway and galleries.jpg](https://commons.wikimedia.org/wiki/File:Crystal_Bridges_Museum_of_American_Art,_in_Bentonville,_Arkansas,_with_walkway_and_galleries.jpg) | Road Travel America from USA | 2012-11-09 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Crystal Bridges](gallery/crystal_bridges.jpg). The view across the pond shows a pale ribbed arch over dark glazing and concrete abutments. Check the lighter span separately from the prominent copper roofs in the aerial render. |
+| [Crystal Bridges Trail.jpg](https://commons.wikimedia.org/wiki/File:Crystal_Bridges_Trail.jpg) | Brandonrush | 2014-08-16 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Compton Gardens](gallery/compton_gardens.jpg). Canopy hides much of the route overhead. From the path, look for a pale bend and a map on a stone plinth. |
+| [Lake Bella Vista Trail 001.jpg](https://commons.wikimedia.org/wiki/File:Lake_Bella_Vista_Trail_001.jpg) | Brandonrush | 2015-07-03 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Lake Bella Vista. The sloping grassy shore and trail marker record the 2015 lake. Use the July 2025 channel below for current terrain. [Wishing Springs](gallery/wishing_springs.jpg) gives nearby trail context only. |
+| [Benton County Courthouse, Bentonville, Arkansas.jpg](https://commons.wikimedia.org/wiki/File:Benton_County_Courthouse,_Bentonville,_Arkansas.jpg) | Brandonrush | 2011-07-08 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Courthouse](gallery/courthouse_eye.jpg). Check five fanlights above the three recessed entrances, the steps and handrails. Light masonry alone misses the depth of the openings. |
+| [COL. SAMUEL W. PEEL HOUSE, BENTONVILLE, BENTON COUNTY, AR.jpg](https://commons.wikimedia.org/wiki/File:COL._SAMUEL_W._PEEL_HOUSE,_BENTONVILLE,_BENTON_COUNTY,_AR.jpg) | JERRYE & ROY KLOTZ MD | 2009-01-06 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Peel Mansion](gallery/peel_mansion.jpg). The porch wraps around the tower with white corner blocks and rails. The dark roof in the aerial can obscure these details. |
+| [Downtown Bentonville, AR.jpg](https://commons.wikimedia.org/wiki/File:Downtown_Bentonville,_AR.jpg) | Brandonrush | 2013-05-27 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Bentonville Square](gallery/square.jpg). Compare the planted corner, red walk border and raised pale edging beside the gray street. Check the curb from the [sidewalk](gallery/square_eye.jpg). |
+| [Downtown Bentonville at Blue Hour.jpg](https://commons.wikimedia.org/wiki/File:Downtown_Bentonville_at_Blue_Hour.jpg) | Brandonrush | 2026-10-13 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Downtown](gallery/downtown.jpg). The rounded cornice of the red brick Terry Block rises above the low white frontage. The blue-hour lighting affects all color samples. |
+| [Bentonville VBT.jpg](https://commons.wikimedia.org/wiki/File:Bentonville_VBT.jpg) | Civil Air Patrol | 2011-05-24 | [Public domain](https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force) | Thaden Field. Compare runway alignment to the [Osage Park](gallery/osage_park.jpg) end. Use 2025 NAIP for the present apron and fieldhouse. The gallery image named thaden depicts the school. |
+| [Walton's Five and Dime store, Bentonville, Arkansas.jpg](https://commons.wikimedia.org/wiki/File:Walton%27s_Five_and_Dime_store,_Bentonville,_Arkansas.jpg) | User Bobak on en.wikipedia | 2006-09-02 | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) | [Walmart Museum](gallery/walmart_museum.jpg). The 2006 frontage has a light parapet above dark openings, which stand out against red brick. This predates renovations. |
+| [Walton five and dime Bentonville AR (14292373504).jpg](https://commons.wikimedia.org/wiki/File:Walton_five_and_dime_Bentonville_AR_(14292373504).jpg) | Russ | 2014-05-28 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Museum street view](gallery/walmart_museum_eye.jpg). Look for four upper windows and the projecting striped awning. The photo cannot establish current lettering or signage. |
+| [Bentonville Public Library.jpg](https://commons.wikimedia.org/wiki/File:Bentonville_Public_Library.jpg) | Brandonrush | 2012-03-23 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Bentonville Public Library](gallery/library.jpg). Check for the curve of the brick drum and pale portico beside the bike racks. The angular gray roof in the aerial hides much of the entrance. |
+| [Bentonville Public Library front porch.jpg](https://commons.wikimedia.org/wiki/File:Bentonville_Public_Library_front_porch.jpg) | Brandonrush | 2026-10-06 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Public library](gallery/library.jpg). Look from the sidewalk toward the columns under layered fascia. The shaded setback and thin white window frames are visible at low sun. |
+
+No Commons photographs are embedded in the scene or distributed with the project. The [sample ledger](reports/references.json) lists direct original URLs, hashes and the locations of all sample patches. Use each file’s linked terms for any reuse of the photograph. Trademarks and third-party rights remain with their owners.
+
+## July 2025 aerial photographs
+
+Credit **U.S. Department of Agriculture, National Agriculture Imagery Program (NAIP), Farm Production and Conservation Business Center, Geospatial Enterprise Operations Branch**. The [national USDA imagery service](https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer) supplied these frames. The [USDA digital rights policy](https://www.usda.gov/policies-and-links) covers public-domain federal material and requests credit. No third-party exception appeared for these images. Use these exports for visualization. Surveying and engineering require other data. See the [acquisition record](docs/refreshed_imagery.md) for processing and rights details.
+
+The city mosaic contains July 11 and July 19 imagery. These are the source dates across the mosaic. A particular window may draw from only one flight. Where an eligible current facade photo was unavailable, the aerial can support roof and site checks only. The four coordinates are west, south, east and north in meters in NAD83 / UTM zone 15N (EPSG 26915).
+
+| NAIP frame | Bounds | Comparison |
+|---|---|---|
+| [Bentonville High](gallery/high_school.jpg) | 392383.85, 4023183.35, 393033.85, 4023833.35 | Trace the pale wings and connector, then check the track to the northwest and parking grid. |
+| Bentonville West High | 382992.00, 4026045.00, 384192.00, 4027245.00 | Separate Centerton campus. Compare the pale L-shaped roof, field to the west, parking to the north and ball diamonds. |
+| [Community Center](gallery/bcc.jpg) | 389770.00, 4021117.00, 390230.00, 4021577.00 | Compare teal roof planes, the offset north end and loop drive, then check the [street perspective](gallery/bcc_eye.jpg). |
+| [Memorial Park](gallery/memorial_park.jpg) | 393220.78, 4025739.11, 394120.78, 4026639.11 | Locate both clusters of ball diamonds, the pool to the west and courts to the northwest. Check fence and seating depth in the scene. |
+| [Thaden Field near Osage Park](gallery/osage_park.jpg) | 390136.00, 4023232.00, 390716.00, 4023812.00 | Compare the tapered hangar by the water, the paved loop and the runway end toward the lake. |
+| Lake Bella Vista | 389405.00, 4031669.00, 390555.00, 4032819.00 | Follow the meandering channel and exposed banks. The 2015 water extent is obsolete. |
+| [Walmart Home Office](gallery/home_office.jpg) | 392440.00, 4024397.00, 393440.00, 4025397.00 | Check pale roofs, angular openings, the pedestrian spine and construction areas on the south side of the new campus. |
+| Amazeum | 392475.00, 4026539.00, 392745.00, 4026809.00 | Trace the main roof against the smaller blue-gray south roof. Use the entrance photograph for the canopy and supports. |
+
+The [West High GeoTIFF](https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=382992%2C4026045%2C384192%2C4027245&bboxSR=26915&imageSR=26915&size=2000%2C2000&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image&mosaicRule=%7B%22where%22%3A+%22year_ts%3D2025+AND+ST%3D%27AR%27%22%7D) covers 1,200 × 1,200 m in 2,000 × 2,000 RGB pixels from the July 11 flight. The two NAIP source names are `m_3609446_ne_15_060_20250711` and `m_3609438_se_15_060_20250711`. The [school polygon](https://www.openstreetmap.org/way/651787802) is entirely outside Bentonville, about 1,764 m from the adopted boundary at its nearest point. Treat this as a separate campus in Centerton. In contrast, about 90% of the [Bella Vista Park polygon](https://www.openstreetmap.org/way/246638663) falls inside the boundary. Polygon credits go to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0.
+
+## Reproduce and verify
+
+After [city imagery preparation](docs/refreshed_imagery.md), run the following commands from the project root with the project Python environment.
+
+```sh
+python scripts/pass1_references.py
+python scripts/pass1_references.py --offline
+```
+
+Use `python scripts/pass1_references.py --west-only` to obtain and verify just `raw/pass1photos/west_high_2025.tif`. The script keeps original photos in the ignored `raw/pass1photos/` cache. It checks their SHA-256 digests and the original SHA-1 values reported by Commons. Author and license fields reflect the Commons metadata at acquisition. Check the linked records for updates before redistribution.
+
+For each NAIP site, the script uses bilinear resampling to form a 500 × 500 RGB reference window. The ledger records SHA-256 for each window in row-major RGB order and for each input GeoTIFF. Each sample is a channel-wise median over a square centered on the listed pixel, with radius 0.7% of the shorter image dimension rounded to the nearest pixel. Pixel coordinates start at the top left. Samples include lighting, reflections and shadows. Use them as color guidance only. A changed image or sample stops verification so that the source and processing can be reviewed.
+
+## Geometry, sky and finishes
+
+This project generated the buildings, trim, trees, street furniture, vehicles, signs, ground cover, night lights, procedural surface maps and HDR sky. The [generation scripts](https://github.com/Rsign1279/Bentonville-3d/tree/main/scripts) and [sandbox source](https://github.com/Rsign1279/Bentonville-3d/tree/main/sandbox) are the originals. No external asset library or audio is included. Spatial measurements and aerial textures have separate sources.
+
+* © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, supplied streets, land use, footprints, water and fixture records.
+* [USGS 3DEP](https://www.usgs.gov/3d-elevation-program), public domain, supplied elevation and surface measurements including the [West High survey](docs/west.md).
+* [Meta and World Resources Institute](https://registry.opendata.aws/dataforgood-fb-forests/), 2024 High Resolution Canopy Height Maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), derived from imagery © 2016 Maxar. See [canopy processing](docs/forest.md).
+* [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), CDLA Permissive 2.0, and Arkansas GIS Office, City of Bentonville GIS Department (#COBGIS) and agency data are used as geographic inputs. The [data ledger](SOURCES.md) records service links, terms, exclusions and limitations. There is no blanket CC grant for these databases.
+* [Three.js](https://github.com/mrdoob/three.js), MIT, and [Manrope](https://github.com/sharanda/manrope) and [IBM Plex Mono](https://github.com/IBM/plex), SIL Open Font License 1.1, ship with license notices in the sandbox's help panel.

@@ -1,0 +1,50 @@
+{
+  "base_stems": 82119,
+  "candidates": 164521,
+  "after_center_exclusion": 124419,
+  "stems": 115000,
+  "added": 32881,
+  "needleleaf_added": 3,
+  "instance_limit_reached": true,
+  "city_trees": 2206,
+  "osm_trees": 23,
+  "airborne_peaks": 30652,
+  "height_from_b24": 4315,
+  "height_from_2015": 26650,
+  "height_from_crown_proxy": 1916,
+  "city_catalog_size": 5141,
+  "within_2m_before": 71,
+  "within_2m_after": 2293,
+  "within_5m_after": 2712,
+  "within_15m_of_street": 9557,
+  "within_15m_of_trail_or_path": 7948,
+  "inside_park": 7182,
+  "km_cells_with_additions": 152,
+  "max_ground_error_m": 3.970193210989237e-05,
+  "min_spacing_m": 3.53159401914234,
+  "min_new_crown_gap_m": 0.07979559527348457,
+  "trunk_exclusion_failures": 0,
+  "roof_overlaps": 0,
+  "height_p05_p50_p95_m": [
+    4.588897705078125,
+    14.599365234375,
+    23.678436279296875
+  ],
+  "radius_p05_p50_p95_m": [
+    1.8964892578125,
+    3.784698724746704,
+    3.949326992034912
+  ],
+  "city_ids_sha256": "f392f042e7c11149e6622bcda8adae4c3feca508b95f731f434d1b412a6382a6",
+  "airborne_tiles": 155,
+  "habitat": {
+    "samples": 232844,
+    "grass": 183112,
+    "shrubs": 47699,
+    "rock_candidates": 2033,
+    "gzip_roundtrip_bytes": 844178,
+    "bytes": 1397064,
+    "sha256": "f966faf03431f7f87996cf01aa2741efcdb333a94f08d43aba3305181ad301a9",
+    "minimum_spacing_m": 2.8284271247461903
+  }
+}

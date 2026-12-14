@@ -1,0 +1,548 @@
+{
+  "sources": [
+    "OSM",
+    "USGS 3DEP",
+    "USDA NAIP July 2025",
+    "Microsoft",
+    "Arkansas GIS Office"
+  ],
+  "lod": [
+    {
+      "grid_m": 32,
+      "vertices": 94397,
+      "triangles": 150994,
+      "solids": 9450,
+      "min_xyz_extent_m": [
+        0.02294921875,
+        0.02099609375,
+        0.034000396728515625
+      ],
+      "minimum_volume_m3": 0.00013805377636799676,
+      "estimated_glb_geometry_bytes": 2038728,
+      "solids_per_site": {
+        "Crystal Bridges Museum of American Art": {
+          "eave or coping": 1093,
+          "plinth": 412,
+          "glazing": 412,
+          "lintel": 412,
+          "sill": 412,
+          "transom": 412,
+          "mullion": 412,
+          "north span": 31,
+          "south span": 22,
+          "west upper": 13,
+          "west lower": 13,
+          "east fan": 20,
+          "oval fan": 14,
+          "entry wing": 26,
+          "great hall": 14
+        },
+        "Bentonville Public Library": {
+          "eave or coping": 341,
+          "plinth": 52,
+          "glazing": 52,
+          "lintel": 52,
+          "sill": 52,
+          "transom": 52,
+          "mullion": 52,
+          "brick drum": 1,
+          "drum crown": 1,
+          "drum window": 12,
+          "swept fascia": 3,
+          "arcade post": 11,
+          "post capital": 11,
+          "library skylight": 2,
+          "curb": 4,
+          "roof crossbar": 13
+        },
+        "Scott Family Amazeum": {
+          "eave or coping": 45,
+          "plinth": 13,
+          "glazing": 13,
+          "lintel": 13,
+          "sill": 13,
+          "transom": 13,
+          "mullion": 30,
+          "atrium glass": 1,
+          "curtain mullion": 9,
+          "atrium rail": 4,
+          "entry surround": 1,
+          "door frame": 2,
+          "doors": 4,
+          "pull": 4,
+          "soffit board": 19,
+          "overhang": 1,
+          "joist": 6,
+          "portico post": 4,
+          "curved screen": 7,
+          "cedar fin": 81,
+          "south hall rib": 50,
+          "upper service bay": 1,
+          "curb": 2,
+          "roof crossbar": 6
+        },
+        "8th Street Market": {
+          "eave or coping": 339,
+          "market skylight": 1,
+          "curb": 2,
+          "roof crossbar": 12
+        },
+        "The Momentary": {
+          "eave or coping": 479,
+          "plinth": 14,
+          "glazing": 14,
+          "lintel": 14,
+          "sill": 14,
+          "transom": 14,
+          "mullion": 14,
+          "glazed link": 1,
+          "curb": 6,
+          "roof crossbar": 15,
+          "plant screen": 2
+        },
+        "Bentonville High School": {
+          "eave or coping": 719,
+          "plinth": 42,
+          "glazing": 42,
+          "lintel": 42,
+          "sill": 42,
+          "transom": 42,
+          "mullion": 42,
+          "roof vent": 18,
+          "curb": 36,
+          "roof crossbar": 72
+        },
+        "Washington Junior High School": {
+          "eave or coping": 74
+        },
+        "Ruth Barker Middle School": {
+          "eave or coping": 67
+        },
+        "Bentonville High School north building": {
+          "eave or coping": 59
+        },
+        "Peel Mansion": {
+          "eave or coping": 154,
+          "balcony": 1,
+          "porch post": 4,
+          "porch rail": 6,
+          "baluster": 22,
+          "corner quoin": 30,
+          "roof fold": 3
+        },
+        "Thaden School \u00b7 Thaden Library": {
+          "eave or coping": 102,
+          "standing seam": 29
+        },
+        "Thaden School \u00b7 South Hall east": {
+          "eave or coping": 10,
+          "standing seam": 95
+        },
+        "Thaden School \u00b7 South Hall west": {
+          "eave or coping": 7,
+          "standing seam": 30
+        },
+        "Thaden School \u00b7 Home Building": {
+          "eave or coping": 7,
+          "standing seam": 54
+        },
+        "Thaden School \u00b7 Great Hall": {
+          "eave or coping": 4,
+          "standing seam": 35
+        },
+        "Memorial Park": {
+          "basket support": 16,
+          "backboard": 8,
+          "basket rim": 96,
+          "field post": 426,
+          "field rail": 426,
+          "swimming pool": 1,
+          "lane separator": 8,
+          "pool coping": 6,
+          "goal post": 44,
+          "goal bar": 22,
+          "net post": 32,
+          "net band": 112,
+          "net mesh": 336,
+          "tennis court": 12,
+          "court line": 48,
+          "singles line": 24,
+          "service line": 24,
+          "service divider": 12
+        },
+        "Bella Vista Lake Trail": {
+          "trail deck": 1,
+          "stringer": 64,
+          "rail post": 34,
+          "handrail": 32,
+          "rail": 32,
+          "rail brace": 32
+        }
+      }
+    },
+    {
+      "grid_m": 8,
+      "vertices": 96345,
+      "triangles": 155058,
+      "solids": 9408,
+      "min_xyz_extent_m": [
+        0.02294921875,
+        0.02099609375,
+        0.034000396728515625
+      ],
+      "minimum_volume_m3": 0.00013805377636799676,
+      "estimated_glb_geometry_bytes": 2086488,
+      "solids_per_site": {
+        "Crystal Bridges Museum of American Art": {
+          "eave or coping": 1093,
+          "plinth": 405,
+          "glazing": 405,
+          "lintel": 405,
+          "sill": 405,
+          "transom": 405,
+          "mullion": 405,
+          "north span": 31,
+          "south span": 22,
+          "west upper": 13,
+          "west lower": 13,
+          "east fan": 20,
+          "oval fan": 14,
+          "entry wing": 26,
+          "great hall": 14
+        },
+        "Bentonville Public Library": {
+          "eave or coping": 341,
+          "plinth": 52,
+          "glazing": 52,
+          "lintel": 52,
+          "sill": 52,
+          "transom": 52,
+          "mullion": 52,
+          "brick drum": 1,
+          "drum crown": 1,
+          "drum window": 12,
+          "swept fascia": 3,
+          "arcade post": 11,
+          "post capital": 11,
+          "library skylight": 2,
+          "curb": 4,
+          "roof crossbar": 13
+        },
+        "Scott Family Amazeum": {
+          "eave or coping": 45,
+          "plinth": 13,
+          "glazing": 13,
+          "lintel": 13,
+          "sill": 13,
+          "transom": 13,
+          "mullion": 30,
+          "atrium glass": 1,
+          "curtain mullion": 9,
+          "atrium rail": 4,
+          "entry surround": 1,
+          "door frame": 2,
+          "doors": 4,
+          "pull": 4,
+          "soffit board": 19,
+          "overhang": 1,
+          "joist": 6,
+          "portico post": 4,
+          "curved screen": 7,
+          "cedar fin": 81,
+          "south hall rib": 50,
+          "upper service bay": 1,
+          "curb": 2,
+          "roof crossbar": 6
+        },
+        "8th Street Market": {
+          "eave or coping": 339,
+          "market skylight": 1,
+          "curb": 2,
+          "roof crossbar": 12
+        },
+        "The Momentary": {
+          "eave or coping": 479,
+          "plinth": 14,
+          "glazing": 14,
+          "lintel": 14,
+          "sill": 14,
+          "transom": 14,
+          "mullion": 14,
+          "glazed link": 1,
+          "curb": 6,
+          "roof crossbar": 15,
+          "plant screen": 2
+        },
+        "Bentonville High School": {
+          "eave or coping": 719,
+          "plinth": 42,
+          "glazing": 42,
+          "lintel": 42,
+          "sill": 42,
+          "transom": 42,
+          "mullion": 42,
+          "roof vent": 18,
+          "curb": 36,
+          "roof crossbar": 72
+        },
+        "Washington Junior High School": {
+          "eave or coping": 74
+        },
+        "Ruth Barker Middle School": {
+          "eave or coping": 67
+        },
+        "Bentonville High School north building": {
+          "eave or coping": 59
+        },
+        "Peel Mansion": {
+          "eave or coping": 154,
+          "balcony": 1,
+          "porch post": 4,
+          "porch rail": 6,
+          "baluster": 22,
+          "corner quoin": 30,
+          "roof fold": 3
+        },
+        "Thaden School \u00b7 Thaden Library": {
+          "eave or coping": 102,
+          "standing seam": 29
+        },
+        "Thaden School \u00b7 South Hall east": {
+          "eave or coping": 10,
+          "standing seam": 95
+        },
+        "Thaden School \u00b7 South Hall west": {
+          "eave or coping": 7,
+          "standing seam": 30
+        },
+        "Thaden School \u00b7 Home Building": {
+          "eave or coping": 7,
+          "standing seam": 54
+        },
+        "Thaden School \u00b7 Great Hall": {
+          "eave or coping": 4,
+          "standing seam": 35
+        },
+        "Memorial Park": {
+          "basket support": 16,
+          "backboard": 8,
+          "basket rim": 96,
+          "field post": 426,
+          "field rail": 426,
+          "swimming pool": 1,
+          "lane separator": 8,
+          "pool coping": 6,
+          "goal post": 44,
+          "goal bar": 22,
+          "net post": 32,
+          "net band": 112,
+          "net mesh": 336,
+          "tennis court": 12,
+          "court line": 48,
+          "singles line": 24,
+          "service line": 24,
+          "service divider": 12
+        },
+        "Bella Vista Lake Trail": {
+          "trail deck": 1,
+          "stringer": 64,
+          "rail post": 34,
+          "handrail": 32,
+          "rail": 32,
+          "rail brace": 32
+        }
+      }
+    }
+  ],
+  "sites": {
+    "Crystal Bridges Museum of American Art": {
+      "osm_id": "r8240824",
+      "roof_source": "site_mixed",
+      "roof_faces": 25133,
+      "roof_z_navd88_m": [
+        366.821,
+        386.42
+      ]
+    },
+    "Bentonville Public Library": {
+      "osm_id": "w424950621",
+      "roof_source": "lidar",
+      "roof_faces": 12377,
+      "roof_z_navd88_m": [
+        398.133,
+        403.403
+      ]
+    },
+    "Scott Family Amazeum": {
+      "osm_id": "w533182186",
+      "roof_source": "lidar",
+      "roof_faces": 183,
+      "roof_z_navd88_m": [
+        396.4,
+        402.84
+      ]
+    },
+    "8th Street Market": {
+      "osm_id": "w896842909",
+      "roof_source": "lidar",
+      "roof_faces": 19923,
+      "roof_z_navd88_m": [
+        396.405,
+        400.291
+      ]
+    },
+    "The Momentary": {
+      "osm_id": "w896842916",
+      "roof_source": "lidar",
+      "roof_faces": 12735,
+      "roof_z_navd88_m": [
+        396.013,
+        420.775
+      ]
+    },
+    "Bentonville High School": {
+      "osm_id": "w952075842",
+      "roof_source": "lidar2015",
+      "roof_faces": 30535,
+      "roof_z_navd88_m": [
+        401.402,
+        418.632
+      ]
+    },
+    "Washington Junior High School": {
+      "osm_id": "w912555497",
+      "roof_source": "lidar2015",
+      "roof_faces": 394,
+      "roof_z_navd88_m": [
+        404.234,
+        408.284
+      ]
+    },
+    "Ruth Barker Middle School": {
+      "osm_id": "w967683316",
+      "roof_source": "lidar2015",
+      "roof_faces": 381,
+      "roof_z_navd88_m": [
+        405.455,
+        411.765
+      ]
+    },
+    "Bentonville High School north building": {
+      "osm_id": "w952075843",
+      "roof_source": "lidar2015",
+      "roof_faces": 227,
+      "roof_z_navd88_m": [
+        408.761,
+        410.971
+      ]
+    },
+    "Peel Mansion": {
+      "osm_id": "w1002587034",
+      "roof_source": "site_2015",
+      "roof_faces": 2052,
+      "roof_z_navd88_m": [
+        405.45,
+        406.91
+      ]
+    },
+    "Thaden School \u00b7 Thaden Library": {
+      "osm_id": "w1072902859",
+      "roof_source": "microsoft_partial",
+      "roof_faces": 2662,
+      "roof_z_navd88_m": [
+        398.192,
+        398.192
+      ]
+    },
+    "Thaden School \u00b7 South Hall east": {
+      "osm_id": "w912503501",
+      "roof_source": "microsoft",
+      "roof_faces": 8,
+      "roof_z_navd88_m": [
+        396.904,
+        396.904
+      ]
+    },
+    "Thaden School \u00b7 South Hall west": {
+      "osm_id": "w1072902849",
+      "roof_source": "microsoft",
+      "roof_faces": 5,
+      "roof_z_navd88_m": [
+        396.034,
+        396.034
+      ]
+    },
+    "Thaden School \u00b7 Home Building": {
+      "osm_id": "w912503502",
+      "roof_source": "microsoft_partial",
+      "roof_faces": 5,
+      "roof_z_navd88_m": [
+        398.081,
+        398.081
+      ]
+    },
+    "Thaden School \u00b7 Great Hall": {
+      "osm_id": "w1072902858",
+      "roof_source": "microsoft_partial",
+      "roof_faces": 2,
+      "roof_z_navd88_m": [
+        398.168,
+        398.168
+      ]
+    },
+    "Memorial Park": {
+      "osm_id": "w254750618",
+      "pitches": {
+        "w1420653704": "basketball",
+        "w1420653703": "basketball",
+        "w145170104": "baseball",
+        "w145170105": "baseball",
+        "w1420653702": "basketball",
+        "w145170109": "basketball",
+        "w145170110": "baseball",
+        "w145170103": "baseball",
+        "w145170111": "pool",
+        "w145170113": "baseball",
+        "w145170112": "baseball",
+        "w145170106": "baseball",
+        "w145170114": "baseball",
+        "w145170108": "baseball",
+        "w625603922": "soccer",
+        "w625603915": "soccer",
+        "w625603916": "soccer",
+        "w625603918": "soccer",
+        "w625603917": "soccer",
+        "w625603921": "soccer",
+        "w625603920": "soccer",
+        "w625603919": "soccer",
+        "w625603923": "soccer",
+        "w625603924": "soccer",
+        "w625603925": "soccer",
+        "w585897686": "beachvolleyball",
+        "w585897685": "beachvolleyball",
+        "w1247967134": "tennis",
+        "w254751224": "tennis",
+        "w1247967146": "tennis",
+        "w254751223": "tennis",
+        "w254751222": "tennis",
+        "w1247967154": "tennis",
+        "w585897687": "beachvolleyball",
+        "w254751228": "beachvolleyball",
+        "w1247967140": "tennis",
+        "w254751227": "tennis",
+        "w1247967158": "tennis",
+        "w254751226": "tennis",
+        "w1247967164": "tennis",
+        "w254751225": "tennis"
+      },
+      "inside_city": true
+    },
+    "Bella Vista Lake Trail": {
+      "osm_id": "w246638655",
+      "length_m": 27.378408207787714,
+      "width_m": 3.05,
+      "width_source": "deck_median",
+      "inside_city": true
+    }
+  }
+}

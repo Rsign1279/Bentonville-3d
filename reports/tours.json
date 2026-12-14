@@ -1,0 +1,290 @@
+[
+  {
+    "name": "I-49 · southeast over the highway",
+    "id": "tour_i49",
+    "ref": "tour_i49",
+    "position": [
+      3257.23,
+      2192.51,
+      102.61048
+    ],
+    "target": [
+      3362.0,
+      2095.0,
+      42.98918
+    ],
+    "lens": 33,
+    "view": "aerial",
+    "agl_m": 62
+  },
+  {
+    "name": "Bentonville West High School · Centerton",
+    "id": "tour_west",
+    "ref": "tour_west",
+    "position": [
+      -7456.0,
+      1744.0,
+      247.02362
+    ],
+    "target": [
+      -7416.0,
+      1624.0,
+      73.40155
+    ],
+    "lens": 20,
+    "view": "aerial",
+    "agl_m": 185
+  },
+  {
+    "name": "Bentonville High School · main campus",
+    "id": "tour_bhs",
+    "ref": "tour_bhs",
+    "position": [
+      1846.0,
+      -1716.0,
+      230.6991
+    ],
+    "target": [
+      1763.0,
+      -1488.0,
+      59.69687
+    ],
+    "lens": 30,
+    "view": "aerial",
+    "agl_m": 187
+  },
+  {
+    "name": "Scott Family Amazeum · entrance",
+    "id": "tour_amazeum",
+    "ref": "tour_amazeum",
+    "position": [
+      1545.0,
+      1714.0,
+      50.33726
+    ],
+    "target": [
+      1572.74,
+      1701.69,
+      47.552
+    ],
+    "lens": 34,
+    "view": "aerial",
+    "agl_m": 8.5
+  },
+  {
+    "name": "Lake Bella Vista · trail bridge",
+    "id": "tour_bella",
+    "ref": "tour_bella",
+    "position": [
+      -1375.0,
+      7381.0,
+      -20.54236
+    ],
+    "target": [
+      -1356.68,
+      7397.81,
+      -38.46374
+    ],
+    "lens": 27,
+    "view": "aerial",
+    "agl_m": 18.7
+  },
+  {
+    "name": "Thaden Field · fieldhouse and apron",
+    "id": "tour_thaden",
+    "ref": "tour_thaden",
+    "position": [
+      -495.0,
+      -1601.0,
+      118.17254
+    ],
+    "target": [
+      -574.0,
+      -1478.0,
+      48.66266
+    ],
+    "lens": 34,
+    "view": "aerial",
+    "agl_m": 76
+  },
+  {
+    "name": "Bentonville Public Library · rotunda",
+    "id": "tour_library",
+    "ref": "tour_library",
+    "position": [
+      554.0,
+      379.0,
+      52.78839
+    ],
+    "target": [
+      572.84,
+      402.86,
+      50.05326
+    ],
+    "lens": 32,
+    "view": "aerial",
+    "agl_m": 9.2
+  },
+  {
+    "name": "Memorial Park · aquatic center and diamonds",
+    "id": "tour_memorial",
+    "ref": "tour_memorial",
+    "position": [
+      2370.0,
+      1027.0,
+      239.18903
+    ],
+    "target": [
+      2634.0,
+      1118.0,
+      47.32399
+    ],
+    "lens": 29,
+    "view": "aerial",
+    "agl_m": 195
+  },
+  {
+    "name": "Razorback Greenway · Mile 34",
+    "id": "tour_greenway",
+    "ref": "tour_greenway",
+    "position": [
+      1142.0,
+      491.0,
+      56.41338
+    ],
+    "target": [
+      1170.0,
+      471.2,
+      41.37468
+    ],
+    "lens": 26,
+    "view": "aerial",
+    "agl_m": 16
+  },
+  {
+    "name": "Southwest Bentonville · Jasmine Street",
+    "id": "tour_southwest",
+    "ref": "tour_southwest",
+    "position": [
+      -2691.0,
+      -3737.0,
+      216.77936
+    ],
+    "target": [
+      -2480.0,
+      -3601.0,
+      46.38751
+    ],
+    "lens": 32,
+    "view": "aerial",
+    "agl_m": 178
+  },
+  {
+    "name": "Crystal Bridges · between the galleries",
+    "id": "tour_bridges",
+    "ref": "tour_bridges",
+    "position": [
+      1042.0,
+      2040.0,
+      22.35585
+    ],
+    "target": [
+      1042.0,
+      2094.0,
+      16.02548
+    ],
+    "lens": 25,
+    "view": "aerial",
+    "agl_m": 12.3
+  },
+  {
+    "name": "The Momentary · tower and grounds",
+    "id": "tour_museum",
+    "ref": "tour_museum",
+    "position": [
+      1218.0,
+      197.0,
+      116.93335
+    ],
+    "target": [
+      1119.0,
+      273.0,
+      58.38943
+    ],
+    "lens": 26,
+    "view": "aerial",
+    "agl_m": 72
+  },
+  {
+    "name": "8th Street Market · halls and skylights",
+    "id": "tour_market",
+    "ref": "tour_market",
+    "position": [
+      1453.0,
+      54.0,
+      126.91494
+    ],
+    "target": [
+      1352.0,
+      134.0,
+      49.61035
+    ],
+    "lens": 30,
+    "view": "aerial",
+    "agl_m": 83
+  },
+  {
+    "name": "Memorial Park · tennis courts",
+    "id": "tour_courts",
+    "ref": "tour_courts",
+    "position": [
+      2334.0,
+      1423.0,
+      108.43844
+    ],
+    "target": [
+      2314.4,
+      1501.0,
+      43.13781
+    ],
+    "lens": 31,
+    "view": "aerial",
+    "agl_m": 66
+  },
+  {
+    "name": "Peel Mansion · east porch",
+    "id": "tour_peel",
+    "ref": "tour_peel",
+    "position": [
+      -611.0,
+      581.1,
+      56.07982
+    ],
+    "target": [
+      -634.45,
+      586.07,
+      53.11402
+    ],
+    "lens": 34,
+    "view": "aerial",
+    "agl_m": 7.4
+  },
+  {
+    "name": "Thaden School · south campus",
+    "id": "tour_campus",
+    "ref": "tour_campus",
+    "position": [
+      779.0,
+      -293.0,
+      132.83927
+    ],
+    "target": [
+      686.0,
+      -154.0,
+      49.52314
+    ],
+    "lens": 32,
+    "view": "aerial",
+    "agl_m": 91
+  }
+]

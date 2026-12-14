@@ -1,0 +1,15 @@
+# Exterior material atlas
+
+Six repeating pages cover horizontal siding, fired brick, curtain glazing, profiled metal, precast concrete and timber. Each pairs a 448 × 384 sRGB JPEG with a matching linear grayscale roughness PNG in [master/finishes](../master/finishes). Files use the existing per-material repeat samplers, so neighboring pages cannot bleed into one another when filtered. A renderer can reuse each pair with several wall tints.
+
+[procedural.py](../scripts/procedural.py) constructs all twelve images from original equations, periodic noise and layered architectural patterns. There are no downloaded image, font or material inputs. The code uses NumPy, SciPy and Pillow. It evaluates twice the target resolution along each axis before downsampling. Seeds are fixed per material. Roughness varies at mortar joints, board faces, metal edges, window trim and glass. The curtain wall uses a dark spandrel and transom while the precast and metal pages use ribbon windows. Blinds, reflections, mineral deposits, wood knots and reveal shading are illustrative. These opaque material patterns do not establish measured window locations or interior spaces.
+
+[facade_uv.py](../scripts/facade_uv.py) measures horizontal distance along the existing walls. It joins nearly straight runs before fitting whole bays near the nominal 3.8 m width. Mirroring some runs balances the number of repeats around closed boundaries. This permits a single position index for each shared corner. Short returns below 2.4 m use the edge of the page. The nominal vertical interval is 3.3 m. A residential pane is centered at 1.68 m above the chart origin with a nominal width of 1.72 m and height of 1.56 m, matching the sandbox relief convention. The sandbox also adjusts to local terrain and individual edge length, so its panel alignment can vary.
+
+The Blender master uses original wall heights and vertical chart origins. The real-time writer reverses V for glTF, converts grayscale roughness to the green channel and reuses the color atlases. Ordinary roof imagery stays registered to the [USDA NAIP aerials](refreshed_imagery.md). Existing landmark roof zones, the courthouse front and Walmart Museum front retain their dedicated materials. Their credits and measurements are in [landmarks](landmarks.md) and the [source ledger](../SOURCES.md).
+
+## Rebuild and checks
+
+In the project Python environment run `python scripts/procedural.py --walls-only` to regenerate the six pairs without rebuilding tree assets. The normal materials phase generates the same pages. Rebuild both scene exports to incorporate them.
+
+The generator decodes each image and checks format, dimensions and value range. The UV pass checks wall topology and coordinate finiteness. Applying it to the full structures inventory and the retained buildings preserved every roof and custom-front UV and all vertical coordinates byte for byte. The indexed fallback chart also produced finite UVs on the measured infill walls. These checks establish rendering compatibility. They do not validate real-world finish colors, openings or reflectance.

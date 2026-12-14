@@ -1,0 +1,107 @@
+{
+  "count": 80000,
+  "prototypes": 9,
+  "meshes": [
+    {
+      "index": 0,
+      "faces": 304,
+      "vertices": 190,
+      "closed_positive_solids": 19,
+      "roots_sampled": 57,
+      "maximum_plan_radius_m": 0.5213
+    },
+    {
+      "index": 1,
+      "faces": 336,
+      "vertices": 210,
+      "closed_positive_solids": 21,
+      "roots_sampled": 63,
+      "maximum_plan_radius_m": 0.5391
+    },
+    {
+      "index": 2,
+      "faces": 348,
+      "vertices": 216,
+      "closed_positive_solids": 21,
+      "roots_sampled": 54,
+      "maximum_plan_radius_m": 0.5251
+    },
+    {
+      "index": 3,
+      "faces": 772,
+      "vertices": 450,
+      "closed_positive_solids": 32,
+      "roots_sampled": 32,
+      "maximum_plan_radius_m": 0.9711
+    },
+    {
+      "index": 4,
+      "faces": 772,
+      "vertices": 450,
+      "closed_positive_solids": 32,
+      "roots_sampled": 32,
+      "maximum_plan_radius_m": 0.9519
+    },
+    {
+      "index": 5,
+      "faces": 772,
+      "vertices": 450,
+      "closed_positive_solids": 32,
+      "roots_sampled": 32,
+      "maximum_plan_radius_m": 0.909
+    },
+    {
+      "index": 6,
+      "faces": 120,
+      "vertices": 66,
+      "closed_positive_solids": 3,
+      "roots_sampled": 3,
+      "maximum_plan_radius_m": 0.5912
+    },
+    {
+      "index": 7,
+      "faces": 140,
+      "vertices": 78,
+      "closed_positive_solids": 4,
+      "roots_sampled": 4,
+      "maximum_plan_radius_m": 0.5652
+    },
+    {
+      "index": 8,
+      "faces": 160,
+      "vertices": 90,
+      "closed_positive_solids": 5,
+      "roots_sampled": 5,
+      "maximum_plan_radius_m": 0.5857
+    }
+  ],
+  "source_sha256": "9c4dbf164c3494c829be9592d0fb1f9346c1dc7930122e1f67b82fe6ac8d77ee",
+  "source_samples": 232844,
+  "grass": 56467,
+  "shrubs": 21500,
+  "rock_candidates": 2033,
+  "by_prototype": [
+    18781,
+    18805,
+    18881,
+    7093,
+    7192,
+    7215,
+    682,
+    657,
+    694
+  ],
+  "minimum_point_spacing_m": 2.8284271247461903,
+  "8": {
+    "minimum_exposure_at_checked_vertices_m": 0.06381829106248915,
+    "minimum_root_burial_m": 0.00899815643883528,
+    "median_anchor_burial_m": 0.006000518798828125,
+    "maximum_anchor_burial_m": 0.3386058807373047
+  },
+  "32": {
+    "minimum_exposure_at_checked_vertices_m": 0.06817202817182988,
+    "minimum_root_burial_m": 0.00899829606375846,
+    "median_anchor_burial_m": 0.006000041961669922,
+    "maximum_anchor_burial_m": 0.15113306045532227
+  }
+}

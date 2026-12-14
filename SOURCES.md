@@ -58,3 +58,7 @@ Mapped features also use © OpenStreetMap contributors under ODbL 1.0. Roof and 
 
 
 [Ground visits](docs/ground_visits.md) derive from the same OSM, Microsoft and AGIO building inventory. Each outline was clipped against the resolved survey polygons and transformed to local metric coordinates. A ground visit is a visualization of a mapped footprint, with no attributed roof height. The [visit data](reports/ground_visits.json) retain upstream identifiers. The ODbL terms above apply to the OSM-derived database.
+
+## Realism pass 1
+
+See [CREDITS.md](CREDITS.md) for the 13 photographs, 8 aerial comparisons, creators, source links, individual licenses and changes. The [West High patch](docs/west.md) adds USGS public-domain 3DEP survey 15SUA830260, USDA NAIP July 2025 and the adjoining OSM building in Centerton. [Planting](docs/plantings.md), [ground cover](docs/understory.md), [streetscape](docs/streetscape.md), [corridor](docs/corridors.md), [driving](docs/driving.md), [landmark](docs/places.md) and [facade](docs/finishes.md) notes identify geographic evidence and design estimates. The original geographic inputs retain their individual terms.
