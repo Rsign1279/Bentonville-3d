@@ -1,5 +1,6 @@
 """Reproject the aerial mosaic into master UV tiles and GIS roughness masks."""
 import json
+import hashlib
 from pathlib import Path
 import re
 
@@ -38,7 +39,9 @@ def main():
     tiles=np.load('derived/ground8.npz')['tiles']
     sites=json.loads(Path('derived/landmarks.json').read_text())
     print('Tagged width polygons',n,'water',len(regions)-n,flush=True)
-    with rio.Env(GDAL_CACHEMAX=128*1024**2), rio.open('derived/ortho.tif') as ortho:
+    with rio.Env(GDAL_CACHEMAX=128*1024**2), rio.open('derived/naip_2025.tif') as ortho:
+        assert ortho.crs.to_epsg()==26915 and all(abs(s-.60)<.001 for s in ortho.res)
+        manifest={}
         for k,(x,y) in enumerate(tiles):
             bb=sh.box(x,y,x+TILE,y+TILE)
             basename=f'{x}_{y}'
@@ -46,12 +49,12 @@ def main():
             rough=OUT/(basename+'_r.png')
             detail=any(bb.distance(sh.Point(s['x'],s['y']))<180 for s in sites[:12])
             size=3200 if detail else 2048
-            if not path.exists():
-                w=from_bounds(*bb.bounds,ortho.transform)
-                a=ortho.read(window=w,out_shape=(3,size,size),boundless=True,
-                             resampling=rio.enums.Resampling.bilinear)
-                assert a.std()>1
-                Image.fromarray(a.transpose(1,2,0)).save(path,quality=91 if detail else 86,subsampling=0 if detail else 2)
+            w=from_bounds(*bb.bounds,ortho.transform)
+            a=ortho.read(window=w,out_shape=(3,size,size),boundless=True,
+                         resampling=rio.enums.Resampling.bilinear)
+            assert a.std()>1 and (a.max(axis=0)<4).mean()<.05
+            Image.fromarray(a.transpose(1,2,0)).save(path,quality=91 if detail else 86,subsampling=0 if detail else 2)
+            manifest[path.name]=hashlib.sha256(path.read_bytes()).hexdigest()
             if not rough.exists():
                 pairs=[(regions[t], 165 if t<n else 32) for t in sorted(index.query(bb))]
                 z=rasterize(pairs,out_shape=(TILE,TILE),fill=211,dtype='uint8',
@@ -63,7 +66,12 @@ def main():
             with Image.open(OUT/f'{x}_{y}{suffix}') as a:
                 a.load()
                 assert a.width==a.height and a.width>=1024
-    print('All master rasters decoded')
+    primary=json.loads(Path('derived/naip_2025.json').read_text())
+    assert len(manifest)==primary['city']['tiles']
+    result=dict(source='USDA FPAC-BC GEO NAIP 2025',selected=primary['primary_names'],
+                requests=primary['city']['windows'],tiles=manifest)
+    Path('reports/imagery2025.json').write_text(json.dumps(result,indent=2)+'\n')
+    print('All master rasters decoded',len(manifest))
 
 if __name__=='__main__':
     main()

@@ -6,6 +6,12 @@ Primary sources retrieved 13 December 2026. Supplemental survey access on 14 Dec
 
 © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). City of Bentonville GIS Department (#COBGIS). Arkansas GIS Office, ADOP 2023 and elevation services. USGS 3DEP and The National Map. USDA National Agriculture Imagery Program. Microsoft Global ML Building Footprints. Arkansas composite building contributors including FEMA and ORNL. Meta and World Resources Institute, High Resolution Canopy Height Maps, 2024. Source imagery for CHM © 2016 Maxar. Accessed 13 December 2026.
 
+## July 2025 imagery and project dates
+
+**USDA National Agriculture Imagery Program (NAIP), Farm Production and Conservation Business Center (FPAC-BC), Geospatial Enterprise Operations (GEO) Branch** supplied the [July 11 and 19, 2025 mosaic](docs/refreshed_imagery.md) through the [USDA ImageServer](https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer). The [federal rights notice](https://www.usda.gov/policies-and-links) permits reuse of public material with credit. The [derivative tile manifest](reports/imagery2025.json) gives request and output digests. We tiled and resampled the 0.60 m RGB imagery for all 151 terrain tiles and ordinary roof textures. Use for illustration only. Earlier ADOP and NAIP windows remain inputs for historical comparisons and detail tracing.
+
+The [12 project summaries](docs/changes.md) use City of Bentonville GIS Department (#COBGIS) public permit, planning and bond records. No separate municipal open redistribution license was found. Linked pages from the city, AWSOM and Crystal Bridges retain their respective copyrights. Only location checks and short factual summaries are included. The four 2027 dates are estimates. OSM footprint and name matching follows the ODbL attribution below.
+
 ## Data used
 
 | Source and version | Terms and application |

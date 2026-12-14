@@ -110,3 +110,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Replace dated aerial coverage, model Clarendon Heights, improve Bentonville Community Center and identify dated 2026 changes and 2027 plans.
 
 **Next** · Check all entry points again with the new meshes and verify both deliverable formats from GitHub.
+
+### 14 · City imagery and dates
+
+**Completed** · The phase 13 checkpoint reached GitHub at `19c257c`. Replaced 151 terrain JPEGs from 59 July 2025 USDA image requests, checked every output digest and decoded every image and mask. The resulting 2025 imagery also supplies ordinary building roofs. Checked twelve dated records against local snapshots. Four 2027 estimates are separated from the 2026 record group.
+
+**In progress** · Assemble the detailed neighborhood and community center, remove superseded geometry and add the dated destinations to the viewer.
+
+**Next** · Export, recheck the entire building index, render the new cameras and verify the current files against GitHub.

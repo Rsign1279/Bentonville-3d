@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Tiger Boulevard overpass",
+    "year": 2027,
+    "local": [
+      2674.02,
+      2758.7
+    ],
+    "note": "The city estimates a spring 2027 start for the proposed I-49 overpass with pedestrian and bicycle routes.",
+    "url": "https://www.bentonvillebond.com/streets"
+  },
+  {
+    "name": "NE J Street interchange",
+    "year": 2027,
+    "local": [
+      1727.6,
+      3221.66
+    ],
+    "note": "The city estimates a fall 2027 start for the proposed connection to I-49. The marker is on the in-city corridor.",
+    "url": "https://www.bentonvillebond.com/streets"
+  },
+  {
+    "name": "Water Tower Road",
+    "year": 2027,
+    "local": [
+      4067.81,
+      462.58
+    ],
+    "note": "The city lists two phases as complete and estimates an April 2027 start for phase three. The pin marks the corridor.",
+    "url": "https://www.bentonvillebond.com/streets"
+  },
+  {
+    "name": "SW 2nd and O drainage",
+    "year": 2027,
+    "local": [
+      -1435.43,
+      1001.07
+    ],
+    "note": "The city estimates April 2027 completion for stormwater collection work along O Street.",
+    "url": "https://www.bentonvillebond.com/drainage"
+  },
+  {
+    "name": "Rainbow Curve",
+    "year": 2026,
+    "local": [
+      311.57,
+      -3029.15
+    ],
+    "note": "Work began August 3, 2026 at Walton Boulevard and Highway 12. The city estimates completion in the third quarter of 2028.",
+    "url": "https://www.bentonvillebond.com/streets"
+  },
+  {
+    "name": "AWSOM Whole Health Campus",
+    "year": 2026,
+    "local": [
+      3849.62,
+      1229.6
+    ],
+    "note": "The Alice L. Walton Foundation and Mercy broke ground on this specialty care campus on September 17, 2026.",
+    "url": "https://awsomwholehealth.org/news/groundbreaking-awsom-whole-health-campus"
+  },
+  {
+    "name": "Crystal Bridges expansion",
+    "year": 2026,
+    "local": [
+      1053.36,
+      2064.7
+    ],
+    "note": "The museum opened its 114,000-square-foot expansion in June 2026 and the Ozark Discovery Canopy in October.",
+    "url": "https://crystalbridges.org/news/ozark-discovery-canopy-opens-on-the-crystal-bridges-campus"
+  },
+  {
+    "name": "Phillips Park renovations",
+    "year": 2026,
+    "local": [
+      933.51,
+      -2598.03
+    ],
+    "note": "The city recorded the phase three renovation plan on May 5, 2026. Construction status remains unverified.",
+    "url": "https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/323/query?where=PROJECT+%3D+%27LSD26-0005%27&outFields=PROJECT%2CPCNAME%2CPCDATE&returnGeometry=false&f=pjson&outSR=26915"
+  },
+  {
+    "name": "Walmart Home Office",
+    "year": 2026,
+    "local": [
+      2223.16,
+      -246.44
+    ],
+    "note": "The city lists occupancy certificates for Always, Change, Together and Upstream. The four permits were finalized January 22, 2026.",
+    "url": "https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/188/query?where=PERMIT_NO+IN+%28%27COM20-0061%27%2C%27COM20-0060%27%2C%27COM20-0059%27%2C%27COM20-0066%27%29&outFields=PERMIT_NO%2CPERMIT_TYPE%2CSTATUS%2CFINALED&returnGeometry=true&f=pjson&outSR=26915"
+  },
+  {
+    "name": "Bud’s Preserve coffee shop",
+    "year": 2026,
+    "local": [
+      1818.04,
+      -528.93
+    ],
+    "note": "The city lists an occupancy certificate for the site mapped as Onyx Coffee. The permit was finalized May 28, 2026.",
+    "url": "https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/188/query?where=PERMIT_NO+IN+%28%27COM24-0009%27%29&outFields=PERMIT_NO%2CPERMIT_TYPE%2CSTATUS%2CFINALED&returnGeometry=true&f=pjson&outSR=26915"
+  },
+  {
+    "name": "300 E Central Avenue",
+    "year": 2026,
+    "local": [
+      794.58,
+      887.9
+    ],
+    "note": "The city lists an occupancy certificate at the mapped mixed-use garage. Permit COM22-0048 was finalized November 6, 2026.",
+    "url": "https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/188/query?where=PERMIT_NO+IN+%28%27COM22-0048%27%29&outFields=PERMIT_NO%2CPERMIT_TYPE%2CSTATUS%2CFINALED&returnGeometry=true&f=pjson&outSR=26915"
+  },
+  {
+    "name": "SW I Street hangars",
+    "year": 2026,
+    "local": [
+      -624.15,
+      -1820.81
+    ],
+    "note": "The city lists occupancy certificates at four mapped hangars on SW I Street. The permits were finalized May 21, 2026.",
+    "url": "https://gis.bentonvillear.com/arcgis/rest/services/Planning/Community_Development23/MapServer/188/query?where=PERMIT_NO+IN+%28%27COM24-0040%27%2C%27COM25-0010%27%2C%27COM24-0032%27%2C%27COM24-0031%27%29&outFields=PERMIT_NO%2CPERMIT_TYPE%2CSTATUS%2CFINALED&returnGeometry=true&f=pjson&outSR=26915"
+  }
+]
