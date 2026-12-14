@@ -134,3 +134,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Publish this checkpoint and verify the final commit in a new GitHub checkout. Use [the remote verification script](scripts/verify_delivery.sh) to repeat the checkout and Blender test. Final archive digests and verification results accompany the delivery outside Git.
 
 **Next** · Future revisions need citywide point coverage, verified interiors, surveyed control data and post-construction observation before claiming 2027 conditions. The dated register preserves the city’s estimates.
+
+### 17 · Realism pass 1 baseline
+
+**Completed** · GitHub and the clean checkout matched `f455de2`. The previous delivery check loaded all 317 images and 37 cameras, produced a downtown test frame and rebuilt 167 browser assets. Captured the portable version at six sites and measured four synchronized camera turns at 960 × 600 on Chromium SwiftShader, with 40 samples after warmup. [Baseline data](reports/benchmark_before.json) include frame times and draw counts.
+
+**In progress** · Expand GIS-based roadside, landmark and plant detail, add drive and night modes, and optimize drawing of existing geometry.
+
+**Next** · Measure the same routes again. Check licenses and rebuild all assets and gallery images from the enhanced scene.
