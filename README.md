@@ -1,4 +1,4 @@
-![Swimming among fish and pond sliders at Lake Bentonville](docs/tide/shoal.jpg)
+![Crystal Bridges at dusk, rendered from the Blender master](docs/campuses/cycles/crystal_dusk.jpg)
 
 # Bentonville, Arkansas · 3D city model
 
@@ -13,9 +13,24 @@ This georeferenced reconstruction covers the full 92.72 km² municipal terrain. 
 * The starting view shows [Clarendon Heights](docs/clarendon.md). Select **Show lots** for all 74 parcels or **Enter a home…** for any of the 72 residential lots. Lot 37 uses a measured construction frame. Inspect the [sidewalks and driveways](docs/clarendon_roads.md) and [illustrative exterior trim](docs/clarendon_trim.md) up close.
 * Choose **Bentonville Community Center** to see the [roof and entry](docs/bcc.md), [courts, parking and planting](docs/bcc_site.md). The menu includes 48 places and 12 dated project records.
 * Select a building and choose **Enter building**. Each of the 17,411 city volumes and the [West High building](docs/west.md) has [furnished rooms](docs/entry.md). Switch rooms from the menu, walk with WASD or the joystick, drag to look and press **Esc** or **Exit** to return. **Open shell** shows the complete footprint.
-* Press **B** or the building icon to jump to any inventory number. The 1,954 sites without supported heights and the Crystal Bridges north addition offer [ground visits](docs/ground_visits.md) within their mapped outlines. Choose **See from above** to locate the site in the surrounding neighborhood.
+* Press **B** or the building icon to jump to any inventory number. The 1,954 sites without supported heights and the Crystal Bridges north addition retain their original [ground visits](docs/ground_visits.md) within their mapped outlines. Choose **See from above** to locate the site in the surrounding neighborhood.
 * Select **Drive** or press **V**. Hold **W** to accelerate, use **A** and **D** to choose turns, **S** to reverse and **Space** to brake. The **I-49** button jumps to the interstate. The car follows [mapped roads](docs/driving.md). Press **N** or select the moon for night lighting.
 * Open [the district gallery](gallery/pass1.html) locally for 16 new views, six before-and-after sliders and three night scenes. [Photo credits](CREDITS.md) identify the photographers, licenses and the features visible in each reference.
+
+## Realism pass 4 · Four landmarks in seven views
+
+Press **L** or choose **Landmark views**. Pick a camera, change the light to **Day**, **Dusk** or **Night**, then select **Enter building**. **Exit** returns to the exterior. **R** restores the selected camera. Walk, fly, drive and swim remain available. The schools and Community Center retain their safe-zone labels.
+
+Open [the comparison gallery](gallery/campuses.html) from a local checkout for matching views of the previous model and the revision. Switch between the live scene captures and Blender Cycles. The gallery can compare a private local photo beside either render. It clears the photo when changing views. No supplied photo is bundled or used as a texture.
+
+| Views | Landmark | What to inspect |
+|---|---|---|
+| 1–2 | [Crystal Bridges](docs/crystal4.md) | Ribbed copper spans, lamps, glazing, ponds and the north addition. Both angles show the expanded campus. |
+| 3–4 | [Community Center](docs/bcc4.md) | Brick canopy piers, lanterns, entry drive and a LiDAR-fitted red slide. |
+| 5–6 | [Bentonville High](docs/bhs4.md) | The campus plan, field, parking courts, cream lettering and gate. |
+| 7 | [West High](docs/west4.md) | Metal-clad wings, entrance and striped bus court in Centerton. |
+
+[Web comparisons](docs/campus-comparison.jpg) · [Blender views](docs/campus-plates.jpg) · [Open the cameras in Blender](docs/campus_blender.md) · [Validation](VALIDATION.md#15--realism-pass-4) · [Rebuild](docs/rebuild.md#realism-pass-4)
 
 ## Realism pass 3 · Water and collisions
 
@@ -41,7 +56,8 @@ In Blender, use the scene selector and search for **Interior study**. Press Nump
 
 | File | What to do |
 |---|---|
-| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Aquatics.blend`, `Architecture.blend`, `Interiors.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Aquatics.blend`, `Architecture.blend`, `Campuses.blend`, `Interiors.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [City with all four campuses](realtime/BentonvilleCampuses.gltf) | Keep the `realtime/` folder intact. The glTF references `BentonvilleWater.glb` and [four separate GLB files](realtime/campuses). Use a glTF 2.0 loader with `EXT_mesh_gpu_instancing`. The sandbox handles interaction, room loading and changing illumination. |
 | [Exterior city GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 92.6 MB model uses a 32 m terrain grid, measured roof relief where supported and 115,000 tree instances. [Compatibility and checks](docs/realtime.md). |
 | [Dimensions in metres](reports/dimensions.csv) | Read the axis spans and volume of each connected part in the optimized model, including separate tree trunks and crowns. See the [measurement guide](docs/volumes.md). |
 | [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 32 aerial and five eye-level renders with annotated USDA imagery at 32 locations. All reference images look down from above. |
@@ -69,6 +85,10 @@ Coverage and visual fidelity vary by district. The shell model omits most real p
 
 ![Square and Crystal Bridges, before on the left and after on the right](docs/pass1-comparison.jpg)
 
+### Pack a single GLB
+
+The [full campus assembly](realtime/BentonvilleCampuses.gltf) uses five Git LFS buffers so no repository file exceeds 100 MB. For a single 115 MB exterior model, run `.venv/bin/python scripts/campus_glb.py` after installing the verification dependencies. Open `packages/BentonvilleCampuses.glb` in a loader with mesh instancing. Use the sandbox for the furnished interior transitions and lighting controls.
+
 ## Coordinates
 
 Blender uses local east, north and up. Add 391,000 to X and 4,025,000 to Y for NAD83 / UTM zone 15N (EPSG 26915). Add 350 to Z for elevation in metres. The NAVD88 interpretation of the state terrain is supported by a [USGS raster comparison](docs/elevation.md). The GLB uses right-handed Y-up coordinates, so the corresponding glTF position is (X, Z, −Y). [Datum conversion](scripts/georef.py) and [survey checks](docs/controls.md) document the remaining uncertainties. Do not use the model to set construction grades or locate property lines.
@@ -89,6 +109,8 @@ From the project root, install the validation dependencies and check both files.
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/realtime_check.py
+.venv/bin/python scripts/check_campus_models.py
+.venv/bin/python scripts/campus_delivery.py
 blender -b -t 4 --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py
 ```
 

@@ -5,6 +5,8 @@ import { habitat } from './habitat.js';
 import { lighting } from './lighting.js';
 let lights, drawLists, updateHabitat, night=false;
 import { createPhysics } from './physics.js';
+import {campusLayers,contactLayer} from './campuses.js';
+let campusArt,campusView=null,illumination='day';
 import { aquatic } from './aquatic.js';
 import { swimController } from './swim.js';
 import {instancePass} from './frustum.js';
@@ -103,7 +105,7 @@ function resize() {
   );
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
-  camera.fov = camera.aspect < 1 ? 74 : 58;
+  camera.fov = lens();
   camera.updateProjectionMatrix();
   dirty = true;
 }
@@ -120,12 +122,14 @@ function configure() {
       side: T.BackSide,
       depthWrite: false,
       vertexShader:
-        'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);}',
+        'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position.z=gl_Position.w;}',
       fragmentShader:
         'varying vec3 d; void main(){float y=pow(clamp(normalize(d).y*1.85,0.,1.),.68);gl_FragColor=vec4(mix(vec3(.80,.86,.87),vec3(.35,.64,.88),y),1.);}',
     }),
   );
-  sky.renderOrder = -1;
+  // Shade clouds only at background pixels after opaque geometry. Drawing
+  // opaque buildings before the orthophoto also avoids covered tile reads.
+  sky.renderOrder = 1000;
   sky.frustumCulled = false;
   const ambient=new T.HemisphereLight();
   scene.add(sky, ambient, sun, sun.target);
@@ -254,7 +258,11 @@ async function mount(root) {
   });
   root.add(creeks.scene);
   ground = buildGround(root);
+  const contact=await contactLayer(cfg);
+  root.add(contact);
   physics = await createPhysics(root,ground,cfg);
+  root.remove(contact);
+  campusArt=campusLayers(scene,cfg,()=>{renderer.shadowMap.needsUpdate=true;dirty=true;},hud);
   const materials = new Set();
   root.traverse((obj) => {
     if (!obj.isMesh) return;
@@ -280,6 +288,7 @@ async function mount(root) {
     if (/^Vehicle glazing/.test(m.name)) { m.roughness=.17; m.metalness=.29; }
     const match = /^Ortho (\d+) E (\d+) N$/.exec(m.name);
     if (match) {
+      obj.renderOrder=30;
       const [, e, n] = match;
       tiles.push({ id: e + '_' + n, x: +e - 391000 + 512, z: 4025000 - n - 512, mat: m, lo: m.map });
     }
@@ -678,7 +687,69 @@ function leave() {
   renderer.shadowMap.needsUpdate=true;
   dirty = true;
 }
+function lens(){
+  if(!campusView||room||swim?.active)return camera.aspect<1?74:58;
+  const a=campusView;
+  const increase=Math.min(1.6,Math.max(1,a.aspect/camera.aspect));
+  return Math.min(80,360/Math.PI*Math.atan(Math.tan(a.fov*Math.PI/360)*increase));
+}
+function lightAt(key){
+  illumination=key;
+  night=key==='night';
+  if(key==='dusk')lights.dusk();else lights.setNight(night);
+  $('campusLight').value=key;
+  $('twilight').setAttribute('aria-pressed',String(night));
+  $('twilight').title=night?'Return to daylight (N)':'Night lighting (N)';
+  renderer.shadowMap.needsUpdate=true;
+  dirty=true;
+}
+function clearCampus(){
+  if(!campusView)return;
+  campusView=null;
+  $('campusDock').hidden=true;
+  $('campus').setAttribute('aria-pressed','false');
+  if(illumination==='dusk')lightAt('day');
+  dirty=true;
+}
+function frameCampus(v){
+  if(!ready||!v)return;
+  if(swim.active)swim.cancel();
+  swim.stop();
+  leave();
+  clearMotion();
+  setMode(false);
+  campusArt.retry(v.site);
+  campusView=v;
+  $('campusDock').hidden=false;
+  $('campus').setAttribute('aria-pressed','true');
+  area.jump({id:'campus'});
+  $('destination').textContent=cfg.campuses.art[v.site].title;
+  pos.copy(point(v.eye));
+  face(point(v.target));
+  lightAt(v.light);
+  detail();
+}
+function campusControls(){
+  const menu=$('campusMenu'),select=$('campusView');
+  const captions=['Crystal Bridges · Dusk over the ponds','Crystal Bridges · Copper roofs',
+    'Community Center · Drop-off','Community Center · Pool and slide',
+    'Bentonville High · Campus','Bentonville High · Tiger entrance','West High · Bus court'];
+  cfg.campuses.views.forEach((v,i)=>select.append(new Option(captions[i],v.id)));
+  $('campus').onclick=()=>{
+    if(!ready)return;
+    clearMotion();select.value='';menu.showModal();
+  };
+  select.onchange=()=>{
+    const v=cfg.campuses.views.find(x=>x.id===select.value);
+    if(v){menu.close();frameCampus(v);$('campusEnter').focus({preventScroll:true});}
+  };
+  $('campusClose').onclick=()=>menu.close();
+  $('campusEnter').onclick=()=>{if(campusView)enter(entryIndex.list[campusView.building-1]);};
+  $('campusLight').onchange=e=>{lightAt(e.target.value);e.target.blur();};
+  $('campusDismiss').onclick=()=>{clearCampus();$('destination').textContent=place.name;};
+}
 function jump() {
+  clearCampus();
   swim?.stop();
   leave();
   if (!ready) return;
@@ -738,6 +809,7 @@ function clearMotion() {
   $('lever').style.transform = '';
 }
 function controls() {
+  campusControls();
   $('enter').onclick = () => enter(selected);
   $('leave').onclick = leave;
   $('aerial').onclick = () => {
@@ -775,16 +847,8 @@ function controls() {
   $('brake').onlostpointercapture = () => { touchBrake = false; };
   $('walk').onclick = () => changeMode(true);
   $('fly').onclick = () => changeMode(false);
-  $('twilight').onclick=()=>{
-    if(!ready)return;
-    night=!night;
-    lights.setNight(night);
-    $('twilight').setAttribute('aria-pressed',String(night));
-    $('twilight').title=night?'Return to daylight (N)':'Night lighting (N)';
-    renderer.shadowMap.needsUpdate=true;
-    dirty=true;
-  };
-  $('reset').onclick = jump;
+  $('twilight').onclick=()=>{if(ready)lightAt(night?'day':'night');};
+  $('reset').onclick = () => campusView ? frameCampus(campusView) : jump();
   $('place').onchange = () => {
     $('place').blur();
     jump();
@@ -806,7 +870,7 @@ function controls() {
   addEventListener('resize', resize);
   addEventListener('blur', clearMotion);
   addEventListener('keydown', (e) => {
-    if ($('directory').open || $('swimMenu').open) return;
+    if ($('directory').open || $('swimMenu').open || $('campusMenu').open) return;
     if (e.metaKey || e.altKey || e.ctrlKey || $('info').open || e.target.tagName === 'SELECT') return;
     if (e.key === '?') $('help').click();
     if (!ready) return;
@@ -826,9 +890,10 @@ function controls() {
       else enter(selected || surveys.nearest(pos.x,pos.z,.001) || entryIndex.nearest(pos.x,pos.z,9) || surveys.nearest(pos.x,pos.z,9));
     }
     if ((k==='['||k===']') && !e.repeat) relativeRoom(k==='['?-1:1);
+    if(k==='l'&&!e.repeat)$('campus').click();
     if (k === 'b' && !e.repeat) $('buildings').click();
     if (k === 'n' && !e.repeat) $('twilight').click();
-    if (k === 'r') jump();
+    if (k === 'r' && !e.repeat) $('reset').click();
     if (k === 'f') changeMode(false);
     if (k === 'g') changeMode(true);
     if (k === 'v' && !e.repeat && !driving) startDrive();
@@ -944,7 +1009,7 @@ function flyTo(x,y,z) {
   }
 }
 function move(dt) {
-  if($('directory').open||$('info').open||$('swimMenu').open||document.hidden)return;
+  if($('directory').open||$('info').open||$('swimMenu').open||$('campusMenu').open||document.hidden)return;
   const pair = (a, b) => Number(keys.has(a)) - Number(keys.has(b));
   const spin = pair('arrowright', 'arrowleft'),
     tilt = pair('arrowup', 'arrowdown');
@@ -1008,7 +1073,12 @@ let lx = Infinity,
   lz = Infinity,
   lastTiles = 0;
 function draw(t) {
-  pitch = clamp(pitch, -1.52, 1.5);
+  if(campusView&&!room&&(driving||swim.active||pos.distanceTo(point(campusView.target))>1250))clearCampus();
+  const field=lens();
+  if(camera.fov!==field){camera.fov=field;camera.updateProjectionMatrix();}
+  canvas.dataset.light=illumination;
+  canvas.dataset.view=campusView?.id||'';
+  pitch = clamp(pitch, campusView?-1.5707:-1.52, 1.5);
   camera.rotation.set(pitch-(driving?shock:0), -yaw, 0, 'YXZ');
   let heading = ((Math.round((yaw * 180) / Math.PI) % 360) + 360) % 360;
   const agl = room ? room.eye : pos.y - ground(pos.x, pos.z);
@@ -1039,6 +1109,7 @@ function draw(t) {
     sun.position.set(lx + 355, y + 753, lz + 735);
     renderer.shadowMap.needsUpdate = true;
   }
+  const model=campusArt.update(pos,lights.dark.value);
   drawLists.update(pos,agl);
   const reach = Math.min(4850, 640 + agl * 1.5);
   for (const cell of treeCells)
@@ -1051,12 +1122,13 @@ function draw(t) {
   if (updateHabitat?.(pos)) renderer.shadowMap.needsUpdate=true;
   if (updateForest?.(pos)) renderer.shadowMap.needsUpdate = true;
   if (updateWalls?.(pos)) renderer.shadowMap.needsUpdate = true;
-  water.update(pos,t,night);
+  water.update(pos,t,lights.dark.value);
   if (!room || glass || room.type==='survey')
     renderInstances(camera,renderer.shadowMap.needsUpdate,()=>renderer.render(scene,camera));
   swim.draw(renderer,camera,t,night);
   if (room) room.draw(renderer,camera,yaw,glass);
-  area.draw(!!room || driving || swim.active);
+  if(canvas.dataset.campus!==model)canvas.dataset.campus=model;
+  area.draw(!!room || driving || swim.active || !!campusView);
   dirty = false;
 }
 function tick(t) {
@@ -1083,6 +1155,9 @@ async function main() {
     await mount(gltf.scene);
     ready = true;
     jump();
+    $('campus').disabled=false;
+    const vista=cfg.campuses.views.find(v=>location.hash==='#campus='+v.id);
+    if(vista)frameCampus(vista);
     const link=/^#inside=(\d+)(?:\/([a-z]+))?$/.exec(location.hash);
     if(link){
       const s=entryIndex.list[Number(link[1])-1];
@@ -1097,7 +1172,7 @@ async function main() {
       if(room?.pool)$('swimGo').click();
     }
     $('progress').value = 95;
-    $('status').textContent = 'Drawing Clarendon Heights…';
+    $('status').textContent = vista?'Drawing '+cfg.campuses.art[vista.site].title+'…':'Drawing Clarendon Heights…';
     await new Promise((r) => setTimeout(r, 16));
     draw(performance.now());
     $('load').hidden = true;

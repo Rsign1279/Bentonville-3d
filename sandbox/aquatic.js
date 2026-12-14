@@ -127,7 +127,7 @@ function riverIndex(root,ground) {
 // mask cuts the visible terrain away locally, including slopes and islands.
 // Its pixel is 6.25 cm, with the survey edge itself used for the side walls.
 function shoreMask(root) {
- const size=1536,pixels=new Uint8Array(size*size);
+ const size=1536,span={value:96},pixels=new Uint8Array(size*size);
  const texture=new T.DataTexture(pixels,size,size,T.RedFormat);
  texture.needsUpdate=true;
  const shift=new T.Vector2(1e7,1e7);
@@ -142,29 +142,32 @@ function shoreMask(root) {
      old.call(mat,shader,renderer);
      shader.uniforms.shoreMask={value:texture};
      shader.uniforms.shoreOrigin={value:shift};
+     shader.uniforms.shoreSpan=span;
      shader.vertexShader='varying vec2 shoreXZ;\n'+shader.vertexShader.replace('#include <project_vertex>',
        'shoreXZ=(modelMatrix*vec4(transformed,1.)).xz;\n#include <project_vertex>');
-     shader.fragmentShader='varying vec2 shoreXZ; uniform vec2 shoreOrigin; uniform sampler2D shoreMask;\n'+
+     shader.fragmentShader='varying vec2 shoreXZ; uniform vec2 shoreOrigin; uniform float shoreSpan; uniform sampler2D shoreMask;\n'+
        shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
          #include <clipping_planes_fragment>
-         vec2 atShore=(shoreXZ-shoreOrigin)/96.0;
+         vec2 atShore=(shoreXZ-shoreOrigin)/shoreSpan;
          if (all(greaterThanEqual(atShore,vec2(0.))) && all(lessThan(atShore,vec2(1.))) &&
              texture2D(shoreMask,atShore).r>.5) discard;`);
    };
  });
- function raster(x,z,faces){
-   shift.set(x-48,z-48);
+ function raster(x,z,faces,width=96){
+   span.value=width;
+   const density=size/width;
+   shift.set(x-width/2,z-width/2);
    pixels.fill(0);
    // Scan-convert with horizontal spans. Inflate by one pixel to cover the
    // water-side rim of the terrain on oblique shoreline views.
    for(const {a,b,c} of faces){
      let [t,m,h]=[a,b,c].sort((a,b)=>a.z-b.z);
-     const at=q=>(q.z-shift.y)*16;
+     const at=q=>(q.z-shift.y)*density;
      const lo=Math.max(0,Math.ceil(at(t)-.5)),hi=Math.min(size-1,Math.floor(at(h)-.5));
      for(let row=lo;row<=hi;row++){
-       const w=shift.y+(row+.5)/16;
+       const w=shift.y+(row+.5)/density;
        const [f,g]=w<m.z?[t,m]:[m,h];
-       const line=(a,b)=>(a.x-shift.x+(w-a.z)*(b.x-a.x)/(b.z-a.z||1))*16;
+       const line=(a,b)=>(a.x-shift.x+(w-a.z)*(b.x-a.x)/(b.z-a.z||1))*density;
        const a1=line(t,h),a2=line(f,g),k=size*row;
        const i0=clamp(Math.floor(Math.min(a1,a2)),0,size);
        const i1=clamp(Math.ceil(Math.max(a1,a2)),0,size);
@@ -222,12 +225,20 @@ export function aquatic(root,scene,ground){
  }
  const art=waterArt(scene,meshData(v,depth,pool));
  const life=ecosystem(scene,sample,art.uniforms);
- let lx=Infinity,lz=Infinity,last=0,was=false;
+ let lx=Infinity,lz=Infinity,last=0,was=false,aerial=false;
  function active(p){
    return p.y-ground(p.x,p.z)<27 && index.visible(p.x,p.z,38);
  }
  function update(pos,t,night){
    const near=active(pos);
+   // At a distance the 32 m terrain grid can protrude above the narrow
+   // museum ponds. Reuse the same mask, at 25 cm per pixel, for the ravine.
+   const aboveMuseum=!near&&(pos.x-1048)**2+(pos.z+2088)**2<640**2;
+   if(aboveMuseum!==aerial){
+     aerial=aboveMuseum;
+     if(aerial)shore.raster(1048,-2088,index.near(1048,-2088,193),384);
+     else shore.reset();
+   }
    if(near){
      if((pos.x-lx)**2+(pos.z-lz)**2>10**2){
        lx=Math.round(pos.x);lz=Math.round(pos.z);
@@ -239,7 +250,8 @@ export function aquatic(root,scene,ground){
        props.plant(scene.getObjectByName('Underwater habitat'),lx,lz);
      }
    }else if(was){
-     shore.reset();props.reset();lx=lz=Infinity;
+     if(!aerial)shore.reset();
+     props.reset();lx=lz=Infinity;
    }
    const at=near?sample(pos.x,pos.z,true):null;
    art.update(near,t,night,at?at.surface-pos.y:-5);

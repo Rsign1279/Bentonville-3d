@@ -35,7 +35,7 @@ bash "$build_dir/scripts/rebuild.sh" --preflight
 bash "$build_dir/scripts/rebuild.sh"
 ```
 
-The output directories are relative to the selected copy. Open `master/Bentonville.blend` with `Relief.blend`, `Architecture.blend`, `Streets.blend`, `tiles/` and `finishes/` still beside it. The single-file alternative is `realtime/Bentonville.glb`. See [real-time viewer requirements](realtime.md).
+The output directories are relative to the selected copy. Open `master/Bentonville.blend` with `Relief.blend`, `Architecture.blend`, `Streets.blend`, `Interiors.blend`, `Aquatics.blend`, `Campuses.blend`, `tiles/` and `finishes/` still beside it. The single-file alternative is `realtime/Bentonville.glb`. See [real-time viewer requirements](realtime.md).
 
 ## Stages and checkpoints
 
@@ -50,8 +50,8 @@ Use `--from` and `--through` with the following names. Both endpoints are includ
 | `vegetation` | Build the [selected canopy observations](forest.md) and run exclusion, height, spacing and grounding tests. |
 | `materials` | Fetch the [2025 imagery](refreshed_imagery.md) with `refreshed_imagery.py --city`. Prepare aerial tiles, roughness masks, wall textures, five tree prototypes and camera poses. Check prototype meshes. |
 | `depth` | Generate solid paving, water, vehicle, marking and architectural meshes at both grid spacings, process the [additional point clouds](infill.md), update guide lines, split streets into a separate library and verify the solids. This stage also caches credited photo references and the West High point cloud, builds the new planting layers, positions fixtures and road markings, and generates 16 destinations and the driving graph. |
-| `master` | Bake the Nishita sky, write the relief, street and architecture libraries, then link the master in a separate Blender process. |
-| `realtime` | Assemble the GLB, validate it before publication in the working copy, then reopen the saved binary for a second check. |
+| `master` | Build both campus surface variants, bake the Nishita sky and link relief, street, architecture, room, water and campus libraries in the master. |
+| `realtime` | Assemble the GLB, validate it before publication in the working copy, then reopen the saved binary for a second check. Assemble and validate the city with water and all four campus layers. |
 | `controls` | Register independent imagery, prepare reference sheets in `derived/`, and compare saved model geometry with [street, survey, roof and landmark controls](controls.md). |
 
 ```bash
@@ -232,3 +232,50 @@ python scripts/tide_gallery.py
 montage docs/tide/{pool,lake}_{before,after}.jpg -tile 2x -background '#192b2f' -geometry 560x350+2+2 docs/tide-comparison.jpg
 python scripts/stage_gallery.py
 ```
+
+## Realism pass 4
+
+Start at the repository root with the checked-out LFS files and the same project dependencies. Chromium checks require the Python Playwright package and a Chromium executable. Set `CHROMIUM` if needed. The City with campuses glTF uses five relative buffers, each a standalone GLB. The GLB container headers are skipped with explicit buffer-view offsets. Keep `realtime/BentonvilleWater.glb` and `realtime/campuses/` beside the glTF.
+
+### Verify shipped data and rebuild the browser
+
+```bash
+.venv/bin/python scripts/check_campus_models.py
+.venv/bin/python scripts/campus_delivery.py
+npm ci --prefix sandbox --ignore-scripts
+node sandbox/check_assembly.mjs
+.venv/bin/python scripts/campus_glb.py
+.venv/bin/python scripts/campus_glb.py --check
+node sandbox/check_assembly.mjs --packed
+node sandbox/check_campus_contacts.mjs
+npm run offline --prefix sandbox
+python scripts/package_sandbox.py
+.venv/bin/python scripts/realism_check.py --delivery --portable
+python scripts/stage_gallery.py
+python scripts/check_campus_gallery.py
+python sandbox/check_campuses.py check
+python sandbox/check_campuses.py check --touch
+```
+
+The camera checks start temporary loopback servers. For direct links, separately serve `.tmp/sandbox-public` as described in the [browser guide](../sandbox/README.md). Run `python sandbox/check_landmark_links.py --port 3000` to open all seven fragments, confirm one matching detailed download per launch and exercise drag, reset and keyboard menu controls. Test the swimming fragments separately with `python sandbox/check_water_links.py --port 3000`.
+
+### Regenerate the assets
+
+The [site reports](../reports/campuses.json) store projected camera positions and the authoritative triangle counts. The scripts contain the hand-authored architectural controls. No private reference file is required or read. In a working copy with the terrain, forest, West and water intermediates populated, run `.venv/bin/python scripts/campus_models.py`. This writes the runtime layers and assembly and builds the 8 m Blender inputs under `derived/campuses/`. In a full rebuild the master stage first runs `--layers` to avoid a dependency on the subsequent city export. The realtime stage generates the final glTF after the water layer.
+
+See the [Blender steps](campus_blender.md#rebuild-and-verify) to regenerate and attach the campus library and render seven views. Rebuild the browser after changing the models, credits or sources. Replacing the timed package also requires fresh timings and captures. Use the following commands in a dedicated checkout to regenerate the evidence from the previous release and the new HTML. Leave other rendering jobs idle. Never supply a private photo to a build or packaging command.
+
+```bash
+mkdir -p .tmp/p4
+git show 3b18726:sandbox/BentonvilleSandbox.zip | git lfs smudge >.tmp/p4/prior.zip
+unzip -p .tmp/p4/prior.zip BentonvilleWalk.html >.tmp/p4/before.html
+python sandbox/check_campuses.py before .tmp/p4/before.html --publish
+python sandbox/check_campuses.py after --publish
+cp packages/BentonvilleSandbox.zip sandbox/BentonvilleSandbox.zip
+bash scripts/landmark_sheets.sh
+.venv/bin/python scripts/campus_delivery.py
+python scripts/check_campus_gallery.py
+python scripts/stage_gallery.py
+```
+
+The contact sheets need ImageMagick and DejaVu Sans. The authored screenshots use fitted lenses. The older browser has a fixed 58° lens, so its screenshot uses a centered crop. The performance test instead drives the same daylight camera and uncropped 960 × 600 browser in both versions. Earlier release timings describe historical builds. Recreating those historical snapshots requires the corresponding release's HTML, including its original attribution text.

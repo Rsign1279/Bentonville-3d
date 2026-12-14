@@ -731,6 +731,25 @@
         #swimGo {bottom:var(--space);left:var(--space);right:auto;transform:none}
         .indoors:has(#swimGo:not([hidden])) #joy {margin-bottom:65px}
       }
+      #campusMenu {width:min(416px,94vw);padding:18px 20px 20px}
+      #campusMenu h2 {margin:0}
+      #campusMenu .caption {color:var(--accent);margin-top:8px}
+      #campusMenu p {margin:12px 0 16px}
+      #campusView,#campusLight {color:var(--accent);background:#233334;border:1px solid #d2fe7955;border-radius:10px;font:600 14px Manrope,sans-serif;padding:11px;width:100%;cursor:pointer}
+      #campusDock {position:fixed;top:calc(var(--space) + 71px);right:var(--space);padding:7px;gap:6px;border-radius:16px}
+      #campusDock button,#campusDock select {padding:9px 11px;font-size:13px;width:auto}
+      #campusDock .active {border-radius:9px}
+      #campusDock .close {padding:0;width:27px;height:30px}
+      #measure:not([hidden]) ~ #campusDock,.indoors #campusDock,.driving #campusDock,.afloat #campusDock {display:none}
+      #campus[aria-pressed="true"] {color:var(--accent)}
+      @media(min-width:731px) and (max-width:1000px){.tools button{width:35px}#jump{max-width:240px}}
+      @media(min-width:731px) and (max-width:840px){.tools button{width:31px}#jump{max-width:222px}.brand{padding:0 9px;gap:7px}.brand b{font-size:16px}}
+      @media(max-width:730px){#campusDock{top:calc(var(--space) + 112px)}}
+      @media(max-width:482px){.tools button{width:33px}.brand .emblem{display:none}.brand{padding:0 9px}}
+      @media(max-width:370px){.tools button{width:30px}.tools svg{width:17px}.brand{padding:0 6px}.brand b{font-size:14px}}
+      @media(max-width:340px){.tools button{width:27px}.brand b{font-size:12px}}
+      @media(max-height:440px){#campusDock{top:calc(var(--space) + 61px)}}
+      @media(max-width:620px) and (max-height:510px){#jump{max-width:calc(100% - 270px)}}
     </style>
   </head>
   <body>
@@ -758,6 +777,9 @@
         <select id="place" aria-label="Jump to a landmark" disabled></select
       ></label>
       <div class="row glass tools">
+        <button id="campus" aria-label="Landmark views" aria-pressed="false" title="Landmark views (L)" disabled>
+          <svg viewBox="0 0 24 24"><path d="M2 20h20M4 17h16M3 8l9-5 9 5v1H3zM6 10v6m4-6v6m4-6v6m4-6v6"/></svg>
+        </button>
         <button id="twilight" aria-label="Night lighting" title="Night lighting (N)" aria-pressed="false">
           <svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
         </button>
@@ -948,6 +970,18 @@
       <button id="survey" class="outline">Walk nearest footprint without a roof</button>
       <p>Ground visits follow the mapped outline and terrain. Roof heights and room layouts are unknown.</p>
     </dialog>
+    <aside id="campusDock" class="row glass" hidden>
+      <select id="campusLight" aria-label="Time of day"><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select>
+      <button class="active" id="campusEnter">Enter building</button>
+      <button class="close" id="campusDismiss" aria-label="Close landmark view"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </aside>
+    <dialog id="campusMenu" class="glass" aria-labelledby="campusTitle">
+      <div class="row"><h2 id="campusTitle">Landmark views</h2>
+        <button class="close" id="campusClose" aria-label="Close landmark menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+      <div class="caption">FOUR PLACES · SEVEN VIEWS</div>
+      <p>Choose a viewpoint, change the light or step inside. Drag to look around and use R to reset the camera.</p>
+      <select id="campusView" aria-label="Landmark view"><option value="">Choose a view…</option></select>
+    </dialog>
     <dialog id="info" class="glass">
       <div class="row">
         <h2>Explore Bentonville</h2>
@@ -956,7 +990,7 @@
         </button>
       </div>
       <p>
-        Pick a landmark or dated project at the top. The map uses July 2025 aerial imagery. The 2027 entries are city estimates. Switch to Walk to land on nearby open terrain.
+        Press L for seven landmark views with adjustable daylight, dusk and night lighting. Pick a landmark or dated project at the top. The map uses July 2025 aerial imagery. The 2027 entries are city estimates. Switch to Walk to land on nearby open terrain.
         Fly lifts you back above the same spot. Click or tap a 3D part to see its bounding box.
         The readout gives east–west, north–south and vertical spans in the model. Joined roads
         can span several blocks. Use the building icon or B for featured interiors or a numbered building. Where a mapped footprint lacks a height, select its ground to walk the outline. Other aerial details select the terrain beneath them.

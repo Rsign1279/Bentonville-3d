@@ -10,6 +10,8 @@ Drag the scene to look around. Select **Walk** for a pedestrian view or **Fly** 
 
 | Action | Keyboard and mouse | Touch |
 |---|---|---|
+| Choose a landmark view | L or Landmark views | Landmark views |
+| Change landmark lighting | Day, Dusk or Night | Day, Dusk or Night |
 | Choose water | Swim or M | Swim |
 | Switch swimming stroke | T | Breaststroke or Freestyle |
 | Dive and return | Q down, E or Space up | Dive or Surface |
@@ -73,9 +75,17 @@ python3 -m http.server 3000 --bind 127.0.0.1 --directory .tmp/sandbox-public
 
 Open [the local sandbox](http://127.0.0.1:3000/). The build verifies the hash of the GLB and splits it into 15 compressed pieces for delivery. Use a browser with WebGL 2 and gzip DecompressionStream support. The browser loads the city, then requests nearby higher-resolution images. The build folder contains only the viewer and its display assets.
 
+## Landmark views
+
+Press **L** and select a camera. Choose **Enter building** for the associated museum, school or community center. **R** resets the angle and its initial lighting. Close the view strip to continue exploring. The site retains its detailed geometry when approached independently. The nearest campus inside 1.2 km uses up to 25 material batches. Two sets can remain cached. The lower-detail city stays visible during loading, and collision triangles are indexed before the first flight.
+
+The [seven cameras](../reports/campuses.json) can open directly by appending a fragment to the viewer URL. Use `#campus=crystal_dusk`, `#campus=crystal_day`, `#campus=bcc_entry`, `#campus=bcc_pool`, `#campus=bhs_aerial`, `#campus=bhs_entry` or `#campus=west_court`. Room and water links keep their prior meanings.
+
+Run `python3 scripts/stage_gallery.py` after building to include [the gallery](../gallery/campuses.html) at `/gallery/campuses.html`. The gallery switches between the previous model and two new rendering methods. Its optional private image input is separate from the 3D viewer.
+
 ## Single-file copy
 
-After the npm install, run `npm run offline --prefix sandbox`. Copy `packages/BentonvilleWalk.html` to your device and open it in a browser. It includes the city, software, fonts, credits and five higher-resolution tiles around downtown, Clarendon Heights and the center. Other areas use the GLB imagery. The [measurement table](../docs/volumes.md) describes the underlying 3D parts. The browser also renders procedural close-up cladding and tree volumes. The standalone page needs no network requests. If a browser policy restricts local HTML, use the local server instructions above.
+After the npm install, run `npm run offline --prefix sandbox`. Copy `packages/BentonvilleWalk.html` to your device and open it in a browser. It includes the city, software, fonts, credits, four detailed campus GLBs and eight higher-resolution tiles around downtown, Clarendon Heights, the center, museum and high school. Other areas use the GLB imagery. The [measurement table](../docs/volumes.md) describes the underlying 3D parts. The browser also renders procedural close-up cladding and tree volumes. The standalone page needs no network requests. If a browser policy restricts local HTML, use the local server instructions above.
 
 The model uses the source data, transformations and licenses in [SOURCES.md](../SOURCES.md). The viewer embeds the [photo credits](../CREDITS.md), the source ledger, the MIT notice for Three.js and the font licenses for Manrope and IBM Plex Mono. Open **? → Data, accuracy and licenses** to read them.
 
@@ -93,6 +103,8 @@ python3 scripts/package_sandbox.py
 ```
 
 The first command checks sample picks against [the dimension table](../reports/dimensions.csv). The second checks the entry position and movement for every modeled building. The last command reassembles both copies, checks their model digests and writes `packages/BentonvilleSandbox.zip`. Extract it and open `BentonvilleWalk.html` to explore without an internet connection.
+
+Run `node sandbox/check_assembly.mjs` to load the combined city. Run `node sandbox/check_campus_contacts.mjs` to compare the triangles, perform Rapier queries and inspect contact tiles. The [pass 4 instructions](../docs/rebuild.md#realism-pass-4) cover camera, gallery and frame tests.
 
 ## Browser checks
 

@@ -54,6 +54,8 @@ test -z "$(git status --porcelain)"
 "$py" scripts/blend_water_check.py
 "$py" scripts/tide_gallery.py --check
 "$py" scripts/water_delivery.py
+"$py" scripts/check_campus_models.py
+"$py" scripts/campus_delivery.py
 "$py" scripts/assemble_building.py --check
 open_master() {
     "${BLENDER:-blender}" -b -t "${THREADS:-3}" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 "$@"

@@ -60,6 +60,16 @@ export function lighting(scene,sun,sky,ambient,anchors) {
     lamps.visible=v;
     scene.fog.color.set(v?0x374358:0xcbdce6);
   }
+  function dusk(){
+    dark.value=.73;
+    ambient.color.set(0xb2d3ff);
+    ambient.groundColor.set(0xa29082);
+    ambient.intensity=.77;
+    sun.color.set(0xffd2a1);
+    sun.intensity=.78;
+    lamps.visible=true;
+    scene.fog.color.set(0x7898a6);
+  }
   setNight(false);
   // One shader program per family. A ground photo never becomes a source of
   // emitted light. Only the roughness-masked glazing and authored lamp panes do.
@@ -127,5 +137,5 @@ export function lighting(scene,sun,sky,ambient,anchors) {
         '#include <roughnessmap_fragment>\n'+code);
     };
   }
-  return {decorate,setNight,dark};
+  return {decorate,setNight,dark,dusk};
 }

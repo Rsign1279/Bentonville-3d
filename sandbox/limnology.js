@@ -58,6 +58,17 @@ const lakeSurface=common+`
    float dusk=1.-night*.68;
    vec3 water=mix(deep,sky,.07+.38*pow(1.-c,3.0));
    water=mix(water,vec3(.787,.87,.908),smoothstep(120.,1650.,dist)*.69)*dusk;
+   // Distant ravine water reflects shade from the high banks. Leave
+   // the near-field refraction pass and all other basins unchanged.
+   float valley=1.-smoothstep(110.,175.,length((at.xz-vec2(1048.,-2088.))*vec2(1.55,1.)));
+   if(valley>0.&&near<1.){
+     float glint=noise(at.xz*vec2(.67,5.)+time*.23);
+     vec3 canopy=mix(vec3(.098,.153,.155),vec3(.253,.327,.333),.31+.55*c+.14*glint);
+     canopy*=1.-.48*night;
+     float band=1.-smoothstep(1.,17.,abs(abs(at.z+2059.)-44.+3.*(glint-.5)));
+     canopy+=vec3(.49,.31,.10)*night*band*glint*glint;
+     water=mix(water,canopy,valley*(1.-near));
+   }
    if(capture>.5&&near>.001){
      vec2 w=at.xz*vec2(1.,.68);
      // Capillary ripples oriented along two crossing wave trains.

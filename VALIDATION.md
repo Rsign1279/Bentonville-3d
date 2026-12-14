@@ -241,3 +241,51 @@ Jackson Lake had a slow stretch in the first after run during a local repository
 The initial outdoor launch point, a triangle centroid, touched a lane separator and Rapier refused entry. The corrected start sits between separators four and five and faces along their measured axis in the mesh. [The outdoor tests](sandbox/check_aquatic.mjs) require a clear entry, dive and return for all five outdoor sites plus 40 m of clear forward sweeps at Memorial Park. [Browser checks](sandbox/check_water_links.py) opened all six links on the running preview and swam forward, dived and resurfaced in the outdoor pool. [See both Memorial Park views](docs/memorial-lane.jpg).
 
 The nested Git checkout exceeded the Linux path limit for Chromium's local socket on the first impact-test replay. Moving the socket higher in the project's temporary directory kept every case and measurement identical. Only the test script digest changed in the impact report.
+
+## 15 · Realism pass 4
+
+### Landmark review
+
+The [seven camera records](reports/campuses.json) use the project's local metre frame. [View the web comparisons](docs/campus-comparison.jpg) or the [Cycles series](docs/campus-plates.jpg). Photo numbers correspond to the order in the request. The supplied images were viewed privately for layout and appearance. The [local comparison page](gallery/campuses.html) places a selected photo beside a rendered image without transferring the file. The two museum photographs show different construction stages. The current expansion appears in both model views.
+
+| Photo | Review against the supplied view | Source check |
+|---|---|---|
+| [1](docs/campuses/cycles/crystal_dusk.jpg) | The near glazed span, clerestory roof to the left, ribs and warm bridge lighting follow the dusk aerial. The ravine edge, tree density and foreground creek remain approximate. | [Museum](docs/crystal4.md) roof projection covers 98.16% of the mapped north addition with 92.99% intersection over union. |
+| [2](docs/campuses/cycles/crystal_day.jpg) | The copper arcs, courtyard and court approach retain the permanent campus layout. The older spans retain solid foundations. | The same site controls apply in daylight. |
+| [3](docs/campuses/cycles/bcc_entry.jpg) | Red curb, lamps, benches, planting, brick piers and roof edge follow the arrival view. The glass enclosure projects farther under the canopy. | [Center](docs/bcc4.md) canopy retains the measured slope. |
+| [4](docs/campuses/cycles/bcc_pool.jpg) | Kept the rear windows and red slide legible between trees by shifting the camera. Spray is static and the planting differs. | The modeled 30.99 m flume has a 0.101 m median shell residual across 221 selected LiDAR returns. |
+| [5](docs/campuses/cycles/bhs_aerial.jpg) | The two school blocks, lot distribution and stadium align with the near-vertical photograph. Parked cars are sparser. | [BHS](docs/bhs4.md) checks 74 control endpoints against the existing exterior rings. |
+| [6](docs/campuses/cycles/bhs_entry.jpg) | Lettering, masonry courses, framed green glazing, gate and curb match the character of the street view. The façade and camera location are inferred. | The exterior detail uses the existing footprint and elevation estimates. |
+| [7](docs/campuses/cycles/west_court.jpg) | Main entrance, two rows of windows, white band, roof units and diagonal bus markings are in place. Distant terrain ends at the Centerton patch. | [West](docs/west4.md) derives 58 straight runs from the existing wall triangles. |
+
+These checks measure agreement with the modeling inputs. They do not add independent accuracy samples to the earlier city tests.
+
+### Geometry and contact checks
+
+* [Independent GLB readback](scripts/check_campus_models.py) finds 14,414 closed, positively oriented components and 267,768 triangles across 98 material batches with 46 embedded images. Four architectural layers reference existing building IDs 16, 17339, 10 and 17412. Animated controls, detailed interiors and lighting changes remain viewer features.
+* [Assembly readback](sandbox/check_assembly.mjs) loads the five relative GLB buffers and the optional [packed export](scripts/campus_glb.py). Both expose 334 nodes and 115,000 locations with aligned crown and trunk transforms. The single-file exterior is 114,959,332 bytes and includes 366 images. Its SHA-256 is `3da8fc3722a1cddd7ab74a1da0ec26138ef38a43c9096dacaa30c6497fcb5fe9`.
+* [Contact checks](sandbox/check_campus_contacts.mjs) compare 803,304 ordered corners, read back Rapier vertex and index arrays, and cast one short ray toward each triangle. A nearer surface can intercept a ray. The 512 additional sweeps exercise walking, flight, driving and swimming, including clear and overlapping starts. The tiled index visited 123 tiles with 16 resident. This is a sampled movement check.
+* [Blender checks](scripts/open_check.py) loaded the six relative libraries and verified 319 external images and all 37 original exterior cameras. The [campus library](docs/campus_blender.md) has seven additional cameras, 14 unique packed procedural maps and 18 light-responsive materials. The seven Cycles frames use 16 samples at 1,200 px width.
+
+### Performance and navigation
+
+The [baseline](reports/campus_before.json) came from the exact HTML in `3b18726`. The [revision](reports/campus_after.json) uses the shipped standalone HTML. Each run used Chromium and SwiftShader at 960 × 600, a 58° vertical lens and daylight on both builds. [The browser test](sandbox/check_campuses.py) replayed matching headings at seven poses, with two warm-up frames and ten timed turns each. Times include a synchronous pixel read and browser scheduling. These timings represent software rendering on this machine. The separate 1,280 px captures used the fitted reference lenses, with dusk for the first revised image.
+
+| Camera | Before median ms | After median ms | Before p90 ms | After p90 ms | Peak calls before / after | Peak triangles before / after |
+|---|---:|---:|---:|---:|---:|---:|
+| Museum north | 834.70 | 1125.35 | 903.4 | 1208.3 | 396 / 421 | 657,168 / 735,112 |
+| Museum pond | 823.45 | 1053.85 | 854.4 | 1096.3 | 442 / 467 | 724,607 / 802,551 |
+| BCC entry | 452.70 | 607.05 | 512.6 | 674.5 | 353 / 378 | 378,715 / 442,351 |
+| BCC pond | 327.10 | 421.95 | 339.6 | 461.9 | 316 / 341 | 316,424 / 380,060 |
+| BHS aerial | 472.90 | 532.45 | 521.9 | 599.3 | 706 / 731 | 430,963 / 498,567 |
+| BHS entrance | 338.85 | 531.45 | 392.5 | 611.8 | 318 / 343 | 238,236 / 305,840 |
+| West High | 208.55 | 349.80 | 229.5 | 417.1 | 67 / 90 | 152,804 / 211,388 |
+| **All 70 frames per build** | **452.70** | **575.75** | **835.3** | **1110.3** | 706 / 731 | 724,607 / 802,551 |
+
+The [first revision](reports/campus_initial.json) measured 566.10 ms median and 1151.2 ms p90. I moved opaque campus details ahead of underlying surfaces, rendered the sky last among opaque elements and reduced redundant anisotropic filtering. Mean frame time moved from 694.12 ms in this intermediate build to 675.13 ms in the final run. The baseline mean was 504.53 ms. The final median changed by +27.2% from the previous release. First ready time in these runs was 14.02 s before and 14.04 s after. The software renderer did not reach interactive frame rates. Results vary under load and cannot predict performance on a hardware GPU.
+
+All seven poses fit the 1,550-call and 1,350,000-triangle ceilings. At each matched pose the limits also cap increases at 128 calls and 130,000 triangles over that pose's prior peaks. [The delivery check](scripts/campus_delivery.py) verifies the histories, the extra draw probes at the photographed lenses, all 21 images, the package and its embedded layers. The runtime streams one nearest campus within 1,200 m, retaining two in cache. The original distant shells, instanced tree culling, shared textures and room atlases remain active. Collision geometry is available before detailed images stream in.
+
+The [interior checks](reports/campus_after.json) entered the museum, center and both schools and returned to the camera. The rooms and visitors loaded and the three safe-zone labels matched. The [limitations](BLOCKERS.md#realism-pass-4) describe the absence of a separate mission or save system in the source checkout.
+
+All seven [direct links](sandbox/check_landmark_links.py) launched the matching detailed model as the sole requested campus bundle. At each stop a pointer drag changed the heading, R restored it and L opened the selector. The [offline gallery check](scripts/check_campus_gallery.py) passed at 1,440, 768, 390 and 320 px. It exercised all 21 images, keyboard and history navigation, a local file chosen from the rendered fixtures, replacement, rejection of unsupported media and object-URL cleanup with networking disabled. The preview staging check verified 214 gallery files.

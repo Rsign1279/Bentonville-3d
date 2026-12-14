@@ -1,3 +1,4 @@
+import {buildCampuses} from './campus_build.mjs';
 import { build } from 'esbuild';
 import { gzipSync } from 'node:zlib';
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
@@ -77,16 +78,18 @@ mkdirSync(output + '/tiles', { recursive: true });
 for (const file of readdirSync(root + '/master/tiles'))
   if (/^\d+_\d+\.jpg$/.test(file))
     copyFileSync(root + '/master/tiles/' + file, output + '/tiles/' + file);
+const {campuses,bundles}=buildCampuses(read,output);
+config.campuses=campuses;
 parts.forEach((chunk, i) => writeFileSync(output + '/' + config.prefix + i + '.bin', chunk));
 writeFileSync(output + '/index.html', render({}));
 if (process.argv.includes('--offline')) {
   mkdirSync(root + '/packages', { recursive: true });
   const hd = {};
-  for (const tile of ['391168_4025344','389120_4019200','390144_4019200','389120_4021248','390144_4021248'])
+  for (const tile of ['391168_4025344','389120_4019200','390144_4019200','389120_4021248','390144_4021248','391168_4026368','392192_4026368','392192_4023296'])
     hd[tile] = read('master/tiles/' + tile + '.jpg').toString('base64');
   writeFileSync(
     root + '/packages/BentonvilleWalk.html',
-    render({ blobs: parts.map((p) => p.toString('base64')), tiles: hd }),
+    render({ campusData:bundles, blobs: parts.map((p) => p.toString('base64')), tiles: hd }),
   );
 }
 console.log('Ready in ' + output);

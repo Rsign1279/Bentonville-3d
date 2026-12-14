@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' file: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Architectural studies · Bentonville 3D</title>
+<meta name="description" content="Seven views of four Bentonville landmarks. Compare the previous model, real-time scene and Blender renders with a photo on your own device.">
+<style>
+:root{--paper:#f8f6ef;--ink:#192e2a;--dim:#4f625a;--accent:#a43e1c;--line:#bfc4b9;--soft:#e9e8df;--mono:ui-monospace,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body{max-width:1640px;margin:0 auto;padding:0 clamp(17px,4.5vw,72px) 20px}
+[hidden]{display:none!important}
+a,button{color:inherit;font:inherit;touch-action:manipulation}
+button{padding:0;background:none;border:none;cursor:pointer}
+a{text-decoration:none}
+button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mast,.brand,.links,.heading,.pager,.caption,.tools,.control,.note,.foot,.options{display:flex;align-items:center}
+.mast,.heading,.caption,.foot{justify-content:space-between}
+.mast{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{gap:10px;letter-spacing:-.04em;font-weight:700;font-size:17px;line-height:1}
+.brand svg{width:43px;color:var(--accent)}
+.links{font-size:14px;gap:clamp(16px,2.5vw,42px)}
+.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.links [aria-current]{color:var(--accent);font-weight:600}
+.heading{padding:clamp(20px,2.2vw,38px) 0 18px;gap:22px}
+.eyebrow,.num,.label,.foot small{font:600 12px/1.36 var(--mono);letter-spacing:.095em;text-transform:uppercase}
+.eyebrow,.label{color:var(--accent)}
+h1{font:normal clamp(40px,4.6vw,78px)/1.01 Georgia,'DejaVu Serif',serif;letter-spacing:-.057em;margin:7px 0 0;text-wrap:balance}
+.pager{flex:none;gap:9px}
+.num{color:var(--dim);font-size:14px;letter-spacing:.03em;margin-right:8px;white-space:nowrap}
+.num strong{color:var(--ink)}
+.pager button,#close{height:45px;width:45px;border:1px solid #9fa99e;border-radius:50%;display:grid;place-items:center}
+.pager button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pager svg{width:23px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.45vw,26px)}
+figure{margin:0;min-width:0}
+.caption{min-height:46px;gap:7px;border-top:1px solid var(--line)}
+.caption>span{font-size:14px;font-weight:600;letter-spacing:-.02em}
+.tools{gap:15px;min-width:0}
+.control{gap:6px;font-size:14px;color:var(--accent);min-height:39px;text-underline-offset:4px}
+.control:hover{text-decoration:underline}
+.control svg{width:16px}
+.options{background:var(--soft);padding:3px;border-radius:4px;gap:2px}
+.options button{font-size:13px;font-weight:550;min-height:29px;padding:0 12px;border-radius:3px;color:var(--dim)}
+.options button:hover{color:var(--accent)}
+.options [aria-pressed=true],.options [aria-pressed=true]:hover{background:var(--ink);color:var(--paper)}
+.frame{display:block;position:relative;width:100%;aspect-ratio:var(--ratio);background:var(--soft);cursor:zoom-in}
+.frame img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.frame>svg{position:absolute;bottom:12px;right:12px;background:#132822be;border-radius:3px;width:30px;padding:6px;color:white;opacity:0}
+.frame:hover>svg,.frame:focus-visible>svg{opacity:1}
+.note{gap:19px;padding:15px 0 22px;align-items:baseline}
+.note .label{white-space:nowrap}
+p{margin:0}
+.note p{font-size:16px;max-width:112ch;text-wrap:balance}
+#strip{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1.1vw,20px);border-top:1px solid var(--line);padding-top:13px}
+#strip a{min-width:0;font-size:13px;line-height:1.3;border-bottom:2px solid transparent;padding-bottom:9px}
+#strip img{display:block;width:100%;aspect-ratio:2.2;object-fit:cover;opacity:.8;margin-bottom:8px}
+#strip b{font:600 12px var(--mono);color:var(--dim);margin-right:.6em}
+#strip a[aria-current],#strip a[aria-current] b,#strip a:hover{color:var(--accent);border-color:currentColor}
+#strip a[aria-current] img,#strip a:hover img{opacity:1}
+#strip a[aria-current]{font-weight:650}
+.foot{margin-top:14px;gap:12px;align-items:baseline;font-size:13px;color:var(--dim)}
+.foot p{text-wrap:pretty}
+.foot small{font-size:11px;white-space:nowrap}
+#warning{color:var(--accent);margin:6px 0}
+dialog{margin:auto;max-width:98vw;max-height:98dvh;padding:0;border:0;background:#0e1e19;color:#fff}
+dialog::backdrop{background:#091711f5}
+dialog img{display:block;max-width:96vw;max-height:calc(97dvh - 68px);margin:auto}
+dialog header{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 18px;gap:12px;font-size:14px}
+#close{width:40px;height:40px;flex:none}
+#close svg{width:20px}
+#close:hover{color:var(--ink);background:white}
+@media(max-width:1050px){
+  .caption>span,.control{font-size:13px}
+  .tools{gap:10px}
+  #strip b{display:block;margin:0 0 5px}
+  .options button{padding:0 9px}
+}
+@media(max-width:760px){
+  .mast{gap:12px;flex-wrap:wrap;padding:12px 0}
+  .links{font-size:13px;gap:16px}
+  .heading{align-items:flex-end;padding:17px 0}
+  .num{font-size:12px;margin-right:0}
+  .pager button{width:40px;height:40px}
+  .pager{gap:6px}
+  .note{display:block;padding:10px 0 16px}
+  .note p{font-size:15px;padding-top:4px}
+  #strip{grid-template-columns:repeat(4,1fr);row-gap:14px}
+  .foot{flex-wrap:wrap}
+}
+@media(max-width:660px){
+  .pair{grid-template-columns:1fr}
+  .heading{position:relative;display:block}
+  .pager{position:absolute;top:9px;right:0}
+  .eyebrow{line-height:24px;max-width:calc(100% - 150px);letter-spacing:.04em;font-size:11px}
+  h1{margin-top:15px;font-size:clamp(33px,8.3vw,44px)}
+  .options button{min-height:33px}
+  .caption{min-height:48px}
+  .tools{gap:13px}
+  .links{flex-basis:100%;justify-content:space-between;gap:6px}
+  .foot small{display:none}
+  #strip a{font-size:12px}
+  #strip img{aspect-ratio:1.45}
+}
+@media(max-width:365px){
+  .num{display:none}
+  .eyebrow{max-width:calc(100% - 92px)}
+  .caption>span,.control,.links,.options button{font-size:12px}
+  .tools{gap:9px}
+  .options button{padding:0 6px}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <a href="index.html" class="brand"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M1 18h42M4 18V8l4 2v8M40 18V8l-4 2v8M8 10Q22 0 36 10M8 10Q22 20 36 10M15 6.4v7.2M22 5v10M29 6.4v7.2M8 22h28"/></svg>Bentonville 3D</a>
+  <nav class="links" aria-label="Galleries">
+    <a href="index.html">City survey</a><a href="interiors.html">Interiors</a><a href="tide.html">Water</a><a href="campuses.html" aria-current="page">Landmarks</a>
+  </nav>
+</header>
+<noscript>Enable JavaScript to browse the seven camera views and compare them with a local photo.</noscript>
+<main>
+  <header class="heading">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="eyebrow" id="scene"></div>
+      <h1 id="title"></h1>
+    </div>
+    <nav class="pager" aria-label="View navigation">
+      <span class="num"><strong id="position"></strong> / 07</span>
+      <button id="prev" aria-label="Previous view" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+      <button id="next" aria-label="Next view" aria-keyshortcuts="ArrowRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+    </nav>
+  </header>
+  <div class="pair">
+    <figure>
+      <figcaption class="caption">
+        <span id="source" aria-live="polite">Previous model</span>
+        <div class="tools">
+          <button class="control" id="remove" hidden>Remove</button>
+          <button class="control" id="choose" aria-describedby="privacy"><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="1.5" y="2.5" width="17" height="15" rx="1"/><circle cx="6.5" cy="7" r="1.5"/><path d="m2 15 4-4 3 3 4-6 5 6"/></svg><span></span></button>
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+        </div>
+      </figcaption>
+      <button class="frame" id="left"><img id="reference" alt=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+    </figure>
+    <figure>
+      <figcaption class="caption">
+        <span id="revision" aria-live="polite">Pass 4</span>
+        <div class="options" role="group" aria-label="Select a render">
+          <button data-mode="after" aria-pressed="true">Sandbox</button>
+          <button data-mode="cycles" aria-pressed="false">Blender</button>
+          <button data-mode="before" aria-pressed="false" hidden>Before</button>
+        </div>
+      </figcaption>
+      <button class="frame" id="right"><img id="model" alt=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+    </figure>
+  </div>
+  <p id="warning" role="status" hidden></p>
+  <div class="note"><span class="label">Look for</span><p id="detail"></p></div>
+  <nav id="strip" aria-label="All seven views"></nav>
+  <footer class="foot">
+    <p id="privacy">Your photo stays on this device. Changing views clears it. Choose a JPEG, PNG, WebP or AVIF file.</p>
+    <small>← → &nbsp; Change view</small>
+  </footer>
+</main>
+<dialog id="lightbox" aria-labelledby="description">
+  <header><span id="description"></span><button id="close" aria-label="Close enlarged view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 3 14 14M3 17 17 3"/></svg></button></header>
+  <img alt="">
+</dialog>
+<script>
+'use strict';
+const views = [
+  ['crystal_dusk','Crystal Bridges','Bridges at dusk','Dusk','3/2','Warm glazing beneath the ribbed roofs, pale galleries on each bank and the line of the footbridge across the pond.'],
+  ['crystal_day','Crystal Bridges','Ravine in daylight','Daylight','3/2','The curve of the copper roofs, the open court between the galleries and the wooded slopes around the museum.'],
+  ['bcc_entry','Bentonville Community Center','Drop-off canopy','Canopy','1366/768','Four brick piers under the canopy, narrow bands of pale stone and the planted beds that follow the red curb.'],
+  ['bcc_pool','Bentonville Community Center','Across the pond','Pool wing','1366/768','The red flume turning back toward the pool, paired windows in the brickwork and the spray of the pond fountain.'],
+  ['bhs_aerial','Bentonville High School','Campus from above','Campus','1823/1367','The angled classroom wing around the courtyard, the larger southern roofs and the long rows of parking.'],
+  ['bhs_entry','Bentonville High School','Street elevation','Entrance','864/648','The change in scale from brick courses and narrow window frames to the broad glazing at the entrance.'],
+  ['west_court','Bentonville West High School','Bus court','West court','2048/926','Alternating brick and gray wall panels, the recessed entry beneath the white upper story and the sweep of the bus loop.']
+];
+const $ = s => document.querySelector(s);
+const modes = [...document.querySelectorAll('[data-mode]')];
+const label = {after:'Sandbox',cycles:'Blender Cycles',before:'Previous model'};
+const path = '../docs/campuses/';
+const asset = (id,mode) => path + (mode==='cycles' ? 'cycles/'+id : id+'_'+mode) + '.jpg';
+const number = i => String(i+1).padStart(2,'0');
+let index=0, mode='after', photo='', pending='';
+const links = views.map(([id,title,scene,short],i)=>{
+  const link=document.createElement('a');
+  const thumb=document.createElement('img');
+  thumb.src=asset(id,'after');
+  thumb.alt='';
+  link.href='#'+id;
+  link.setAttribute('aria-label',number(i)+' · '+title+' · '+scene);
+  const num=document.createElement('b');
+  num.textContent=number(i);
+  link.append(thumb,num,short);
+  $('#strip').append(link);
+  return link;
+});
+function setFrame(button,src,alt){
+  const img=button.querySelector('img');
+  if(img.getAttribute('src')!==src)img.src=src;
+  img.alt=alt;
+  button.setAttribute('aria-label','Enlarge '+alt);
+}
+function paint(){
+  const [id,title,scene]=views[index];
+  const location=title+' · '+scene;
+  if(!photo && mode==='before')mode='after';
+  $('#source').textContent=photo?'Photo '+number(index):label.before;
+  $('#choose span').textContent=photo?'Replace':'Choose photo '+number(index);
+  $('#remove').hidden=!photo;
+  $('[data-mode=before]').hidden=!photo;
+  $('#revision').textContent=mode==='before'?'Previous model':'Pass 4';
+  for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+  setFrame($('#left'),photo||asset(id,'before'),(photo?'Local photo':label.before)+' · '+location);
+  setFrame($('#right'),asset(id,mode),label[mode]+' · '+location);
+}
+function clearPhoto(){
+  if(photo)URL.revokeObjectURL(photo);
+  if(pending)URL.revokeObjectURL(pending);
+  photo=pending='';
+  $('#photo').value='';
+  $('#warning').hidden=true;
+}
+function show(){
+  const i=views.findIndex(v=>'#'+v[0]===location.hash);
+  index=i<0 ? 0 : i;
+  if($('#lightbox').open)$('#lightbox').close();
+  clearPhoto();
+  const [,title,scene,,ratio,note]=views[index];
+  document.title=title+' · '+scene+' · Bentonville 3D';
+  $('#title').textContent=title;
+  $('#scene').textContent=scene;
+  $('#position').textContent=number(index);
+  $('#detail').textContent=note;
+  $('.pair').style.setProperty('--ratio',ratio);
+  links.forEach((link,j)=>{
+    if(j===index)link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  });
+  paint();
+}
+function move(delta){
+  location.hash=views[(index+delta+views.length)%views.length][0];
+}
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||$('#lightbox').open)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    move(e.key==='ArrowRight'?1:-1);
+  }
+});
+window.addEventListener('hashchange',()=>{
+  show();
+  if($('.heading').getBoundingClientRect().top<0)window.scrollTo(0,0);
+});
+window.addEventListener('pagehide',()=>{
+  clearPhoto();
+  $('#reference').removeAttribute('src');
+  $('#lightbox img').removeAttribute('src');
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)show()});
+modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;paint()});
+$('#choose').onclick=()=>$('#photo').click();
+$('#remove').onclick=()=>{clearPhoto();paint();$('#choose').focus()};
+$('#photo').onchange=async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  if(pending)URL.revokeObjectURL(pending);
+  pending='';
+  const invalid=()=>{
+    $('#warning').textContent='This photo could not be displayed. Choose a JPEG, PNG, WebP or AVIF image.';
+    $('#warning').hidden=false;
+  };
+  if(!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type))return invalid();
+  const url=URL.createObjectURL(file);
+  pending=url;
+  const img=new Image();
+  img.src=url;
+  try{await img.decode()}
+  catch{
+    if(pending===url){
+      URL.revokeObjectURL(url);
+      pending='';
+      invalid();
+    }
+    return;
+  }
+  if(pending!==url)return;
+  if(photo)URL.revokeObjectURL(photo);
+  photo=url;
+  pending='';
+  $('#warning').hidden=true;
+  paint();
+};
+const dialog=$('#lightbox');
+for(const button of document.querySelectorAll('.frame')){
+  button.onclick=()=>{
+    const img=button.querySelector('img');
+    $('#description').textContent=img.alt;
+    $('#lightbox img').src=img.src;
+    $('#lightbox img').alt=img.alt;
+    dialog.showModal();
+  };
+}
+$('#close').onclick=()=>dialog.close();
+dialog.onclose=()=>$('#lightbox img').removeAttribute('src');
+show();
+</script>
+</body>
+</html>

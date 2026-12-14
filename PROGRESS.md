@@ -240,3 +240,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Integrate daylight, dusk and night in the viewer. Compare the previous and new portable builds with no concurrent rendering. Complete the online and offline interaction tests, gallery and documentation.
 
 **Next** · Retain both timing reports, verify the model and photo chooser, publish the complete viewer and compare with a clean GitHub checkout.
+
+### 30 · Interactive landmarks and comparison gallery
+
+**Completed** · GitHub received the four-campus master at `1c634ed`. Checked each of the seven direct links, per-site downloads, previous and current camera headings, entry and exit at all four sites, safe-zone labels, the 21 rendered views and the local photo chooser. Verified the standalone GLB, 267,768 contact faces and 512 sweeps. The portable and hosted builds matched their source data. The [timing table](VALIDATION.md#15--realism-pass-4) retains the slower software result and the intermediate run.
+
+**In progress at this checkpoint** · Replay desktop and touch tours, recheck water launches and bank exits, scan and push main. Verify the expanded downloads, open the remote checkout with Blender and rebuild the web files from that exact commit. The delivery process records these post-commit results in `packages/LOCAL_CHECKS.txt` alongside the downloadable archives.
+
+**Next** · Hardware GPU measurements, calibrated photography and an independent site survey would resolve the [remaining limitations](BLOCKERS.md#realism-pass-4). The seven private references remain outside the repository.

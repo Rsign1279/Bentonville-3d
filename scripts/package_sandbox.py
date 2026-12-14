@@ -18,6 +18,8 @@ GUIDE = """Bentonville 3D sandbox
 Extract this ZIP and open BentonvilleWalk.html in a current desktop browser with WebGL 2.
 The page includes the city model and works offline. Give it a moment to load.
 
+Press L or choose Landmark views for seven angles on four campuses. Choose
+Day, Dusk or Night. Select Enter building to go inside, then Exit to return.
 Choose a place from the menu at the top. Select Walk to explore at street level or
 Fly for an aerial view. Drag to look around. Move with WASD or the touch joystick.
 In flight, use Q to descend and E to climb. Press R to reset the selected view.
@@ -101,6 +103,30 @@ def check(label, cfg, expected):
         if (ROOT / source).read_bytes().decode('utf-8') not in cfg['credit']:
             raise ValueError(f'{label} needs current {source}')
     offline = label == 'portable'
+    campuses = json.loads((ROOT/'reports/campuses.json').read_bytes())
+    art = cfg['campuses']['art']
+    if cfg['campuses']['views'] != campuses['views'] or len(art) != 4 or set(art) != set(campuses['sites']):
+        raise ValueError(f'{label} missing or stale campus views')
+    if offline:
+        wanted = {'391168_4025344','389120_4019200','390144_4019200','389120_4021248',
+                  '390144_4021248','391168_4026368','392192_4026368','392192_4023296'}
+        if set(cfg['tiles']) != wanted or set(cfg['campusData']) != set(art):
+            raise ValueError('Missing offline tiles or campuses')
+        for tile, encoded in cfg['tiles'].items():
+            if base64.b64decode(encoded,validate=True)!=(ROOT/'master/tiles'/(tile+'.jpg')).read_bytes():
+                raise ValueError(f'Stale ortho tile {tile}')
+    for site, item in art.items():
+        info = campuses['sites'][site]
+        if any(item[k]!=info[k] for k in ('title','building','triangles')) or item['sha']!=info['sha256']:
+            raise ValueError(f'Inconsistent campus inventory for {site}')
+        file = f"campus-{site}-{info['sha256'][:12]}.bin"
+        if item['file'] != file:
+            raise ValueError(f'Inconsistent bundle path {site}')
+        payload = base64.b64decode(cfg['campusData'][site],validate=True) if offline else (PUBLIC/file).read_bytes()
+        actual = gzip.decompress(payload)
+        if (actual!=(ROOT/'realtime/campuses'/(site+'.glb')).read_bytes() or
+                hashlib.sha256(actual).hexdigest()!=info['sha256']):
+            raise ValueError(f'{label} campus asset mismatch {site}')
     if offline and len(cfg['blobs']) != count:
         raise ValueError('Missing embedded chunks')
     h = hashlib.sha256()
@@ -127,7 +153,7 @@ def main():
     html = HTML.read_bytes()
     served = config((PUBLIC / 'index.html').read_bytes())
     portable = config(html)
-    if served['sites'] != portable['sites']:
+    if served['campuses'] != portable['campuses'] or served['sites'] != portable['sites']:
         raise ValueError('Inconsistent camera metadata between builds')
     check('served', served, report)
     check('portable', portable, report)
