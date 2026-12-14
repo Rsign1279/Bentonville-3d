@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Bentonville · City model gallery</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f5ef;--ink:#172f2b;--muted:#52635b;--hair:#b4c1b6;--red:#a33e20;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+html{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+body{max-width:1640px;margin:auto;padding:0 clamp(16px,4vw,74px) 36px}
+button,a{color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;font:inherit;padding:0}
+a{text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:3px solid #a54323;outline-offset:4px}
+.mono,dt,figcaption{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.105em}
+.ledger,.mast,.tabs,.index,.under,.plate,.links,footer,.steer{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.ledger{border-bottom:1px solid var(--hair);padding:17px 0 14px}
+.ledger a{text-decoration:none}.ledger span{color:var(--muted)}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.02;letter-spacing:-.048em;margin:0}
+.mast{padding:20px 0 22px;align-items:baseline}
+h1{font-size:clamp(50px,5.4vw,92px)}
+h1 em{font-size:.44em;letter-spacing:-.04em;color:var(--muted);margin-left:.35em}
+.tabs{justify-content:flex-start;gap:clamp(16px,2.5vw,44px)}
+.tabs a{font-size:15px;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=true]{color:var(--red);border-color:currentColor}
+.tabs small{margin-left:4px;font:11px var(--mono);vertical-align:super}
+article{scroll-margin-block-start:250px;display:grid;grid-template-columns:minmax(0,2.35fr) minmax(266px,1fr);gap:clamp(22px,3.2vw,64px);border-top:2px solid var(--ink);padding:19px 0 14px}
+article[hidden],.controls{display:none}
+.under a{font-family:var(--mono);font-size:.95em}
+.js .controls{display:flex}
+.sheet{align-self:start;min-width:0}
+.frame,figure{position:relative;margin:0}
+.frame{background:#d9ddd7;isolation:isolate}
+figure img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
+figcaption{padding:6px 10px}
+.frame:not(.pair) figcaption,.js figcaption{display:none}
+.js .frame.pair figure:first-child{position:absolute;inset:0;z-index:1;clip-path:inset(0 calc(100% - var(--cut,50%)) 0 0)}
+.split{position:absolute;inset:0;z-index:2;justify-content:space-between;align-items:flex-start;padding:12% 2% 0;overflow:hidden;pointer-events:none}
+.split b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#152724e8;color:white;padding:7px 9px}
+.split .rule{position:absolute;top:0;bottom:0;width:2px;left:var(--cut,50%);background:white;box-shadow:0 0 4px #0006}
+.split .rule span{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:white;color:var(--ink);width:42px;height:42px;box-shadow:0 1px 9px #0005;font:23px/1 sans-serif}
+.split input{position:absolute;inset:0;opacity:0;cursor:ew-resize;pointer-events:auto;width:100%;height:100%;margin:0;touch-action:pan-y}
+.split:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.under{padding:8px 0 0;font-size:13px;color:var(--muted)}
+.under span:last-child{white-space:nowrap}
+.caption{display:flex;flex-direction:column;padding:4px 0 27px;align-items:stretch}
+.plate{color:var(--red);gap:6px}
+.plate span{color:var(--muted);font-weight:400}
+.plate i{height:1px;flex:1;background:var(--hair);margin:0 .8em}
+h2{font-size:clamp(34px,3.75vw,65px);margin:.45em 0 .34em;text-wrap:balance}
+.caption p{font-size:clamp(15px,1.22vw,20px);max-width:40ch;line-height:1.55;margin:0;text-wrap:pretty}
+.local{display:flex;gap:20px;align-items:center;margin-top:auto;padding-top:18px}
+.local svg{width:44%;max-height:min(14vw,194px)}
+dl{margin:0;flex:1;border-left:1px solid var(--hair);padding-left:16px}
+dt{font-size:10px;color:var(--muted)}dd{margin:0 0 9px;font:14px/1.35 var(--mono);font-variant-numeric:tabular-nums}
+dd:last-child{margin-bottom:0}
+.index{border-top:1px solid var(--hair);padding:11px 0}
+.index strong{font-weight:600}
+.steer{gap:6px}
+.steer button{border:1px solid var(--hair);padding:6px 13px;font-size:14px;line-height:1.5}
+.steer button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(112px,10.6vw,170px);gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 3px 13px;scrollbar-width:thin;scrollbar-color:#86958a transparent}
+#strip a{scroll-snap-align:start;position:relative;display:block;text-decoration:none}
+#strip img{width:100%;height:auto;display:block}
+#strip a[aria-current=true]{outline:3px solid var(--red);outline-offset:0}
+#strip a:hover img{opacity:.8}
+#strip span{position:absolute;bottom:0;left:0;background:#122722e8;color:#fff;padding:2px 7px;font:11px/1.5 var(--mono)}
+#strip a[aria-current=true] span{background:var(--red)}
+#strip a[hidden]{display:none}
+#strip.controls{display:none}.js #strip.controls{display:grid}
+footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px;align-items:baseline;gap:32px}
+footer p{margin:0;flex:1;max-width:80ch}.links{flex-shrink:0}
+html:has(article[data-group="2"]:not([hidden])):has(#strip a[aria-current]){--paper:#142329;--ink:#f3f0e4;--muted:#c5d1cc;--hair:#52706f;--red:#f3be89}
+@media(max-width:920px){
+ .mast{padding:12px 0 15px}h1{font-size:47px}h1 em{display:none}
+ article{grid-template-columns:minmax(0,1.8fr) minmax(228px,1fr);gap:20px}
+ h2{font-size:34px}.caption p{font-size:14px}.local{padding-top:10px;gap:10px}
+ .local svg{width:38%}dl{padding-left:10px;display:grid;grid-template-columns:auto 1fr;gap:3px 7px}dd{font-size:12px;margin:0}
+ .caption{padding:0 0 9px}footer{flex-wrap:wrap;gap:14px}footer p{min-width:42%}
+}
+@media(max-width:730px){
+ body{padding-inline:16px}.ledger{padding:13px 0}.ledger span{display:none}
+ .mast{display:block;padding:13px 0 9px}h1{font-size:clamp(43px,11vw,59px)}
+ h1 em{display:inline;font-size:.38em}.tabs{margin-top:9px;justify-content:space-between;gap:4px}
+ .tabs a{font-size:14px;padding:6px 0}.tabs small{margin-left:2px;font-size:10px}
+ article{display:block;padding:11px 0 5px}.caption{padding:10px 0 5px}
+ .plate{font-size:10px}h2{font-size:clamp(32px,7.5vw,44px);margin:9px 0}
+ .caption p{max-width:64ch;font-size:15px}
+ .local{gap:14px;padding-top:9px}.local svg{width:66px;max-height:none}
+ dl{display:flex;align-items:baseline;gap:4px 9px;flex-wrap:wrap}
+ .index{padding:9px 0;gap:8px}.index strong{font-size:10px;letter-spacing:.07em}.steer button{padding:6px 10px;font-size:13px}
+ .under{font-size:12px}.split .rule span{height:32px;width:32px;font-size:19px}
+ footer{display:grid;gap:12px}.links{justify-content:flex-start}#strip{grid-auto-columns:108px}
+}
+@media(max-width:420px){
+ dl{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 1fr;grid-auto-flow:column;gap:4px 9px}
+ .under{align-items:flex-start;gap:4px;font-size:11px}.steer button{padding:5px 9px}
+ .tabs small{display:none}.index strong{font-size:9px}h1 em{font-size:.34em}
+}
+@media(max-width:350px){
+ dl{grid-template-columns:auto auto auto;gap:3px 5px;padding-left:6px}
+ dd{font-size:11px;white-space:nowrap}.local{gap:7px}.local svg{width:58px}
+}
+@media screen and (min-width:960px) and (max-height:820px){
+ body{max-width:min(100%,max(1040px,156vh));padding-inline:clamp(22px,3vw,58px)}
+ .mast{padding:12px 0 15px}h1{font-size:clamp(49px,4vw,63px)}
+ .ledger{padding:12px 0}h2{font-size:42px}.local svg{max-height:153px}.caption p{font-size:16px}
+ article{padding:14px 0 10px}.index{padding:8px 0}
+}
+@media print{
+ @page{size:landscape;margin:12mm}
+ html,body{max-width:none;padding:0;--ink:#172f2b!important;--paper:white!important;--red:#903310!important;--muted:#385049!important;--hair:#acb4ad!important}
+ .controls,.js .controls,.js #strip.controls,.ledger a,footer .links,.tabs{display:none!important}
+ .ledger{padding:0 0 4mm}.ledger span{display:block}.mast{display:block;padding:3mm 0}h1{font-size:24pt}
+ article,article[hidden]{display:grid!important;grid-template-columns:2.4fr 1fr;gap:8mm;break-before:page;break-inside:avoid;padding:4mm 0}
+ article:first-child{break-before:auto}
+ .caption{padding:0}h2{font-size:25pt}.caption p{font-size:11pt}
+ .frame.pair{display:flex;flex-direction:column;align-items:center;gap:2mm;background:none}
+ .js .frame.pair figure:first-child{position:relative;clip-path:none}
+ .pair figure{width:100%}.pair img{height:68mm;object-fit:contain}
+ .js .pair figcaption{display:block;padding:1mm;text-align:center}
+ .local svg{width:40%}dl{display:block}dd{font-size:10pt}
+ footer{font-size:9pt;break-inside:avoid}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="outline"><path d="M48.69,140.3 48.78,137.03 52.24,137.17 52.26,136.63 53.08,136.68 53.07,137.21 55.69,137.32 55.6,140.78 48.69,140.3ZM48.78,137.03 45.32,136.9 45.08,143.79 38.15,143.56 38.27,139.86 35.68,140.03 34.79,140.76 27.92,138.87 28.05,134.56 24.58,134.48 24.45,138.33 20.99,138.63 18.89,138.21 17.68,135.99 21.07,136.08 21.29,129.16 31.68,129.47 31.78,126.04 24.88,125.79 25.07,118.88 21.61,118.77 21.96,106.63 24.56,106.69 24.62,105 25.49,105.03 25.28,111.94 32.26,112.19 32.39,107 28.9,106.87 28.96,105.15 27.23,105.09 27.45,98.14 37.82,98.47 37.77,101.93 32.55,101.78 32.5,103.38 38.3,103.99 38.48,106.87 40.66,106.96 40.59,108.99 42.72,109.05 42.84,105.59 46.33,105.73 46.42,102.24 53.32,102.5 53.33,101.94 54.4,103.02 55.84,102.61 56.18,104.12 56.71,104.14 56.65,106.1 60.12,106.22 60.2,103.5 62.2,103.6 62.12,106.29 63.59,106.35 63.67,102.89 74.06,103.2 74.53,88.21 75.23,88.24 75.28,86.08 76.75,86.04 76.66,84.41 74.77,84.31 74.43,86.05 69.48,85.86 69.23,84.4 68.95,85.84 67.71,85.79 67.83,82.3 60.91,82.04 61.03,78.59 57.61,78.47 57.68,75.64 61.31,77.19 63.38,74.45 61.24,72.73 64.7,72.85 64.75,71.77 66.85,71.84 67.02,75.3 68.11,75.36 68.7,74.38 67.48,73.61 67.09,71.85 70.04,71.96 70.09,70.25 71.76,70.28 71.82,68.57 75.29,68.7 75.48,62.74 78.95,62.81 78.84,66.12 80.72,66.1 80.85,67.05 80.89,66.53 82.26,66.58 82.29,65 80.82,65.1 81.17,63.77 84.11,63.87 84.17,62.13 81.29,62.05 81.86,61.5 80.77,60.9 80.87,58.53 82.02,58.57 81.6,54.45 82.7,54.49 82.79,51.69 86.36,51.89 86.48,48.36 88.15,47 89.17,47.41 90.18,51.95 89.7,51.93 89.61,54.14 88.83,54.11 88.75,56.74 89.52,56.77 89.48,58.34 88.76,58.83 88.39,60.33 88.5,60.99 89.39,61.22 89.25,65.78 92.7,65.89 93.31,58.02 93.04,57.54 92.77,58.27 92.37,57.81 91.44,54.22 93.1,53.77 93.28,48.61 95.03,48.69 95.17,45.25 96.87,45.29 97,41.88 95.94,41.84 96.4,40.54 97.04,40.67 97.13,38.02 98.83,38.1 98.85,36.7 98.7,37.46 97.16,37.39 97.36,32.16 95.16,31.36 95.12,32.27 93.9,32.25 93.76,35.45 93.08,35.45 92.6,34.72 89.46,34.6 89.73,36.18 89.01,36.11 90.25,36.71 90.35,38.11 86.78,37.95 86.85,36.23 85.37,34.42 80.01,34.23 80.08,32.34 79.39,32.69 78.88,30.74 90.54,31.19 90.8,24.3 97.64,24.52 97.62,24.96 98.48,25 99.03,28.05 99.76,28.01 99.2,24 100.3,23.73 100.39,23.58 100.19,23.51 99.53,22.29 97.67,21.9 92.91,18 92.97,17.18 89.11,10.41 89.04,8.99 90.58,8.89 91.19,11.2 92.56,10.37 94.17,12.27 94.03,13.38 93.32,13.96 94.52,14.57 94.65,13.75 95.32,15.52 94.79,16.04 95.84,17.35 101.24,20.7 101.22,21.15 99.97,21.15 99.29,21.73 100.21,21.83 99.6,22.26 100.24,23.45 102.95,22.88 103.95,26.73 105.35,28.16 106.3,28.19 106.16,31.65 109.72,31.86 109.8,29.81 110.91,30.83 112.19,30.59 115.17,32.13 116.66,32.31 116.36,41.35 117.7,42.54 115.43,44.36 115.45,45.88 116.21,45.91 115.98,51.45 119.03,51.66 119.52,51.16 119.62,48.16 123.1,48.54 122.89,53.1 125.24,53.19 125.27,52.36 126,52.4 125.98,52.99 128.6,53.31 128.59,56.35 129.26,58.56 132.23,61.72 132.76,61.22 130.47,59.06 129.47,56.85 133.29,57 133.45,51.82 130.62,51.72 130.61,52.19 129.96,52.16 130.03,49.95 127.25,45.08 130.27,42.77 130.37,39.6 133.87,39.71 133.99,36.25 137.5,36.35 137.37,39.82 139.12,39.87 138.66,50.25 136.99,50.2 136.9,52.81 140.38,53.2 140.3,55.52 143.76,55.66 143.68,57.92 141.95,57.85 143.55,58.56 143.31,60.15 143.12,60.5 141.53,60.31 141.46,59.76 140.16,59.86 140.14,60.33 142.95,60.57 142.08,61.79 140.65,62.27 142.31,61.84 143.61,59.89 145.21,59.96 145.22,59.19 145.3,60.92 146.18,60.96 146.22,58.13 147.13,58.17 147.09,59.26 149.48,60.95 149.96,62.42 146.94,63.87 146.88,66.19 148.6,66.24 148.56,67.93 151.37,68.06 151.11,74.99 149.56,74.94 149.44,76.73 148.45,76.61 148.53,74.9 145.28,74.87 145.36,72.72 144.21,71.21 142.81,71.18 142.01,74.59 145.64,75.06 145.53,79.11 146.41,79.15 146.24,83.48 142.82,83.33 142.7,86.67 139.28,85.42 138.95,95.14 131.72,94.81 128.06,110.47 127.45,110.55 127.51,109.71 126.55,109.67 125.95,110.4 124.55,110.08 124.45,111.25 123.43,111.22 123.41,111.77 121,111.67 121.07,109.96 117.59,109.83 117.5,110.25 109.17,109.7 107.09,110.52 107.07,111.23 103.58,111.11 103.31,118.09 104.17,118.11 104.12,120.14 100.68,119.76 100.59,121.46 94.37,121.32 94.19,126.07 97.64,126.2 97.55,128.39 90.65,128.06 90.52,131.58 94.92,131.75 95.05,135.19 83.53,134.77 83.64,131.32 80.18,131.18 80.28,127.71 83.76,127.82 84.12,117.42 77.14,117.2 77.18,115.42 73.68,115.3 73.61,117.08 75.4,117.14 75.34,118.84 77.08,118.89 77.02,120.65 81.66,120.79 81.59,123.41 76.94,123.27 76.91,124.13 69.97,123.9 69.92,125.63 66.44,125.54 66.41,126.42 69.9,126.5 69.73,130.8 73.23,130.9 73.31,128.32 76.77,128.6 76.58,134.51 73.81,134.41 73.77,135.28 76.55,135.38 77.76,134.55 77.7,135.88 76.54,135.84 76.49,137.11 79.96,137.25 79.82,141.54 72.84,141.31 72.63,146.5 74.08,146.35 73.58,144.84 74.82,144.87 74.78,146.08 76.19,146.2 76.23,144.91 77.95,144.96 78.01,143.22 79.76,143.28 79.63,146.79 82.25,146.86 82.19,148.6 74.11,148.3 74.07,149.31 72.58,149.26 72.51,151.25 74.17,149.89 76.04,150.11 75.97,151.78 74.23,151.75 74.22,152.3 75.95,152.23 75.81,157.29 71.95,156.82 71.9,158.59 74.43,158.68 73.71,165.58 78.96,165.78 78.83,169.21 77.9,169.18 77.99,166.6 75.42,166.51 75.31,169.09 77.04,169.15 76.91,172.74 75.17,172.66 75.04,176.13 73.55,176.07 74.02,177.58 70.92,179.44 67.84,182.56 67.98,179.33 66.98,179.28 66.83,178.33 65.43,178.66 65.86,179.24 64,179.35 64.01,178.11 67.29,178.07 67.02,175.81 68.12,175.86 68.3,171.44 64.97,170.83 64.18,170.33 64.09,169.45 68.38,168.83 60.81,168.59 60.21,168.16 60.05,166.49 62.73,166.55 62.74,166.48 60.03,166.41 59.83,165.25 61.8,165.29 61.84,160.88 63.79,160.93 63.74,165.14 64.16,165.56 68.51,165.4 68.78,158.45 65.41,158.37 65.59,151.48 66.65,151.51 66.66,149.65 68.62,149.66 68.62,149.13 69.11,149.13 69.51,137.75 66.05,137.64 66,139.34 62.54,139.24 62.87,128.9 64.59,128.95 64.66,127.22 55.97,127.14 55.8,133.87 52.38,133.11 52.3,135.39 51.75,135.37 51.81,133.74 48.9,133.62 48.78,137.03ZM147.18,61 147.01,61.71 148.28,61.76 148.3,61.05 147.18,61ZM113.62,56.05 115.82,56.07 115.89,54.06 113.9,53.97 113.62,56.05ZM101,29.56 100.8,31.53 102.36,31.53 102,30.12 101,29.56ZM100.9,24.93 100.24,24.4 100.38,24.95 100.9,24.93ZM97.7,90.97 95.36,90.78 95.28,92.44 97.66,92.64 97.92,93.35 97.7,90.97ZM97.57,94.51 97.85,95.4 97.88,94.52 97.57,94.51ZM97.32,107.7 97.42,107.83 97.42,107.7 97.32,107.7ZM91.87,98.47 91.38,107.22 94.85,107.35 95.12,98.61 91.87,98.47ZM93.65,89.86 93.69,88.57 92,88.51 91.91,89.97 93.65,89.86ZM91.57,76.26 89.92,76.58 91.55,76.65 91.57,76.26ZM91.45,79.08 91.3,79.28 91.44,79.36 91.45,79.08ZM88.64,84.85 90.36,84.92 90.42,83.1 88.69,83.02 88.64,84.85ZM88.68,89.83 90.05,89.89 90.1,88.44 88.71,88.37 88.68,89.83ZM89.07,70.8 89.87,71.01 89.88,70.84 89.07,70.8ZM87.81,111.79 88.9,111.84 88.95,110.73 87.86,110.66 87.81,111.79ZM84.31,127.84 84.73,128.39 84.75,127.86 84.31,127.84ZM76.67,88.3 78.59,87.88 78.63,86.22 81.63,86.32 81.68,85.11 80.59,85.07 80.6,84.41 78.7,84.35 78.19,86.2 76.68,86.14 76.67,88.3ZM80.4,82.34 80.42,81.7 78.32,81.62 78.3,82.28 80.4,82.34ZM76.96,67.03 78.81,67.12 78.84,66.22 78.22,65.75 77.06,65.96 76.96,67.03ZM71,80.25 71.4,80.57 71.41,80.26 71,80.25ZM70.94,81.89 71.35,82.17 71.36,81.91 70.94,81.89ZM59.72,118.13 59.77,116.63 63.21,116.75 63.31,113.26 65.5,113.32 65.49,112.19 63.35,112.13 63.44,109.79 65.16,109.85 65.19,108.68 60.03,108.62 59.99,109.68 56.55,109.57 56.45,113.05 58.14,113.11 58.72,118.16 59.72,118.13ZM56.24,119.97 56.04,127.02 59.45,127.07 59.65,120.08 58.58,121.83 56.68,121.74 56.73,119.98 56.24,119.97ZM55.79,117.01 56.35,117.03 56.37,116.54 55.8,116.52 55.79,117.01ZM45.88,119.6 49.38,119.74 49.47,116.28 52.89,116.42 52.96,112.94 52.14,112.9 52.25,109.4 49.66,109.29 49.56,112.79 39.16,112.41 38.94,119.34 45.03,119.57 45,120.48 45.85,120.49 45.88,119.6ZM49.38,119.74 49.28,122.05 49.91,122.11 50.01,119.76 49.38,119.74ZM51.67,126.85 51.91,127.46 51.91,126.87 51.67,126.85ZM49.32,104.41 49.84,103.51 49.34,103.49 49.32,104.41ZM49.2,107.3 49.71,107.79 49.73,107.33 49.2,107.3ZM42.97,140.22 44.04,140.75 44.47,140.32 42.97,140.22ZM38.74,125.73 39.09,126.29 39.11,125.74 38.74,125.73ZM31.96,120.83 32.02,119.1 28.53,118.99 28.42,122.45 31.9,122.57 31.87,123.43 34.77,123.54 34.81,122.77 35.37,122.79 35.31,125.14 37.02,125.18 37.22,126.74 37.72,126.75 37.65,122.76 35.38,122.69 35.43,120.94 31.96,120.83ZM36.32,127.55 35.79,126.99 34.71,126.77 34.68,127.58 36.32,127.55ZM35.79,126.99 36.34,127.01 36.36,126.2 34.7,125.58 34.71,126.14 35.82,126.18 35.79,126.99ZM80.28,127.71 76.8,127.61 76.86,125.85 80.33,125.95 80.28,127.71ZM91.91,58.48 92.41,58.97 91.91,58.95 91.91,58.48Z" stroke="#778e81" fill="#d8e0d6" fill-rule="evenodd" stroke-width=".8"/>
+    <g fill="#5b776c"><circle cx="40.57" cy="66.59" r="1.9"/><circle cx="83.12" cy="111.63" r="1.9"/><circle cx="92.8" cy="16.81" r="1.9"/><circle cx="95.88" cy="112.08" r="1.9"/><circle cx="95.88" cy="127.22" r="1.9"/><circle cx="99.03" cy="75.53" r="1.9"/><circle cx="99.55" cy="93.33" r="1.9"/><circle cx="109.44" cy="77.11" r="1.9"/><circle cx="109.66" cy="72.34" r="1.9"/><circle cx="110.41" cy="81.91" r="1.9"/><circle cx="110.77" cy="67.34" r="1.9"/><circle cx="113.48" cy="62.53" r="1.9"/><circle cx="113.57" cy="63.34" r="1.9"/><circle cx="114.15" cy="78.23" r="1.9"/><circle cx="114.59" cy="76.52" r="1.9"/><circle cx="116.16" cy="79.43" r="1.9"/><circle cx="118.06" cy="65.92" r="1.9"/><circle cx="119.7" cy="93.41" r="1.9"/><circle cx="124.45" cy="67.65" r="1.9"/><circle cx="127.21" cy="70.95" r="1.9"/><circle cx="127.52" cy="70.34" r="1.9"/><circle cx="133.48" cy="62.53" r="1.9"/></g>
+    <path d="M155 38v-17m-4 8 4-9 4 9" stroke="currentColor" fill="none" stroke-width="1.4"/>
+    <text x="155" y="16" text-anchor="middle" font-size="11" font-family="monospace">N</text></g>
+    </defs></svg>
+<header>
+<div class="ledger mono"><a href="index.html">← Survey atlas</a><span>Northwest Arkansas &nbsp; / &nbsp; 3D city model</span><a href="../CREDITS.md">Image credits ↗</a></div>
+<div class="mast"><h1>Bentonville <em>in 3D</em></h1>
+<nav class="tabs" aria-label="Gallery sections">
+<a href="#tour-bridges" data-label="Daylight">Daylight <small>16</small></a>
+<a href="#compare-square-walk" data-label="Comparisons">Before &amp; after <small>06</small></a>
+<a href="#night-square" data-label="Night">Night <small>03</small></a>
+</nav></div></header>
+<main><article id="tour-bridges" data-group="0" aria-labelledby="title-tour-bridges">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-bridges.jpg" alt="Crystal Bridges · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-bridges.jpg" target="_blank" rel="noopener" aria-label="Open full image of Crystal Bridges in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 01 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-bridges">Crystal Bridges</h2><p>The north gallery spans two concrete supports. Pale folds follow the measured roof surface. Modeled windows fill the gap that should remain open below the span.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="113.48" cy="62.53" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="113.48" cy="62.53" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3829° N<br>94.2037° W</dd><dt>Height</dt><dd>12.3 m</dd><dt>Heading</dt><dd>000°</dd></dl></div>
+    </div></article>
+<article id="tour-amazeum" data-group="0" aria-labelledby="title-tour-amazeum">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-amazeum.jpg" alt="Scott Family Amazeum · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-amazeum.jpg" target="_blank" rel="noopener" aria-label="Open full image of Scott Family Amazeum in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 02 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-amazeum">Scott Family Amazeum</h2><p>The wood canopy above the orange entry is shallower than in the reference photograph. Narrow metal columns and a curved cedar screen frame the approach from the west.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="118.06" cy="65.92" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="118.06" cy="65.92" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3795° N<br>94.1977° W</dd><dt>Height</dt><dd>8.5 m</dd><dt>Heading</dt><dd>114°</dd></dl></div>
+    </div></article>
+<article id="tour-library" data-group="0" aria-labelledby="title-tour-library">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-library.jpg" alt="Public Library · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-library.jpg" target="_blank" rel="noopener" aria-label="Open full image of Public Library in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 03 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-library">Public Library</h2><p>A pale arcade sweeps around the circular brick drum. The upper windows and the projecting fascia follow the proportions in two porch photographs.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="109.44" cy="77.11" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="109.44" cy="77.11" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3676° N<br>94.2087° W</dd><dt>Height</dt><dd>9.2 m</dd><dt>Heading</dt><dd>038°</dd></dl></div>
+    </div></article>
+<article id="tour-peel" data-group="0" aria-labelledby="title-tour-peel">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-peel.jpg" alt="Peel Mansion · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-peel.jpg" target="_blank" rel="noopener" aria-label="Open full image of Peel Mansion in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 04 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-peel">Peel Mansion</h2><p>Look toward the east porch for pale corner blocks, rails and slender balusters. Trees obscure portions of the house in the source imagery.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="99.03" cy="75.53" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="99.03" cy="75.53" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3691° N<br>94.2221° W</dd><dt>Height</dt><dd>7.4 m</dd><dt>Heading</dt><dd>282°</dd></dl></div>
+    </div></article>
+<article id="tour-museum" data-group="0" aria-labelledby="title-tour-museum">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-museum.jpg" alt="The Momentary · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-museum.jpg" target="_blank" rel="noopener" aria-label="Open full image of The Momentary in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 05 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-museum">The Momentary</h2><p>The tower rises above a cluster of lower industrial roofs. Airborne measurements give the changes in height across the former factory.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="114.15" cy="78.23" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="114.15" cy="78.23" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3665° N<br>94.2026° W</dd><dt>Height</dt><dd>72 m</dd><dt>Heading</dt><dd>308°</dd></dl></div>
+    </div></article>
+<article id="tour-market" data-group="0" aria-labelledby="title-tour-market">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-market.jpg" alt="8th Street Market · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-market.jpg" target="_blank" rel="noopener" aria-label="Open full image of 8th Street Market in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 06 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-market">8th Street Market</h2><p>A strip of glazing crosses the southern hall. The raised curb and glazing bars follow a roof opening traced in aerial imagery.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="116.16" cy="79.43" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="116.16" cy="79.43" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3653° N<br>94.1999° W</dd><dt>Height</dt><dd>83 m</dd><dt>Heading</dt><dd>308°</dd></dl></div>
+    </div></article>
+<article id="tour-campus" data-group="0" aria-labelledby="title-tour-campus">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-campus.jpg" alt="Thaden School · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-campus.jpg" target="_blank" rel="noopener" aria-label="Open full image of Thaden School in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 07 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-campus">Thaden School</h2><p>Five buildings form the southern part of the campus. Pale and sage seams run across the roofs. The building heights here are estimates.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="110.41" cy="81.91" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="110.41" cy="81.91" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3626° N<br>94.2073° W</dd><dt>Height</dt><dd>91 m</dd><dt>Heading</dt><dd>326°</dd></dl></div>
+    </div></article>
+<article id="tour-thaden" data-group="0" aria-labelledby="title-tour-thaden">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-thaden.jpg" alt="Thaden Field · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-thaden.jpg" target="_blank" rel="noopener" aria-label="Open full image of Thaden Field in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 08 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-thaden">Thaden Field</h2><p>The fieldhouse stands between the apron and the water at Bentonville Municipal Airport. The older canopy layer places some trees on the open apron.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="99.55" cy="93.33" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="99.55" cy="93.33" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3505° N<br>94.2212° W</dd><dt>Height</dt><dd>76 m</dd><dt>Heading</dt><dd>327°</dd></dl></div>
+    </div></article>
+<article id="tour-bhs" data-group="0" aria-labelledby="title-tour-bhs">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-bhs.jpg" alt="Bentonville High School · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-bhs.jpg" target="_blank" rel="noopener" aria-label="Open full image of Bentonville High School in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 09 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-bhs">Bentonville High School</h2><p>The main campus has broad gym roofs and narrower classroom wings. The rooftop equipment follows the 2025 aerial view, while older elevation data shape the roofs.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="119.7" cy="93.41" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="119.7" cy="93.41" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3507° N<br>94.1951° W</dd><dt>Height</dt><dd>187 m</dd><dt>Heading</dt><dd>340°</dd></dl></div>
+    </div></article>
+<article id="tour-west" data-group="0" aria-labelledby="title-tour-west">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-west.jpg" alt="Bentonville West · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-west.jpg" target="_blank" rel="noopener" aria-label="Open full image of Bentonville West in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 10 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-west">Bentonville West</h2><p>The school sits in neighboring Centerton. A separate 960 m square terrain model covers the campus beyond the Bentonville city boundary.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="40.57" cy="66.59" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="40.57" cy="66.59" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3777° N<br>94.2979° W</dd><dt>Height</dt><dd>185 m</dd><dt>Heading</dt><dd>162°</dd></dl></div>
+    </div></article>
+<article id="tour-memorial" data-group="0" aria-labelledby="title-tour-memorial">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-memorial.jpg" alt="Memorial Park · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-memorial.jpg" target="_blank" rel="noopener" aria-label="Open full image of Memorial Park in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 11 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-memorial">Memorial Park</h2><p>The aquatic center and the ball diamonds share a band of open ground east of the schools. The rails trace mapped fields. One tree appears inside a diamond.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="127.21" cy="70.95" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="127.21" cy="70.95" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3743° N<br>94.1858° W</dd><dt>Height</dt><dd>195 m</dd><dt>Heading</dt><dd>071°</dd></dl></div>
+    </div></article>
+<article id="tour-courts" data-group="0" aria-labelledby="title-tour-courts">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-courts.jpg" alt="Tennis courts · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-courts.jpg" target="_blank" rel="noopener" aria-label="Open full image of Tennis courts in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 12 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-courts">Tennis courts</h2><p>Twelve blue courts occupy the north side of Memorial Park. Open the full image to inspect the raised boundary lines, net tapes and posts.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="124.45" cy="67.65" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="124.45" cy="67.65" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3777° N<br>94.1894° W</dd><dt>Height</dt><dd>66 m</dd><dt>Heading</dt><dd>346°</dd></dl></div>
+    </div></article>
+<article id="tour-greenway" data-group="0" aria-labelledby="title-tour-greenway">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-greenway.jpg" alt="Razorback Greenway · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-greenway.jpg" target="_blank" rel="noopener" aria-label="Open full image of Razorback Greenway in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 13 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-greenway">Razorback Greenway</h2><p>At Mile 34, a bend in the greenway threads through a narrow strip of trees near The Momentary. The canopy is reconstructed from height measurements.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="114.59" cy="76.52" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="114.59" cy="76.52" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3683° N<br>94.2020° W</dd><dt>Height</dt><dd>16 m</dd><dt>Heading</dt><dd>125°</dd></dl></div>
+    </div></article>
+<article id="tour-bella" data-group="0" aria-labelledby="title-tour-bella">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-bella.jpg" alt="Lake Bella Vista Trail · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-bella.jpg" target="_blank" rel="noopener" aria-label="Open full image of Lake Bella Vista Trail in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 14 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-bella">Lake Bella Vista Trail</h2><p>The trail crosses a 27 m bridge in Bella Vista Park. July 2025 imagery shows gravel bars and a stream where older photographs show a lake.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="92.8" cy="16.81" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="92.8" cy="16.81" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.4305° N<br>94.2312° W</dd><dt>Height</dt><dd>18.7 m</dd><dt>Heading</dt><dd>047°</dd></dl></div>
+    </div></article>
+<article id="tour-i49" data-group="0" aria-labelledby="title-tour-i49">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-i49.jpg" alt="Interstate 49 · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-i49.jpg" target="_blank" rel="noopener" aria-label="Open full image of Interstate 49 in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 15 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-i49">Interstate 49</h2><p>Follow the paired carriageways southeast. The crossing near the city boundary appears nearly level here. Aerial shadows suggest a raised overpass.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="133.48" cy="62.53" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="133.48" cy="62.53" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3832° N<br>94.1778° W</dd><dt>Height</dt><dd>62 m</dd><dt>Heading</dt><dd>133°</dd></dl></div>
+    </div></article>
+<article id="tour-southwest" data-group="0" aria-labelledby="title-tour-southwest">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/tour-southwest.jpg" alt="Southwest Bentonville · Daylight · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/tour-southwest.jpg" target="_blank" rel="noopener" aria-label="Open full image of Southwest Bentonville in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 16 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-tour-southwest">Southwest Bentonville</h2><p>Near Southwest Jasmine Street, repeated roof forms and the bends of the residential streets reveal the pattern of the subdivision.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="83.12" cy="111.63" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="83.12" cy="111.63" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3312° N<br>94.2421° W</dd><dt>Height</dt><dd>178 m</dd><dt>Heading</dt><dd>057°</dd></dl></div>
+    </div></article>
+<article id="compare-square-walk" data-group="1" aria-labelledby="title-compare-square-walk">
+    <div class="sheet">
+      <div class="frame pair"><figure><img width="960" height="600" src="../docs/realism/square_walk_before.jpg" alt="City Square · Before · Sandbox"><figcaption>Before</figcaption></figure><figure><img width="960" height="600" src="../docs/realism/square_walk_after.jpg" alt="City Square · After · Sandbox"><figcaption>After</figcaption></figure><div class="split controls"><b>Before</b><b>After</b><div class="rule"><span>‹ ›</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Before portion of City Square image" aria-valuetext="50 percent before"></div></div>
+      <div class="under controls"><span>Drag the divider or use the arrow keys.</span><span><a href="../docs/realism/square_walk_before.jpg" target="_blank" rel="noopener" aria-label="Open before of City Square in a new tab">Before ↗</a> &nbsp; <a href="../docs/realism/square_walk_after.jpg" target="_blank" rel="noopener" aria-label="Open after of City Square in a new tab">After ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 17 <span>/ 25</span> <i></i> Sandbox</div>
+      <h2 id="title-compare-square-walk">City Square</h2><p>At walking height, compare the pavement, parked cars and tree crowns at the edge of the square.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="109.66" cy="72.34" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="109.66" cy="72.34" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3726° N<br>94.2084° W</dd><dt>Height</dt><dd>1.7 m</dd><dt>Heading</dt><dd>354°</dd></dl></div>
+    </div></article>
+<article id="compare-crystal-bridges" data-group="1" aria-labelledby="title-compare-crystal-bridges">
+    <div class="sheet">
+      <div class="frame pair"><figure><img width="960" height="600" src="../docs/realism/crystal_bridges_before.jpg" alt="Crystal Bridges · Before · Sandbox"><figcaption>Before</figcaption></figure><figure><img width="960" height="600" src="../docs/realism/crystal_bridges_after.jpg" alt="Crystal Bridges · After · Sandbox"><figcaption>After</figcaption></figure><div class="split controls"><b>Before</b><b>After</b><div class="rule"><span>‹ ›</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Before portion of Crystal Bridges image" aria-valuetext="50 percent before"></div></div>
+      <div class="under controls"><span>Drag the divider or use the arrow keys.</span><span><a href="../docs/realism/crystal_bridges_before.jpg" target="_blank" rel="noopener" aria-label="Open before of Crystal Bridges in a new tab">Before ↗</a> &nbsp; <a href="../docs/realism/crystal_bridges_after.jpg" target="_blank" rel="noopener" aria-label="Open after of Crystal Bridges in a new tab">After ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 18 <span>/ 25</span> <i></i> Sandbox</div>
+      <h2 id="title-compare-crystal-bridges">Crystal Bridges</h2><p>Follow the transverse roof folds across the pond, then look at the treetops along the banks.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="113.57" cy="63.34" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="113.57" cy="63.34" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3821° N<br>94.2035° W</dd><dt>Height</dt><dd>293 m</dd><dt>Heading</dt><dd>210°</dd></dl></div>
+    </div></article>
+<article id="compare-bcc" data-group="1" aria-labelledby="title-compare-bcc">
+    <div class="sheet">
+      <div class="frame pair"><figure><img width="960" height="600" src="../docs/realism/bcc_before.jpg" alt="Community Center · Before · Sandbox"><figcaption>Before</figcaption></figure><figure><img width="960" height="600" src="../docs/realism/bcc_after.jpg" alt="Community Center · After · Sandbox"><figcaption>After</figcaption></figure><div class="split controls"><b>Before</b><b>After</b><div class="rule"><span>‹ ›</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Before portion of Community Center image" aria-valuetext="50 percent before"></div></div>
+      <div class="under controls"><span>Drag the divider or use the arrow keys.</span><span><a href="../docs/realism/bcc_before.jpg" target="_blank" rel="noopener" aria-label="Open before of Community Center in a new tab">Before ↗</a> &nbsp; <a href="../docs/realism/bcc_after.jpg" target="_blank" rel="noopener" aria-label="Open after of Community Center in a new tab">After ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 19 <span>/ 25</span> <i></i> Sandbox</div>
+      <h2 id="title-compare-bcc">Community Center</h2><p>Compare the roof planes, the drive around the entrance and the planted edges of the parking areas.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="95.88" cy="112.08" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="95.88" cy="112.08" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3309° N<br>94.2256° W</dd><dt>Height</dt><dd>105 m</dd><dt>Heading</dt><dd>302°</dd></dl></div>
+    </div></article>
+<article id="compare-memorial-park" data-group="1" aria-labelledby="title-compare-memorial-park">
+    <div class="sheet">
+      <div class="frame pair"><figure><img width="960" height="600" src="../docs/realism/memorial_park_before.jpg" alt="Memorial Park · Before · Sandbox"><figcaption>Before</figcaption></figure><figure><img width="960" height="600" src="../docs/realism/memorial_park_after.jpg" alt="Memorial Park · After · Sandbox"><figcaption>After</figcaption></figure><div class="split controls"><b>Before</b><b>After</b><div class="rule"><span>‹ ›</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Before portion of Memorial Park image" aria-valuetext="50 percent before"></div></div>
+      <div class="under controls"><span>Drag the divider or use the arrow keys.</span><span><a href="../docs/realism/memorial_park_before.jpg" target="_blank" rel="noopener" aria-label="Open before of Memorial Park in a new tab">Before ↗</a> &nbsp; <a href="../docs/realism/memorial_park_after.jpg" target="_blank" rel="noopener" aria-label="Open after of Memorial Park in a new tab">After ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 20 <span>/ 25</span> <i></i> Sandbox</div>
+      <h2 id="title-compare-memorial-park">Memorial Park</h2><p>Look across the aquatic center and the two groups of ball diamonds. Compare the courts and the edges of each field.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="127.52" cy="70.34" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="127.52" cy="70.34" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3750° N<br>94.1854° W</dd><dt>Height</dt><dd>416 m</dd><dt>Heading</dt><dd>203°</dd></dl></div>
+    </div></article>
+<article id="compare-greenway" data-group="1" aria-labelledby="title-compare-greenway">
+    <div class="sheet">
+      <div class="frame pair"><figure><img width="960" height="600" src="../docs/realism/greenway_before.jpg" alt="Greenway · Mile 35 · Before · Sandbox"><figcaption>Before</figcaption></figure><figure><img width="960" height="600" src="../docs/realism/greenway_after.jpg" alt="Greenway · Mile 35 · After · Sandbox"><figcaption>After</figcaption></figure><div class="split controls"><b>Before</b><b>After</b><div class="rule"><span>‹ ›</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Before portion of Greenway · Mile 35 image" aria-valuetext="50 percent before"></div></div>
+      <div class="under controls"><span>Drag the divider or use the arrow keys.</span><span><a href="../docs/realism/greenway_before.jpg" target="_blank" rel="noopener" aria-label="Open before of Greenway · Mile 35 in a new tab">Before ↗</a> &nbsp; <a href="../docs/realism/greenway_after.jpg" target="_blank" rel="noopener" aria-label="Open after of Greenway · Mile 35 in a new tab">After ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 21 <span>/ 25</span> <i></i> Sandbox</div>
+      <h2 id="title-compare-greenway">Greenway · Mile 35</h2><p>The path turns beneath the trees north of downtown. Move the divider over the parallel paths and compare canopy density.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="110.77" cy="67.34" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="110.77" cy="67.34" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3779° N<br>94.2071° W</dd><dt>Height</dt><dd>158 m</dd><dt>Heading</dt><dd>033°</dd></dl></div>
+    </div></article>
+<article id="compare-clarendon" data-group="1" aria-labelledby="title-compare-clarendon">
+    <div class="sheet">
+      <div class="frame pair"><figure><img width="960" height="600" src="../docs/realism/clarendon_before.jpg" alt="Clarendon Heights · Before · Sandbox"><figcaption>Before</figcaption></figure><figure><img width="960" height="600" src="../docs/realism/clarendon_after.jpg" alt="Clarendon Heights · After · Sandbox"><figcaption>After</figcaption></figure><div class="split controls"><b>Before</b><b>After</b><div class="rule"><span>‹ ›</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Before portion of Clarendon Heights image" aria-valuetext="50 percent before"></div></div>
+      <div class="under controls"><span>Drag the divider or use the arrow keys.</span><span><a href="../docs/realism/clarendon_before.jpg" target="_blank" rel="noopener" aria-label="Open before of Clarendon Heights in a new tab">Before ↗</a> &nbsp; <a href="../docs/realism/clarendon_after.jpg" target="_blank" rel="noopener" aria-label="Open after of Clarendon Heights in a new tab">After ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 22 <span>/ 25</span> <i></i> Sandbox</div>
+      <h2 id="title-compare-clarendon">Clarendon Heights</h2><p>Follow the loop through the subdivision and compare the houses, driveways and street edges.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="95.88" cy="127.22" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="95.88" cy="127.22" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3151° N<br>94.2254° W</dd><dt>Height</dt><dd>246 m</dd><dt>Heading</dt><dd>346°</dd></dl></div>
+    </div></article>
+<article id="night-square" data-group="2" aria-labelledby="title-night-square">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/night/square.jpg" alt="City Square · Night · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/night/square.jpg" target="_blank" rel="noopener" aria-label="Open full image of City Square in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 23 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-night-square">City Square</h2><p>The square anchors the downtown blocks. This Blender lighting study uses the same geographic model as the daylight views.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="109.66" cy="72.34" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="109.66" cy="72.34" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3726° N<br>94.2084° W</dd><dt>Light</dt><dd>Simulated</dd></dl></div>
+    </div></article>
+<article id="night-bcc" data-group="2" aria-labelledby="title-night-bcc">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/night/bcc.jpg" alt="Community Center · Night · Blender"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/night/bcc.jpg" target="_blank" rel="noopener" aria-label="Open full image of Community Center in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 24 <span>/ 25</span> <i></i> Blender</div>
+      <h2 id="title-night-bcc">Community Center</h2><p>A second Blender study moves southwest to the recreation campus. Night lighting is illustrative and does not measure light levels on the site.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="95.88" cy="112.08" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="95.88" cy="112.08" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3309° N<br>94.2256° W</dd><dt>Light</dt><dd>Simulated</dd></dl></div>
+    </div></article>
+<article id="night-sandbox" data-group="2" aria-labelledby="title-night-sandbox">
+    <div class="sheet">
+      <div class="frame "><figure><img width="960" height="600" src="../docs/realism/square_night.jpg" alt="Downtown in the sandbox · Night · Sandbox"><figcaption>Full image</figcaption></figure></div>
+      <div class="under controls"><span></span><span><a href="../docs/realism/square_night.jpg" target="_blank" rel="noopener" aria-label="Open full image of Downtown in the sandbox in a new tab">Full image ↗</a></span></div>
+    </div>
+    <div class="caption"><div class="plate mono">Plate 25 <span>/ 25</span> <i></i> Sandbox</div>
+      <h2 id="title-night-sandbox">Downtown in the sandbox</h2><p>The interactive model uses warm window lights against a cool sky. Compare this real-time view with the Blender study of City Square.</p>
+      <div class="local"><svg role="img" aria-label="Site within the Bentonville area" viewBox="0 0 172 196">
+      <use href="#outline"/><circle cx="109.66" cy="72.34" r="9" fill="none" stroke="#a43c21" stroke-width="1.6"/>
+      <circle cx="109.66" cy="72.34" r="5.5" fill="#ac3d1c" stroke="#fff9ec" stroke-width="2"/></svg>
+      <dl><dt>Site</dt><dd>36.3726° N<br>94.2084° W</dd><dt>Light</dt><dd>Simulated</dd></dl></div>
+    </div></article></main>
+<nav class="controls index" aria-label="Plate navigation"><strong class="mono" id="label">Daylight</strong>
+<span class="steer"><button id="prev" aria-keyshortcuts="ArrowLeft">← Previous</button><button id="next" aria-keyshortcuts="ArrowRight">Next →</button></span></nav>
+<nav class="controls" id="strip" aria-label="Choose a plate"></nav>
+<div id="status" aria-live="polite" aria-atomic="true" style="position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden"></div>
+<footer>
+<p><strong>Reading the plates.</strong> Daylight views come from Blender. The paired screenshots compare two versions of the sandbox. Camera height is above local ground. The map marks the site within the city area.</p>
+<p><strong>Limits and attribution.</strong> Roof and tree heights vary in accuracy. Facades, vegetation and lighting include artistic interpretation. © OpenStreetMap contributors (ODbL), City of Bentonville, Arkansas GIS Office, USGS 3DEP, USDA NAIP, Microsoft, Meta and WRI.</p>
+<div class="links"><a href="../SOURCES.md">Data sources</a><a href="../CREDITS.md">Photo credits</a></div>
+</footer>
+<script>
+const all=(s,e=document)=>[...e.querySelectorAll(s)],one=(s,e=document)=>e.querySelector(s);
+const plates=all('article'),strip=one('#strip'),tabs=all('.tabs a');
+const ids=new Map();
+let current=0;
+const pad=n=>String(n).padStart(2,'0');
+const thumbs=plates.map((card,i)=>{
+  const key=card.id;
+  ids.set(key,i);
+  if(key.startsWith('tour-'))ids.set(key.slice(5),i);
+  const link=document.createElement('a'),img=all('img',card).at(-1).cloneNode(),n=document.createElement('span');
+  const title=one('h2',card).textContent;
+  link.href='#'+key;
+  link.title=title;
+  link.setAttribute('aria-label',pad(i+1)+' '+title);
+  img.alt='';
+  n.textContent=pad(i+1);
+  link.append(img,n); strip.append(link);
+  const input=one('input',card);
+  if(input){
+    const update=()=>{
+      const cut=input.value;
+      one('.frame',card).style.setProperty('--cut',cut+'%');
+      input.setAttribute('aria-valuetext',cut+' percent before, '+(100-cut)+' percent after');
+      const [before,after]=all('.split b',card);
+      before.style.visibility=cut<19?'hidden':'visible';
+      after.style.visibility=cut>81?'hidden':'visible';
+    };
+    input.addEventListener('input',update); update();
+  }
+  return link;
+});
+function display(i){
+  current=(i+plates.length)%plates.length;
+  const site=plates[current], group=+site.dataset.group;
+  plates.forEach((p,j)=>{
+    p.hidden=j!==current;
+    thumbs[j].hidden=p.dataset.group!==site.dataset.group;
+    thumbs[j].setAttribute('aria-current',String(j===current));
+  });
+  tabs.forEach((a,j)=>a.setAttribute('aria-current',String(group===j)));
+  const name=one('h2',site).textContent;
+  document.title=name+' · Bentonville';
+  one('#status').textContent='Plate '+(current+1)+' of '+plates.length+', '+name;
+  one('#label').textContent=tabs[group].dataset.label+' · '+pad(thumbs.filter(a=>!a.hidden).length);
+  const thumb=thumbs[current];
+  strip.scrollLeft+=thumb.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-thumb.clientWidth)/2;
+}
+function go(i){
+  i=(i+plates.length)%plates.length;
+  const hash='#'+plates[i].id;
+  if(location.hash!==hash){
+    try{history.pushState(null,'',hash)}catch{location.hash=hash}
+  }
+  display(i);
+}
+function openHash(){
+  const key=location.hash.slice(1).replaceAll('_','-');
+  if(ids.has(key))display(ids.get(key));else display(0);
+}
+function move(d){go(current+d)}
+one('#prev').onclick=()=>move(-1);
+one('#next').onclick=()=>move(1);
+for(const a of [...tabs,...thumbs])a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();go(ids.get(a.hash.slice(1)));
+});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.metaKey||e.altKey||e.ctrlKey)return;
+  if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='Home')go(0);
+  else if(e.key==='End')go(plates.length-1);
+  else move(e.key==='ArrowRight'?1:-1);
+});
+addEventListener('hashchange',openHash);
+addEventListener('popstate',openHash);
+document.documentElement.classList.add('js');
+openHash();
+</script></body></html>

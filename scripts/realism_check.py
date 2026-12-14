@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import statistics
+import re
 import struct
 import zipfile
 import numpy as np
@@ -144,7 +145,14 @@ def delivery():
             assert pixels.std()>6, path
             assert ((pixels[:,:,0]>213)&(pixels[:,:,2]>211)&(pixels[:,:,1]<36)).mean()<.002, path
     assert 'pass1.html' in Path('gallery/index.html').read_text()
-    print(f"Verified {len(pics)} unique views and two 40-frame reports")
+    notes=Path('docs/reference_review.md')
+    reviewed=re.findall(r'\]\(([^)]+\.jpg)\) `([0-9a-f]{12})`',notes.read_text())
+    assert len(reviewed)==len(set(p for p,h in reviewed))==40
+    for image, key in reviewed:
+        path=notes.parent/image
+        assert path.resolve() in {p.resolve() for p in pics}
+        assert sha(path).startswith(key), f'Review this new render before recording its digest: {image}'
+    print(f"Verified {len(pics)} unique views, 40 review hashes and two 40-frame reports")
 
 
 def portable():

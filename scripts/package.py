@@ -36,6 +36,23 @@ def main():
     with zipfile.ZipFile(work,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=2) as z:
         for path in paths:
             z.write(path,'BentonvilleReplica/'+str(path))
+    gallery=OUT/'BentonvilleGallery.zip'
+    archive=OUT/'BentonvilleSandbox.zip'
+    bundled=Path('sandbox')/archive.name
+    if not archive.exists():
+        shutil.copyfile(bundled,archive)
+    assert digest(archive)==digest(bundled), 'Stale offline ZIP. Check the rebuilt and committed versions before packaging.'
+    with zipfile.ZipFile(gallery,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=2) as z:
+        for path in paths:
+            if path.parts[0] in ('gallery','docs','reports','scripts') or str(path) in (
+                'SOURCES.md','CREDITS.md','VALIDATION.md','BLOCKERS.md','PROGRESS.md',
+                'requirements.txt','master/finishes/walmart_museum.png','master/finishes/canvas.png'):
+                z.write(path,'Bentonville/'+str(path))
+        z.writestr('Bentonville/START.txt',
+            'Open gallery/pass1.html in your browser for the district tours, night views and six comparisons.\n'
+            'Open gallery/index.html for the 37 renders and source maps. Both pages work offline.\n'
+            'See CREDITS.md, SOURCES.md and docs/reference_review.md. The 3D files and viewer ship separately.\n'
+            'https://github.com/Rsign1279/Bentonville-3d/tree/'+oid+'\n')
     # A bundle preserves commit IDs and parentage. The LFS transfer store
     # is added separately since bundles contain only the small pointers.
     bundle=OUT/'main.bundle'
@@ -52,7 +69,7 @@ def main():
         z.write('scripts/restore.py','History/restore.py')
         z.writestr('History/HEAD.txt',oid+'\n')
     stats=dict(head=oid,files=len(paths),objects=len(hashes),packages={})
-    for p in [work,backup]:
+    for p in [work,backup,archive,gallery]:
         with zipfile.ZipFile(p) as z:assert z.testzip() is None
         stats['packages'][p.name]={'size':p.stat().st_size,'sha256':digest(p)}
     (OUT/'checksums.json').write_text(json.dumps(stats,indent=2)+'\n')

@@ -12,7 +12,7 @@
 | Street and path network | 12,076 visible-surface route lines as inspection guides. 7,122 street lines, 4,954 walking and cycling lines. The 230 exclusions include proposed works, construction, tunnels and indoor corridors. | [Routes](reports/routes.json) |
 | Municipal street comparison | 129,174 length-weighted probes at intervals ≤ 5 m on 4,594 city records covering 633.98 km. 83.481% within 2 m and 94.534% within 5 m of a model street axis. Name and class were not required for this proximity test. | [Coverage](reports/coverage.json) |
 | Building inventory | 19,365 consolidated footprints. 17,411 solids, 89.91% by count and 86.78% by summed plan area. 1,954 unresolved footprints plus the separate museum extension remain as inspection outlines. | [Current results](reports/coverage.json) · [Base](reports/structures.json) · [Supplement](reports/infill.json) · [New homes](reports/clarendon.json) |
-| Canopy | 82,119 instanced trees after [81 removals](reports/refresh.json). The center adds 373 [plantings](reports/bcc_site.json). Only 176 of 5,141 municipal tree pins matched within 5 m in the original canopy survey. The model misses street trees and includes uncertain older crowns. | [Forest](reports/forest.json) |
+| Canopy | 115,000 instances, including [32,881 additions](reports/plantings.json), plus 373 Community Center plantings. Of 5,141 municipal pins, 2,712 now lie within 5 m of a modeled stem. The inventory helped position them. This is a consistency check. | [Planting method](docs/plantings.md) |
 
 The master uses an 8 m grid sampled from a 1 m DEM. The DEM was exported from the 0.5 m state source. Coverage refers to plan area, not native resolution everywhere. The baseline LiDAR surface returns cover 27,142,334 of 92,722,494 city cells at 1 m, including 4,971,548 from five recent tiles. The other observed cells use decimated 2015 data. The [additional survey pass](docs/infill.md) samples unresolved buildings separately.
 
@@ -53,11 +53,11 @@ Revisions included the surveyed plaza rim, fixed-height texture charts on the tw
 
 ## 4 · Technical review
 
-* [Blender file check](reports/master.json) opened the saved master with factory settings, loaded its three relative libraries, decoded 317 distinct image files and compared serialized vertices, triangles and face material indices with the build. All 37 cameras and five prototype references were present. The gallery was rendered with Cycles on CPU.
+* [Blender file check](reports/master.json) opened the saved master with factory settings, loaded its three relative libraries, decoded 319 distinct image files and compared serialized vertices, triangles and face material indices with the build. All 37 cameras, five canopy prototypes and nine ground-cover prototypes were present. The gallery was rendered with Cycles on CPU.
 * [Master terrain](reports/mesh_ground8.json), [buildings](reports/mesh_structures.json), [street assets](reports/mesh_furniture.json) and the five crown prototypes passed directed-edge pairing, repeated-pair, nonzero triangle area and signed volume tests. The optional GIS wire guides are intentionally open. They are excluded from rendering.
 * [Wall probe results](reports/solid_controls.json) cover 796,157 locations. No tested wall base was above terrain. No wall top was buried at a tested point. The maximum deviation of the upper-quartile roof value from the stored design value was under 0.00004 m. This checks serialization only.
 * [Cross-object overlap](reports/overlap.json) found 49 solid pairs with positive plan overlap above 0.001 m², totaling 703.41 m², and 107 pairs with shared boundary lines. None of the overlapping pairs had nominal roof levels within 1 cm. Shared walls and intersections can still create artifacts. Absence of z-fighting, hidden self-intersections, floating subcomponents and all normal errors has not been proven.
-* [Optimized GLB](reports/realtime.json) passed schema, buffer, texture and instancing readback and a separate Trimesh import. All 316 embedded images decoded. Connected-solid checks include orientation. There are 3,812,672 stored triangles and 82,119 tree instances. The minimum tested base embedment was 0.349998 m. No sustained frame-rate benchmark was performed.
+* [Optimized GLB](reports/realtime.json) passed schema, buffer, texture and instancing readback and a separate Trimesh import. All 320 embedded images decoded. Connected-solid checks include orientation. There are 4,511,140 stored triangles and 115,000 tree instances. The minimum tested base embedment was 0.349998 m. See the synchronized software rendering measurements below.
 
 ## 5 · Delivery
 
@@ -104,7 +104,7 @@ In Chromium the [Walmart Museum selection](docs/sandbox.jpg) measured 25.90 × 2
 
 [The packaging check](scripts/package_sandbox.py) recovered the same 80,374,472 bytes from 13 compressed parts in both versions. The SHA-256 value was `384a894d6d76a706f1553029e41cd4cdf37a141b1f8d0a0d325cc8ac1d77aeb0`. The ZIP passed CRC and payload comparison. Both builds have 30 aerial destinations. A separate browser test loaded all 33 regenerated views and their reference maps, stepped through each and checked horizontal layout at 1,360, 768, 390 and 320 pixels. The [updated visual observations](docs/observations.json) record remaining mismatches, particularly seasonal canopy density, the new campus and the unmodeled dome.
 
-## 10 · Current survey updates and building access
+## 10 · Earlier survey updates and building access
 
 * [Clarendon Heights](docs/clarendon.md) has 74 platted lots and 72 confirmed residential sites. The extraction used 147,638 airborne returns for 71 roofs and the frame on lot 37. The July aerial shows a house there, but its final roof shape is unknown. Each home matched exactly one numbered residential lot. All 72 [driveway aprons](docs/clarendon_roads.md) have pavement and all municipal road axes inside the subdivision lie within street meshes at both resolutions. Distances from apron to associated roof projection average 0.640 m, with a maximum of 2.789 m. The [exterior trim audit](reports/clarendon_trim.json) verified 14,829 real-time and 30,411 master components intersect their designated walls. The trim is illustrative.
 * [Bentonville Community Center](docs/bcc.md) replaces the earlier footprint extrusion. Four roof fits used 36,175 LiDAR observations. The enclosure covers 5,462.15 m² and has 485 separate architectural components. The [3,626 site components](docs/bcc_site.md) include eight netted courts, 88 vehicle proxies and 373 planting positions. Of these, 266 heights use nearby canopy estimates. The two terrain resolutions passed the site support checks.
@@ -114,7 +114,7 @@ In Chromium the [Walmart Museum selection](docs/sandbox.jpg) measured 25.90 × 2
 * The portable sandbox and server copy each reconstructed 83,194,284 GLB bytes from 14 compressed pieces. SHA-256 was `decdedfe32996dc6e75bb873bb04b01370a90c179f9d2b2dbc8f5e9328c9817e`. The portable ZIP passed CRC and member comparisons. Desktop and touch results describe a software-rendered test environment.
 * The [project register](docs/changes.md) reproduced 12 distinct in-city points from cached official records. The four entries dated 2027 are estimates. Aerial photographs date to July 2025. Neither permits nor project dates were used to invent completed geometry.
 
-## 11 · Additional 2025 LiDAR and access to sites without heights
+## 11 · Previous delivery with additional 2025 LiDAR and access to sites without heights
 
 [Supplemental roof processing](docs/infill.md) now includes eight USGS AR Western B24 tiles, four shared with the detailed sites. The fifth newly incorporated tile, 15SUA860190, was assembled from verified byte ranges and yielded 14,190,514 records. Relative to commit `767afde`, 253 footprints gained supported solids, 16 previous solutions changed and one historical estimate (`AGIO1575875`) no longer met the screening rules. The [independent surface check](reports/infill_check.json) tested 28,753 vertical pairs at each mesh resolution. The other 616 historical solutions still carry 2015 evidence. Full-city LiDAR coverage remains incomplete.
 
@@ -123,3 +123,39 @@ Each of the 1,954 unresolved building footprints and the separate north addition
 The 17,411 modeled entries and the 1,954 other sites account for all 19,365 consolidated inventory identifiers. The extra north addition belongs to the existing museum identifier. These figures concern access to the inventory. They do not establish a complete real-world building census.
 
 The [browser test](sandbox/check_browser.py) passed on the served desktop build and on the portable HTML using touch emulation. Both entered ground site 18,114, went above it, reselected its 19.86 × 18.12 m outline with height displayed as unknown, visited the north wing by number and entered a nearby 3D building. The six camera views rechecked after the LiDAR update were the two community center views, the two Clarendon views, Citizens Park and the Walmart Museum street view. The gallery navigation check passed again at all four widths.
+
+## 12 · Realism pass 1
+
+### Geometry and coverage
+
+In the master, the [tree pass](reports/plantings.json) adds 32,881 instances across 152 kilometre grid squares. The [understory](reports/understory.json) includes 56,467 grass patches, 21,500 shrubs and 2,033 possible rock deposits. The offline GLB has a [155-site subset](reports/grove.json) of this small vegetation and rock detail. In the sandbox a spatial index of 232,844 [candidate patches](docs/plantings.md) replaces that subset. The test visited 290 real sites and exercised a dense test fixture. The maximum of 59,958 submitted triangles stayed under the 60,000 cap.
+
+The [dimension audit](reports/dimensions.csv) enumerates 312,435 closed parts after expanding 115,000 trunk and crown pairs and removing their prototypes from the count. [GLB readback](reports/realtime.json) checked 82,443 connected solids before instance expansion. The [cross-file audit](scripts/realism_check.py) verifies triangle counts, signed volumes, paired edges, minimum axis spans, textures, lamp centers, site counts and survey hashes for the new assets. It checks seven added layers against the two mesh resolutions used in the pipeline. A separate selection test found zero dimension mismatches on 1,519 distinct parts.
+
+[The room test](reports/rooms.json) exercised 34,824 moves within 17,412 open building shells and 7,820 moves in 1,955 ground visits with zero failures. The West High School building in Centerton appears only in the separate site count. Its terrain does not connect to Bentonville. City building coverage and the independent accuracy results in sections 1 and 2 remain partial. Interior access simulates the space within the modeled walls. It does not recreate private rooms or verify real entrances.
+
+### Interactive checks
+
+* The [driving test](sandbox/check_driving.mjs) found supporting pavement at all 202,651 probes across 15,067 segments on the [585.04 km graph](docs/driving.md). Obstacles blocked 221 centerline samples. The simulated downtown and I-49 drives passed 3,450 frame checks. After correcting white vehicle collisions, all 546 probes on the 182 additional parked cars were blocked as intended.
+* The [visibility audit](reports/visibility.json) covers 99 camera positions and 17,997,123 face comparisons. The partition preserved all 4,202,952 oriented triangles it received across 12,477 draw packets. Cell and distance filtering leave only a subset active. [The test](sandbox/check_visibility.mjs) compares picking to the source geometry. Draw limits can cause visible changes in vegetation, trim and distant buildings.
+* [Chromium desktop and touch tests](sandbox/check_browser.py) exercise movement, entry, exit, the building finder, Clarendon homes, survey visits, West High, day and night and driving on I-49. A responsive [gallery check](scripts/check_gallery.py) covers 37 atlas views, 25 district pages, six split controls and four screen widths. The [68-image test](scripts/realism_check.py) decodes the 37 atlas renders, 16 tours, two Blender night renders, twelve comparison captures and the sandbox night view. It checks distinct hashes, resolution, image variation and unusually bright magenta pixels.
+
+### Browser frame timing
+
+[Baseline report](reports/benchmark_before.json) and [updated report](reports/benchmark_after.json) use the same machine, Chromium 156.0.8078.79 and SwiftShader CPU rendering at 960 × 600. The [benchmark](sandbox/benchmark.py) serves the self-contained HTML locally. The baseline uses the viewer from `f455de2`. The updated file has SHA-256 `ae8e51ad4d9ce040d1e7751636d083c50429b30984574a5debfe774d3e0a5bbc`. The run used two warm-up turns followed by ten measured camera turns per pose. Each frame waits on a one-pixel WebGL readback. The table reports median milliseconds per frame. The final row pools all samples.
+
+| Fixed view | Before, ms | After, ms | Time saved | Captures |
+|---|---:|---:|---:|---|
+| Clarendon Heights | 787.10 | 301.70 | 61.7% | [Before](docs/realism/clarendon_before.jpg) · [After](docs/realism/clarendon_after.jpg) |
+| Community Center | 1,617.80 | 585.60 | 63.8% | [Before](docs/realism/bcc_before.jpg) · [After](docs/realism/bcc_after.jpg) |
+| Crystal Bridges | 1,071.40 | 749.25 | 30.1% | [Before](docs/realism/crystal_bridges_before.jpg) · [After](docs/realism/crystal_bridges_after.jpg) |
+| Bentonville Square at eye level | 1,614.35 | 812.10 | 49.7% | [Before](docs/realism/square_walk_before.jpg) · [After](docs/realism/square_walk_after.jpg) |
+| **All 40 frames** | **1,236.85** | **703.50** | **43.1%** | [Matched screenshots](docs/pass1-comparison.jpg) |
+
+The pooled nearest-rank 90th percentile went from 1,733.4 to 840.3 ms. Median submitted triangles went from 2,536,264 to 557,282, while median draw calls rose from 296.5 to 400.5. Time from navigation through the first settled scene measured 12.37 s before and 10.44 s after. These are single runs. The reciprocal of the median changed from 0.81 to 1.42 frames per second. Software rendering is still slow. No hardware GPU frame rate or consistent mobile smoothness has been verified.
+
+### Visual review
+
+[The 40-frame review](docs/reference_review.md) compares the final renders with the [credited sources](CREDITS.md). Aerial windows supplement 13 licensed Commons photographs. The source audit checked all 13 photo records and eight July 2025 USDA windows, including 65 color observations. The downtown storefront now has the pale wall, raised red letters and striped awning seen in the October 2026 view. The revised Peel Mansion roof and Crystal Bridges gallery colors are visible in the overhead views. Explore the remaining two untimed comparisons at [Memorial Park](gallery/pass1.html#compare-memorial-park) and [the Greenway](gallery/pass1.html#compare-greenway).
+
+The [remaining discrepancies](BLOCKERS.md) include false tree placements, a filled-in museum span, missing architectural recesses and uncertain grade separation. Eight mapped lamps and illustrative window emission support the night scenes. The city has uneven detail, and the available imagery cannot establish full photographic fidelity or verified 2027 conditions.

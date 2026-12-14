@@ -1,0 +1,31 @@
+"""Add the two galleries and their sources to an existing built web sandbox."""
+from filecmp import cmp
+from pathlib import Path
+import shutil
+
+ROOT=Path(__file__).resolve().parents[1]
+PUBLIC=ROOT/'.tmp/sandbox-public'
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    assert (PUBLIC/'index.html').is_file(), 'First run npm run build --prefix sandbox'
+    files=[ROOT/name for name in ('CREDITS.md','SOURCES.md','reports/registration.csv',
+                                  'gallery/index.html','gallery/pass1.html')]
+    for directory, expected in [('gallery',69),('docs/realism',31)]:
+        images=sorted((ROOT/directory).rglob('*.jpg'))
+        assert len(images)==expected
+        files.extend(images)
+    for file in files:
+        dest=PUBLIC/file.relative_to(ROOT)
+        assert file.is_file() and not file.is_symlink()
+        assert dest.resolve().is_relative_to(PUBLIC.resolve())
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(file,dest)
+        assert cmp(file,dest,shallow=False)
+    print('Verified',len(files),'gallery files in the web preview')
+
+
+if __name__=='__main__':
+    main()

@@ -18,7 +18,8 @@ export function buildGround(scene) {
     const name = mesh.material.name;
     if (['buildings', 'landmarks', 'infill', 'bcc_shell', 'clarendon', 'west'].includes(group) ||
         (['markings', 'bcc_site'].includes(group) && /enamel/i.test(name)) ||
-        (group === 'streetscape' && name.startsWith('Vehicle ')))
+        // White car bodies share their paint with reflective posts and sign panels.
+        (group === 'streetscape' && (name.startsWith('Vehicle ') || name === 'Reflector white')))
       buildings.push(mesh);
     if (['bcc_site', 'clarendon_roads'].includes(group) && /walk|paving|plaza|concrete|asphalt|tennis blue|tennis green|apron|driveway|parking surface/i.test(name)) decks.push(mesh);
     if ((group === 'paving' && !/curb|edge/i.test(name)) || /Entry stair|Crossing/i.test(name))

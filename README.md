@@ -1,4 +1,4 @@
-![Clarendon Heights in the interactive viewer with numbered lots](docs/lots.jpg)
+![The Square with illuminated windows in the sandbox](docs/realism/square_night.jpg)
 
 # Bentonville, Arkansas · 3D city model
 
@@ -11,23 +11,25 @@ This georeferenced reconstruction covers the full 92.72 km² municipal terrain. 
 **[Download the offline sandbox](https://github.com/Rsign1279/Bentonville-3d/raw/refs/heads/main/sandbox/BentonvilleSandbox.zip)**. Extract the ZIP and open `BentonvilleWalk.html` in a WebGL 2 browser. See the [controls and local server guide](sandbox/README.md) for other options.
 
 * The starting view shows [Clarendon Heights](docs/clarendon.md). Select **Show lots** for all 74 parcels or **Enter a home…** for any of the 72 residential lots. Lot 37 uses a measured construction frame. Inspect the [sidewalks and driveways](docs/clarendon_roads.md) and [illustrative exterior trim](docs/clarendon_trim.md) up close.
-* Choose **Bentonville Community Center** to see the [roof and entry](docs/bcc.md), [courts, parking and planting](docs/bcc_site.md). The menu includes 32 places and 12 dated project records.
-* Click a building to see its dimensions and choose **Enter building**. Each of the 17,411 modeled buildings has a walkable [open interior](docs/entry.md) in the sandbox. The floor and wall display illustrate the measured envelope. Real rooms, doors and private floor plans are unverified. **Exit** or **Esc** returns you outside.
+* Choose **Bentonville Community Center** to see the [roof and entry](docs/bcc.md), [courts, parking and planting](docs/bcc_site.md). The menu includes 48 places and 12 dated project records.
+* Click a building to see its dimensions and choose **Enter building**. Each of the 17,411 city buildings and the additional [West High campus building](docs/west.md) has a walkable [open interior](docs/entry.md) in the sandbox. The floor and wall display illustrate the measured envelope. Real rooms, doors and private floor plans are unverified. **Exit** or **Esc** returns you outside.
 * Press **B** or the building icon to jump to any inventory number. The 1,954 sites without supported heights and the Crystal Bridges north addition offer [ground visits](docs/ground_visits.md) within their mapped outlines. Choose **See from above** to locate the site in the surrounding neighborhood.
+* Select **Drive** or press **V**. Hold **W** to accelerate, use **A** and **D** to choose turns, **S** to reverse and **Space** to brake. The **I-49** button jumps to the interstate. The car follows [mapped roads](docs/driving.md). Press **N** or select the moon for night lighting.
+* Open [the district gallery](gallery/pass1.html) locally for 16 new views, six before-and-after sliders and three night scenes. [Photo credits](CREDITS.md) identify the photographers, licenses and the features visible in each reference.
 
 ![Community center viewed from the air](gallery/bcc.jpg)
 
 | File | What to do |
 |---|---|
 | [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
-| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 83.2 MB model uses a 32 m terrain grid, measured roof relief where supported and 82,119 tree instances. [Compatibility and checks](docs/realtime.md). |
+| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 92.6 MB model uses a 32 m terrain grid, measured roof relief where supported and 115,000 tree instances. [Compatibility and checks](docs/realtime.md). |
 | [Dimensions in metres](reports/dimensions.csv) | Read the axis spans and volume of each connected part in the optimized model, including separate tree trunks and crowns. See the [measurement guide](docs/volumes.md). |
 | [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 32 aerial and five eye-level renders with annotated USDA imagery at 32 locations. All reference images look down from above. |
 | [Landmark register](docs/landmarks.md) | Inspect the mapped sites, roof traces, facade references and construction-date exclusions. |
 | [Acceptance report](VALIDATION.md) | Inspect coverage, individual residuals, view reviews, topology and file checks. |
 | [Progress log](PROGRESS.md) | Review the phase checkpoints and delivery status. |
 
-The Blender scene uses Cycles, a baked sky environment and sunlight. Its 8 m terrain supports 151 textured tiles. To see all foliage, render an active camera with F12. The canopy Geometry Nodes modifiers are disabled in the interactive viewport to limit memory use. Enable their monitor icons for interactive previews. To inspect editable street, cycling and trail axes and footprints with unresolved heights, enable the **05 Survey guides** collection in the Outliner. These lines are excluded from renders.
+In Blender, select frame 1 for afternoon or frame 2 for blue hour. The scene uses Cycles, a baked sky environment and sunlight. Its 8 m terrain supports 151 textured tiles. To see all foliage, render an active camera with F12. The canopy Geometry Nodes modifiers are disabled in the interactive viewport to limit memory use. Enable their monitor icons for interactive previews. To inspect editable street, cycling and trail axes and footprints with unresolved heights, enable the **05 Survey guides** collection in the Outliner. These lines are excluded from renders.
 
 For an offline gallery served over loopback, run the following from the project root and open [the local gallery](http://127.0.0.1:8765/gallery/).
 
@@ -36,6 +38,16 @@ python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
 The [paving](docs/paving.md), [road paint and vehicles](docs/markings.md), [water](docs/water.md), [architectural details](docs/facade_depth.md) and [additional surveyed buildings](docs/infill.md) are closed meshes. The browser adds [close-up tree detail](docs/forest-detail.md) and solid procedural window trim when approaching buildings.
+
+## Realism pass 1
+
+New [landmark geometry](docs/places.md) includes the Crystal Bridges roof folds, Amazeum entry, library rotunda, school and market roofs, Memorial Park courts and a Lake Bella Vista Trail bridge. The [corridor](docs/corridors.md) and [street](docs/streetscape.md) layers add raised lane markings, medians, fences, 311 signs, roadside equipment and 182 additional parked vehicles. [Facade sheets](docs/finishes.md) cover ordinary walls. The [planting model](docs/plantings.md) adds 32,881 trees. Blender uses [80,000 ground-cover instances](docs/understory.md) while the viewer streams nearby vegetation and stone clusters from a wider candidate set.
+
+Coverage and visual fidelity vary by district. The shell model omits most real passageways, storefronts and private interiors. Small details use estimated dimensions and materials. Only eight individually mapped streetlamps have point lights. The additional West High terrain lies in Centerton and is disconnected from the Bentonville road model. See [known gaps](BLOCKERS.md) and [checks](VALIDATION.md).
+
+[Read the visual comparisons](docs/reference_review.md) for 40 views, including corrected colors at the Walmart Museum and Peel Mansion. The matched sandbox screenshots below show the Square and Crystal Bridges before the pass on the left and after on the right. [Frame measurements](VALIDATION.md#12--realism-pass-1) use software WebGL. A hardware GPU is recommended for exploration.
+
+![Square and Crystal Bridges, before on the left and after on the right](docs/pass1-comparison.jpg)
 
 ## Coordinates
 

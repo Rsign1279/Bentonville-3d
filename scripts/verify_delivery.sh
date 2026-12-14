@@ -43,6 +43,8 @@ git lfs fsck
 git fsck --full
 test -z "$(git status --porcelain)"
 "$py" scripts/realtime_check.py
+"$py" scripts/realism_check.py --delivery
+"$py" scripts/realism_gallery.py --check
 open_master() {
     "${BLENDER:-blender}" -b -t "${THREADS:-3}" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 "$@"
 }

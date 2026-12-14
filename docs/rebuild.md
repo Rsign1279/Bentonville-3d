@@ -49,7 +49,7 @@ Use `--from` and `--through` with the following names. Both endpoints are includ
 | `landmarks` | Apply [measured roof zones and facade artwork](landmarks.md), generate the full set of building solids and unresolved guides, audit the mesh and verify UV placement. |
 | `vegetation` | Build the [selected canopy observations](forest.md) and run exclusion, height, spacing and grounding tests. |
 | `materials` | Fetch the [2025 imagery](refreshed_imagery.md) with `refreshed_imagery.py --city`. Prepare aerial tiles, roughness masks, wall textures, five tree prototypes and camera poses. Check prototype meshes. |
-| `depth` | Generate solid paving, water, vehicle, marking and architectural meshes at both grid spacings, process the [additional point clouds](infill.md), update guide lines, split streets into a separate library and verify the solids. |
+| `depth` | Generate solid paving, water, vehicle, marking and architectural meshes at both grid spacings, process the [additional point clouds](infill.md), update guide lines, split streets into a separate library and verify the solids. This stage also caches credited photo references and the West High point cloud, builds the new planting layers, positions fixtures and road markings, and generates 16 destinations and the driving graph. |
 | `master` | Bake the Nishita sky, write the relief, street and architecture libraries, then link the master in a separate Blender process. |
 | `realtime` | Assemble the GLB, validate it before publication in the working copy, then reopen the saved binary for a second check. |
 | `controls` | Register independent imagery, prepare reference sheets in `derived/`, and compare saved model geometry with [street, survey, roof and landmark controls](controls.md). |
@@ -76,8 +76,42 @@ The driver uses [738 historical EPT nodes](../reports/ept_nodes.json) and the fi
 
 A successful script exit means that the selected processing steps and their assertions ran. Review the control tables, acquisition dates, unresolved footprints, individual render comparisons and fresh-session checks before making any claim of geographic or visual accuracy. Output hashes may vary with source revisions, floating-point libraries, fonts and Blender serialization.
 
+## District detail and viewer
+
+The [reference script](../scripts/pass1_references.py) verifies pinned originals against the [credits](../CREDITS.md). The West High cloud uses the pinned digest in [west_cloud.py](../scripts/west_cloud.py). To refresh these assets offline keep the original aerial, LiDAR, OSM and municipal caches plus `raw/pass1photos` and `raw/west`. After the geometry stages, regenerate the views and then rebuild the sandbox, which embeds the Clarendon Heights render.
+
+```sh
+bash scripts/gallery.sh
+.venv/bin/python scripts/realism_gallery.py --check
+npm ci --prefix sandbox
+npm run offline --prefix sandbox
+python3 scripts/stage_gallery.py
+node sandbox/check_rooms.mjs --report
+node sandbox/check_inspect.mjs
+node sandbox/check_visibility.mjs
+node sandbox/check_driving.mjs
+node sandbox/check_habitat.mjs
+.venv/bin/python scripts/package_sandbox.py
+cp packages/BentonvilleSandbox.zip sandbox/BentonvilleSandbox.zip
+.venv/bin/python scripts/realism_check.py --delivery
+```
+
+The gallery includes the committed browser captures. To retake them use the [benchmark guide](../sandbox/README.md). The optional `--portable` check requires the exact HTML that produced the timing record. A different Blender build or a newly rendered poster can change its hash.
+
 ## Verify a separate checkout
 
 Run `bash scripts/verify_delivery.sh --local` on a clean main branch. This creates a new directory under `.tmp/`, clones without local hard links, pulls the LFS objects and checks the master, GLB and a downtown test render. The `--remote` option reads the GitHub branch and requires the same commit before cloning. Neither option publishes.
 
 For resuming the requested GitHub transfer after connectivity returns, `bash scripts/verify_delivery.sh --publish` requires the original repository as the fetch and push destination, existing GitHub authorization and Gitleaks 8.30.1 on PATH. The script scans the history, sends all main-branch LFS objects before the branch, uses a regular fast-forward push, then runs the remote check. It stops if a step fails. No raw dataset or local archive is included.
+
+## Gallery checks and archives
+
+With Chromium and the Python Playwright package available, run `python scripts/check_gallery.py` from the project root. This opens both galleries on loopback, cycles all 62 pages at four widths, checks links into all three sections of the district gallery and moves every split control to both ends and the center. To reproduce the screenshot sheet after capturing the before and after pairs, run the following in Bash with ImageMagick.
+
+```bash
+montage docs/realism/{square_walk,crystal_bridges}_{before,after}.jpg -tile 2x -geometry 600x375+3+3 -background '#182623' docs/pass1-comparison.jpg
+```
+
+For a clean checkout on main with *all historical LFS objects* present locally, run `python scripts/package.py` followed by `python scripts/verify_packages.py`. A normal clone fetches only current LFS data. Use `git lfs fetch --all origin` if the history archive is required and sufficient space is available. The history ZIP stores the Git bundle and every referenced LFS object. The project ZIP expands the current tree. The gallery ZIP includes the offline comparisons and attributions. The sandbox ZIP contains the one-file viewer. All four archives are local build products under `packages/`. The repository includes the standalone sandbox ZIP via LFS.
+
+The optional `python3 scripts/stage_gallery.py` step places the current gallery files under the web server root at `.tmp/sandbox-public`. With that folder served locally, the sandbox is at `/`, the comparison atlas at `/gallery/` and the new tour, slider and night sections at `/gallery/pass1.html`.

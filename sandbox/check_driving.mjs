@@ -66,6 +66,17 @@ const { scene } = await new GLTFLoader().parseAsync(
   data.buffer.slice(data.byteOffset, data.byteOffset + data.length), '',
 );
 const ground = buildGround(scene), car=driver({drive},ground);
+// Probe three sections of every parked vehicle, including the shared white paint.
+const parked=JSON.parse(file('reports/streetscape.json')).vehicles_local_e_n_deg_paint;
+assert.equal(parked.length,182);
+assert.equal(parked.filter(v=>v[3]==='w').length,56);
+for(const [x,y,deg,color] of parked) {
+  const a=deg*Math.PI/180;
+  for(const d of [-1.8,0,1.8]) {
+    assert(ground.blocked(x+d*Math.cos(a),-y-d*Math.sin(a)), 'Missing car collision at '+[x,y,d,color]);
+  }
+}
+console.log('Verified',parked.length*3,'collision probes for',parked.length,'parked vehicles');
 let samples=0, missing=0, blockedCenters=0, oneWay=0, positions=0;
 for (const row of drive.ways) {
   oneWay += row[2];

@@ -20,7 +20,7 @@
       1088,
       680
     ],
-    "sha256": "d616648a68b869dc39556649e6a122af872f2d043bc8491415173466214ddbf0",
+    "sha256": "5d9838e495851b58fc54631a07d3fa593c0a990e036482f2d8669e96f1e0bd99",
     "review": "The circular paths and four surrounding blocks line up in plan. Raised crossings and parked cars now frame the plaza. The central profile follows a winter flight. Fewer trees are visible than in September.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391344,4025696,391856,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20843879,
@@ -60,7 +60,7 @@
       1088,
       680
     ],
-    "sha256": "c392c465e8be2cc97a8490354f6c4647ecc54ce338898e4ab937e53a255e6614",
+    "sha256": "5a0775ac9182c8e013bafcf7f034b331b36b630880b7a5a6f537e6e3069fba77",
     "review": "The building occupies the east side of the square. Two low rear sections appear in the roof measurements. Fine roof equipment and the relief of the west entrance remain approximate.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391408,4025696,391920,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.207706,
@@ -100,8 +100,8 @@
       1024,
       640
     ],
-    "sha256": "0e3c18970475311f03f0f2912d4953a3bf846a4c63a8aa57fdf8032c278d6cf8",
-    "review": "Both spans and curved galleries follow the pond. The July photo shows work north of the original museum. The expansion opened in June 2026, but the available roof survey predates it. The water shell has a brighter tone than the comparison.",
+    "sha256": "09d9c17e1583b3c6f1c38b2c268d03c520c4ef3e41b94a9807e18dd122214ef4",
+    "review": "Both spans and curved galleries follow the pond. Pale ribs mark the copper roofs. The model closes the space beneath the galleries. The current roof survey also predates the northern expansion.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391792,4026816,392304,4027328&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20353059,
     "latitude": 36.3826642,
@@ -140,7 +140,7 @@
       1024,
       640
     ],
-    "sha256": "96fd3b605f0de1ab901b5764c76404935a4d41c904feefa5e63f2aff22c7ecac",
+    "sha256": "d53b12f1e555135f8465c608c8d3ff31c48c32f4173c5f05da14bd2dc13033db",
     "review": "The July 2025 image shows considerably more construction than the older reference. Four campus buildings received occupancy records in January 2026. Their site note is visible in the sandbox. Most of the campus remains aerial imagery.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392688,4024640,393200,4025152&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.19335029,
@@ -180,8 +180,8 @@
       1088,
       680
     ],
-    "sha256": "42a8619a8d5d1ca7d8ec3d60332b59f34bd53565fed44de39ea728774a046091",
-    "review": "The storefront occupies the west block. The projected facade and the measured changes in roof height are represented. Roof clutter, signs and the interior courtyard need closer reference.",
+    "sha256": "6b09aa209b536025d604dd210c3a8e7c7c3609e5a8dcfbc7d4eab9a639195430",
+    "review": "The pale storefront occupies the west block beside the taller brick corner. The airborne survey gives three distinct frontage heights. The ridges on the roof and the interior courtyard need more evidence.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391280,4025696,391792,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20908643,
     "latitude": 36.37253927,
@@ -220,7 +220,7 @@
       1024,
       640
     ],
-    "sha256": "e3ac15b84d0b70cdcd001b842f811e1555c851523524501ecfaf71758d0ea592",
+    "sha256": "18a606f5f31c47b2187d44f255df8c84f711e381bed96ebcaec59b54ca7558ef",
     "review": "The connected white roofs and long wings occupy the expected site. The simplified roof surface misses mechanical detail and likely includes some tree returns. Athletic areas use the aerial texture.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392448,4023248,392960,4023760&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.1957332,
@@ -260,7 +260,7 @@
       1024,
       640
     ],
-    "sha256": "4ba1a1e0e67bec8ad1bfcbd56954adf3a381eb7525c3d59e645cdd28301d1381",
+    "sha256": "68f09716140161517989e6d5253eb8b2215f0db5f723df53b13c296ea969d092",
     "review": "The primary halls, offset wing and adjacent parking aisles correspond. The eastern parcel has changed since the texture flight. Skylight geometry is represented through materials.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392096,4024880,392608,4025392&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.19991869,
@@ -300,7 +300,7 @@
       1024,
       640
     ],
-    "sha256": "ff3685188332b29fa0476174127c983f9f6df4bf9b57e9c82e2ffec37477a779",
+    "sha256": "1f882b59608e3dd6a6e08bfab0b78f592e0ef51c5f90f92bb02e99eaa24bbd8a",
     "review": "The path passes through the wooded ravine in both datasets. The leaf-on reference obscures portions of the trail. Small path edges and fittings remain unresolved.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391472,4026288,391984,4026800&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.2071017,
@@ -340,7 +340,7 @@
       1024,
       640
     ],
-    "sha256": "89520c54c4fd435dd1fa01dadb6744c56e36f6a01b2c4bb5f5682255a8fb5762",
+    "sha256": "3b7cd80c2c54c69f81fba3062da1c1e18c285f446aec104d4ca47f6b2ae8f68f",
     "review": "The dark roof is visible through the canopy. An earlier roof peak came from a tree. The revised surface is capped at the maximum inset single return. The model has fewer mature crowns than NAIP.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391376,4026144,391888,4026656&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20816166,
@@ -380,7 +380,7 @@
       1088,
       680
     ],
-    "sha256": "b3018729ba5351e7005210bfc4e845f9f64f7cbd52974aa6efeb9e8d901316ad",
+    "sha256": "64b443dd256cfb547ccb900f29cc559074067cdef7bd1e729bf6ec040f314ee5",
     "review": "The square, cross streets and surrounding large blocks are recognizable. Service alleys and parking lots align more clearly than the building heights. The repeated window patterns lack street imagery.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391312,4025728,391824,4026240&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.208787,
@@ -420,7 +420,7 @@
       1024,
       640
     ],
-    "sha256": "136e1e6ea4c3ec72535b804e607ff8f96bd0d247fc59e2abbc0b12623d861885",
+    "sha256": "107f206441b5adcb26eb694c609027246e17f3245a49d6a64fe4129e6ebda657",
     "review": "The roof footprint and tower location are present. Returns around 421 m NAVD88 locate the high point. The relief around its base slopes where the survey cannot resolve the vertical transition. Landscaping differs across flights.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391856,4025024,392368,4025536&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20257985,
@@ -460,7 +460,7 @@
       928,
       580
     ],
-    "sha256": "aece5c93b2eee33b7a8737e5362de4ba5d5acc51f448da754c4a9db53ce22985",
+    "sha256": "708f6679b781be0278589041b6b80c28304b9a717532c9c33e273a3915699c45",
     "review": "The lobes of the pond and the sweeping paths agree in plan. The raised water surface has a different tone from the leaf-on photograph. The model has no lakebed survey.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=390400,4023584,390912,4024096&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.21863364,
@@ -497,11 +497,11 @@
     "view": "aerial",
     "agl_m": 67.778,
     "size": [
-      928,
-      580
+      1024,
+      640
     ],
-    "sha256": "85c27648ca82a6fbdcaa611dab64be350d0e6e4991078f8b7d4a5a114ba4f77a",
-    "review": "The house occupies the mapped plot beside the drive. The present model is a block with approximate cladding. The roof profile and historic architectural detailing remain unresolved.",
+    "sha256": "c1c63dec041e1e3fa701b919981900560ad6df54002410984d4f8541c8f14904",
+    "review": "The revised red roof reflects the 2025 aerial. The small porch and pale balcony rails face the drive. The nearly level roof, proportions and missing tower relief still differ from the historic house.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=390080,4025344,390592,4025856&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.22238382,
     "latitude": 36.36922454,
@@ -540,7 +540,7 @@
       928,
       580
     ],
-    "sha256": "723523a380da26141ceedc24bda8ec1adb6eb6ec88cc92f7a6dee54e544b54e9",
+    "sha256": "705585ae13c2664350975ca55999a498a740d1a96a68f4683dd498b100ca1edf",
     "review": "The approach drive, lot and crossing can be followed. The leaf-on photograph hides more of the surrounding trails. The canopy model misses parts of the woods.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=388816,4026176,389328,4026688&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.2366794,
@@ -580,8 +580,8 @@
       928,
       580
     ],
-    "sha256": "705a5c16601db0518584b5697ff73477eeeff3425ec6d369df227b912505a0e2",
-    "review": "The main roof mass, parking and street grid are visible. Source dates differ around the addition and the model simplifies the roof ridges.",
+    "sha256": "6b0262e63ccd2ea149815b57ef57064f2b61edac7735e5c2ada693ff917d5cac",
+    "review": "The red entrance drum, curved porch and white columns match the principal features in the credited photographs. The roof ridges, window spacing and geometry of the addition remain approximate.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391344,4025184,391856,4025696&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20830023,
     "latitude": 36.36798958,
@@ -620,7 +620,7 @@
       928,
       580
     ],
-    "sha256": "9278b13f1d3913cd1534494fe555042004f08a0cc4318995667a7a55274d794d",
+    "sha256": "1ff9cba8a8b7685f3a9be7ce86497a13d046ad0bf99fa03c2a746c984e6a74b2",
     "review": "The two sets of ball diamonds and curved paths appear in both views. The field markings are textured. Backstops, fences and dugouts are incomplete.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=393408,4025936,393920,4026448&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.18538125,
@@ -660,7 +660,7 @@
       928,
       580
     ],
-    "sha256": "fed910b312c14d07fa174d7aa8bf7ff5a11e027ecc1ae24b645fceeb7eeb0f42",
+    "sha256": "185114eb291e4ddd859486831ae25296505c09f7e046314e9b2259da591f427a",
     "review": "The revised community center roof, east entrance and parking loop occupy the same site as the overhead outline. Mapped tree locations are visible around the drive. Vehicles and canopy density differ across flights.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=389760,4021056,390272,4021568&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.22549815,
@@ -700,7 +700,7 @@
       928,
       580
     ],
-    "sha256": "4eb0e67d6d635ad63726fc49aff68e448631cd1e6823b4b0dd858e2c0653a144",
+    "sha256": "82427ef0a4983a8fdac44fcac339e3f77494b01b929002454370b1793db98166",
     "review": "The school wings and approach correspond. The activity and completion of the pavement differ. The 1.85 m image-registration offset calls for a more recent control survey.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=383680,4020160,384192,4020672&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.2930855,
@@ -740,7 +740,7 @@
       928,
       580
     ],
-    "sha256": "2791ef326c0d064bdec8c57b02c08a9b7d5565932904d229eaeddc37249f4282",
+    "sha256": "37dacef7bbff7a41e72c6edac38ce100486a2cd7329a713b05718862e8a04e19",
     "review": "Parallel storage rows and the drainage corridor are visible. The valley has less canopy and some small roofs lack defensible heights.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=390320,4031088,390832,4031600&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.2205544,
@@ -780,7 +780,7 @@
       928,
       580
     ],
-    "sha256": "d6243e4d2d977a31454849219a6617ebab9f2da713f484e4a8db5a62a481e374",
+    "sha256": "7d1e956f2216f3bf1ffa4d18e392c3ec55e586d58ae55c6467b2d08c918dce47",
     "review": "A diagonal route connects residential blocks and parking areas. The open ground in the model corresponds to dense summer foliage in the reference. Crossings are only partly resolved.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392976,4022928,393488,4023440&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.1898586,
@@ -820,7 +820,7 @@
       928,
       580
     ],
-    "sha256": "f3188b3412d4fe8d643883bb2bba1207853e60e6bd25d6e0c2489beb6849654a",
+    "sha256": "fa443a1e6e98b9a3e8c2a8efc69369222137d9aa4d27af9da4984b312fd4506f",
     "review": "The cleared edge and wooded slope are visible. The path through the trees cannot be traced reliably in the reference. Registration has too few matches to establish a local shift.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=394192,4028464,394704,4028976&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.17714467,
@@ -860,7 +860,7 @@
       928,
       580
     ],
-    "sha256": "89b7905f689e7000eaad6ed448429207e94adf8db7af037b17334fed21a918d0",
+    "sha256": "b7fc366ad97f198f1854df1ff1063b2c8d2dd5f2c8ba13de6be1ab7d670699e6",
     "review": "The loop road and long perimeter buildings agree in plan. Paved access is visible around the buildings. Temporary vehicles, surface color and event occupancy differ between flights.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=383344,4019616,383856,4020128&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.29673113,
@@ -900,7 +900,7 @@
       928,
       580
     ],
-    "sha256": "22188ad007332e60abd1a8c3a5a53977ca917350d1fbd43e26761c7189b25b55",
+    "sha256": "ca7bf077ab935b1d64364ba285314645d43918934dee51d652ae4253df76a078",
     "review": "The open trail loop is discernible. Surrounding trees obscure the route in the comparison photo. The imagery does not support a reliable offset or jump geometry.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391568,4029408,392080,4029920&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20649028,
@@ -940,7 +940,7 @@
       928,
       580
     ],
-    "sha256": "7fd8068741fd3049c7deb9732608071b897bbe2cd6ce4b74b73855dd080bf0b4",
+    "sha256": "d5413f6884066e3e253a6f92b58c813c33c72c3f706fab5d95200604bf638ab8",
     "review": "The angular library outline and paths are visible. A partial footprint match supplies an estimated height. The roof folds and neighboring campus work require better measurements.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391504,4024576,392016,4025088&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.2064146,
@@ -980,7 +980,7 @@
       928,
       580
     ],
-    "sha256": "06aa3b2971d30341a738deeb0890275a8bf771e3a74e0d23d16d2362cb79f74a",
+    "sha256": "28018f2c8efe36b9771e50d320f91b304c852319c8cfd257e69e6001bd12dfda",
     "review": "The perforated dome appears in the ground imagery, without a separate shell. Its OSM marker is displaced from the apparent image center, and the historical images had weak registration.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391968,4026624,392480,4027136&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.2015583,
@@ -1020,7 +1020,7 @@
       928,
       580
     ],
-    "sha256": "d6814223147b72467bf4f9c0be953cd2bc01ce45d34811b5f18a2359e944718a",
+    "sha256": "5b94703ee3cd3274ed65302f039e7b0f48fd3ecb13403e29b9e2773e7f50e977",
     "review": "The turn beside the transport corridor can be followed. Sparse modeled trees reveal more of the path. Underpass clearance and guardrails lack an independent check.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=390576,4030064,391088,4030576&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.2175922,
@@ -1060,7 +1060,7 @@
       928,
       580
     ],
-    "sha256": "d1c3d708b578deaa091b215aa56fe502a2770024d9f23b8b4ddbeaef9c7d8ddd",
+    "sha256": "f01650058e6cc559b45ce93f97d7dc92efec2524b29da7f4aeeaa2d073d87fdc",
     "review": "Radial paths and orchard rows are visible. The crowns are sparser than in the reference. Seasonal lawn color and small garden structures differ.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392528,4026144,393040,4026656&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.19527071,
@@ -1100,7 +1100,7 @@
       928,
       580
     ],
-    "sha256": "84f77d6725cbc17201ab748970abf055e87138cd09aca33c80c13a919193794b",
+    "sha256": "3e40b9f3b68ae24718a8dc775f77544f859ebf7493d328504c477205ec3668bc",
     "review": "Both ponds have curved outlines in each dataset. The water shells follow the mapped shores. The southern bank and the adjacent housing differ between capture dates. Water depth is unknown.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=386992,4021408,387504,4021920&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.2563287,
@@ -1140,7 +1140,7 @@
       1088,
       680
     ],
-    "sha256": "4c3cd23c3da8921b0df474aa9e586a07b34f56417d319cc69b3aca2a28f0bc3f",
+    "sha256": "dff2eb169109951ddf32683e44744834c45bd89260944743fd3d5ac66d677f83",
     "review": "The long block and adjoining street line are recognizable. Light rooftop equipment appears as generalized relief. The overhead reference cannot validate the gallery frontage.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391424,4025856,391936,4026368&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20761812,
@@ -1180,7 +1180,7 @@
       928,
       580
     ],
-    "sha256": "65e619667f6c1dd5e97065d0df1e09367268094ababbd36de2ee2a909ac8ced0",
+    "sha256": "7a60695bc6aa913a3a88ae857e3f50b986c4926fe52e72112ff613978798f7ef",
     "review": "The site is more advanced in the July 2025 imagery than in the 2023 reference. The new medical school lacks an independently verified roof height and the footprint guide remains.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=392240,4026800,392752,4027312&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.19850867,
@@ -1220,7 +1220,7 @@
       1120,
       700
     ],
-    "sha256": "bf8a42854c2e9116ce603baf6c93ea7109d80606933ef8f38c0b49b0d79ee664",
+    "sha256": "d383a0bd0e92b0ab544eaeae91e74c77c392fc72c749f4d7b0a14a4a6054378f",
     "review": "Rows of homes follow the street grid. All 72 occupied lots have a solid. The north side extends past the subdivision with an added terrain apron. Small roof offsets remain, especially at driveways. Lot 37 uses the height of its January frame.",
     "source": "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=389670%2C4019328%2C390330%2C4019844&bboxSR=26915&imageSR=26915&size=1100%2C860&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image",
     "longitude": -94.2253629999816,
@@ -1260,7 +1260,7 @@
       1120,
       700
     ],
-    "sha256": "f57af07dcdac862356f55517d7eb8cd25d8e947ec6e99ab927d387f3356984d9",
+    "sha256": "1eaa558a0f3cdc8060068111cd243717d6fdc64e9eea484379857094a4492b74",
     "review": "The hall outlines and teal seams, visitor canopy and curving drive correspond with the air photo. Parking and vegetation depend on the capture date. The exact placement of trim and rooftop equipment remains approximate.",
     "source": "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=389400%2C4020750%2C390600%2C4021950&bboxSR=26915&imageSR=26915&size=2000%2C2000&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image",
     "longitude": -94.2256109799044,
@@ -1300,7 +1300,7 @@
       1088,
       680
     ],
-    "sha256": "b1a1cbb0eea32d2abae4f436941b418ac20520c4f89755e51118e9b3c92a8dfb",
+    "sha256": "98736368dd3de6e54c97b63afdb58943ab164f59b5c02dad78b6d2a61818ede8",
     "review": "The camera now starts inside the parking row, with an unobstructed view of the plaza. The raised ring and central envelope reflect winter LiDAR. The overhead image cannot identify the central object or verify a permanent installation.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391344,4025696,391856,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20843879,
@@ -1337,10 +1337,10 @@
     "view": "eye level",
     "agl_m": 1.65,
     "size": [
-      1024,
-      640
+      1088,
+      680
     ],
-    "sha256": "f5209accbd5ce10f11977c42a2926d31c1654bb69d16c331ce584f7deea68983",
+    "sha256": "cf7a74df6256db8f1c7985f0c3430c75ae83e7756cc4d0fdaba6cb1465f9b713",
     "review": "The west entrance now has a stepped approach fitted to the survey slope. Projecting arches, window trim and a backing plate keep the inscription legible from the side. NAIP checks the site. The step dimensions and railings still lack street-level verification.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391408,4025696,391920,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.207706,
@@ -1377,11 +1377,11 @@
     "view": "eye level",
     "agl_m": 1.65,
     "size": [
-      1024,
-      640
+      1088,
+      680
     ],
-    "sha256": "864068978bdb32e504a0a35fc9c733cd883eb59eafa26350554dc11dec86d4c3",
-    "review": "A projecting canopy follows the airborne returns. Raised lettering on solid backing plates eliminates the doubled signs seen during review. The display panes and colors remain illustrative. The overhead photograph cannot establish frontage fidelity.",
+    "sha256": "12e59d46cb9390e433334c81c64c9f7a8ddcdcf0ae21e04e360a73be01e12239",
+    "review": "The pale facade, raised red letters and striped canopy follow the October 2026 street view. LiDAR supports the canopy plane. The shop glazing, sign placement and masonry trim remain estimates.",
     "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=391280,4025696,391792,4026208&bboxSR=26915&imageSR=26915&size=1024,1024&format=jpg&f=image",
     "longitude": -94.20908643,
     "latitude": 36.37253927,
@@ -1420,7 +1420,7 @@
       1120,
       700
     ],
-    "sha256": "1775aa578c5b7dfa2a3e06260ff857566ab77d6a57d6e2c62f51481bf202f075",
+    "sha256": "386e7b6ac2267ff04d0e629e20eb58cebc85734a01a8388eaeb1327db3ddd8a6",
     "review": "The sidewalk and aprons follow the July image. Seen from Twining Road, the roof silhouettes show the differences in measured heights. The aerial view does not verify wall finishes or openings.",
     "source": "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=389670%2C4019328%2C390330%2C4019844&bboxSR=26915&imageSR=26915&size=1100%2C860&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image",
     "longitude": -94.2253629999816,
@@ -1460,7 +1460,7 @@
       1120,
       700
     ],
-    "sha256": "0456e79202f7099e87ee7d03f63111077aa41d83f5d2774d2149ad836bb942b8",
+    "sha256": "26cac06a94a41321dd1c167ec15ccd794584046b22cc8e369f5209ac5ac37e6a",
     "review": "The visitor court meets a projecting canopy and a glazed entrance. The nearby sidewalk establishes the approach. The overhead photo supports the placement, while the doors and subdivision of the glazing are illustrative.",
     "source": "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage?bbox=389400%2C4020750%2C390600%2C4021950&bboxSR=26915&imageSR=26915&size=2000%2C2000&format=tiff&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&f=image",
     "longitude": -94.2256109799044,

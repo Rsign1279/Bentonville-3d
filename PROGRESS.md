@@ -158,3 +158,13 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Capture final images, review day and night views, repeat desktop and touch navigation on the final export and measure frame times in the same browser as phase 17.
 
 **Next** · Regenerate both galleries, finalize the evidence and documentation, push, then independently verify the remote checkout, regenerated browser files and downloads.
+
+### 20 · District gallery, final browser checks and delivery
+
+**Completed** · Confirmed the phase 19 commit `d5a2eaf` on GitHub. Regenerated the 37 comparison renders, 16 tours and two night renders. Rechecked the revised museum, downtown and Peel Mansion frames. Verified 40 visual review hashes and 68 distinct images including matched sandbox captures. Added the tour gallery, six sliders, three night views and a repeatable browser test. Both galleries passed navigation and layout checks at widths of 320, 390, 768 and 1360 pixels. The local preview server returned 272 expected files with matching bytes.
+
+**Completed** · Corrected collisions on white cars and verified three positions on all 182 added vehicles. Repeated desktop and touch navigation on the new package, together with room, driving, picking, vegetation, camera and asset checks. The matched browser runs measured a median of 1,236.85 ms before and 703.50 ms after on CPU WebGL. See the [acceptance report](VALIDATION.md) for results and [comparison notes](docs/reference_review.md) for remaining discrepancies.
+
+**In progress** · At this checkpoint the final archive generation, remote verification and independent rebuild follow the commit. The [delivery check](scripts/verify_delivery.sh) requires a clean tree and the exact remote revision. The final local receipt at `packages/LOCAL_CHECKS.txt` records the tested revision, archive hashes and fresh checkout evidence outside the tracked tree.
+
+**Next** · Preserve the dated coverage distinctions and the inspection list in [BLOCKERS.md](BLOCKERS.md). Further visual work needs more recent elevation observations and licensed facade references. The present measurements do not establish smooth GPU performance or uniform photographic fidelity.
