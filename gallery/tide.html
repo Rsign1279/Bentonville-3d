@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waterline · Bentonville 3D</title>
+<meta name="description" content="Swim at the Community Center and explore Bentonville’s lakes. Compare the model before and after the water update.">
+<script>document.documentElement.classList.add('js')</script><style>
+*{box-sizing:border-box}
+:root{--ink:#eaf7ef;--dim:#9ebcb9;--rule:#345456;--sea:#80dfca;--deep:#0b262c;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+html{background:var(--deep);color:var(--ink);font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+body{max-width:1520px;margin:0 auto;padding:0 clamp(16px,4.3vw,69px) 15px}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--rule)}
+a:hover{color:var(--sea);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid #ffe091;outline-offset:3px}
+[hidden],html:not(.js) .js-only{display:none!important}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;display:block}
+.top,.brand,.head,nav,.where,.actions,.under,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.top,footer{color:var(--dim);font-size:13px}
+.top{padding:14px 0;border-bottom:1px solid var(--rule)}
+.top nav,footer nav{gap:22px}
+.top a{text-decoration:none}
+.brand{font-weight:700;color:var(--ink);gap:10px;font-size:16px;letter-spacing:-.04em}
+.brand svg{width:28px;color:var(--sea)}
+.brand small,.where,.under,.how,.pages,.tabs small{font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.brand small{font-size:11px;padding-left:14px;margin-left:3px;color:var(--sea);border-left:1px solid var(--rule)}
+.head{gap:24px;padding:16px 0 20px}
+h1,h2{font:normal 68px/.98 Georgia,'DejaVu Serif',serif;letter-spacing:-.062em;margin:0}
+h1 i{color:var(--sea);font-weight:normal}
+.contours{width:40%;flex:1;min-width:0;color:#345c60;height:65px;stroke-width:1;mask-image:linear-gradient(90deg,transparent,#000 20% 80%,transparent)}
+.tabs{align-self:flex-end;margin-bottom:4px;gap:clamp(19px,2.3vw,35px);font-size:15px;white-space:nowrap}
+.tabs a{border-bottom:2px solid transparent;text-decoration:none;padding:7px 0;display:flex;align-items:baseline;gap:7px;color:var(--dim)}
+.tabs a[aria-current],.tabs a:hover{color:var(--sea);border-color:currentColor}
+.tabs small{font-size:10px}
+article{display:grid;grid-template-columns:minmax(0,2.33fr) minmax(260px,1fr);gap:clamp(22px,3.3vw,50px)}
+.visual,.card{min-width:0}
+.frame{position:relative;background:#122f36;overflow:hidden;touch-action:pan-y}
+figure{margin:0}
+.frame img{display:block;width:100%;height:auto;user-select:none}
+figcaption{font:13px var(--mono);padding:5px}
+.js figcaption{display:none}
+.js .pair figure:first-child{position:absolute;inset:0;z-index:1;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.slider{position:absolute;inset:0;z-index:2}
+.slider input{width:100%;height:100%;opacity:0;margin:0;position:absolute;inset:0;cursor:ew-resize;touch-action:pan-y}
+.slider:focus-within{outline:3px solid #ffe091;outline-offset:-3px}
+.rail{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;transform:translateX(-50%);background:#f4fffc;box-shadow:0 0 7px #08292f}
+.rail b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:24px/1 system-ui;white-space:pre;color:var(--deep);background:var(--sea);border:2px solid #eafffb;border-radius:100%;width:44px;height:44px;text-align:center;padding-top:5px}
+.under{font-size:11px;letter-spacing:.07em;color:var(--dim);padding-top:11px}
+.under a+a{margin-left:19px}
+.under a{color:var(--ink)}
+.card{display:flex;flex-direction:column;border-top:1px solid var(--rule);padding:19px 0 25px}
+.where{color:var(--sea);font-size:11px;gap:3px;flex-wrap:wrap}
+.where span+span{color:var(--dim);white-space:nowrap}
+h2{font-size:clamp(42px,4vw,63px);line-height:1.05;text-wrap:balance;margin:.78em 0 .36em}
+p{margin:0}
+.card p{font-size:clamp(16px,1.28vw,19px);line-height:1.57;color:#c6dad6;max-width:39ch;text-wrap:pretty}
+.actions{margin-top:auto;padding-top:20px;align-items:flex-end}
+.actions svg{width:clamp(87px,9vw,139px);color:var(--sea);stroke-width:1.7;margin-left:auto}
+.visit{font-size:14px;white-space:nowrap;color:var(--deep);background:var(--sea);font-weight:650;padding:11px 15px;border-radius:24px;text-decoration:none}
+.visit span{padding-left:7px}.visit span svg{width:11px;display:inline;vertical-align:baseline;color:currentColor;stroke-width:1.5}
+.visit:hover{color:var(--deep);background:#c1fced}
+.controls{border-top:1px solid var(--rule);padding:13px 0 11px;margin-top:18px}
+.controls>div{display:flex;align-items:center;gap:10px;min-width:0}
+.how,.pages{font-size:11px;color:var(--dim)}
+.how{letter-spacing:.045em;text-align:right}
+button,select{font:14px/1.3 system-ui,sans-serif;border:1px solid var(--rule);color:var(--ink);background:var(--deep);height:40px;border-radius:22px;cursor:pointer}
+button{font-size:20px;width:48px;flex:none}
+button:hover,select:hover{border-color:var(--sea);color:var(--sea)}
+select{padding:0 13px;min-width:0;width:clamp(233px,25vw,405px)}
+#strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(74px,1fr);scroll-padding:4px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overflow-x:auto;gap:8px;padding:4px 4px 9px}
+#strip a{position:relative;opacity:.64}
+#strip a[aria-current],#strip a:hover,#strip a:focus{opacity:1}
+#strip a[aria-current]{outline:2px solid var(--sea);outline-offset:2px}
+#strip img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;height:auto}
+#strip span{position:absolute;bottom:0;left:0;padding:1px 4px;font:10px/1.4 var(--mono);background:#0b262cd9;color:white}
+#strip [aria-current] span{background:var(--sea);color:#06242a}
+footer{border-top:1px solid var(--rule);padding:13px 0;align-items:baseline;gap:24px;line-height:1.4;margin-top:9px}
+footer nav{white-space:nowrap;flex-wrap:wrap;gap:14px}
+footer p{max-width:87ch}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+@media(min-width:881px) and (max-height:820px){
+ body{max-width:1240px}.top{padding:8px 0}.head{padding:9px 0 14px}h1{font-size:54px}.contours{height:48px}
+ h2{font-size:44px;margin-top:.53em}.card{padding-top:13px}.card p{font-size:16px}
+ .controls{padding:9px 0 7px;margin-top:10px}
+}
+@media(max-width:990px){
+ .head{gap:13px}h1{font-size:53px}.tabs{font-size:14px}
+ article{grid-template-columns:minmax(0,1.95fr) minmax(227px,1fr);gap:20px}
+ .card{padding:12px 0 20px}.where{font-size:10px;letter-spacing:.05em}
+ h2{font-size:34px;margin-top:.6em}.card p{font-size:14px;line-height:1.45}
+ .visit{font-size:13px;padding:10px 12px}.actions{gap:7px;padding-top:16px}.actions svg{width:68px}
+ .how{font-size:10px}.controls{gap:8px}footer{flex-wrap:wrap;gap:10px}
+}
+@media(max-width:760px){
+ .top{padding:11px 0}.top nav{gap:12px}.brand{font-size:14px;gap:5px}.brand svg{width:23px}.brand small{display:none}
+ .head{flex-wrap:wrap;gap:5px 12px;padding:12px 0}
+ h1{font-size:49px}.contours{height:43px}
+ .tabs{width:100%;justify-content:flex-start;gap:23px;margin:0}.tabs a{padding:7px 0 5px;font-size:14px}
+ article{display:block}.under{font-size:10px;padding-top:8px}
+ .card{padding:15px 0 0;border:0;display:grid;grid-template-columns:1fr auto;gap:0 8px}
+ .card p{max-width:65ch;font-size:15px;grid-column:1/-1}
+ .where{font-size:11px;grid-column:1/-1}
+ h2{font-size:clamp(32px,6vw,43px);margin:.22em 0 .28em;align-self:center}
+ .actions{grid-column:2;grid-row:2;margin:0;padding:0;align-self:center}
+ .actions svg{display:none}.visit{padding:8px 11px}.visit span{padding-left:2px}
+ .controls{margin-top:13px;padding:10px 0}.controls>div{gap:6px}.controls .how{display:none}
+ select{width:100%;padding:0 8px}.controls>div:first-child{flex:1}.pages{display:none}
+ #strip{grid-auto-columns:85px}.rail b{width:36px;height:36px;font-size:21px;padding-top:3px}
+}
+@media(max-width:460px){
+ .top{font-size:12px;gap:5px}.tabs{gap:12px;justify-content:space-between}.tabs small{display:none}
+ .tabs a{font-size:13px}.under a+a{margin-left:10px}.under{letter-spacing:0}
+ h2{font-size:30px}.visit{font-size:12px}.brand{font-size:13px}.brand svg{width:21px}
+ .card p{font-size:14px}button{width:42px}
+}
+@media(max-width:375px){
+ .top nav{gap:7px;font-size:11px}.brand svg{display:none}h1{font-size:44px}
+ .where{font-size:10px}.tabs a{font-size:12px}.actions{grid-column:1/-1;grid-row:4;margin-top:11px}
+ .visit{padding:9px 14px}.actions svg{display:block;width:60px}
+}
+@media print{
+ html{background:white;color:black}.top,.head,.js-only,#strip,.under,.actions,footer{display:none!important}
+ article,article[hidden]{display:block!important;break-before:page;break-inside:avoid}
+ article:first-of-type{break-before:auto}.card{padding-top:6mm}h2{margin-top:.3em}
+ .card p,.where,.where span+span{color:black;max-width:none}
+ .js .pair figure:first-child{position:static;clip-path:none}.frame{background:none}
+ .frame img{height:64mm;object-fit:contain}.js figcaption{display:block}
+}
+</style></head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 9l14-7 14 7v14l-14 7-14-7ZM2 9l14 7 14-7M16 16v14M9 12.5V6l14 7v13.5M2 23l7-3.5V12"/></svg> Bentonville 3D <small>Study 03</small></div>
+    <nav aria-label="Other galleries"><a href="index.html">City atlas</a><a href="pass1.html">Districts</a><a href="interiors.html">Interiors</a></nav>
+  </div>
+  <div class="head">
+    <h1>Water<i>line</i></h1>
+    <svg class="contours" viewBox="0 0 476 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C120 80 130 -42 243 13S400 27 476 6"/><path d="M0 5C120 83 130 -35 243 18S400 31 476 10"/><path d="M0 10C120 86 130 -28 243 23S400 35 476 14"/><path d="M0 15C120 89 130 -21 243 28S400 39 476 18"/><path d="M0 20C120 92 130 -14 243 33S400 43 476 22"/><path d="M0 25C120 95 130 -7 243 38S400 47 476 26"/><path d="M0 30C120 98 130 0 243 43S400 51 476 30"/><path d="M0 35C120 101 130 7 243 48S400 55 476 34"/><path d="M0 40C120 104 130 14 243 53S400 59 476 38"/><path d="M0 45C120 107 130 21 243 58S400 63 476 42"/><path d="M0 50C120 110 130 28 243 63S400 67 476 46"/><path d="M0 55C120 113 130 35 243 68S400 71 476 50"/><path d="M0 60C120 116 130 42 243 73S400 75 476 54"/></svg>
+    <nav class="tabs" aria-label="Water gallery"><a href="#tour-tread" data-section="tour">Swim tour<small>08</small></a>
+<a href="#compare-pool" data-section="compare">Before &amp; after<small>04</small></a>
+<a href="#cycles-lake" data-section="cycles">Blender<small>03</small></a></nav>
+  </div>
+</header>
+<main><article id="tour-tread" data-section="tour" aria-labelledby="name-tour-tread">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/tread.jpg" width="1088" height="680" data-sha256="a288ce159c40f5de772f3655ca39ead707299d6dd9d3aac986fcfc8d1d0f802b"
+            alt="Community Center · At the surface · Sandbox view" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a href="../docs/tide/tread.jpg" target="_blank" rel="noopener" aria-label="Community Center · At the surface · Sandbox view in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Community Center</span><span>01 / 15</span></div>
+      <h2 id="name-tour-tread">At the surface</h2><p>Pause in the lane to tread water. The low viewpoint brings the floats level with your hands. Look for the ceiling lights reflected in the ripples.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=pool" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M61 63V20a8 8 0 0 0-16 0v8m49 34V20a8 8 0 0 0-16 0v8M61 32h33m-33 12h33m-33 12h33"/>
+        <path d="M7 65q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0M7 73q9-7 18 0t18 0t18 0t18 0t18 0t18 0"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="tour-stroke" data-section="tour" aria-labelledby="name-tour-stroke">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/stroke.jpg" width="1088" height="680" data-sha256="26b5ee432032d51b01ade3e8d2bee01d79779d5b341fc64e8e80b38bb1177266"
+            alt="Community Center · Into the stroke · Sandbox view" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a href="../docs/tide/stroke.jpg" target="_blank" rel="noopener" aria-label="Community Center · Into the stroke · Sandbox view in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Community Center</span><span>02 / 15</span></div>
+      <h2 id="name-tour-stroke">Into the stroke</h2><p>Move forward to begin a stroke. Breaststroke uses both hands together. Switch to freestyle for alternating reaches and a faster glide.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=pool" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M61 63V20a8 8 0 0 0-16 0v8m49 34V20a8 8 0 0 0-16 0v8M61 32h33m-33 12h33m-33 12h33"/>
+        <path d="M7 65q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0M7 73q9-7 18 0t18 0t18 0t18 0t18 0t18 0"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="tour-dive" data-section="tour" aria-labelledby="name-tour-dive">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/dive.jpg" width="1088" height="680" data-sha256="4c443bf7424314b755420b49ab442aee4c1e77e3c77f272eda9d3275f9413102"
+            alt="Community Center · Below the ropes · Sandbox view" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a href="../docs/tide/dive.jpg" target="_blank" rel="noopener" aria-label="Community Center · Below the ropes · Sandbox view in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Community Center</span><span>03 / 15</span></div>
+      <h2 id="name-tour-dive">Below the ropes</h2><p>Dive toward the blue lane markings. Light bends through the moving surface and gathers into bright lines on the tiles. The air gauge tracks each dive.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=pool" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M7 21q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+        <path d="M47 28 26 53m44-25L38 68m52-40L65 58m43-30L80 65"/>
+        <path d="M7 75q13-17 43-7t50-5q18-9 33-4M119 66q-2-8-9-10m9 10q1-13 10-17m-10 16q-4-17 3-24"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="tour-ladder" data-section="tour" aria-labelledby="name-tour-ladder">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/ladder.jpg" width="1088" height="680" data-sha256="ea90183dea9f93a3fc935d734178d27f0c8ada03c9a0805d80d448af8c396272"
+            alt="Community Center · Back on deck · Sandbox view" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a href="../docs/tide/ladder.jpg" target="_blank" rel="noopener" aria-label="Community Center · Back on deck · Sandbox view in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Community Center</span><span>04 / 15</span></div>
+      <h2 id="name-tour-ladder">Back on deck</h2><p>Two ladders lead up to the deck. Use Climb out to approach a clear edge. After leaving the water, the shine on the sleeves slowly fades.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=pool" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M61 63V20a8 8 0 0 0-16 0v8m49 34V20a8 8 0 0 0-16 0v8M61 32h33m-33 12h33m-33 12h33"/>
+        <path d="M7 65q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0M7 73q9-7 18 0t18 0t18 0t18 0t18 0t18 0"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="tour-lake" data-section="tour" aria-labelledby="name-tour-lake">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/lake.jpg" width="1088" height="680" data-sha256="51a5ca23334425389891d682eab4261ea90438de430798eef9e49ca96588fcb0"
+            alt="Lake Bentonville · Open water · Sandbox view" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a href="../docs/tide/lake.jpg" target="_blank" rel="noopener" aria-label="Lake Bentonville · Open water · Sandbox view in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Lake Bentonville</span><span>05 / 15</span></div>
+      <h2 id="name-tour-lake">Open water</h2><p>Head out from the shallows and look back toward the shoreline. The view through the water changes with the angle of the surface.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=lake" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M27 42q34-37 76-5l21-14-4 18 4 18-21-13Q66 76 27 42Z"/>
+        <path d="M51 27q11 15 0 28m9-31 9-12 17 15M60 59l14 10 8-14m-19-14 14-3-6 9ZM39 46l-9-1"/>
+        <circle cx="41" cy="39" r="2" fill="currentColor"/><circle cx="17" cy="33" r="4"/><circle cx="25" cy="17" r="2.5"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="tour-shoal" data-section="tour" aria-labelledby="name-tour-shoal">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/shoal.jpg" width="1088" height="680" data-sha256="6932f21ef3a5b0e8a876b3ff8105ca5cec3f961c5813fbae447aa9711bd28e80"
+            alt="Lake Bentonville · Among the fish · Sandbox view" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a href="../docs/tide/shoal.jpg" target="_blank" rel="noopener" aria-label="Lake Bentonville · Among the fish · Sandbox view in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Lake Bentonville</span><span>06 / 15</span></div>
+      <h2 id="name-tour-shoal">Among the fish</h2><p>Look between the stones and submerged branches for movement. The animals follow their own paths while the swimmer watches.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=lake" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M27 42q34-37 76-5l21-14-4 18 4 18-21-13Q66 76 27 42Z"/>
+        <path d="M51 27q11 15 0 28m9-31 9-12 17 15M60 59l14 10 8-14m-19-14 14-3-6 9ZM39 46l-9-1"/>
+        <circle cx="41" cy="39" r="2" fill="currentColor"/><circle cx="17" cy="33" r="4"/><circle cx="25" cy="17" r="2.5"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="tour-creek" data-section="tour" aria-labelledby="name-tour-creek">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/creek.jpg" width="1088" height="680" data-sha256="7560c2b7ab6f6d6bb0678df0597d917106b28dd8251b427b4b752d8b5c33ff0e"
+            alt="Bentonville · In the channel · Sandbox view" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a href="../docs/tide/creek.jpg" target="_blank" rel="noopener" aria-label="Bentonville · In the channel · Sandbox view in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Bentonville</span><span>07 / 15</span></div>
+      <h2 id="name-tour-creek">In the channel</h2><p>The narrow banks bring the creek bed into view. Follow the changes in light across the gravel as the channel bends.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=creek" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M7 21q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+        <path d="M47 28 26 53m44-25L38 68m52-40L65 58m43-30L80 65"/>
+        <path d="M7 75q13-17 43-7t50-5q18-9 33-4M119 66q-2-8-9-10m9 10q1-13 10-17m-10 16q-4-17 3-24"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="tour-bank" data-section="tour" aria-labelledby="name-tour-bank">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/bank.jpg" width="1088" height="680" data-sha256="c13ffed025a7e87460f7f9d76fbf5ec94673b29555b85a9c5d0b25e912e9cd25"
+            alt="Bentonville · The water’s edge · Sandbox view" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a href="../docs/tide/bank.jpg" target="_blank" rel="noopener" aria-label="Bentonville · The water’s edge · Sandbox view in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Bentonville</span><span>08 / 15</span></div>
+      <h2 id="name-tour-bank">The water’s edge</h2><p>Approach the bank at the surface. A clear landing gives the swimmer a place to climb onto dry ground and continue on foot.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=creek" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M7 21q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+        <path d="M47 28 26 53m44-25L38 68m52-40L65 58m43-30L80 65"/>
+        <path d="M7 75q13-17 43-7t50-5q18-9 33-4M119 66q-2-8-9-10m9 10q1-13 10-17m-10 16q-4-17 3-24"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="compare-pool" data-section="compare" aria-labelledby="name-compare-pool">
+    <div class="visual">
+      <div class="frame pair"><figure><img src="../docs/tide/pool_before.jpg" width="960" height="600" data-sha256="e306583cff21502135175d83c9af2ae7f0ac1d8f97fbf48b27607eaa322bada3"
+            alt="Community Center · Lap pool · Before" decoding="async" draggable="false"><figcaption>Before</figcaption></figure><figure><img src="../docs/tide/pool_after.jpg" width="960" height="600" data-sha256="27192dcd6bb6614ca915ddb1160660a711b1f7b72cc416ba14a00348fc665253"
+            alt="Community Center · Lap pool · After" decoding="async" draggable="false"><figcaption>After</figcaption></figure><div class="slider js-only"><div class="rail"><b aria-hidden="true">‹ ›</b></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Show more of the earlier Lap pool image"></div></div>
+      <div class="under"><span>Before  /  After</span><div><a href="../docs/tide/pool_before.jpg" target="_blank" rel="noopener" aria-label="Community Center · Lap pool · Before in a new tab">Before ↗</a><a href="../docs/tide/pool_after.jpg" target="_blank" rel="noopener" aria-label="Community Center · Lap pool · After in a new tab">After ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Community Center</span><span>09 / 15</span></div>
+      <h2 id="name-compare-pool">Lap pool</h2><p>The original display surface becomes a recessed eight-lane pool. Look through the water for the lane markings and the lower rungs of the ladders.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=pool" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M61 63V20a8 8 0 0 0-16 0v8m49 34V20a8 8 0 0 0-16 0v8M61 32h33m-33 12h33m-33 12h33"/>
+        <path d="M7 65q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0M7 73q9-7 18 0t18 0t18 0t18 0t18 0t18 0"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="compare-lake" data-section="compare" aria-labelledby="name-compare-lake">
+    <div class="visual">
+      <div class="frame pair"><figure><img src="../docs/tide/lake_before.jpg" width="960" height="600" data-sha256="e9663ababb2d7a283de64e40dc1c937c21bc7e49f884e14b3a9b902bbf9dfb43"
+            alt="Osage Park · Lake Bentonville · Before" decoding="async" draggable="false"><figcaption>Before</figcaption></figure><figure><img src="../docs/tide/lake_after.jpg" width="960" height="600" data-sha256="1646cd347739d972b3bf050c04e1374537f2a31089220c95ebeb1b6acb9d0753"
+            alt="Osage Park · Lake Bentonville · After" decoding="async" draggable="false"><figcaption>After</figcaption></figure><div class="slider js-only"><div class="rail"><b aria-hidden="true">‹ ›</b></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Show more of the earlier Lake Bentonville image"></div></div>
+      <div class="under"><span>Before  /  After</span><div><a href="../docs/tide/lake_before.jpg" target="_blank" rel="noopener" aria-label="Osage Park · Lake Bentonville · Before in a new tab">Before ↗</a><a href="../docs/tide/lake_after.jpg" target="_blank" rel="noopener" aria-label="Osage Park · Lake Bentonville · After in a new tab">After ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Osage Park</span><span>10 / 15</span></div>
+      <h2 id="name-compare-lake">Lake Bentonville</h2><p>Compare the repeated wave pattern with the changing view through the surface. Use the far shoreline as a reference while moving the divider.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=lake" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M27 42q34-37 76-5l21-14-4 18 4 18-21-13Q66 76 27 42Z"/>
+        <path d="M51 27q11 15 0 28m9-31 9-12 17 15M60 59l14 10 8-14m-19-14 14-3-6 9ZM39 46l-9-1"/>
+        <circle cx="41" cy="39" r="2" fill="currentColor"/><circle cx="17" cy="33" r="4"/><circle cx="25" cy="17" r="2.5"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="compare-jackson" data-section="compare" aria-labelledby="name-compare-jackson">
+    <div class="visual">
+      <div class="frame pair"><figure><img src="../docs/tide/jackson_before.jpg" width="960" height="600" data-sha256="d7463e46686d7dff07d9541df9b0595ed0641969d74c50bff6189fd0e613e39b"
+            alt="Bentonville · Jackson Lake · Before" decoding="async" draggable="false"><figcaption>Before</figcaption></figure><figure><img src="../docs/tide/jackson_after.jpg" width="960" height="600" data-sha256="27efa9c635b473f90f59c92abb119217783ffcceafe924bbd02e8966c96b07c6"
+            alt="Bentonville · Jackson Lake · After" decoding="async" draggable="false"><figcaption>After</figcaption></figure><div class="slider js-only"><div class="rail"><b aria-hidden="true">‹ ›</b></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Show more of the earlier Jackson Lake image"></div></div>
+      <div class="under"><span>Before  /  After</span><div><a href="../docs/tide/jackson_before.jpg" target="_blank" rel="noopener" aria-label="Bentonville · Jackson Lake · Before in a new tab">Before ↗</a><a href="../docs/tide/jackson_after.jpg" target="_blank" rel="noopener" aria-label="Bentonville · Jackson Lake · After in a new tab">After ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Bentonville</span><span>11 / 15</span></div>
+      <h2 id="name-compare-jackson">Jackson Lake</h2><p>This second lake shares the water treatment. Follow the reflections toward the bank and compare the color of the foreground.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=jackson" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M7 21q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+        <path d="M47 28 26 53m44-25L38 68m52-40L65 58m43-30L80 65"/>
+        <path d="M7 75q13-17 43-7t50-5q18-9 33-4M119 66q-2-8-9-10m9 10q1-13 10-17m-10 16q-4-17 3-24"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="compare-crystal_bridges" data-section="compare" aria-labelledby="name-compare-crystal_bridges">
+    <div class="visual">
+      <div class="frame pair"><figure><img src="../docs/tide/crystal_bridges_before.jpg" width="960" height="600" data-sha256="aed78aa775b730e473568f128fc72593a946a73fff4fc9b0058c26d518a1881c"
+            alt="Museum grounds · Crystal Bridges · Before" decoding="async" draggable="false"><figcaption>Before</figcaption></figure><figure><img src="../docs/tide/crystal_bridges_after.jpg" width="960" height="600" data-sha256="269bf1752fa79fe8334746016fbfca75090b7841f8091a6d7217a202c69b496a"
+            alt="Museum grounds · Crystal Bridges · After" decoding="async" draggable="false"><figcaption>After</figcaption></figure><div class="slider js-only"><div class="rail"><b aria-hidden="true">‹ ›</b></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Show more of the earlier Crystal Bridges image"></div></div>
+      <div class="under"><span>Before  /  After</span><div><a href="../docs/tide/crystal_bridges_before.jpg" target="_blank" rel="noopener" aria-label="Museum grounds · Crystal Bridges · Before in a new tab">Before ↗</a><a href="../docs/tide/crystal_bridges_after.jpg" target="_blank" rel="noopener" aria-label="Museum grounds · Crystal Bridges · After in a new tab">After ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Museum grounds</span><span>12 / 15</span></div>
+      <h2 id="name-compare-crystal_bridges">Crystal Bridges</h2><p>From above, the water traces the bend between the museum buildings. Its position follows the mapped basin in both versions.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=lake" hidden>Swim in the lake <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M7 21q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+        <path d="M47 28 26 53m44-25L38 68m52-40L65 58m43-30L80 65"/>
+        <path d="M7 75q13-17 43-7t50-5q18-9 33-4M119 66q-2-8-9-10m9 10q1-13 10-17m-10 16q-4-17 3-24"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="cycles-lake" data-section="cycles" aria-labelledby="name-cycles-lake">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/cycles/lake.jpg" width="960" height="600" data-sha256="8148a520a7c67541cfa9d221074ce8a09302367cede94e8521e5da9f570dfbcd"
+            alt="Lake Bentonville · An underwater garden · Cycles render" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a href="../docs/tide/cycles/lake.jpg" target="_blank" rel="noopener" aria-label="Lake Bentonville · An underwater garden · Cycles render in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Lake Bentonville</span><span>13 / 15</span></div>
+      <h2 id="name-cycles-lake">An underwater garden</h2><p>Blender renders the lake bed with ribbon leaves, rounded stones and fallen timber. Sunfish move through the gaps in the plants.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=lake" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M27 42q34-37 76-5l21-14-4 18 4 18-21-13Q66 76 27 42Z"/>
+        <path d="M51 27q11 15 0 28m9-31 9-12 17 15M60 59l14 10 8-14m-19-14 14-3-6 9ZM39 46l-9-1"/>
+        <circle cx="41" cy="39" r="2" fill="currentColor"/><circle cx="17" cy="33" r="4"/><circle cx="25" cy="17" r="2.5"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="cycles-turtle" data-section="cycles" aria-labelledby="name-cycles-turtle">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/cycles/turtle.jpg" width="960" height="600" data-sha256="f56b9b04360aefc276454e756159ed5b56484454588ba40fbfb163b597874a4a"
+            alt="Lake Bentonville · Pond slider · Cycles render" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a href="../docs/tide/cycles/turtle.jpg" target="_blank" rel="noopener" aria-label="Lake Bentonville · Pond slider · Cycles render in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Lake Bentonville</span><span>14 / 15</span></div>
+      <h2 id="name-cycles-turtle">Pond slider</h2><p>A closer view of the modeled turtle shows its shell and outstretched limbs. The species and placement are illustrative.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=lake" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M37 44c0-27 60-31 69-2-12 28-69 27-69 2Z"/>
+        <path d="M38 41C22 29 14 37 12 44c7 6 15 3 26 2m67-3 13-3-13 8M50 27C46 20 34 20 34 8c10-1 26 5 31 14M47 56Q33 61 32 74q23-4 30-13M91 29q9-16 21-15l-10 23m-10 19q7 10 19 10l-9-17M53 41l9-9h15l12 10-10 10H62Zm0 0-16 3m25-12-2-9m17 9 2-8m10 18h17M79 52l2 9m-19-9-3 8"/>
+        <circle cx="21" cy="40" r="1.4" fill="currentColor"/></svg>
+      </div>
+    </section>
+    </article>
+<article id="cycles-pool" data-section="cycles" aria-labelledby="name-cycles-pool">
+    <div class="visual">
+      <div class="frame"><figure><img src="../docs/tide/cycles/pool.jpg" width="960" height="600" data-sha256="01a5dd3fc99bde5af3d18766ba8e2377f63d445bca5ba7a0a19e3ee663ba1728"
+            alt="Community Center · Across eight lanes · Cycles render" decoding="async" draggable="false"><figcaption>Full size</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a href="../docs/tide/cycles/pool.jpg" target="_blank" rel="noopener" aria-label="Community Center · Across eight lanes · Cycles render in a new tab">Full size ↗</a></div></div>
+    </div>
+    <section class="card">
+      <div class="where"><span>Community Center</span><span>15 / 15</span></div>
+      <h2 id="name-cycles-pool">Across eight lanes</h2><p>The pool study uses a modeled depth of 2.15 metres and a length of 22.86 metres. The recessed basin extends below the deck in the Blender scene.</p>
+      <div class="actions">
+        <a class="visit" href="/#swim=pool" hidden>Swim here <span aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2H3m7 0v7"/></svg></span></a>
+        <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M61 63V20a8 8 0 0 0-16 0v8m49 34V20a8 8 0 0 0-16 0v8M61 32h33m-33 12h33m-33 12h33"/>
+        <path d="M7 65q9-7 18 0t18 0t18 0t18 0t18 0t18 0t18 0M7 73q9-7 18 0t18 0t18 0t18 0t18 0t18 0"/></svg>
+      </div>
+    </section>
+    </article></main>
+<nav class="controls js-only" aria-label="Browse views">
+  <div><span class="pages">Jump to</span><select id="pick" aria-label="Choose a view"><optgroup label="Swim tour">
+<option value="tour-tread">01 · At the surface</option>
+<option value="tour-stroke">02 · Into the stroke</option>
+<option value="tour-dive">03 · Below the ropes</option>
+<option value="tour-ladder">04 · Back on deck</option>
+<option value="tour-lake">05 · Open water</option>
+<option value="tour-shoal">06 · Among the fish</option>
+<option value="tour-creek">07 · In the channel</option>
+<option value="tour-bank">08 · The water’s edge</option>
+</optgroup>
+<optgroup label="Before &amp; after">
+<option value="compare-pool">09 · Lap pool</option>
+<option value="compare-lake">10 · Lake Bentonville</option>
+<option value="compare-jackson">11 · Jackson Lake</option>
+<option value="compare-crystal_bridges">12 · Crystal Bridges</option>
+</optgroup>
+<optgroup label="Blender">
+<option value="cycles-lake">13 · An underwater garden</option>
+<option value="cycles-turtle">14 · Pond slider</option>
+<option value="cycles-pool">15 · Across eight lanes</option>
+</optgroup></select></div>
+  <div class="how"></div>
+  <div><button id="prev" aria-label="Previous view" aria-keyshortcuts="ArrowLeft">←</button>
+    <button id="next" aria-label="Next view" aria-keyshortcuts="ArrowRight">→</button></div>
+</nav>
+<nav id="strip" class="js-only" aria-label="Thumbnails"></nav>
+<div id="announce" class="sr" aria-live="polite" aria-atomic="true"></div>
+<footer>
+<p>These views show a simulation. Water depths, clarity and wildlife are illustrative. Local access and swimming conditions vary.</p>
+<nav aria-label="Attribution"><a href="../CREDITS.md">Credits</a><a href="../SOURCES.md">Data sources</a></nav>
+</footer>
+<script>
+const one=(q,p=document)=>p.querySelector(q);
+const all=(q,p=document)=>[...p.querySelectorAll(q)];
+const pages=all('article'), tabs=all('.tabs a'), pick=one('#pick'), strip=one('#strip');
+const pad=v=>String(v).padStart(2,'0');
+let current=0;
+function go(i){
+  const next=pages[(i+pages.length)%pages.length];
+  if(next===pages[current])return;
+  try {history.pushState(null,'','#'+next.id);}
+  catch {location.hash=next.id;}
+  display();
+}
+const thumbs=pages.map((page,i)=>{
+  const thumb=document.createElement('a'), index=document.createElement('span');
+  const img=all('img',page).at(-1).cloneNode();
+  const label=pick.options[i].text;
+  img.alt='';img.loading='eager';img.decoding='sync';thumb.href='#'+page.id;thumb.title=label;
+  thumb.setAttribute('aria-label',label);
+  index.textContent=pad(i+1);thumb.append(img,index);strip.append(thumb);
+  const range=one('input',page), frame=one('.frame',page);
+  if(range){
+    function split(){
+      const n=Number(range.value);
+      frame.style.setProperty('--cut',n+'%');
+      range.setAttribute('aria-valuetext',n+'% before, '+(100-n)+'% after');
+    }
+    range.addEventListener('input',split);split();
+  }else{
+    let touch;
+    frame.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+    frame.addEventListener('touchend',e=>{
+      if(!touch||!e.changedTouches.length)return;
+      const end=e.changedTouches[0],dx=end.clientX-touch.clientX,dy=end.clientY-touch.clientY;
+      if(Math.abs(dx)>54 && Math.abs(dx)>Math.abs(dy)*1.5)go(i+(dx<0?1:-1));
+      touch=null;
+    },{passive:true});
+  }
+  if(/^https?:$/.test(location.protocol))one('.visit',page).hidden=false;
+  return thumb;
+});
+function active(link,yes){
+  if(yes)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+}
+function display(){
+  current=Math.max(0,pages.findIndex(p=>p.id===location.hash.slice(1)));
+  pick.selectedIndex=current;
+  const selected=pages[current], mode=selected.dataset.section;
+  for(const [i,p] of pages.entries()){
+    p.hidden=i!==current;
+    active(thumbs[i],i===current);
+  }
+  for(const tab of tabs)active(tab,tab.dataset.section===mode);
+  const thumb=thumbs[current], box=thumb.getBoundingClientRect(), parent=strip.getBoundingClientRect();
+  if(box.left<parent.left+4||box.right>parent.right-4)
+    strip.scrollLeft+=box.left-parent.left+(box.width-parent.width)/2;
+  one('.how').textContent=mode==='compare'?'Drag the divider or use arrow keys':'Use ← and → to browse';
+  one('#announce').textContent=pick.options[current].text;
+  document.title=one('h2',selected).textContent+' · Waterline · Bentonville 3D';
+}
+for(const anchor of [...tabs,...thumbs])anchor.addEventListener('click',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();go(pages.findIndex(p=>p.id===anchor.hash.slice(1)));
+});
+pick.addEventListener('change',()=>go(pick.selectedIndex));
+one('#prev').onclick=()=>go(current-1);one('#next').onclick=()=>go(current+1);
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();go(current+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+addEventListener('hashchange',display);addEventListener('popstate',display);
+display();
+</script></body></html>

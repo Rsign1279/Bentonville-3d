@@ -19,12 +19,13 @@ const parts = [];
 for (let i = 0; i < model.length; i += 6 * 1024 * 1024)
   parts.push(gzipSync(model.subarray(i, i + 6 * 1024 * 1024), { level: 5 }));
 const fonts = ['@fontsource-variable/manrope', '@fontsource/ibm-plex-mono'];
-const licenses = ['three', ...fonts].map((x) => str('node_modules/' + x + '/LICENSE')).join('\n');
+const licenses = ['three','@dimforge/rapier3d-compat', ...fonts].map((x) => str('node_modules/' + x + '/LICENSE')).join('\n');
 const rooms=JSON.parse(read('reports/interior_layouts.json'));
 const use=JSON.parse(read('reports/interior_uses.json'));
 if(use.kinds.length!==17412 || rooms.layout.length!==17412 || rooms.layout.some(a=>!a.length))
   throw Error('Incomplete room allocation');
 const config = {
+  creeks:read('realtime/Creeks.glb').toString('base64'),
   interiors:{layout:rooms.layout},
   use:{names:use.names,kinds:use.kinds,heroes:use.heroes},
   survey: JSON.parse(read('reports/ground_visits.json')).sites,

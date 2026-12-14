@@ -114,5 +114,5 @@ export function district(cfg, camera, ground, entryIndex, enter, redraw) {
       }
     }
   }
-  return {jump,draw};
+  return {jump,draw,get focus(){return focus;}};
 }

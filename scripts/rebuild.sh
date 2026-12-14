@@ -320,6 +320,7 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
         realtime)
             run_py realtime
             run_py realtime_check --dimensions reports/dimensions.csv
+            run_py water_city
             ;;
         controls)
             run_py registration

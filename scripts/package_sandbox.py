@@ -21,6 +21,9 @@ The page includes the city model and works offline. Give it a moment to load.
 Choose a place from the menu at the top. Select Walk to explore at street level or
 Fly for an aerial view. Drag to look around. Move with WASD or the touch joystick.
 In flight, use Q to descend and E to climb. Press R to reset the selected view.
+Select Swim or press M for water destinations. At the Community Center choose
+Enter pool. Use T to change strokes, Q to dive and E to surface. X heads for
+the nearest exit. Escape returns to the entry view. Depths are illustrative.
 Choose Drive or press V near a mapped city street. Use W and S to drive and
 reverse, A and D to choose turns, and Space to brake. Press N for night lighting.
 For Bentonville West High School, select its campus from the destination menu.
@@ -56,6 +59,9 @@ def check(label, cfg, expected):
     prefix = 'city-' + digest[:12] + '-'
     if (cfg['size'], cfg['prefix'], cfg['parts']) != (size, prefix, count):
         raise ValueError(f'{label} metadata differs from the GLB report')
+    creek = (ROOT / 'realtime/Creeks.glb').read_bytes()
+    if base64.b64decode(cfg['creeks'],validate=True)!=creek or hashlib.sha256(creek).hexdigest()!=json.loads((ROOT/'reports/creeks.json').read_bytes())['sha256']:
+        raise ValueError(f'{label} creek geometry differs from its inventory')
     records=json.loads((ROOT/'reports/ground_visits.json').read_bytes())['sites']
     rooms=json.loads((ROOT/'reports/rooms.json').read_bytes())
     coverage=json.loads((ROOT/'reports/coverage.json').read_bytes())['footprints']

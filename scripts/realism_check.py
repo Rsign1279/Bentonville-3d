@@ -159,7 +159,8 @@ def portable():
     html = Path('packages/BentonvilleWalk.html')
     # Preserve the historical benchmark as the byte-exact input to pass 2.
     assert read('indoor_before')['html_sha256']==read('benchmark_after')['html_sha256']
-    assert sha(html)==read('indoor_after')['html_sha256']==read('exterior_after')['html_sha256']
+    assert read('tide_before')['html_sha256']==read('indoor_after')['html_sha256']==read('exterior_after')['html_sha256']
+    assert sha(html)==read('tide_after')['html_sha256']
     for name in ['sandbox','packages']:
         with zipfile.ZipFile(name+'/BentonvilleSandbox.zip') as z:
             assert z.testzip() is None

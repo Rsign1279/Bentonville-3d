@@ -1,4 +1,4 @@
-![A furnished classroom in the interactive Bentonville High School study](docs/inside/tour/classroom.jpg)
+![Swimming among fish and pond sliders at Lake Bentonville](docs/tide/shoal.jpg)
 
 # Bentonville, Arkansas · 3D city model
 
@@ -17,6 +17,16 @@ This georeferenced reconstruction covers the full 92.72 km² municipal terrain. 
 * Select **Drive** or press **V**. Hold **W** to accelerate, use **A** and **D** to choose turns, **S** to reverse and **Space** to brake. The **I-49** button jumps to the interstate. The car follows [mapped roads](docs/driving.md). Press **N** or select the moon for night lighting.
 * Open [the district gallery](gallery/pass1.html) locally for 16 new views, six before-and-after sliders and three night scenes. [Photo credits](CREDITS.md) identify the photographers, licenses and the features visible in each reference.
 
+## Realism pass 3 · Water and collisions
+
+Select **Swim** or press **M**. Pick **Community Center** and choose **Enter pool**, or go directly to Lake Bentonville, Jackson Lake, a pond, the outdoor pool or a creek. You can also walk in from a clear bank. Move to start breaststroke. Stop to tread water. Use **T** for freestyle, **Q** to dive and **E** to surface. **X** approaches a nearby exit and climbs out when clear. **Esc** ends a swim and returns you to your starting view. Touch controls do the same things. The breath display recovers at the surface.
+
+[Swim gallery](gallery/tide.html) · [Before and after](gallery/tide.html#compare-lake) · [Water and physics tests](VALIDATION.md#14--realism-pass-3) · [Blender guide](docs/aquatic.md) · [Credits](CREDITS.md)
+
+The [sandbox](sandbox/README.md) checks movement against the city, terrain and obstacles with Rapier. The driver follows mapped streets and checks the swept chassis through each turn. Cars brake and rebound on hard contact. Release the accelerator and reverse to back away. See the [collision model](docs/physics.md) and [high-speed tests](docs/impacts.md).
+
+The [combined city GLB](realtime/BentonvilleWater.glb) adds water films and stream channels to the original exterior. The linked [Blender master](master/Bentonville.blend) includes the city water layer and three additional scenes. Open [the lake](realtime/aquatic/lake.glb) to see a ten-second animation, or inspect the [recessed pool](realtime/aquatic/pool.glb). The [master water library](master/Aquatics.blend) includes all three views. Collision response and swimming controls are implemented in the browser. Visible bed depths, wildlife, water clarity and most creek widths are illustrated. This is unsuitable for decisions about real swimming or boating.
+
 ## Realism pass 2 · Visit the interiors
 
 Press **B** and choose a featured interior. Try **Bentonville High School** (10), **Bentonville West High School** (17412) and **Bentonville Community Center** (17339). The schools each have a classroom, locker hall, gym, cafeteria, library, front office and lab. At the center, visit the welcome desk, pool, courts, fitness room and studio. Use the arrows or **[** and **]** to visit each room. The schools and center feature positive, family-friendly activities.
@@ -31,7 +41,7 @@ In Blender, use the scene selector and search for **Interior study**. Press Nump
 
 | File | What to do |
 |---|---|
-| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Interiors.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Aquatics.blend`, `Architecture.blend`, `Interiors.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
 | [Exterior city GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 92.6 MB model uses a 32 m terrain grid, measured roof relief where supported and 115,000 tree instances. [Compatibility and checks](docs/realtime.md). |
 | [Dimensions in metres](reports/dimensions.csv) | Read the axis spans and volume of each connected part in the optimized model, including separate tree trunks and crowns. See the [measurement guide](docs/volumes.md). |
 | [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 32 aerial and five eye-level renders with annotated USDA imagery at 32 locations. All reference images look down from above. |

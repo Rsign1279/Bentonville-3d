@@ -208,3 +208,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Integrate water controls, moving animals, pool and land transitions with the camera, finish the gallery and check the portable build.
 
 **Next** · Compare the new timing run with the recorded pass 2 HTML. Verify the final captures and archives, push main and open an independent GitHub checkout.
+
+### 26 · Swimming, clear water and delivery
+
+**Completed** · Added the [combined GLB](realtime/BentonvilleWater.glb), playable aquatic environments, streamed contact checks, first-person strokes, underwater scenes and [15 gallery views](gallery/tide.html). The final served and portable builds passed browser navigation, room visits, pool and lake tests. A creek climb and walk back into water also passed. Verified the four galleries, image hashes, credits and offline HTML. [Performance results](VALIDATION.md#14--realism-pass-3) show a slower median and a lower 90th percentile on software WebGL.
+
+**In progress at this checkpoint** · Scan the commit and publish to main, regenerate all four download archives, verify a fresh GitHub checkout with LFS in Blender and compare the rebuilt sandbox to the running preview. The local delivery receipt goes in packages/LOCAL_CHECKS.txt after the checks.
+
+**Next** · Measure on a hardware GPU and physical touch device when available. Depth and wildlife remain illustrative. The [scope of testing](BLOCKERS.md#realism-pass-3) leaves other possible routes and edge contacts unverified.

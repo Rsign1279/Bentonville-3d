@@ -4,6 +4,11 @@ import { visibility } from './visibility.js';
 import { habitat } from './habitat.js';
 import { lighting } from './lighting.js';
 let lights, drawLists, updateHabitat, night=false;
+import { createPhysics } from './physics.js';
+import { aquatic } from './aquatic.js';
+import { swimController } from './swim.js';
+import {instancePass} from './frustum.js';
+let physics,water,swim,renderInstances,shock=0;
 import { buildGround } from './ground.js';
 import { driver } from './driving.js';
 let car, roadState, driving = false, touchBrake = false;
@@ -238,8 +243,18 @@ function stone(material) {
       );
   };
 }
-function mount(root) {
+async function mount(root) {
+  const data=Uint8Array.from(atob(cfg.creeks),c=>c.charCodeAt(0));
+  const creeks=await new GLTFLoader().parseAsync(data.buffer,'');
+  creeks.scene.traverse(m=>{
+    if(!m.isMesh)return;
+    m.userData.group='water';
+    m.material.name='Water tone • creek';
+    m.castShadow=false;
+  });
+  root.add(creeks.scene);
   ground = buildGround(root);
+  physics = await createPhysics(root,ground,cfg);
   const materials = new Set();
   root.traverse((obj) => {
     if (!obj.isMesh) return;
@@ -274,10 +289,13 @@ function mount(root) {
   updateWalls = cladding(root, T, ground);
   root.traverse(m=>{if(m.isMesh)lights.decorate(m.material);});
   drawLists=visibility(root,scene);
+  water=aquatic(root,scene,ground);
   updateHabitat=habitat(cfg,ground,root);
   scene.add(root);
+  renderInstances=instancePass(scene);
   entryIndex = entrances(root);
   surveys = groundSites(cfg.survey,ground,entryIndex.list.length);
+  setupWater();
   const allSites = [...entryIndex.list,...surveys.sites];
   const format = n=>n.toLocaleString('en-US');
   const volumeCount = entryIndex.list.length;
@@ -389,7 +407,8 @@ const free = (x, z) =>
   !ground.blocked(x - 0.34, z) &&
   !ground.blocked(x + 0.34, z) &&
   !ground.blocked(x, z - 0.34) &&
-  !ground.blocked(x, z + 0.34);
+  !ground.blocked(x, z + 0.34) &&
+  (typeof physics==='undefined' || (!water.sample(x,z) && physics.clear({x,y:ground(x,z)+eyeLevel,z},'walk')));
 function openSite(x, z) {
   if (free(x, z)) return [x, z];
   for (let r = 1; r <= 220; r += 1)
@@ -429,6 +448,13 @@ function setMode(walk, drive = false) {
 // First-person road view. Keep the car on the graph even when looking aside.
 function driveView(state, dt = 0, looking = false) {
   const y = ground(state.x, state.z);
+  if(state.impact && state.impact.speed>1.8){
+    const v=state.impact.speed;
+    hud('Stopped · '+state.impact.kind+' · '+Math.round(v*2.23694)+' mph');
+    shock=Math.min(.12,.011*v);
+    dirty=true;
+  }
+  if(!dt)shock=0;
   const ahead = ground(state.x + 7 * Math.sin(state.yaw), state.z - 7 * Math.cos(state.yaw));
   const grade = ahead == null ? 0 : clamp(Math.atan2(ahead - y, 7), -.18, .18);
   const aim = grade - .055;
@@ -449,13 +475,78 @@ function driveView(state, dt = 0, looking = false) {
   if ($('mph').textContent !== display) $('mph').textContent = display;
   if ($('roadName').textContent !== state.street) $('roadName').textContent = state.street;
   if (!dt || state.speed || roadState.speed || state.yaw !== roadState.yaw) dirty = true;
+  if(shock>.0005){
+    // A damped pitch impulse, without displacing the camera inside an obstacle.
+    dirty=true;
+    shock*=Math.exp(-dt*7);
+  }
   roadState = state;
+}
+function snapshot(){
+  return {context:area.focus,pos:pos.clone(),yaw,pitch,walking,driving,roadYaw:roadState?.yaw,title:$('destination').textContent};
+}
+function restoreView(back){
+  pos.copy(back.pos);yaw=back.yaw;pitch=back.pitch;
+  if(back.driving)startDrive(pos.x,pos.z,back.roadYaw);
+  else setMode(back.walking);
+  area.jump(back.context||place);
+  $('destination').textContent=back.title;
+  dirty=true;
+}
+function poolVisit(){
+  if(swim.active)swim.cancel();
+  swim.stop();
+  leave();
+  enter(entryIndex.list[17338],cfg.interiors.layout[17338].findIndex(([k])=>types[k]==='pool'));
+}
+function setupWater(){
+  swim=swimController({pos,water,physics,ground,free,room:()=>room,hud,
+    face:(h,p)=>{yaw=h;pitch=p;},restore:restoreView,resetKeys:clearMotion,refresh:()=>dirty=true});
+  $('swim').onclick=()=>{
+    if(!ready)return;
+    clearMotion();$('swimMenu').showModal();
+  };
+  $('waterClose').onclick=()=>$('swimMenu').close();
+  $('swimGo').onclick=()=>{
+    if(!room?.pool||swim.active)return;
+    const back=snapshot();
+    if(swim.start(room.pool.start,back)){
+      yaw=room.pool.heading;pitch=-.15;
+    }
+  };
+  const option=(name,type,id,fn)=>{
+    const b=document.createElement('button');
+    b.dataset.id=id;
+    b.textContent=name;
+    const sub=document.createElement('small');sub.textContent=type;
+    b.append(sub);b.onclick=()=>{$('swimMenu').close();fn();};
+    $('waterChoices').append(b);
+  };
+  option('Community Center','INDOOR POOL','pool',poolVisit);
+  for(const dest of water.destinations){
+    const id=dest.kind==='creek'?'creek':dest.pool?'outdoor':dest.name.startsWith('Lake')?'lake':
+      dest.name.startsWith('Jackson')?'jackson':'pond';
+    option(dest.name,dest.depth.toFixed(1)+' m',id,()=>{
+      if(swim.active)swim.cancel();
+      swim.stop();leave();
+      const back=snapshot();
+      setMode(true);
+      if(!swim.start(dest,back)){
+        restoreView(back);hud('Choose a clear patch of water.');return;
+      }
+      area.jump({id:'water'});
+      $('destination').textContent=dest.name;
+      yaw=0;pitch=-.22;detail();
+    });
+  }
 }
 function startDrive(x = pos.x, z = pos.z, facing = yaw) {
   if (!ready) return;
+  if(swim.active)swim.cancel();
   if (room) leave();
+  swim.stop();
   clearMotion();
-  car ??= driver(cfg, ground);
+  car ??= driver(cfg, ground,physics);
   const state = car.start(x, z, facing);
   if (!state) {
     hud('No drivable street within 700 m. Choose a Bentonville destination to drive.');
@@ -502,7 +593,9 @@ function walkStart(site) {
 function enter(s,num=0) {
   if (!ready || room) return;
   if (!s) return hud('Select a building or walk closer to one');
-  outside = { pos:pos.clone(), yaw, pitch, walking, driving, roadYaw:roadState?.yaw };
+  if(swim.active)swim.cancel();
+  swim.stop();
+  outside = snapshot();
   const survey = s.type==='survey';
   room = survey ? walkSite(s,ground,pos,$('plan'),scene)
     : num<0 ? interior(s,ground,pos,$('plan')) : furnished(s,ground,pos,cfg,num,mobile);
@@ -548,11 +641,13 @@ function enter(s,num=0) {
   }
   if(!show)detail();
   $('inside').hidden = false;
+  $('swimGo').hidden = !room.pool;
   document.body.classList.add('indoors');
   dirty = true;
 }
 function changeRoom(num){
   if(!room||room.type==='survey')return;
+  swim.stop();
   const s=room.shell,previous=outside;
   room.dispose();
   room=null;
@@ -567,6 +662,8 @@ function relativeRoom(n){
 }
 function leave() {
   if (!room) return;
+  swim.stop();
+  $('swimGo').hidden=true;
   room.dispose();
   room = null;
   pos.copy(outside.pos);
@@ -577,11 +674,12 @@ function leave() {
   else setMode(outside.walking);
   document.body.classList.remove('indoors');
   $('inside').hidden = true;
-  $('destination').textContent=place.name;
+  $('destination').textContent=outside.title||place.name;
   renderer.shadowMap.needsUpdate=true;
   dirty = true;
 }
 function jump() {
+  swim?.stop();
   leave();
   if (!ready) return;
   clearMotion();
@@ -607,6 +705,8 @@ function jump() {
   detail();
 }
 function changeMode(walk) {
+  if(swim?.active)swim.cancel();
+  swim?.stop();
   leave();
   if (!ready || (!driving && walking === walk)) return;
   clearMotion();
@@ -623,7 +723,9 @@ function changeMode(walk) {
     pos.set(site[0], ground(...site) + eyeLevel, site[1]);
     pitch = 0;
   } else {
-    pos.y += 92;
+    const end=pos.clone();end.y+=92;
+    const obstruction=physics.sweep(pos,end,'fly');
+    pos.y+=obstruction?Math.max(0,92*obstruction.toi-.06):92;
     pitch = -0.5;
   }
   setMode(walk);
@@ -704,11 +806,19 @@ function controls() {
   addEventListener('resize', resize);
   addEventListener('blur', clearMotion);
   addEventListener('keydown', (e) => {
-    if ($('directory').open) return;
+    if ($('directory').open || $('swimMenu').open) return;
     if (e.metaKey || e.altKey || e.ctrlKey || $('info').open || e.target.tagName === 'SELECT') return;
     if (e.key === '?') $('help').click();
     if (!ready) return;
     const k = e.key.toLowerCase();
+    if(swim.active && !e.repeat){
+      if(k==='escape'){swim.cancel();return;}
+      if(k==='q'||k==='e'||k===' '){e.preventDefault();swim.descend(k==='q');return;}
+      if(k==='x'){swim.ascend();return;}
+      if(k==='t'){$('stroke').click();return;}
+      if(k==='enter')return;
+    }
+    if(k==='m'&&!e.repeat&&!swim.active){(room?.pool?$('swimGo'):$('swim')).click();return;}
     if (k === 'escape') room ? leave() : inspector.clear();
     if (k === 'enter' && !e.repeat && e.target.tagName !== 'BUTTON') {
       e.preventDefault();
@@ -764,7 +874,7 @@ function controls() {
     if (look?.id !== e.pointerId) return;
     const tap = look.button === 0 && look.travel < 6;
     look = null;
-    if (tap && !room) inspector.pick(e.clientX, e.clientY);
+    if (tap && !room && !swim.active) inspector.pick(e.clientX, e.clientY);
   };
   canvas.onlostpointercapture = (e) => {
     if (look?.id === e.pointerId) look = null;
@@ -773,13 +883,14 @@ function controls() {
     e.preventDefault();
     if (!ready || walking || driving) return;
     const floor = ground(pos.x, pos.z);
-    pos.y =
+    const height =
       floor +
       clamp(
         (pos.y - floor) * Math.exp(-clamp(e.deltaY * (e.deltaMode === 1 ? 0.045 : 0.0019), -0.45, 0.45)),
         3,
         3400,
       );
+    flyTo(pos.x,height,pos.z);
     dirty = true;
   };
   function steer(e) {
@@ -817,13 +928,23 @@ function controls() {
     $(id).onclick = (e) => {
       if (ready && !walking && !driving && e.detail === 0) {
         const h = ground(pos.x, pos.z);
-        pos.y = h + clamp(pos.y - h + dir * 10, 3, 3400);
+        flyTo(pos.x,h+clamp(pos.y-h+dir*10,3,3400),pos.z);
         dirty = true;
       }
     };
   }
 }
+function flyTo(x,y,z) {
+  if(ground(x,z)===null)return;
+  const hit=physics.sweep(pos,{x,y,z},'fly');
+  if(!hit)pos.set(x,y,z);
+  else{
+    const step=Math.max(0,hit.toi-.001);
+    pos.set(pos.x+(x-pos.x)*step,pos.y+(y-pos.y)*step,pos.z+(z-pos.z)*step);
+  }
+}
 function move(dt) {
+  if($('directory').open||$('info').open||$('swimMenu').open||document.hidden)return;
   const pair = (a, b) => Number(keys.has(a)) - Number(keys.has(b));
   const spin = pair('arrowright', 'arrowleft'),
     tilt = pair('arrowup', 'arrowdown');
@@ -841,6 +962,8 @@ function move(dt) {
     driveView(state, dt, look || spin || tilt);
     return;
   }
+  if(swim.active){ swim.move(dt,forward,side,yaw);dirty=true;return; }
+  swim.move(dt,0,0,yaw);
   if (!(side || forward || vertical)) return;
   const terrain = ground(pos.x, pos.z),
     alt = pos.y - terrain;
@@ -850,20 +973,35 @@ function move(dt) {
   const count = Math.max(1, Math.ceil(dist / (room ? room.margin*.7 : walking ? 0.21 : 8)));
   const dx = ((Math.sin(yaw) * forward + Math.cos(yaw) * side) * dist) / count;
   const dz = ((Math.sin(yaw) * side - Math.cos(yaw) * forward) * dist) / count;
-  for (let i = 0; i < count; i++) {
-    if (room) {
-      if (room.allows(pos.x+dx,pos.z)) pos.x+=dx;
-      if (room.allows(pos.x,pos.z+dz)) pos.z+=dz;
-    } else if (walking) {
-      if (free(pos.x + dx, pos.z)) pos.x += dx;
-      if (free(pos.x, pos.z + dz)) pos.z += dz;
-    } else if (ground(pos.x + dx, pos.z + dz) !== null) {
-      pos.x += dx;
-      pos.z += dz;
+  if(!room&&!walking){
+    for(let i=0;i<count;i++){
+      const h=ground(pos.x+dx,pos.z+dz);
+      if(h===null)break;
+      flyTo(pos.x+dx,clamp(pos.y+dt*speed*vertical/count,h+3,h+3400),pos.z+dz);
+    }
+  }else{
+    for(let i=0;i<count;i++){
+      if(room?.pool||!room){
+        // The walk capsule stops 34 cm short of wet ground. Test that
+        // clearance ahead as well as the immediate proposed footstep.
+        const x=pos.x+dx,z=pos.z+dz;
+        const reach=.36/Math.max(.001,Math.hypot(dx,dz));
+        if(swim.enter(x,z,snapshot) ||
+           (!room && swim.enter(x+dx*reach,z+dz*reach,snapshot))) break;
+      }
+      for(const [x,z] of [[pos.x+dx,pos.z],[null,pos.z+dz]]){
+        const px=x??pos.x;
+        if(px===pos.x&&z===pos.z)continue;
+        if(room && room.type!=='survey'){
+          if(room.allows(px,z))pos.set(px,room.floor+room.eye,z);
+          continue;
+        }
+        if((room&&!room.allows(px,z))||!free(px,z))continue;
+        const next={x:px,y:ground(px,z)+(room?.eye??eyeLevel),z};
+        if(!physics.sweep(pos,next,'walk'))pos.copy(next);
+      }
     }
   }
-  const h = ground(pos.x, pos.z);
-  pos.y = room ? (room.type==='survey'?h:room.floor) + room.eye : walking ? h + eyeLevel : clamp(pos.y + dt * speed * vertical, h + 3, h + 3400);
   dirty = true;
 }
 let lx = Infinity,
@@ -871,12 +1009,16 @@ let lx = Infinity,
   lastTiles = 0;
 function draw(t) {
   pitch = clamp(pitch, -1.52, 1.5);
-  camera.rotation.set(pitch, -yaw, 0, 'YXZ');
+  camera.rotation.set(pitch-(driving?shock:0), -yaw, 0, 'YXZ');
   let heading = ((Math.round((yaw * 180) / Math.PI) % 360) + 360) % 360;
   const agl = room ? room.eye : pos.y - ground(pos.x, pos.z);
   // Keep millimetre-thick crossing paint distinct in the aerial depth buffer.
-  const near = Math.max(0.11, Math.min(20, agl * 0.024));
-  if (Math.abs(camera.near - near) > 0.012) {
+  const near = room||swim.active||agl<60 ? .049 : Math.min(1.5,agl*.002);
+  // The submerged volume has a 26 m visibility limit. Once below
+  // the wave trough cull the entire far city, including tree packets.
+  const far=!room&&swim.active&&water.sample(pos.x,pos.z)?.surface-pos.y>.05 ? 31 : 16000;
+  if (Math.abs(camera.near - near) > 0.012 || camera.far!==far) {
+    camera.far=far;
     camera.near = near;
     camera.updateProjectionMatrix();
   }
@@ -885,6 +1027,7 @@ function draw(t) {
   $('agl').textContent = (agl < 10 ? agl.toFixed(1) : Math.round(agl)) + ' m';
   if(room?.furnished){
     room.draw(renderer,camera,yaw,t,night);
+    swim.draw(renderer,camera,t,night);
     dirty=false;
     return;
   }
@@ -908,9 +1051,12 @@ function draw(t) {
   if (updateHabitat?.(pos)) renderer.shadowMap.needsUpdate=true;
   if (updateForest?.(pos)) renderer.shadowMap.needsUpdate = true;
   if (updateWalls?.(pos)) renderer.shadowMap.needsUpdate = true;
-  if (!room || glass || room.type==='survey') renderer.render(scene, camera);
+  water.update(pos,t,night);
+  if (!room || glass || room.type==='survey')
+    renderInstances(camera,renderer.shadowMap.needsUpdate,()=>renderer.render(scene,camera));
+  swim.draw(renderer,camera,t,night);
   if (room) room.draw(renderer,camera,yaw,glass);
-  area.draw(!!room || driving);
+  area.draw(!!room || driving || swim.active);
   dirty = false;
 }
 function tick(t) {
@@ -918,7 +1064,7 @@ function tick(t) {
   const dt = Math.min(0.08, Math.max(0.001, (t - last) / 1000));
   last = t;
   move(dt);
-  if (dirty || room?.refresh?.(t)) draw(t);
+  if (dirty || room?.refresh?.(t) || swim.refresh(t) || (!room && water.refresh(pos,t))) draw(t);
   requestAnimationFrame(tick);
 }
 async function main() {
@@ -934,7 +1080,7 @@ async function main() {
     $('progress').value = 86;
     $('status').textContent = 'Preparing paths and trees…';
     await new Promise((r) => setTimeout(r, 16));
-    mount(gltf.scene);
+    await mount(gltf.scene);
     ready = true;
     jump();
     const link=/^#inside=(\d+)(?:\/([a-z]+))?$/.exec(location.hash);
@@ -945,6 +1091,11 @@ async function main() {
         enter(s,Math.max(0,k));
       }
     }
+    const trip=/^#swim=(pool|lake|jackson|pond|creek|outdoor)$/.exec(location.hash);
+    if(trip){
+      $('waterChoices').querySelector('[data-id="'+trip[1]+'"]')?.click();
+      if(room?.pool)$('swimGo').click();
+    }
     $('progress').value = 95;
     $('status').textContent = 'Drawing Clarendon Heights…';
     await new Promise((r) => setTimeout(r, 16));
@@ -953,7 +1104,7 @@ async function main() {
     $('place').disabled = false;
     $('buildings').disabled = false;
     $('backdrop').style.opacity = 0;
-    if (getComputedStyle($('joy')).display !== 'none')
+    if (!room && !swim.active && getComputedStyle($('joy')).display !== 'none')
       hud('Use the stick to move. Drag the scene to look.');
     requestAnimationFrame(tick);
   } catch (e) {

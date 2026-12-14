@@ -49,9 +49,10 @@ def main():
                 'requirements.txt','master/finishes/walmart_museum.png','master/finishes/canvas.png'):
                 z.write(path,'Bentonville/'+str(path))
         z.writestr('Bentonville/START.txt',
+            'Open gallery/tide.html for swimming, the underwater scenes and comparisons.\n'
             'Open gallery/interiors.html for the furnished room studies and interactive comparisons.\n'
             'Open gallery/pass1.html in your browser for the district tours, night views and six comparisons.\n'
-            'Open gallery/index.html for the 37 renders and source maps. All three galleries work offline.\n'
+            'Open gallery/index.html for the 37 renders and source maps. All four galleries work offline.\n'
             'See CREDITS.md, SOURCES.md and docs/reference_review.md. The 3D files and viewer ship separately.\n'
             'https://github.com/Rsign1279/Bentonville-3d/tree/'+oid+'\n')
     # A bundle preserves commit IDs and parentage. The LFS transfer store

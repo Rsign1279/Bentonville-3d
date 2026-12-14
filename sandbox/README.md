@@ -1,6 +1,6 @@
 # Explore Bentonville in a browser
 
-![The 74 parcels of Clarendon Heights](../docs/lots.jpg)
+![First-person pool view](../docs/tide/tread.jpg)
 
 [Download the portable ZIP](https://github.com/Rsign1279/Bentonville-3d/raw/refs/heads/main/sandbox/BentonvilleSandbox.zip), extract it and open `BentonvilleWalk.html`. Choose **Show lots** or **Enter a home…** to explore Clarendon Heights. Select **Bentonville Community Center** in the top menu and then **Enter building** for direct access to the center.
 
@@ -10,6 +10,11 @@ Drag the scene to look around. Select **Walk** for a pedestrian view or **Fly** 
 
 | Action | Keyboard and mouse | Touch |
 |---|---|---|
+| Choose water | Swim or M | Swim |
+| Switch swimming stroke | T | Breaststroke or Freestyle |
+| Dive and return | Q down, E or Space up | Dive or Surface |
+| Approach edge or ladder | X | Climb out, then Stop to cancel |
+| Return to starting view | Escape | × on the swimming panel |
 | Find by number or proximity | B or the building icon | Building icon |
 | View an entered site from the air | See from above | See from above |
 | Enter a building | Select it, then Enter, or press Enter nearby | Tap building, then Enter building |
@@ -33,13 +38,21 @@ Drag the scene to look around. Select **Walk** for a pedestrian view or **Fly** 
 
 ![An indoor pool in the Community Center](../docs/inside/tour/pool.jpg)
 
+## Try the water
+
+Select **Swim** to choose a water destination, or walk toward an open shoreline. Inside the Community Center, select **Aquatics** and choose **Enter pool**. Stop moving to tread water. Hold a movement direction while switching strokes. Look down as you dive to see the lane targets or lakebed. The breath meter uses simulation time. The swimmer resurfaces automatically when air runs low. Use **Climb out** to approach an exit or swim toward the bank. If a route is obstructed, steer to another edge. Surface lane floats can be passed by diving beneath them. Watch the droplets on your sleeves after climbing out.
+
+Launch links include [the pool](http://127.0.0.1:3000/#swim=pool), [the lake](http://127.0.0.1:3000/#swim=lake) and [a creek](http://127.0.0.1:3000/#swim=creek) when using the local server. The other fragments are `#swim=jackson`, `#swim=pond` and `#swim=outdoor`. The water menu and all controls are included in the portable ZIP.
+
+The surface samples the rendered image for refraction and reflections, with an analytical sky when the reflected source is off screen. Lighting, gentle wave patterns, splashes and ripples are visual effects. Submerged visibility is limited to a local area. Fish and turtles swim in natural basins. They are excluded from pools. The apparent visibility and depths are illustrative.
+
 ## Explore indoors
 
 Press **B** or tap the building icon. Choose a featured interior or enter a number. Visit a school (10 or 17412), pool (17339) or home (17397). Walk with WASD or the joystick. Use the room menu to switch scenes. Select **Open shell** to see the whole outline and toggle X-ray. The same menu takes you back into furnished rooms. **See from above** takes you to the exterior. The [indoor guide](../docs/entry.md) explains the limits of these illustrative spaces. To open a room on launch, append `#inside=10/classroom`, `#inside=17412/gym` or `#inside=17339/pool` to the viewer URL.
 
 ## Outside
 
-Walking follows the terrain at an eye height of 1.68 m. Pavement, steps and markings supply the walking height. Building roof projections, the 51 modeled car bodies and open water without a mapped crossing block walking. Trees, railings and street furniture do not. Flying allows free exploration and can enter a solid. Reset the view if needed. Surveyed room plans, street photographs and some recent buildings are absent. See the [validation results](../VALIDATION.md).
+Walking follows the terrain at an eye height of 1.68 m. Pavement, steps and markings supply the walking height. [Rapier](../docs/physics.md) checks the swept walking capsule, flight camera, vehicle body and swimmer against nearby geometry. The projected footprint checks also remain active. Drivers stay on mapped pavement. Large impacts interrupt acceleration until you release the control. Reverse away or choose another road. Destination changes and entering buildings explicitly reposition the viewpoint. Surveyed room plans, street photographs and some recent buildings are absent. See the [validation results](../VALIDATION.md).
 
 ## Routes and lighting
 

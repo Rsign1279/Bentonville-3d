@@ -684,6 +684,53 @@
         #inside.study #shellArea {display:none}
         #inside.study #roomNav{margin:6px 0}
       }
+
+      /* Water controls remain thumb-accessible, above the touch joystick. */
+      #swimMenu {width:min(374px,calc(100vw - 32px));padding:22px}
+      #swimMenu h2 {font-size:22px;margin:0 0 4px}
+      #swimMenu p {font-size:13px;color:var(--dim);line-height:1.5;margin:7px 0 18px}
+      #waterChoices {display:grid;gap:7px}
+      #waterChoices button {padding:12px;border-radius:10px;border:1px solid var(--line);
+        justify-content:space-between;text-align:left}
+      #waterChoices button:hover,#waterChoices button:focus-visible {background:#81ded925;border-color:#81ded9}
+      #waterChoices small {color:#8ce9e1;font:500 11px Plex,monospace}
+      #swimGo {position:fixed;bottom:var(--space);left:50%;transform:translateX(-50%);
+        padding:14px 22px;border-radius:14px;gap:10px}
+      .afloat #inside,.afloat #context,.afloat .modes,.afloat .hints,.afloat #rise,
+      .afloat #swimGo,.afloat #telemetry {display:none!important}
+      #swimDock {position:fixed;bottom:var(--space);left:50%;transform:translateX(-50%);
+        display:grid;gap:10px;padding:12px 14px;min-width:318px;border-radius:17px}
+      .afloat #msg {bottom:auto;top:clamp(120px,19vh,170px);max-width:92vw;width:max-content}
+      #oxygen {height:5px;border-radius:4px;background:#ffffff30;overflow:hidden}
+      #lung {width:100%;height:100%;transform-origin:left;background:#77e3d5}
+      #swimDock .caption {color:#90ecdf;letter-spacing:.65px;font-size:11px}
+      #swimDock .row {gap:6px;justify-content:space-between}
+      #waterStatus {font-size:13px;margin-right:8px}
+      #swimDock button {font-size:13px;height:35px;min-width:68px;border:1px solid var(--line);border-radius:9px;padding:0 12px}
+      #swimDock button.active {color:#092b2b;background:#88e5da}
+      #swimDock button:hover:not(.active) {background:#ffffff1f}
+      #swimDock #backDry {min-width:34px;padding:0}
+      #swimDock #stroke {min-width:105px}
+      #depthRead {font:500 12px Plex,monospace}
+      @media(max-width:860px), (pointer:coarse){
+        #swimDock {bottom:calc(var(--space) + 109px);gap:7px;min-width:0;width:min(337px,calc(100vw - 12px));padding:10px}
+        #swimGo {left:auto;right:var(--space);transform:none;bottom:calc(var(--space) + 19px)}
+        #swimDock button {font-size:12px;min-width:56px;padding:0 9px}
+        #swimDock #stroke {min-width:89px}
+        #swimDock #waterStatus {font-size:12px}
+      }
+      @media(max-width:556px){
+        body:not(.afloat) .modes button {padding:0 7px}
+        body:not(.afloat) .modes svg {display:none}
+        body:not(.afloat) .controls {left:50%;bottom:calc(var(--space) + 101px)}
+        .driving #roadInfo {margin:0;bottom:calc(100% + 8px);left:50%}
+        #context {max-height:calc(100vh - 334px);overflow:auto}
+      }
+      @media(max-height:550px){
+        #swimDock {left:auto;right:var(--space);transform:none;bottom:var(--space)}
+        #swimGo {bottom:var(--space);left:var(--space);right:auto;transform:none}
+        .indoors:has(#swimGo:not([hidden])) #joy {margin-bottom:65px}
+      }
     </style>
   </head>
   <body>
@@ -784,6 +831,9 @@
             <path d="M3 10 5.4 5h13.2l2.4 5m-18 0h18v7H3zm3 3h2m8 0h2M5 17v2m14-2v2M1 9h2m18 0h2"/>
           </svg>Drive
         </button>
+        <button id="swim" aria-haspopup="dialog" title="Explore water (M)">
+          <svg viewBox="0 0 24 24"><path d="M2 9q2.5 3 5 0t5 0 5 0 5 0M2 14q2.5 3 5 0t5 0 5 0 5 0M2 19q2.5 3 5 0t5 0 5 0 5 0"/></svg>Swim
+        </button>
       </div>
       <div class="hints" id="roadHints" hidden>
         <span><kbd>W S</kbd>Drive / reverse</span><span><kbd>A D</kbd>Turn</span>
@@ -792,6 +842,24 @@
       <div class="hints" id="normalHints">
         <span><kbd>W A S D</kbd>Move</span><span><kbd>Drag</kbd>Look</span
         ><span id="vertical"><kbd>Q E</kbd>Height</span><span><kbd>Click</kbd>Dimensions</span>
+      </div>
+    </section>
+    <dialog id="swimMenu" class="glass">
+      <button class="close" id="waterClose" aria-label="Close water visits">×</button>
+      <h2>Explore the water</h2>
+      <p>Pick a place to swim or walk in from the bank. Water depths are illustrative.</p>
+      <div id="waterChoices"></div>
+    </dialog>
+    <button id="swimGo" class="active" hidden>Enter pool</button>
+    <section id="swimDock" class="glass" hidden aria-label="Swimming">
+      <div class="row"><strong id="waterStatus">Treading water</strong>
+        <span id="depthRead">Surface</span><span class="caption" id="breath">Air 100%</span></div>
+      <div id="oxygen" role="meter" aria-label="Breath remaining" aria-valuemin="0" aria-valuemax="100"><div id="lung"></div></div>
+      <div class="row">
+        <button id="stroke" title="Switch stroke (T)">Breaststroke</button>
+        <button id="dive" class="active" title="Dive or surface (Q / E)">Dive</button>
+        <button id="climb" title="Head for the nearest exit (X)">Climb out</button>
+        <button id="backDry" title="Return to start (Esc)" aria-label="End swim">✕</button>
       </div>
     </section>
     <aside id="context">
@@ -937,8 +1005,13 @@
         interstate. Reverse out of dead ends or pick another destination.
       </p>
       <p>
-        Height is above the modeled ground. This is a partial outdoor reconstruction. Furnished rooms are illustrative. Use the room selector or [ and ] to switch rooms. Open shell reveals the original measured outline and X-ray controls. Some buildings and street features are missing. The walk camera follows the paving and steps. Trees and small street fixtures do not
-        block movement.
+        Height is above the modeled ground. This is a partial outdoor reconstruction. Furnished rooms are illustrative. Use the room selector or [ and ] to switch rooms. Open shell reveals the original measured outline and X-ray controls. Some buildings and street features are missing. The walk camera follows the paving and steps. Rapier tests the movement path against nearby surfaces and obstacles.
+      </p>
+      <p>
+        Select Swim (M), walk into a mapped shore or enter the Community Center pool.
+        Use T to switch stroke, Q to dive and E to surface. Air recovers at the surface.
+        X heads for the bank or ladder. Escape returns to the starting view.
+        Water depths are estimated. These views cannot establish safe access or swimming conditions.
       </p>
       <p>
         © OpenStreetMap contributors · Arkansas GIS Office · City of Bentonville GIS · USGS · USDA NAIP FPAC-BC GEO ·

@@ -10,6 +10,8 @@ Open [Bentonville.blend](../master/Bentonville.blend) with all five relative lib
 
 Use **Material Preview** or **Rendered** for translucent materials. In an external glTF viewer, select a model camera and enable the animation clip for the lake. Cycling the clip takes ten seconds. An orbit camera can initially frame the outside of the enclosed pool building. The GLBs use embedded materials, alpha blending, shaped surfaces and geometry. Cycles additionally calculates shader-based ripples, projected moving caustics, light transmission and the lake water's scattering and absorption. Colors and reflections depend on the viewer's light environment. Interactive controls, collisions and first-person swimming run in the [sandbox](../sandbox/README.md).
 
+The [combined water city](../realtime/BentonvilleWater.glb) already contains the 32 m city, basins and creek ribbons. Use it on its own to avoid coincident surfaces. The [assembly tool](../scripts/water_city.py) appends the two water meshes and their materials, retaining the original building IDs, image data and instancing extension. It leaves room, pool and lake studies available as separate scenes.
+
 ## Location and scope
 
 The basin and stream layers use the [project coordinates](../README.md#coordinates). The [water polygons](water.md) and [creek ways](../reports/creeks.json) are derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. See [credits](../CREDITS.md) and the [source ledger](../SOURCES.md). The original project created the new geometry, animation, shader patterns and lighting.

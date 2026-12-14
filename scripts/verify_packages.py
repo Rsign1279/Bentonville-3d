@@ -33,7 +33,8 @@ with zipfile.ZipFile(root/'BentonvilleGallery.zip') as z:
  assert z.read('Bentonville/gallery/index.html')==Path('gallery/index.html').read_bytes()
  assert len([n for n in z.namelist() if n.startswith('Bentonville/docs/realism/') and n.endswith('.jpg')])==31
  assert len([n for n in z.namelist() if n.startswith('Bentonville/docs/inside/') and n.endswith('.jpg')])==66
- for file in ['gallery/interiors.html','gallery/pass1.html','CREDITS.md','SOURCES.md','VALIDATION.md','docs/reference_review.md']:
+ assert len([n for n in z.namelist() if n.startswith('Bentonville/docs/tide/') and n.endswith('.jpg')])==19
+ for file in ['gallery/tide.html','gallery/interiors.html','gallery/pass1.html','CREDITS.md','SOURCES.md','VALIDATION.md','docs/reference_review.md']:
   assert z.read('Bentonville/'+file)==Path(file).read_bytes()
 print('Gallery archive passed')
 with zipfile.ZipFile(root/'BentonvilleSandbox.zip') as z:
@@ -41,7 +42,8 @@ with zipfile.ZipFile(root/'BentonvilleSandbox.zip') as z:
  for file in ['CREDITS.md','SOURCES.md']:
   assert z.read(file)==Path(file).read_bytes()
  assert json.loads(Path('reports/indoor_before.json').read_text())['html_sha256']==json.loads(Path('reports/benchmark_after.json').read_text())['html_sha256']
- assert hashlib.sha256(z.read('BentonvilleWalk.html')).hexdigest()==json.loads(Path('reports/indoor_after.json').read_text())['html_sha256']==json.loads(Path('reports/exterior_after.json').read_text())['html_sha256']
+ assert hashlib.sha256(z.read('BentonvilleWalk.html')).hexdigest()==json.loads(Path('reports/tide_after.json').read_text())['html_sha256']
+ assert json.loads(Path('reports/tide_before.json').read_text())['html_sha256']==json.loads(Path('reports/indoor_after.json').read_text())['html_sha256']==json.loads(Path('reports/exterior_after.json').read_text())['html_sha256']
 print('Sandbox archive passed')
 for name in ('BentonvilleSandbox.zip','BentonvilleGallery.zip','BentonvilleReplica.zip','BentonvilleHistory.zip'):
  f=root/name

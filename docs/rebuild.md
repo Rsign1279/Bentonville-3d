@@ -106,7 +106,7 @@ For resuming the requested GitHub transfer after connectivity returns, `bash scr
 
 ## Gallery checks and archives
 
-With Chromium and the Python Playwright package available, run `python scripts/check_gallery.py` from the project root. This opens all three galleries on loopback, cycles all 113 pages at four widths, checks links into all three sections of the district gallery and moves every split control to both ends and the center. To reproduce the screenshot sheet after capturing the before and after pairs, run the following in Bash with ImageMagick.
+With Chromium and the Python Playwright package available, run `python scripts/check_gallery.py` from the project root. This opens the original three galleries on loopback, cycles all 113 pages at four widths, checks links into all three sections of the district gallery and moves every split control to both ends and the center. To reproduce the screenshot sheet after capturing the before and after pairs, run the following in Bash with ImageMagick.
 
 ```bash
 montage docs/realism/{square_walk,crystal_bridges}_{before,after}.jpg -tile 2x -geometry 600x375+3+3 -background '#182623' docs/pass1-comparison.jpg
@@ -170,5 +170,62 @@ python sandbox/benchmark_inside.py after
 INDOOR_REVISION=1 python sandbox/benchmark.py after
 python scripts/interiors_gallery.py
 montage docs/inside/{bhs,bcc,home}_{before,after}.jpg -tile 2x -background '#172625' -geometry 516x323+2+2 docs/inside-comparison.jpg
+python scripts/stage_gallery.py
+```
+
+## Realism pass 3
+
+All commands run in the checkout root with current Git LFS content. Node 24, Chromium, Playwright, Blender 4.3.2 and Python with the project requirements were used. Use a clean working copy for regeneration. The earlier historical reports stay in place. The pass 2 HTML digest is the pass 3 baseline. The pass 3 after report must match both current builds of the portable HTML.
+
+### Verify the shipped models
+
+```bash
+python scripts/creeks.py --check
+python scripts/water_city.py --check
+python scripts/blend_water_check.py
+blender -b -t 3 --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py
+```
+
+Recreating the creek ribbons needs the existing raw Arkansas OSM extract, city polygon, terrain lattice and water and building tables. Run `python scripts/creeks.py`, then follow [the Blender water guide](aquatic.md). Once the original exterior and both surface files are available, `python scripts/water_city.py` builds the combined GLB. The full [rebuild script](../scripts/rebuild.sh) includes these steps. The base GLB stays unchanged so the existing inspection and coverage checks compare against exactly the same survey.
+
+### Browser validation
+
+Run the pass 2 navigation checks as well as the following. The dependency lock pins the Rapier compatibility package. Its WebAssembly and Apache license are bundled into both viewers. No online physics service is required.
+
+```bash
+npm ci --prefix sandbox --ignore-scripts
+npm run offline --prefix sandbox
+python scripts/package_sandbox.py
+node sandbox/check_physics.mjs
+node sandbox/check_physics.mjs --base-city
+node sandbox/check_aquatic.mjs
+node sandbox/check_frustum.mjs
+node sandbox/studio/check_solids.mjs
+node sandbox/check_swim.mjs
+python sandbox/check_impacts.py --check
+python sandbox/check_swimming.py
+python sandbox/check_swimming.py --touch
+python sandbox/capture_water.py
+python scripts/water_delivery.py
+python scripts/tide_gallery.py --check
+python scripts/check_tide_gallery.py
+python scripts/stage_gallery.py
+```
+
+Serve `.tmp/sandbox-public` locally as described in the [viewer guide](../sandbox/README.md). The new gallery is under `/gallery/tide.html`. The [impact course](impacts.md) uses test roads in a separate browser page. The [swimming tests](../sandbox/check_swimming.py) interact with the displayed controls. Capture without `--publish` uses `.tmp/p3/capture`. Supply `--shore` for a quick shoreline test.
+
+### Reproduce the comparisons
+
+These commands overwrite the corresponding captures and measurements. Timing varies across runs, so keep the committed measurements for comparisons with the shipped version. For an updated release, inspect the generated `packages/BentonvilleSandbox.zip` and copy it to `sandbox/BentonvilleSandbox.zip` after checking it against the timed HTML. Run the previous gallery checks and the water checks, then use the packaging procedure above.
+
+```bash
+mkdir -p .tmp/p3
+git show 37626b0:sandbox/BentonvilleSandbox.zip | git lfs smudge >.tmp/p3/prior.zip
+unzip -p .tmp/p3/prior.zip BentonvilleWalk.html >.tmp/p3/prior.html
+python sandbox/benchmark_water.py before .tmp/p3/prior.html
+python sandbox/benchmark_water.py after
+python sandbox/capture_water.py --publish
+python scripts/tide_gallery.py
+montage docs/tide/{pool,lake}_{before,after}.jpg -tile 2x -background '#192b2f' -geometry 560x350+2+2 docs/tide-comparison.jpg
 python scripts/stage_gallery.py
 ```

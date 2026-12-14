@@ -46,7 +46,8 @@ def check():
     with zipfile.ZipFile('sandbox/BentonvilleSandbox.zip') as z:
         assert z.testzip() is None
         html=z.read('BentonvilleWalk.html')
-        assert digest(html)==new['html_sha256']
+        assert new['html_sha256']==report('tide_before')['html_sha256']
+        assert digest(html)==report('tide_after')['html_sha256']
         for src in ['SOURCES.md','CREDITS.md']:
             assert z.read(src)==Path(src).read_bytes()
         assert b'id="rooms"' in html and b'id="venue"' in html

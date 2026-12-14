@@ -53,7 +53,7 @@ Revisions included the surveyed plaza rim, fixed-height texture charts on the tw
 
 ## 4 · Technical review
 
-* [Blender file check](reports/master.json) opened the saved master with factory settings, loaded its four relative libraries, verified 74 packed room textures and decoded 319 distinct exterior image files and compared serialized vertices, triangles and face material indices with the build. All 37 cameras, five canopy prototypes and nine ground-cover prototypes were present. The gallery was rendered with Cycles on CPU.
+* [Blender file check](reports/master.json) opened the saved master with factory settings, loaded its five relative libraries, verified 74 packed room textures and decoded 319 distinct exterior image files and compared serialized vertices, triangles and face material indices with the build. All 37 cameras, five canopy prototypes and nine ground-cover prototypes were present. The gallery was rendered with Cycles on CPU.
 * [Master terrain](reports/mesh_ground8.json), [buildings](reports/mesh_structures.json), [street assets](reports/mesh_furniture.json) and the five crown prototypes passed directed-edge pairing, repeated-pair, nonzero triangle area and signed volume tests. The optional GIS wire guides are intentionally open. They are excluded from rendering.
 * [Wall probe results](reports/solid_controls.json) cover 796,157 locations. No tested wall base was above terrain. No wall top was buried at a tested point. The maximum deviation of the upper-quartile roof value from the stored design value was under 0.00004 m. This checks serialization only.
 * [Cross-object overlap](reports/overlap.json) found 49 solid pairs with positive plan overlap above 0.001 m², totaling 703.41 m², and 107 pairs with shared boundary lines. None of the overlapping pairs had nominal roof levels within 1 cm. Shared walls and intersections can still create artifacts. Absence of z-fighting, hidden self-intersections, floating subcomponents and all normal errors has not been proven.
@@ -197,3 +197,38 @@ Indoor median time fell 95.4%. The nearest-rank 90th percentile went from 2,365.
 ### Visual comparisons
 
 The [eight comparisons](gallery/interiors.html#compare-bhs) show each default view before and after. [Furnished scenes](gallery/interiors.html#tour-classroom) use the geometry exported to GLB. [Cycles renders](gallery/interiors.html#cycles-pool) show the classroom, West gym, pool, living room, gallery and cafe with softer bounce light and a different exposure. The furniture arrangements and sign content carry through to Blender. The simplified characters, repeated room designs and simulated lighting remain apparent. These comparisons test consistency and detail. No interior survey photographs are claimed.
+
+## 14 · Realism pass 3
+
+### Collision and driving
+
+[Rapier 0.21.0](docs/physics.md) sweeps the oriented chassis, walking capsule, flight camera and outdoor swimmer against nearby geometry. The [collision tests](sandbox/check_physics.mjs) indexed 4,403,300 faces in 111,361 populated tiles, including 217,872 terrain faces and 9,768 boundary triangles. At most 16 collision tiles stayed resident. The test found 115,000 tree envelopes and 7,990 stone shapes with the creek mask. The city run covered 15,171 continuous casts, 2,755 obstacle probes and 3,450 clear travel frames. The [room tests](sandbox/studio/check_solids.mjs) checked 24,361 colliders across 41 layouts and 301 entrance sweeps.
+
+The [Chromium impact report](reports/impacts.json) passed all seven approaches to city geometry at 30 m/s and ten isolated obstacles at 55 m/s. A building, tree, lamp, two cars and two terrain slopes of 56.4% and 62.1% grade were tested on temporary lanes over the city. The 10 mm wall and 135 m mountain profile belong to the isolated tests. The [course](docs/impacts.md) also passed 105 independent sweeps and 21 controls. The assisted driver advanced 2,365.08 m in 100 simulated seconds on the real I-49 route with no impacts.
+
+No tested high-speed approach passed through its target. This evidence applies to those paths. Continuous casts, braking and recoil use a controlled vehicle on the road graph. Foliage envelopes, step height, room props and movement between selected destinations have the [limits described here](BLOCKERS.md#realism-pass-3). Neither arbitrary contact sequences nor pixel-perfect camera clearance everywhere can be guaranteed.
+
+### Water and movement
+
+* The [creek supplement](reports/creeks.json) turns 81 mapped ways into 91 closed volumes alongside 177 existing basin solids. Seven ways have usable widths. The rest use display widths. The [combined real-time city](realtime/BentonvilleWater.glb) retains the existing city mesh. The [Blender water library and three aquatic exports](docs/aquatic.md) add 4,853 closed components across 476,480 triangles in the basin, lake and pool models. The lake animation includes 22 fish and two pond sliders. The pool has two ladders.
+* The [water tests](sandbox/check_aquatic.mjs) covered 18,400 surface triangles, 55,200 depth and surface samples, 525 deck overrides, five outdoor destinations, wildlife and culling. Room entry provides the indoor pool. [Swim logic](sandbox/check_swim.mjs) passed 7,760 steps, two automatic ascents, blocked ascent recovery, blocked and clear banks, both ladders and both ends of all eight indoor lanes. The [shoreline replay](sandbox/capture_water.py) climbed out, checked wet clothing and eye height, turned back and walked into the creek.
+* The [gallery](gallery/tide.html) has 15 views including three Cycles renders and four comparisons. The browser checked all 19 distinct water images, navigation, the comparison controls and the three earlier galleries at four widths. The pool gained visible lane targets, ladder geometry and surface lighting. The lake gained a visible bed and light patterns. The comparison uses the original viewpoints. The animation and lighting are visual interpretations. There are no surveyed depths, currents or clarity data. Interactive collision and swimming run in the web and portable sandbox.
+
+### Synchronized browser performance
+
+The [replay](sandbox/benchmark_water.py) ran on Chromium 156.0.8078.79 with SwiftShader software WebGL at 960 × 600. Each version performed two warm-up turns and ten measured turns at each of the four starting views. A one-pixel readback synchronized each frame. The lake tests reuse the Osage Park menu slot to set the same positions on both builds, so its name appears in the screenshots. Heading during a turn can vary with elapsed time. The before HTML matches the pass 2 build. The after HTML digest matches the new offline archive.
+
+| Frame time in ms | [Before](reports/tide_before.json) | [After](reports/tide_after.json) |
+|---|---:|---:|
+| Community Center pool median | 98.50 | 92.00 |
+| Lake Bentonville median | 403.05 | 432.65 |
+| Jackson Lake area median | 430.10 | 439.80 |
+| Crystal Bridges median | 744.50 | 616.20 |
+| **All 40 frames per run, median** | **421.25** | **435.25** |
+| **All 40 frames per run, nearest-rank p90** | **746.50** | **623.20** |
+
+The median rose 3.3% and the 90th percentile fell 16.5%. Both lake views were slower. Median submitted triangles fell from 347,369.5 to 243,676 and draw calls from 309 to 284. The [visibility check](sandbox/check_frustum.mjs) examined 329,064 vertices of 13,711 skipped instances across 40 camera poses. Time to the first settled view was 10.97 s before and 12.98 s after. These are single software-renderer runs. The observed frame times are slow. Performance on a physical phone or hardware GPU remains unmeasured.
+
+### End-to-end checks
+
+[City navigation](sandbox/check_browser.py), [furnished visits](sandbox/check_visitors.py) and [swimming](sandbox/check_swimming.py) passed in desktop and emulated touch Chromium sessions on the final build. Both schools, the Community Center and library remained accessible. The swimmer changed strokes, moved forward, dived, consumed and recovered air, climbed out with wet sleeves, reentered the pool, returned to land and visited the lake. The desktop swimming run used the served model. The 390 × 810 touch run loaded the single-file HTML by itself over loopback. These checks do not exercise direct file URLs or real touch hardware. [Rebuild steps](docs/rebuild.md) include delivery, gallery, geometry and interaction checks.
