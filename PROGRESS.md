@@ -232,3 +232,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Tune four registered architectural layers, prepare 8 m and 32 m terrain variants, integrate the site selector and lighting, and retest all seven camera positions.
 
 **Next** · Review renders against the seven supplied views. Check entry, safety labels, culling, geometry, rendering, archives and the full rebuild from GitHub.
+
+### 29 · Four registered campuses in Blender and glTF
+
+**Completed** · Phase 28 reached GitHub at `72b3293`. All 14,414 new components passed the closed-solid test. Verified 267,768 triangles, 98 material batches, 46 embedded images, all 334 scene nodes and the five glTF buffers. The Blender master reopened with all six external libraries and the new seven-camera study. The [site records](reports/campuses.json) retain the existing IDs and the [architectural review](docs/campus_blender.md) documents the seven views.
+
+**In progress** · Integrate daylight, dusk and night in the viewer. Compare the previous and new portable builds with no concurrent rendering. Complete the online and offline interaction tests, gallery and documentation.
+
+**Next** · Retain both timing reports, verify the model and photo chooser, publish the complete viewer and compare with a clean GitHub checkout.

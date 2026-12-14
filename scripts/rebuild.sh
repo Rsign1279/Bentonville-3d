@@ -156,8 +156,8 @@ inputs = {
     'vegetation': 'buildings.parquet chm.tif dem.tif dsm.json references/index.json roads.parquet',
     'materials': 'ground8.npz ortho.tif roads.parquet water.parquet landmarks.json dem.tif',
     'depth': 'clarendon_2025.tif community_2025.tif ground8.npz ground32.npz ortho.tif structures.npz modeled.parquet trees.npz dsm.tif',
-    'master': 'full_trees.npz understory.npz west8.npz west_ground8.npz west_details8.npz places8.npz streetscape8.npz corridors8.npz standing.npz current_trees.npz bcc8.npz bcc_shell8.npz bcc_site8.npz clarendon8.npz clarendon_roads8.npz clarendon_trim8.npz paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
-    'realtime': 'full_trees.npz grove.npz west.npz west_ground.npz west_details.npz places.npz streetscape.npz corridors.npz current_trees.npz bcc.npz bcc_shell.npz bcc_site.npz clarendon.npz clarendon_roads.npz clarendon_trim.npz paving.npz water.npz markings.npz facade_depth.npz infill.npz ground32.npz structures.npz modeled.parquet trees.npz styles.json',
+    'master': 'dem.tif west.npz full_trees.npz understory.npz west8.npz west_ground8.npz west_details8.npz places8.npz streetscape8.npz corridors8.npz standing.npz current_trees.npz bcc8.npz bcc_shell8.npz bcc_site8.npz clarendon8.npz clarendon_roads8.npz clarendon_trim8.npz paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
+    'realtime': 'dem.tif full_trees.npz grove.npz west.npz west_ground.npz west_details.npz places.npz streetscape.npz corridors.npz current_trees.npz bcc.npz bcc_shell.npz bcc_site.npz clarendon.npz clarendon_roads.npz clarendon_trim.npz paving.npz water.npz markings.npz facade_depth.npz infill.npz ground32.npz structures.npz modeled.parquet trees.npz styles.json',
     'controls': 'ground8.npz ground32.npz structures.npz modeled.parquet routes.npz ortho.tif references/index.json',
 }
 for name in inputs.get(first,'').split():
@@ -308,19 +308,24 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             run_py ground_visits
             ;;
         master)
+            run_py campus_models --layers
             run_blender scripts/sky.py
             for part in relief buildings pavement main; do run_blender scripts/blend.py -- "$part"; done
             run_py blend_water_creeks
             run_blender scripts/blend_water.py -- build
             run_blender scripts/blend_interiors.py -- build
+            run_blender scripts/blend_landmark4.py -- build
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_interiors.py -- attach
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_water.py -- attach
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_landmark4.py -- attach
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py -- --reference
             ;;
         realtime)
             run_py realtime
             run_py realtime_check --dimensions reports/dimensions.csv
             run_py water_city
+            run_py campus_models
+            run_py check_campus_models
             ;;
         controls)
             run_py registration

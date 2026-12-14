@@ -147,7 +147,7 @@ def assemble():
     validate(city)
     return pack(city)
 
-def export():
+def export(layers_only=False):
     data={'views':[],'sites':{},'sites8':{}}
     FOLDER.mkdir(exist_ok=True)
     for key in SITES:
@@ -160,14 +160,20 @@ def export():
         data['sites8'][key]=details
     assert len(data['views'])==7
     for v,r in zip(data['views'],ASPECT):v['aspect']=r
-    whole=assemble()
-    Path('realtime/BentonvilleCampuses.gltf').write_bytes(whole)
-    data['assembly']=digest(whole)
+    if not layers_only:
+        whole=assemble()
+        Path('realtime/BentonvilleCampuses.gltf').write_bytes(whole)
+        data['assembly']=digest(whole)
+    elif REPORT.exists():
+        # Master builds may precede the water layer. Keep the previous
+        # assembly digest for subsequent consistency checks, if available.
+        data['assembly']=json.loads(REPORT.read_bytes()).get('assembly')
     REPORT.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Enable assertions')
     if len(sys.argv)==1:export()
+    elif sys.argv[1:]==['--layers']:export(layers_only=True)
     else:
         for site in sys.argv[1:]:
             raw,summary,views=make(site)

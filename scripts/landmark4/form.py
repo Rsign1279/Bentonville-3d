@@ -99,7 +99,7 @@ class Model:
         self.put(mat,np.asarray(geo.vertices)+[0,0,z0],np.asarray(geo.faces))
 
     def text(self,mat,text,center,height,angle=0):
-        # Extrude the vector outlines of the DejaVu Sans Condensed Bold glyphs.
+        # Extrude the vector outlines of the DejaVu Sans Bold glyphs.
         from matplotlib.textpath import TextPath
         from matplotlib.font_manager import FontProperties
         from shapely import Polygon, GeometryCollection, get_parts

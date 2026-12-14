@@ -1,0 +1,1015 @@
+{
+  "views": [
+    {
+      "id": "crystal_dusk",
+      "eye": [
+        1058,
+        2286.59,
+        83.04
+      ],
+      "target": [
+        1068,
+        2116.88,
+        12.81
+      ],
+      "fov": 46.64,
+      "light": "dusk",
+      "site": "crystal",
+      "building": 16,
+      "aspect": 1.5
+    },
+    {
+      "id": "crystal_day",
+      "eye": [
+        1111.56,
+        2186.45,
+        111.03
+      ],
+      "target": [
+        1036.46,
+        2033.94,
+        9.46
+      ],
+      "fov": 45.52,
+      "light": "day",
+      "site": "crystal",
+      "building": 16,
+      "aspect": 1.5
+    },
+    {
+      "id": "bcc_entry",
+      "eye": [
+        -922.824,
+        -3690.65,
+        48.22
+      ],
+      "target": [
+        -949.622,
+        -3668.137,
+        52.43
+      ],
+      "fov": 55.12,
+      "light": "day",
+      "site": "bcc",
+      "building": 17339,
+      "aspect": 1.7786458333333333
+    },
+    {
+      "id": "bcc_pool",
+      "eye": [
+        -1090.029,
+        -3583.487,
+        41.879
+      ],
+      "target": [
+        -1061.444,
+        -3603.683,
+        46.704
+      ],
+      "fov": 33.9,
+      "light": "day",
+      "site": "bcc",
+      "building": 17339,
+      "aspect": 1.7786458333333333
+    },
+    {
+      "id": "bhs_aerial",
+      "eye": [
+        1746,
+        -1382,
+        930
+      ],
+      "target": [
+        1746.54,
+        -1364,
+        46
+      ],
+      "fov": 41.1,
+      "light": "day",
+      "site": "bhs",
+      "building": 10,
+      "aspect": 1.3335771762984638
+    },
+    {
+      "id": "bhs_entry",
+      "eye": [
+        1708,
+        -1363,
+        47.7
+      ],
+      "target": [
+        1723,
+        -1385,
+        51
+      ],
+      "fov": 38,
+      "light": "day",
+      "site": "bhs",
+      "building": 10,
+      "aspect": 1.3333333333333333
+    },
+    {
+      "id": "west_court",
+      "eye": [
+        -7440,
+        1460,
+        87.7
+      ],
+      "target": [
+        -7361.64,
+        1550.98,
+        59.8
+      ],
+      "fov": 24.23,
+      "light": "day",
+      "site": "west",
+      "building": 17412,
+      "aspect": 2.2116630669546438
+    }
+  ],
+  "sites": {
+    "crystal": {
+      "solids": 3748,
+      "triangles": 77944,
+      "materials": 25,
+      "glow": 6,
+      "details": {
+        "Weathered copper": [
+          8,
+          3384
+        ],
+        "Gallery skylight": [
+          57,
+          3844
+        ],
+        "Gallery concrete": [
+          170,
+          4856
+        ],
+        "Ozark limestone": [
+          296,
+          5760
+        ],
+        "Ballast": [
+          20,
+          584
+        ],
+        "Gallery glass 0": [
+          96,
+          1152
+        ],
+        "Bronze mullion": [
+          612,
+          7396
+        ],
+        "Laminated pine": [
+          261,
+          3284
+        ],
+        "Rooflight baffles": [
+          69,
+          828
+        ],
+        "Gallery glass 2": [
+          65,
+          780
+        ],
+        "Gallery glass 1": [
+          92,
+          1104
+        ],
+        "Shaded undercroft": [
+          61,
+          732
+        ],
+        "Panel reveals": [
+          390,
+          5160
+        ],
+        "Copper standing seam": [
+          10,
+          1736
+        ],
+        "Rolled flashing": [
+          223,
+          9868
+        ],
+        "Patinated ribs": [
+          3,
+          2184
+        ],
+        "Path lanterns": [
+          77,
+          1540
+        ],
+        "Weathering steel": [
+          168,
+          2016
+        ],
+        "Planted embankment": [
+          2,
+          376
+        ],
+        "Canopy 5": [
+          191,
+          3820
+        ],
+        "Canopy 0": [
+          199,
+          3980
+        ],
+        "Canopy 1": [
+          182,
+          3640
+        ],
+        "Canopy 2": [
+          181,
+          3620
+        ],
+        "Canopy 3": [
+          152,
+          3040
+        ],
+        "Canopy 4": [
+          163,
+          3260
+        ]
+      },
+      "bytes": 5854832,
+      "sha256": "7bd0280e6d8778420b46916e5221de2e2b010efaeaf24322ee46e94e7739e466",
+      "building": 16,
+      "title": "Crystal Bridges"
+    },
+    "bcc": {
+      "solids": 3283,
+      "triangles": 63636,
+      "materials": 25,
+      "glow": 4,
+      "details": {
+        "BCC brick plinth": [
+          14,
+          168
+        ],
+        "BCC Ozark brick": [
+          28,
+          336
+        ],
+        "BCC upper panel": [
+          10,
+          120
+        ],
+        "BCC stone courses": [
+          411,
+          4932
+        ],
+        "BCC entry shade": [
+          74,
+          984
+        ],
+        "BCC pool glazing": [
+          56,
+          672
+        ],
+        "BCC patina": [
+          93,
+          2044
+        ],
+        "BCC black steel": [
+          438,
+          6856
+        ],
+        "BCC lobby glazing": [
+          33,
+          396
+        ],
+        "BCC satin rails": [
+          16,
+          336
+        ],
+        "BCC light": [
+          22,
+          392
+        ],
+        "BCC flume flanges": [
+          19,
+          1140
+        ],
+        "BCC flume": [
+          3,
+          3188
+        ],
+        "BCC plaza stone": [
+          5,
+          668
+        ],
+        "BCC glazed pots": [
+          6,
+          264
+        ],
+        "BCC pine mulch": [
+          18,
+          2408
+        ],
+        "BCC deep foliage": [
+          325,
+          9008
+        ],
+        "BCC goldenrod": [
+          87,
+          1740
+        ],
+        "BCC fresh foliage": [
+          598,
+          10040
+        ],
+        "BCC flowers": [
+          111,
+          2220
+        ],
+        "BCC painted curb": [
+          4,
+          1168
+        ],
+        "BCC lawn": [
+          22,
+          2248
+        ],
+        "BCC leaf tips": [
+          518,
+          7288
+        ],
+        "BCC stems": [
+          46,
+          920
+        ],
+        "BCC aerated water": [
+          326,
+          4100
+        ]
+      },
+      "bytes": 4784976,
+      "sha256": "f6f856b169ef5cf0386f0cc454c957701fdf2b11a63ab5a267e867accae0b9fd",
+      "building": 17339,
+      "title": "Bentonville Community Center"
+    },
+    "bhs": {
+      "solids": 4478,
+      "triangles": 67604,
+      "materials": 25,
+      "glow": 4,
+      "details": {
+        "Umber brick": [
+          13,
+          156
+        ],
+        "Upper panel": [
+          37,
+          444
+        ],
+        "Clay courses": [
+          125,
+          1500
+        ],
+        "Sill": [
+          350,
+          4200
+        ],
+        "Hem": [
+          268,
+          3256
+        ],
+        "Ivory": [
+          770,
+          11016
+        ],
+        "Warm light": [
+          71,
+          852
+        ],
+        "Windows": [
+          125,
+          1500
+        ],
+        "Atrium": [
+          138,
+          1656
+        ],
+        "Dark glass": [
+          291,
+          3492
+        ],
+        "Rust brick": [
+          24,
+          288
+        ],
+        "Steel": [
+          533,
+          10344
+        ],
+        "Pilaster": [
+          1,
+          12
+        ],
+        "Galvanized": [
+          70,
+          1272
+        ],
+        "Pavement": [
+          33,
+          3492
+        ],
+        "Concrete": [
+          17,
+          644
+        ],
+        "Fire lane": [
+          33,
+          516
+        ],
+        "Parking paint": [
+          1343,
+          19332
+        ],
+        "Lawn": [
+          11,
+          292
+        ],
+        "Tree bark": [
+          9,
+          180
+        ],
+        "Boxwood": [
+          45,
+          900
+        ],
+        "Tiger amber": [
+          17,
+          252
+        ],
+        "Silver car": [
+          58,
+          696
+        ],
+        "Pale car": [
+          84,
+          1008
+        ],
+        "Accessibility": [
+          12,
+          304
+        ]
+      },
+      "bytes": 4662236,
+      "sha256": "4374aca739dc22757f2025c6df7b73e7f77ad1bd1592a29c8b6a33bb83959545",
+      "building": 10,
+      "title": "Bentonville High School"
+    },
+    "west": {
+      "solids": 2905,
+      "triangles": 58584,
+      "materials": 23,
+      "glow": 4,
+      "details": {
+        "clay": [
+          103,
+          1236
+        ],
+        "sill": [
+          334,
+          4824
+        ],
+        "reveal": [
+          421,
+          5448
+        ],
+        "zinc": [
+          41,
+          420
+        ],
+        "frame": [
+          398,
+          5664
+        ],
+        "shade": [
+          183,
+          2196
+        ],
+        "glazing": [
+          162,
+          1944
+        ],
+        "lamp": [
+          69,
+          828
+        ],
+        "membrane": [
+          15,
+          180
+        ],
+        "porcelain": [
+          9,
+          108
+        ],
+        "unit": [
+          126,
+          1808
+        ],
+        "tar": [
+          18,
+          5400
+        ],
+        "paving": [
+          28,
+          3048
+        ],
+        "turf": [
+          20,
+          2640
+        ],
+        "stripe": [
+          235,
+          5276
+        ],
+        "yellow": [
+          30,
+          864
+        ],
+        "bus": [
+          4,
+          48
+        ],
+        "emergency": [
+          10,
+          312
+        ],
+        "blue": [
+          35,
+          580
+        ],
+        "bark": [
+          196,
+          3520
+        ],
+        "deep": [
+          165,
+          4740
+        ],
+        "linden": [
+          163,
+          4700
+        ],
+        "plant": [
+          140,
+          2800
+        ]
+      },
+      "bytes": 4343516,
+      "sha256": "0b1981b56e80b6e00ed00aacd95da6da7d88896897e657f87295195e69694df0",
+      "building": 17412,
+      "title": "Bentonville West High School"
+    }
+  },
+  "sites8": {
+    "crystal": {
+      "solids": 3748,
+      "triangles": 77944,
+      "materials": 25,
+      "glow": 6,
+      "details": {
+        "Weathered copper": [
+          8,
+          3384
+        ],
+        "Gallery skylight": [
+          57,
+          3844
+        ],
+        "Gallery concrete": [
+          170,
+          4856
+        ],
+        "Ozark limestone": [
+          296,
+          5760
+        ],
+        "Ballast": [
+          20,
+          584
+        ],
+        "Gallery glass 0": [
+          96,
+          1152
+        ],
+        "Bronze mullion": [
+          612,
+          7396
+        ],
+        "Laminated pine": [
+          261,
+          3284
+        ],
+        "Rooflight baffles": [
+          69,
+          828
+        ],
+        "Gallery glass 2": [
+          65,
+          780
+        ],
+        "Gallery glass 1": [
+          92,
+          1104
+        ],
+        "Shaded undercroft": [
+          61,
+          732
+        ],
+        "Panel reveals": [
+          390,
+          5160
+        ],
+        "Copper standing seam": [
+          10,
+          1736
+        ],
+        "Rolled flashing": [
+          223,
+          9868
+        ],
+        "Patinated ribs": [
+          3,
+          2184
+        ],
+        "Path lanterns": [
+          77,
+          1540
+        ],
+        "Weathering steel": [
+          168,
+          2016
+        ],
+        "Planted embankment": [
+          2,
+          376
+        ],
+        "Canopy 5": [
+          191,
+          3820
+        ],
+        "Canopy 0": [
+          199,
+          3980
+        ],
+        "Canopy 1": [
+          182,
+          3640
+        ],
+        "Canopy 2": [
+          181,
+          3620
+        ],
+        "Canopy 3": [
+          152,
+          3040
+        ],
+        "Canopy 4": [
+          163,
+          3260
+        ]
+      },
+      "bytes": 5859040,
+      "sha256": "5ca33610f97fc062939ac833ccef7200cb2311985fd02a4f3fe0ae588d3ee162",
+      "building": 16,
+      "title": "Crystal Bridges"
+    },
+    "bcc": {
+      "solids": 3283,
+      "triangles": 63636,
+      "materials": 25,
+      "glow": 4,
+      "details": {
+        "BCC brick plinth": [
+          14,
+          168
+        ],
+        "BCC Ozark brick": [
+          28,
+          336
+        ],
+        "BCC upper panel": [
+          10,
+          120
+        ],
+        "BCC stone courses": [
+          411,
+          4932
+        ],
+        "BCC entry shade": [
+          74,
+          984
+        ],
+        "BCC pool glazing": [
+          56,
+          672
+        ],
+        "BCC patina": [
+          93,
+          2044
+        ],
+        "BCC black steel": [
+          438,
+          6856
+        ],
+        "BCC lobby glazing": [
+          33,
+          396
+        ],
+        "BCC satin rails": [
+          16,
+          336
+        ],
+        "BCC light": [
+          22,
+          392
+        ],
+        "BCC flume flanges": [
+          19,
+          1140
+        ],
+        "BCC flume": [
+          3,
+          3188
+        ],
+        "BCC plaza stone": [
+          5,
+          668
+        ],
+        "BCC glazed pots": [
+          6,
+          264
+        ],
+        "BCC pine mulch": [
+          18,
+          2408
+        ],
+        "BCC deep foliage": [
+          325,
+          9008
+        ],
+        "BCC goldenrod": [
+          87,
+          1740
+        ],
+        "BCC fresh foliage": [
+          598,
+          10040
+        ],
+        "BCC flowers": [
+          111,
+          2220
+        ],
+        "BCC painted curb": [
+          4,
+          1168
+        ],
+        "BCC lawn": [
+          22,
+          2248
+        ],
+        "BCC leaf tips": [
+          518,
+          7288
+        ],
+        "BCC stems": [
+          46,
+          920
+        ],
+        "BCC aerated water": [
+          326,
+          4100
+        ]
+      },
+      "bytes": 4802164,
+      "sha256": "895ddc8d05b16d7da325e9cd9d978adfa4ff687a065ba0356cc344e351560fc1",
+      "building": 17339,
+      "title": "Bentonville Community Center"
+    },
+    "bhs": {
+      "solids": 4478,
+      "triangles": 67604,
+      "materials": 25,
+      "glow": 4,
+      "details": {
+        "Umber brick": [
+          13,
+          156
+        ],
+        "Upper panel": [
+          37,
+          444
+        ],
+        "Clay courses": [
+          125,
+          1500
+        ],
+        "Sill": [
+          350,
+          4200
+        ],
+        "Hem": [
+          268,
+          3256
+        ],
+        "Ivory": [
+          770,
+          11016
+        ],
+        "Warm light": [
+          71,
+          852
+        ],
+        "Windows": [
+          125,
+          1500
+        ],
+        "Atrium": [
+          138,
+          1656
+        ],
+        "Dark glass": [
+          291,
+          3492
+        ],
+        "Rust brick": [
+          24,
+          288
+        ],
+        "Steel": [
+          533,
+          10344
+        ],
+        "Pilaster": [
+          1,
+          12
+        ],
+        "Galvanized": [
+          70,
+          1272
+        ],
+        "Pavement": [
+          33,
+          3492
+        ],
+        "Concrete": [
+          17,
+          644
+        ],
+        "Fire lane": [
+          33,
+          516
+        ],
+        "Parking paint": [
+          1343,
+          19332
+        ],
+        "Lawn": [
+          11,
+          292
+        ],
+        "Tree bark": [
+          9,
+          180
+        ],
+        "Boxwood": [
+          45,
+          900
+        ],
+        "Tiger amber": [
+          17,
+          252
+        ],
+        "Silver car": [
+          58,
+          696
+        ],
+        "Pale car": [
+          84,
+          1008
+        ],
+        "Accessibility": [
+          12,
+          304
+        ]
+      },
+      "bytes": 4719572,
+      "sha256": "1b0bba2e28a8969e311b878b2c5af770a21f0d3d89d7bb95e3a3e73f5f32209d",
+      "building": 10,
+      "title": "Bentonville High School"
+    },
+    "west": {
+      "solids": 2905,
+      "triangles": 58584,
+      "materials": 23,
+      "glow": 4,
+      "details": {
+        "clay": [
+          103,
+          1236
+        ],
+        "sill": [
+          334,
+          4824
+        ],
+        "reveal": [
+          421,
+          5448
+        ],
+        "zinc": [
+          41,
+          420
+        ],
+        "frame": [
+          398,
+          5664
+        ],
+        "shade": [
+          183,
+          2196
+        ],
+        "glazing": [
+          162,
+          1944
+        ],
+        "lamp": [
+          69,
+          828
+        ],
+        "membrane": [
+          15,
+          180
+        ],
+        "porcelain": [
+          9,
+          108
+        ],
+        "unit": [
+          126,
+          1808
+        ],
+        "tar": [
+          18,
+          5400
+        ],
+        "paving": [
+          28,
+          3048
+        ],
+        "turf": [
+          20,
+          2640
+        ],
+        "stripe": [
+          235,
+          5276
+        ],
+        "yellow": [
+          30,
+          864
+        ],
+        "bus": [
+          4,
+          48
+        ],
+        "emergency": [
+          10,
+          312
+        ],
+        "blue": [
+          35,
+          580
+        ],
+        "bark": [
+          196,
+          3520
+        ],
+        "deep": [
+          165,
+          4740
+        ],
+        "linden": [
+          163,
+          4700
+        ],
+        "plant": [
+          140,
+          2800
+        ]
+      },
+      "bytes": 4423244,
+      "sha256": "718aa18a6d07bd442c679cdb17de2e85ae7e52ab721e58f6f2b4c0ddf2db65a3",
+      "building": 17412,
+      "title": "Bentonville West High School"
+    }
+  },
+  "assembly": "64f9103891a31946d4afe09e64ff7484e7b359f975780615f71dcce3fb2edb96"
+}
