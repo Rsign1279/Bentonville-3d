@@ -278,3 +278,13 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **Completed** · GitHub delivered revision `a99a73d`, the linked master opened in Blender and the downtown render passed. The separate visibility test omitted the graphics setting that the browser supplies. Added that setting to its test environment and checked the tree boundary on all four presets at three altitudes. The existing 99 poses passed with 17,997,123 triangle checks, 62 matched picks and 38 room picks. The browser bundle and models are unchanged. The initial clone reproduced 403 browser outputs.
 
 **Next** · Repeat the clean checkout, complete test sequence and archive comparison with the updated test. See the local receipt for the result at the published commit.
+
+## Pass 6 · Buildings and streaming
+
+### 34 · Inventory and test baseline
+
+**Completed** · Verified the local and remote release at `46009f8`. Six concurrent GPT-6.3 Astra Ultra workers share the implementation and independent pressure checks. A seventh slot is occupied by the coordinating session. The registry preserves the explorer's 17,412 volume IDs and appends the 1,955 survey IDs. The extra two records beyond the municipal total are the West High site in Centerton and the Crystal Bridges north addition. Measured the prior HTML on all six routes with 60 automatic Low intervals and 60 High intervals. This first repeat ran alongside ongoing work. Use the paired quiet runs for comparisons.
+
+**In progress** · Refine estimated elevations and thresholds against the terrain and Rapier sweeps. Test the streamed interior templates, street approach and exit, collision layers and game package.
+
+**Next** · Compare the finished portable viewer with the original release, verify Blender and tile loads, capture the door walks and publish the combined artifacts.

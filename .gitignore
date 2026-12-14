@@ -9,3 +9,6 @@ __pycache__/
 *.blend[0-9]*
 packages/
 sandbox/node_modules/
+
+streaming/node_modules/
+streaming/dist/
