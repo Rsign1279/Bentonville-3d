@@ -224,3 +224,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress at this checkpoint** · Retain measurements for both benchmark pairs, verify the corrected delivery and all prior checks, scan and push the follow-up commit. Check the archives, compare main against the new remote clone, render the fresh checkout and compare every rebuilt public asset against the running server. The local verification receipt records the commit and package hashes after those steps.
 
 **Next** · The [validation record](VALIDATION.md#14--realism-pass-3) distinguishes simulated depth and movement from the mapped geometry. Contact along other paths and hardware performance remain open for further sampling.
+
+### 28 · Landmark registration and procedural materials
+
+**Completed** · Resumed at `3b18726` and checked the GitHub main branch. Preserved the previous offline HTML, then matched seven view directions to the projected city, LiDAR shells and aerial photography. The first browser survey identified trees blocking the Community Center pond angle. Adjusted that camera and the West High lens framing. The shared model toolkit produced a closed museum study with 77,424 triangles in its first full export. The material generator uses original patterns. The seven photographs remain outside the project.
+
+**In progress** · Tune four registered architectural layers, prepare 8 m and 32 m terrain variants, integrate the site selector and lighting, and retest all seven camera positions.
+
+**Next** · Review renders against the seven supplied views. Check entry, safety labels, culling, geometry, rendering, archives and the full rebuild from GitHub.
