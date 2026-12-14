@@ -341,3 +341,5 @@ See [open limitations](BLOCKERS.md#realism-pass-5) and [data credits](CREDITS.md
 | Ozark foothills | Fine canopy detail and atmospheric haze separate the foreground trees from the distant ridge. | From this altitude the tree spacing and the gaps between crowns remain visible. |
 
 These comparisons use the previous and current renders. No camera calibration or photographic accuracy score was derived from the supplied example.
+
+The [visibility test](sandbox/check_visibility.mjs) executes the viewer's tree code in a separate JavaScript environment. The clean rebuild exposed a missing graphics setting in that test environment. The original 640 m High setting now drives all 99 camera poses. The test additionally probes just inside, on and outside the reach of each preset at ground level, 30 m and 4,000 m, including the 4,850 m cap. All 36 boundary samples and the original 17,997,123 face checks passed.

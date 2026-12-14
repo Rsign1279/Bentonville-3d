@@ -47,8 +47,21 @@ const pose = runInNewContext([
   '(site, walk) => { if(walk) {if(!walkStart(site)) return null;} else {pos.copy(point(site.position));face(point(site.target));}',
   'return [yaw,clamp(pitch,-1.52,1.5)]; }',
 ].join('\n'), { T, treeCells, ground, root, pos:camera.position, eye, eyeLevel:1.68, clamp:T.MathUtils.clamp });
-const setReach = runInNewContext('(pos,agl) => {' + excerpt('const reach = Math.min(', 'scene.fog.density =') + '}',
-  {treeCells});
+// High keeps the 640 m reach used for all 99 original benchmark poses.
+// Exercise every graphics tier and the ceiling using the viewer's live code.
+const reachCode = '(pos,agl) => {' + excerpt('const reach = Math.min(', 'scene.fog.density =') + '}';
+const quality = {level:2};
+const setReach = runInNewContext(reachCode, {treeCells, quality});
+for (const [level, base] of [298,440,640,760].entries()) {
+  const probes = [-.01,0,.01].map(() => ({x:0,z:0,group:{}}));
+  const update = runInNewContext(reachCode, {treeCells:probes, quality:{level}});
+  for (const altitude of [0,30,4000]) {
+    const limit = Math.min(4850, base + altitude * 1.5);
+    probes.forEach((cell,i) => { cell.x = limit + (i-1) * .01; });
+    update({x:0,z:0}, altitude);
+    assert.deepEqual(probes.map(cell => cell.group.visible), [true,false,false]);
+  }
+}
 const updateForest = detailForest(root, T), updateWalls = cladding(root,T,ground);
 const originals = new Map(), identity = new T.Matrix4();
 function group(m) { return m.userData.group || m.parent.userData.group; }

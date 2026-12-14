@@ -272,3 +272,9 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **Validation** · Timed 180 synchronized frames. The six matched starts produced median times of 604.20 ms in the previous release, 949.00 ms on High and 163.15 ms on automatic Low. Verified graphics and drive controls, building entries, visitors, landmark lighting, swimming and gameplay in the desktop and touch tours. All seven landmark links and six water links passed. Checked the six browser pairs and four new Cycles renders, staging, archive hashes and linked model. See the [results](VALIDATION.md#16--realism-pass-5) for remaining limits.
 
 **Release checks** · After committing and pushing, verify the GitHub revision in an independent checkout, open the linked master, render, rebuild the web viewer and validate the downloads. The post-commit receipt lives in `packages/LOCAL_CHECKS.txt` beside the local archives. Remaining work that requires better data and hardware is documented in [limitations](BLOCKERS.md#realism-pass-5).
+
+### 33 · Visibility test follow-up
+
+**Completed** · GitHub delivered revision `a99a73d`, the linked master opened in Blender and the downtown render passed. The separate visibility test omitted the graphics setting that the browser supplies. Added that setting to its test environment and checked the tree boundary on all four presets at three altitudes. The existing 99 poses passed with 17,997,123 triangle checks, 62 matched picks and 38 room picks. The browser bundle and models are unchanged. The initial clone reproduced 403 browser outputs.
+
+**Next** · Repeat the clean checkout, complete test sequence and archive comparison with the updated test. See the local receipt for the result at the published commit.
