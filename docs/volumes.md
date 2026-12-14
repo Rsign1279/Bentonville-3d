@@ -16,9 +16,9 @@ Click or tap an object in the [browser viewer](../sandbox/README.md). A green bo
 
 ## What is counted
 
-The GLB stores 45,183 connected parts including four tree prototypes with two parts apiece. After replacing the eight prototype parts with a trunk and a crown at each of 82,119 actual placements, the table has 209,413 rows. Each row is a mesh component. A car, a courthouse or a bench can contain many components.
+The GLB stores 82,443 connected parts including four tree prototypes with two parts apiece. After replacing the eight prototype parts with a trunk and a crown at each of 115,000 actual placements, the table has 312,435 rows. Each row is a mesh component. A car, a courthouse or a bench can contain many components.
 
-The city model has 17,411 building solids. These include 1,330 [supplemental buildings](infill.md), [72 measured homes](clarendon.md) and a revised [community center](bcc.md). There are 1,954 inventory footprints without supported heights. They remain hidden guide lines in the Blender file. An image pixel, shadow, painted pattern or an unmapped object in an aerial photo has no separate volume in the data.
+The city model has 17,411 city building solids plus one separately counted [Centerton school](west.md). These include 1,330 [supplemental buildings](infill.md), [72 measured homes](clarendon.md) and a revised [community center](bcc.md). There are 1,954 inventory footprints without supported heights. They remain hidden guide lines in the Blender file. An image pixel, shadow, painted pattern or an unmapped object in an aerial photo has no separate volume in the data.
 
 The browser adds close-up [procedural tree meshes](forest-detail.md) and relief on nearby ordinary walls. The window backing, glazing, center bar, sill and eave strips use closed boxes aligned to the building wall triangles, following the project's 3.8 × 3.3 m repeating material chart where the wall permits it. They represent material detail, and their positions have no separate window survey. These camera-dependent additions are outside the GLB inventory. The [custom downtown relief](facade_depth.md) belongs to both the master and GLB.
 

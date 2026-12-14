@@ -481,7 +481,7 @@ def planting_candidates(buildings,points):
 
 def landscaping(b,trees):
     from trimesh.creation import icosphere
-    shell=icosphere(subdivisions=0)
+    shell=icosphere(subdivisions=2 if b.pitch==8 else 1)
     branch=np.array(shell.vertices)
     tri=np.array(shell.faces)
     tree_ids=[]
@@ -495,7 +495,9 @@ def landscaping(b,trees):
             rh=r*(.65 if j<3 else .57)
             half=h*(.236 if j<3 else .228)
             level=h*(.592 if j<3 else .772)
-            shape=branch*np.array([rh,rh,half/branch[:,2].max()])
+            delta=np.random.default_rng(ident*4+j).uniform(.79,1.13,(len(branch),1))
+            tuft=branch*delta
+            shape=tuft*np.array([rh,rh,half/tuft[:,2].max()])
             color='Tip green' if j==3 else ('Shade green' if j==0 else 'Leaf green')
             b.add(shape+[pos[0]+dx,pos[1]+dy,z+level],tri,material(color))
             b.features['tree crown lobes']+=1

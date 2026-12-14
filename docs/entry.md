@@ -6,7 +6,7 @@ The interior is a walkable visualization of the exterior survey. It does not rep
 
 ## Directory
 
-Use **B** or the building icon to open the [building finder](directory.jpg). The first 17,411 numbers select existing 3D shells. The next 1,955 offer [ground visits](ground_visits.md). These numbers belong to this version. They are independent of the numbered lots in Clarendon Heights. **See from above** moves directly over the chosen site. The reset button returns to the selected landmark.
+Use **B** or the building icon to open the [building finder](directory.jpg). The first 17,412 numbers select existing 3D shells, including [West High](west.md) outside the municipal boundary. The next 1,955 offer [ground visits](ground_visits.md). These numbers belong to this version. They are independent of the numbered lots in Clarendon Heights. **See from above** moves directly over the chosen site. The reset button returns to the selected landmark.
 
 ## Method
 

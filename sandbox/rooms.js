@@ -1,7 +1,7 @@
 // Extract walkable envelopes from the final GLB. All calculations are in metres,
 // in the same east/up/south frame as the exterior. No private plans are assumed.
 import { connected } from './inspect.js';
-const groups = new Set(['buildings', 'landmarks', 'infill', 'bcc_shell', 'clarendon']);
+const groups = new Set(['buildings', 'landmarks', 'infill', 'bcc_shell', 'clarendon', 'west']);
 const clamp = (n, a, b) => Math.max(a, Math.min(n, b));
 
 export function entrances(root) {
@@ -42,6 +42,7 @@ export function entrances(root) {
       s.id = list.length + 1;
       s.name = type === 'landmarks' ? node.userData.name || node.name :
         type === 'bcc_shell' ? 'Bentonville Community Center' :
+        type === 'west' ? 'Bentonville West High School · Centerton' :
         type === 'clarendon' ? 'Clarendon Heights' : 'Building ' + s.id.toLocaleString('en-US');
       list.push(s);
     }
@@ -60,7 +61,7 @@ export function entrances(root) {
     const data = owners.get(hit.object);
     if (data) return data.shells.get(data.labels ? data.labels[hit.face.a] : 0);
     const group = hit.object.userData.group || hit.object.parent.userData.group;
-    if (hit.object.name === 'Facade relief' || ['facade_depth', 'bcc', 'clarendon_trim'].includes(group))
+    if (hit.object.name === 'Facade relief' || ['facade_depth', 'bcc', 'clarendon_trim', 'west_details'].includes(group))
       return nearest(hit.point.x, hit.point.z, 12);
     return null;
   }

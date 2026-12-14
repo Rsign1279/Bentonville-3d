@@ -23,9 +23,11 @@ from structures import FRONTS
 FINISHES = {
     'Limestone': 'ddd5c5', 'Plaster': 'ede6d7', 'Sandstone': 'ad997f',
     'Pilaster': 'c9bfad', 'Bronze': '655b50', 'Slate': '3b4b52',
-    'Red brick': 'a6533e', 'Red enamel': 'b92b29', 'Canvas': '98312b',
+    'Red brick': 'a6533e', 'Red enamel': 'b92b29', 'Canvas': 'ffffff',
+    'Museum white': 'f5f1e6', 'Red letters': 'c8252e', 'Porcelain sign': 'fffdf5',
+    'Striped shade': 'ffffff',
     'Entry stair': 'c7bba5', 'Iron': '403e3c', 'Raised letters': 'f9f0d9',
-    'Cafe signboard': '344248', 'Court plaque': 'b1a79b', 'Date plaque': 'ccb48f',
+    'Cafe signboard': '27343c', 'Court plaque': 'b1a79b', 'Date plaque': 'ccb48f',
 }
 POLYS = []
 TRIS = []
@@ -188,17 +190,26 @@ def canopy(front):
     # A sloped sheet and valance meet across the full measured span.
     def surf(x,y,k):
         return front.world(x,y,a+b*y+c*(x-lo)+k)
-    prism([(lo,-.03),(hi,-.03),(hi,reach),(lo,reach)],surf,-.095,0,'Red enamel','museum awning')
+    prism([(lo,-.03),(hi,-.03),(hi,reach),(lo,reach)],surf,-.095,0,'Striped shade','museum awning')
     prism([(lo+.004,reach-.037),(hi-.004,reach-.037),(hi-.004,reach+.012),
            (lo+.004,reach+.012)],surf,-.21,-.022,'Canvas','museum awning')
+    # Repeat the observed narrow red-and-cream canvas across a single
+    # atlas. Height is constant in the texture so the valance aligns.
+    from PIL import Image
+    cloth = np.empty((32,2048,3),np.uint8)
+    cloth[:]=[255,253,245]
+    cloth[:,np.arange(2048)%32<16]=[200,37,46]
+    Image.fromarray(cloth).save('master/finishes/canvas.png')
     REPORT['awning'] = dict(samples=int(keep.sum()),residual_rms_m=rms,span_m=[lo,hi],
                             projection_m=reach, plane=[a,b,c],grade_navd88_m=front.z+350)
 
 
-def lettering(p, x, y, w, h, threshold, depth):
-    """Trace only the light text in the original project art. Keep counters open."""
+def lettering(p, x, y, w, h, threshold, depth, red=False):
+    """Trace high-contrast text in the original project art. Keep counters open."""
     image=cv2.imread(f'master/finishes/{p.name}.png',cv2.IMREAD_GRAYSCALE)
     mask=image[2*y:2*(y+h),2*x:2*(x+w)]>threshold
+    if red:
+        mask=~mask
     contours,tree=cv2.findContours(mask.astype(np.uint8),cv2.RETR_CCOMP,
                                    cv2.CHAIN_APPROX_SIMPLE)
     def ring(i):
@@ -214,7 +225,7 @@ def lettering(p, x, y, w, h, threshold, depth):
             obj=tm.creation.extrude_polygon(piece,height=depth+.021,engine='earcut')
             assert obj.is_volume
             v=p.chart(obj.vertices[:,0],obj.vertices[:,1],obj.vertices[:,2]-.021)
-            solid(v,obj.faces[:,::-1],'Raised letters',p.name+' lettering')
+            solid(v,obj.faces[:,::-1],'Red letters' if red else 'Raised letters',p.name+' lettering')
 
 
 def court(p):
@@ -299,23 +310,29 @@ def museum(p):
     for x0,x1,band in [(0,514,14.5),(572,685,13),(744,1200,10)]:
         p.band(band)
         for y,h,d,mat in [(2,13,.19,'Sandstone'),(16,5,.11,'Plaster'),(39,6,.083,'Red brick')]:
-            p.rect(x0+1,y,x1-x0-2,h,d,mat,'museum cornice')
+            finish='Museum white' if x0>=572 else 'Plaster'
+            if y==39 and x0==0:
+                p.rect(1,y,209,h,d,finish,'museum cornice')
+                p.rect(498,y,15,h,d,finish,'museum cornice')
+            else:
+                p.rect(x0+1,y,x1-x0-2,h,d,finish,'museum cornice')
         for x in range(x0+11,x1-11,19):
-            p.rect(x+2,24,9,11,.069,'Red brick','museum corbel')
+            if x0==0 and x<207:
+                p.rect(x+2,24,9,11,.069,'Plaster','museum corbel')
     for x,y,h in [(3,47,14.5),(528,47,14.5),(744,47,10),(1180,47,10)]:
         p.band(h)
-        p.rect(x,y,15,552,.144,'Red brick','museum pier')
+        p.rect(x,y,15,552,.144,'Red brick' if x<548 else 'Museum white','museum pier')
     p.band(14.5)
     for y in [80,224]:
         for i in range(5):
             sash(49+i*96,y,63,103,'Plaster')
     p.band(13)
-    for y in [83,230]:
-        sash(593,y,99,103,'Slate')
+    p.arc(642.5,135,47,5,186,.072,'museum lunette')
+    sash(593,230,99,103,'Plaster')
     p.band(10)
     for i in range(4):
         sash(782+i*103,100,66,136,'Plaster')
-    for x,w,y,h,mat in [(26,496,409,14.5,'Slate'),(565,154,379,13,'Iron'),(760,418,408,10,'Red enamel')]:
+    for x,w,y,h,mat in [(26,496,409,14.5,'Slate'),(565,154,379,13,'Iron'),(760,418,408,10,'Plaster')]:
         p.band(h)
         p.rect(x+7,y+33,w-14,5,.075,mat,'museum transom')
         for i in range(1,8):
@@ -330,10 +347,10 @@ def museum(p):
     p.band(14.5)
     p.rect(24,364.5,500,55,.047,'Cafe signboard','museum signboard')
     p.band(10)
-    p.rect(743,273.5,452,110,.047,'Red enamel','museum signboard')
-    for x,y,w,h,t,band in [(760,285,418,67,179,10),(26,366,496,41,160,14.5)]:
+    p.rect(743,273.5,452,110,.047,'Porcelain sign','museum signboard')
+    for x,y,w,h,t,band in [(750,293,438,61,145,10),(26,366,496,41,160,14.5)]:
         p.band(band)
-        lettering(p,x,y,w,h,t,.089)
+        lettering(p,x,y,w,h,t,.089,red=band==10)
     canopy(p)
 
 

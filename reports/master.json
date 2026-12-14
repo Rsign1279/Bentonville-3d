@@ -12,9 +12,9 @@
       "vertices": 48
     },
     "bcc_site8": {
-      "faces": 114280,
-      "sha256": "dbe1f58da6b8303806c3bdc31d4a7d1d6006a759f07d03b640761c1791b04b52",
-      "vertices": 64296
+      "faces": 561880,
+      "sha256": "cb90916741708c731f82fa9713b2dfe6fbd49b687e7b8bb4e4a9bf3a1fdd2f68",
+      "vertices": 288096
     },
     "clarendon8": {
       "faces": 351892,
@@ -31,14 +31,19 @@
       "sha256": "d91409c3ece95766ef0137916abf12939f887790565b02e936198f7012df10ec",
       "vertices": 243288
     },
+    "corridors8": {
+      "faces": 315932,
+      "sha256": "f909745423c66347659a5dabec215cc70c6d7c383cfe7e3d3a582d09d22d2554",
+      "vertices": 178600
+    },
     "facade_depth8": {
-      "faces": 14208,
-      "sha256": "792710652ef5223012d7a0273a66a49cf4af8e15ea18491f5639c29ee14d2679",
-      "vertices": 8242
+      "faces": 14008,
+      "sha256": "3cbab37eba759185622a119f18296c7cb58536cd9042d41377f3260807126c31",
+      "vertices": 8050
     },
     "furniture": {
       "faces": 79272,
-      "sha256": "e99a2b82d99b44b34c719dc7ffdc6c36a5bf2d075cce98b1cdfd199b051b7cc5",
+      "sha256": "ee73ebc23ca29a0590d9f461a3fe6870dc918818ffd8561c1d506f76a180225d",
       "vertices": 45222
     },
     "ground8": {
@@ -61,15 +66,25 @@
       "sha256": "c33d7178aa2a894c7bf39ac1a9a1587bbca9f6a443ce9b40dc9595bc1d1b4ce6",
       "vertices": 739044
     },
+    "places8": {
+      "faces": 155058,
+      "sha256": "62277a09d8db8a7cfef917e6f40f8220a557c9aa5d62ade4ec69eea69e8b449a",
+      "vertices": 96345
+    },
     "standing": {
       "faces": 1856648,
-      "sha256": "96794bbc46055642542f9624c2cf4fc885f91595570300f58bff55b2679905db",
+      "sha256": "44b137956cc554f01fe15c87b8fb363896f398fc79a4c87f6f68d66c77ffd2fd",
       "vertices": 960330
     },
     "streets8": {
       "faces": 2849680,
       "sha256": "539a0e545542bc3a8219c935dc1ba2c6c8d6ec8948f630967bf57b75c8c91681",
       "vertices": 1417876
+    },
+    "streetscape8": {
+      "faces": 166200,
+      "sha256": "914fce9751d35666926fc9c908c971bdec70d3451e1c3b3efe04010bd782d3c0",
+      "vertices": 104984
     },
     "tree0": {
       "faces": 73672,
@@ -100,8 +115,44 @@
       "faces": 95884,
       "sha256": "f85d6ecdef70a9f3ac03cc37c35feecda4144c35256a9192ecafe51afcd3ef2e",
       "vertices": 48294
+    },
+    "west8": {
+      "faces": 142716,
+      "sha256": "146eb57ac673586f9c1f9a05bf01d50d875314079b2b037f417fede136f65b11",
+      "vertices": 71360
+    },
+    "west_details8": {
+      "faces": 91020,
+      "sha256": "4cc005aa9abc0fd910f98777eca17f5b8e72a0adaaff8d684c76c53b835b9de3",
+      "vertices": 60680
+    },
+    "west_ground8": {
+      "faces": 30240,
+      "sha256": "32f58fe00ebbb77c970809ac8a16000dfcec923701ad3855aa535b4ea6175ab0",
+      "vertices": 15122
     }
   },
-  "images": 317,
-  "trees": 82119
+  "images": 319,
+  "night_lamps": 8,
+  "trees": 115000,
+  "understory": {
+    "by_prototype": [
+      18781,
+      18805,
+      18881,
+      7093,
+      7192,
+      7215,
+      682,
+      657,
+      694
+    ],
+    "count": 80000,
+    "faces": 3724,
+    "grass": 56467,
+    "prototypes": 9,
+    "rock_candidates": 2033,
+    "sha256": "7fed9db3ff2f2edf6c7fbf02d40a1082f0976187dbb3dd3762085823cdfa8aec",
+    "shrubs": 21500
+  }
 }

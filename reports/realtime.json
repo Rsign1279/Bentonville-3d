@@ -1,7 +1,7 @@
 {
   "terrain_tiles": 151,
   "terrain_triangles": 230400,
-  "buildings": 17411,
+  "buildings": 17412,
   "footprint_rows": 16009,
   "landmark_solids": 16,
   "landmark_triangles": 490940,
@@ -23,14 +23,14 @@
     "w1209446799": 22188,
     "r8240824": 52452
   },
-  "building_triangles": 1606712,
+  "building_triangles": 1639224,
   "ordinary_roofs_with_relief": 4540,
   "roof_sheets": 2,
   "foundation_depth_m": 0.35000000000002274,
   "roofs_below_all_sampled_corners": 0,
   "furniture_triangles": 79272,
-  "tree_observations": 82119,
-  "tree_instances": 82119,
+  "tree_observations": 115000,
+  "tree_instances": 115000,
   "added_layers": {
     "paving": {
       "solids": 3044,
@@ -48,8 +48,8 @@
       "batches": 1
     },
     "facade_depth": {
-      "solids": 583,
-      "triangles": 14208,
+      "solids": 538,
+      "triangles": 14008,
       "batches": 1
     },
     "infill": {
@@ -69,8 +69,8 @@
     },
     "bcc_site": {
       "solids": 3626,
-      "triangles": 103508,
-      "batches": 1
+      "triangles": 193028,
+      "batches": 2
     },
     "clarendon": {
       "solids": 72,
@@ -86,16 +86,53 @@
       "solids": 14829,
       "triangles": 177948,
       "batches": 2
+    },
+    "corridors": {
+      "solids": 10317,
+      "triangles": 147586,
+      "batches": 2
+    },
+    "streetscape": {
+      "solids": 10942,
+      "triangles": 166200,
+      "batches": 2
+    },
+    "places": {
+      "solids": 9450,
+      "triangles": 150994,
+      "batches": 2
+    },
+    "west_ground": {
+      "solids": 1,
+      "triangles": 2160,
+      "batches": 1
+    },
+    "west": {
+      "solids": 1,
+      "triangles": 32512,
+      "batches": 1
+    },
+    "west_details": {
+      "solids": 2852,
+      "triangles": 34224,
+      "batches": 1
+    },
+    "grove": {
+      "solids": 3742,
+      "triangles": 75292,
+      "batches": 1
     }
   },
   "buildings_before_infill": 16008,
+  "outlying_buildings": 1,
+  "city_buildings": 17411,
   "readback": {
-    "bytes": 83194284,
-    "sha256": "decdedfe32996dc6e75bb873bb04b01370a90c179f9d2b2dbc8f5e9328c9817e",
+    "bytes": 92585668,
+    "sha256": "14e64522bb2a529d241db7781c985a94a5db2d1f24b31328db8edde77979ddf7",
     "schema": "glTF 2.0",
-    "nodes": 317,
-    "embedded_images": 316,
-    "tree_instances": 82119,
+    "nodes": 328,
+    "embedded_images": 320,
+    "tree_instances": 115000,
     "closed_solids": {
       "landmarks": 16,
       "buildings": 15992,
@@ -104,7 +141,7 @@
       "paving": 3044,
       "water": 177,
       "markings": 2080,
-      "facade_depth": 583,
+      "facade_depth": 538,
       "infill": 1330,
       "bcc_shell": 1,
       "bcc": 485,
@@ -112,6 +149,13 @@
       "clarendon": 72,
       "clarendon_roads": 145,
       "clarendon_trim": 14829,
+      "corridors": 10317,
+      "streetscape": 10942,
+      "places": 9450,
+      "west_ground": 1,
+      "west": 1,
+      "west_details": 2852,
+      "grove": 3742,
       "terrain": 1
     },
     "min_span_east_up_south_m": {
@@ -190,6 +234,41 @@
         0.04599761962890625,
         0.05224609375
       ],
+      "corridors": [
+        0.0127410888671875,
+        0.0149993896484375,
+        0.00830078125
+      ],
+      "streetscape": [
+        0.012939453125,
+        0.015789031982421875,
+        0.0126953125
+      ],
+      "places": [
+        0.02294921875,
+        0.034000396728515625,
+        0.02099609375
+      ],
+      "west_ground": [
+        960.0,
+        130.74838256835938,
+        960.0
+      ],
+      "west": [
+        309.5146484375,
+        17.747207641601562,
+        212.4786376953125
+      ],
+      "west_details": [
+        0.18115234375,
+        0.0919952392578125,
+        0.1793212890625
+      ],
+      "grove": [
+        0.011474609375,
+        0.06389999389648438,
+        0.011962890625
+      ],
       "terrain": [
         15680.0,
         130.36846923828125,
@@ -201,22 +280,29 @@
       "landmarks": 490940,
       "buildings": 912300,
       "furniture": 79272,
-      "trees": 156,
+      "trees": 336,
       "paving": 1511132,
       "water": 27236,
       "markings": 49496,
-      "facade_depth": 14208,
+      "facade_depth": 14008,
       "infill": 109708,
       "bcc_shell": 92,
       "bcc": 5828,
-      "bcc_site": 103508,
+      "bcc_site": 193028,
       "clarendon": 93672,
       "clarendon_roads": 6776,
-      "clarendon_trim": 177948
+      "clarendon_trim": 177948,
+      "corridors": 147586,
+      "streetscape": 166200,
+      "places": 150994,
+      "west_ground": 2160,
+      "west": 32512,
+      "west_details": 34224,
+      "grove": 75292
     },
-    "trimesh_faces": 3812672,
+    "trimesh_faces": 4511140,
     "placement": {
-      "building_bases_sampled": 17411,
+      "building_bases_sampled": 17412,
       "minimum_depth_at_sample_m": 0.34999809361761436,
       "max_tree_anchor_error_m": 3.814697265625e-06
     }

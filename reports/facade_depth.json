@@ -80,15 +80,15 @@
   "attachment": {
     "wall_contact_solids": {
       "courthouse": 323,
-      "walmart_museum": 259
+      "walmart_museum": 214
     },
     "valance_seam_vertices": 2,
     "minimum_seam_inset_m": 0.022002249634624604
   },
-  "min_triangle_m2": 6.310675579818942e-05,
-  "solids": 583,
-  "vertices": 8242,
-  "triangles": 14208,
+  "min_triangle_m2": 4.522671016867976e-05,
+  "solids": 538,
+  "vertices": 8050,
+  "triangles": 14008,
   "min_xyz_extent_m": [
     0.07501220703125,
     0.0394287109375,
@@ -109,19 +109,20 @@
     "courthouse lettering": 29,
     "court stair flight": 1,
     "court stair cheek": 2,
-    "museum cornice": 9,
-    "museum corbel": 54,
+    "museum cornice": 10,
+    "museum corbel": 11,
     "museum pier": 4,
-    "museum sash": 64,
-    "museum muntin": 32,
-    "museum sill": 16,
-    "museum lintel": 16,
+    "museum sash": 60,
+    "museum muntin": 30,
+    "museum sill": 15,
+    "museum lintel": 15,
+    "museum lunette": 1,
     "museum transom": 3,
     "museum storefront": 21,
     "museum pull": 6,
     "museum fascia": 6,
     "museum signboard": 2,
-    "walmart_museum lettering": 25,
+    "walmart_museum lettering": 29,
     "museum awning": 2
   }
 }

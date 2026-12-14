@@ -106,9 +106,9 @@ class Assembly:
         self.post(x,0,6.59,(.227,.227), STEEL)
         self.add("cylinder", (x/2-.1,0,6.47), (x+.24,.156,.156), STEEL, axis="x")
         self.box((0,0,5.91), (.39,.273,1.055), BLACK)
-        for z in (5.586,5.91,6.234):
+        for lens,z in enumerate((5.586,5.91,6.234),start=8):
             self.add("cylinder",(0,-.15,z),(.282,.089,.282), METAL, axis="y")
-            self.add("cylinder",(0,-.196,z),(.236,.034,.236), GLASS, axis="y")
+            self.add("cylinder",(0,-.196,z),(.236,.034,.236), lens, axis="y")
 
 
 def tangent(line, position):

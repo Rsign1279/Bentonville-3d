@@ -14,14 +14,19 @@ export function buildGround(scene) {
       if (!group && /^Terrain[ _]/.test(node.name)) group = 'terrain';
       if (!group && /^Buildings[ _]/.test(node.name)) group = 'buildings';
     }
-    if (group === 'terrain') terrain.push(mesh);
+    if (group === 'terrain' || group === 'west_ground') terrain.push(mesh);
     const name = mesh.material.name;
-    if (group === 'buildings' || group === 'landmarks' || ['infill', 'bcc_shell', 'clarendon'].includes(group) || (['markings','bcc_site'].includes(group) && /enamel/i.test(name)))
+    if (['buildings', 'landmarks', 'infill', 'bcc_shell', 'clarendon', 'west'].includes(group) ||
+        (['markings', 'bcc_site'].includes(group) && /enamel/i.test(name)) ||
+        (group === 'streetscape' && name.startsWith('Vehicle ')))
       buildings.push(mesh);
     if (['bcc_site', 'clarendon_roads'].includes(group) && /walk|paving|plaza|concrete|asphalt|tennis blue|tennis green|apron|driveway|parking surface/i.test(name)) decks.push(mesh);
     if ((group === 'paving' && !/curb|edge/i.test(name)) || /Entry stair|Crossing/i.test(name))
       decks.push(mesh);
-    if (group === 'water' && name.startsWith('Water tone')) ponds.push(mesh);
+    // The white court material also occurs on overhead goal bars and net tops.
+    if (group === 'places' && ['Court blue', 'Bridge timber'].includes(name)) decks.push(mesh);
+    if ((group === 'water' && name.startsWith('Water tone')) ||
+        (group === 'places' && name === 'Pool water tone')) ponds.push(mesh);
   });
   const base = makeGrid(terrain, 32, false);
   const solid = makeGrid(buildings, 12, true);

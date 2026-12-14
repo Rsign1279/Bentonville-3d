@@ -1,0 +1,9 @@
+{
+  "asset": "streetscape8",
+  "vertices": 104984,
+  "faces": 166200,
+  "unpaired_edges": 0,
+  "repeated_pairs": 0,
+  "min_area_m2": 0.0001002233475446701,
+  "signed_m3": 2088.3843415523515
+}

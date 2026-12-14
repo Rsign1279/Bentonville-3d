@@ -1,0 +1,9 @@
+{
+  "asset": "grove",
+  "vertices": 45130,
+  "faces": 75292,
+  "unpaired_edges": 0,
+  "repeated_pairs": 0,
+  "min_area_m2": 2.759695053100586e-05,
+  "signed_m3": 12.604215082862234
+}

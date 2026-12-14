@@ -44,7 +44,10 @@ with sync_playwright() as p:
     page.set_default_timeout(70000)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
-    page.on('console',lambda s:print(s.type,s.text[:200],flush=True))
+    def console(s):
+        print(s.type,s.text[:260],flush=True)
+        if 'VALIDATE_STATUS false' in s.text or 'Shader Error' in s.text or 'GL_INVALID_' in s.text:errors.append(s.text[:900])
+    page.on('console',console)
     page.on('requestfailed',lambda r:print(r.url[:100],r.failure))
     start=time.time()
     page.goto(url,wait_until='domcontentloaded',timeout=80000)
@@ -59,7 +62,11 @@ with sync_playwright() as p:
     def shot(k):
         page.screenshot(path=art/(test+k+'.jpg'),quality=86,timeout=60000)
 
-    assert page.locator('#place option').count()==44
+    import json
+    routes=json.loads(Path('reports/tours.json').read_text())
+    assert page.locator('#place option:not([value^=tour_])').count()==44
+    assert page.locator('#place option').count()==44+len(routes)
+    assert len(routes)>=10 and {r['id'] for r in routes}==set(page.locator('#place option[value^=tour_]').evaluate_all('(a)=>a.map(x=>x.value)'))
     assert page.locator('#lot option').count()==73
     assert page.locator('#place').input_value()=='clarendon'
     go=lambda name:page.locator(name).tap() if local else page.locator(name).click()
@@ -69,6 +76,13 @@ with sync_playwright() as p:
         page.wait_for_timeout(t)
         assert not errors, errors
     shot('clarendon')
+    go('#twilight')
+    wait()
+    assert page.locator('#twilight').get_attribute('aria-pressed')=='true'
+    shot('night')
+    page.keyboard.press('n')
+    wait()
+    assert page.locator('#twilight').get_attribute('aria-pressed')=='false'
     go('#lots');wait()
     shot('lots')
     for lot in ('37','72') if not local else ('1',):
@@ -162,6 +176,69 @@ with sync_playwright() as p:
     assert flag('#inside') and flag('#glass') and 'OPEN SHELL' in page.locator('#insideType').inner_text()
     print('Nearest building',page.locator('#shellName').inner_text())
     go('#leave')
+    page.select_option('#place','tour_west')
+    wait()
+    shot('west')
+    go('#buildings')
+    go('#nearest')
+    wait()
+    assert 'West High' in page.locator('#shellName').inner_text()
+    go('#leave')
+    # Exercise the same Drive controls in the hosted and touch builds.
+    page.select_option('#place','square')
+    go('#drive')
+    wait()
+    assert flag('#roadInfo') and not flag('#rise')
+    assert page.locator('#drive').get_attribute('aria-pressed')=='true'
+    assert page.locator('#roadName').inner_text()
+    page.wait_for_function("document.getElementById('agl').textContent==='1.3 m'")
+    assert page.locator('#agl').inner_text()=='1.3 m'
+    go('#freeway')
+    wait()
+    assert 'I-49' in page.locator('#roadName').inner_text()
+    assert page.locator('#mph').inner_text()=='0'
+    if local:
+        assert flag('#brake')
+        joy=page.locator('#joy').bounding_box()
+        x=joy['x']+joy['width']/2
+        page.mouse.move(x,joy['y']+joy['height']/2)
+        page.mouse.down()
+        page.mouse.move(x,joy['y']+5)
+    else:
+        page.keyboard.down('w')
+    page.wait_for_function("Number(document.getElementById('mph').textContent)>=2")
+    if local:
+        page.mouse.up()
+        page.locator('#brake').hover()
+        page.mouse.down()
+    else:
+        page.keyboard.up('w')
+        page.keyboard.down('Space')
+    page.wait_for_function("document.getElementById('mph').textContent==='0'")
+    if local:page.mouse.up()
+    else:page.keyboard.up('Space')
+    shot('drive')
+    print('Drive',page.locator('#roadInfo').inner_text(),flush=True)
+    go('#reset')
+    wait()
+    assert flag('#roadInfo') and 'I-49' not in page.locator('#roadName').inner_text()
+    go('#walk')
+    page.wait_for_function("document.getElementById('walk').getAttribute('aria-pressed')==='true' && document.getElementById('agl').textContent==='1.7 m'")
+    wait()
+    assert not flag('#roadInfo') and page.locator('#agl').inner_text()=='1.7 m'
+    if not local:
+        page.keyboard.press('v')
+        wait()
+        assert flag('#roadInfo')
+    else:
+        go('#drive')
+    page.select_option('#place','tour_west')
+    wait()
+    assert page.locator('#fly').get_attribute('aria-pressed')=='true'
+    assert '700 m' in page.locator('#msg').text_content()
+    go('#drive')
+    wait()
+    assert flag('#rise') and not flag('#roadInfo')
     print('PASS',test,errors,flush=True)
     assert not errors, errors
     b.close()

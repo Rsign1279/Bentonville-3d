@@ -1,9 +1,9 @@
 {
   "asset": "bcc_site",
-  "vertices": 58910,
-  "faces": 103508,
+  "vertices": 103670,
+  "faces": 193028,
   "unpaired_edges": 0,
   "repeated_pairs": 0,
   "min_area_m2": 2.0271592231538104e-06,
-  "signed_m3": 20438.69069744718
+  "signed_m3": 21964.481897983314
 }

@@ -4,8 +4,8 @@ const TAU = Math.PI * 2;
 const aspect = 3.4;
 const NEAR = 65,
   MIDDLE = 205;
-const highLimit = 80,
-  totalLimit = 600;
+const highLimit = 44,
+  totalLimit = 260;
 const palettes = [
   [0x345229, 0x5e8437, 0x89a64b],
   [0x24452e, 0x457041, 0x789945],
@@ -176,6 +176,7 @@ export function detailForest(root, T) {
     cells.push(cell);
   }
   const material = new T.MeshStandardMaterial({
+    name: 'Leaf clusters',
     vertexColors: true,
     roughness: 0.93,
     shadowSide: T.FrontSide,
@@ -212,8 +213,8 @@ export function detailForest(root, T) {
     z0 = z;
     const candidates = [];
     for (const cell of cells) {
-      // 384 m batch cells have a 272 m maximum distance to the center.
-      if ((cell.x - x) ** 2 + (cell.z - z) ** 2 > (MIDDLE + 272) ** 2) continue;
+      // 256 m batch cells have a 182 m maximum distance to the center.
+      if ((cell.x - x) ** 2 + (cell.z - z) ** 2 > (MIDDLE + 182) ** 2) continue;
       const m = cell.source;
       for (let i = 0; i < m.length; i += 16) {
         const d = (m[i + 12] - x) ** 2 + (m[i + 14] - z) ** 2 + (m[i + 13] + m[i + 5] * 0.48 - y) ** 2;

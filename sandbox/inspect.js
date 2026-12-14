@@ -75,6 +75,9 @@ export function measure(hit, terrain) {
     if (type === 'bcc_shell' || type === 'clarendon') {
       title = type === 'bcc_shell' ? 'Bentonville Community Center' : 'Clarendon Heights home';
       note = 'Model bounds · includes foundation';
+    } else if (type === 'west') {
+      title = 'Bentonville West High School';
+      note = 'Centerton campus · includes foundation';
     } else if (type === 'buildings' || type === 'infill') {
       title = 'Building';
       note = 'Model bounds · includes foundation';
@@ -89,11 +92,12 @@ export function measure(hit, terrain) {
       title = 'Facade · ' + mat.toLowerCase();
     }
   }
-  return { box, title, note };
+  return { box, title:m.userData.habitatLabel || title, note };
 }
 
 export function inspection(root, scene, camera, redraw, select) {
   const ray = new T.Raycaster();
+  ray.layers.enable(1);
   const terrain = new T.Box3();
   root.traverse((o) => {
     if (o.userData.group === 'terrain') terrain.expandByObject(o);
@@ -126,7 +130,7 @@ export function inspection(root, scene, camera, redraw, select) {
       if (m.isInstancedMesh && !m.frustumCulled) m.computeBoundingSphere();
       meshes.push(m);
     });
-    const hit = ray.intersectObjects(meshes, false)[0];
+    const hit = ray.intersectObjects(meshes, false).find(h=>!h.object.userData.drawnFace || h.object.userData.drawnFace(h.faceIndex));
     if (!hit) return clear();
     const { box, title, note } = measure(hit, terrain);
     const size = box.getSize(new T.Vector3());

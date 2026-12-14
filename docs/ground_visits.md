@@ -8,7 +8,7 @@ Each record in `sites` has a source `id`, closed `rings` with the outer boundary
 
 ## Visiting a location
 
-Use **B** or the building icon in the sandbox. Select **Walk nearest footprint without a roof** or type a model number between 17,412 and 19,366. A gold line and north-up plan indicate the walkable boundary. **See from above** moves the camera over the site. Select the ground in a mapped footprint to see its two spans and the unknown height label.
+Use **B** or the building icon in the sandbox. Select **Walk nearest footprint without a roof** or type a model number between 17,413 and 19,367. A gold line and north-up plan indicate the walkable boundary. **See from above** moves the camera over the site. Select the ground in a mapped footprint to see its two spans and the unknown height label.
 
 ## Current results
 

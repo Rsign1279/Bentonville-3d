@@ -141,6 +141,7 @@ def validate(path, inventory=None):
     spans = defaultdict(list)
     instances = 0
     footings,tree_positions = [],[]
+    west=[]
     offset = 0
     nodes = doc["scenes"][doc["scene"]]["nodes"]
     assert sorted(nodes)==list(range(len(doc["nodes"])))
@@ -201,12 +202,14 @@ def validate(path, inventory=None):
                 v,remap = np.unique(v,axis=0,return_inverse=True)
                 f = remap[f]
             transforms=(tr,sc) if group=='trees' else None
+            if group=='west_ground':west.append(v)
             closed[group] += topology(v,f,
-                footings if group in ("buildings","landmarks","infill","clarendon","bcc_shell") else None,
+                footings if group in ("buildings","landmarks","infill","clarendon","bcc_shell","west") else None,
                 spans[group],measurements(group,node_idx,transforms))
     v,remap = np.unique(np.vstack(terrain_pts),axis=0,return_inverse=True)
     closed["terrain"] = topology(v,remap[np.vstack(terrain_tri)],dimensions=spans["terrain"],measure=measurements("terrain",-1))
-    placement = support(v,np.vstack(footings),np.vstack(tree_positions))
+    assert len(west)==1 and closed["west"]==1
+    placement = support(np.vstack([v,*west]),np.vstack(footings),np.vstack(tree_positions))
     assert len(used_images)==len(doc["images"])
     # Separate user-facing loader, independent of our buffer decoder. The
     # reader exposes base meshes and does not expand GPU instances.

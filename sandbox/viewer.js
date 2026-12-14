@@ -1,6 +1,12 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { visibility } from './visibility.js';
+import { habitat } from './habitat.js';
+import { lighting } from './lighting.js';
+let lights, drawLists, updateHabitat, night=false;
 import { buildGround } from './ground.js';
+import { driver } from './driving.js';
+let car, roadState, driving = false, touchBrake = false;
 import { detailForest } from './forest.js';
 import { cladding } from './cladding.js';
 import { inspection } from './inspect.js';
@@ -41,6 +47,8 @@ for (const year of [2027,2026]) {
   destinationGroup(year===2027?'2027 · City estimates':'2026 · Project records',updates);
 }
 destinationGroup('Across Bentonville',places.filter(p=>!featured.includes(p.id) && !p.change));
+destinationGroup('New routes and campuses',cfg.tours);
+places.push(...cfg.tours);
 $('place').value='clarendon';
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(60, 1, 0.16, 16000);
@@ -112,7 +120,9 @@ function configure() {
   );
   sky.renderOrder = -1;
   sky.frustumCulled = false;
-  scene.add(sky, new T.HemisphereLight(0xfffeff, 0xd5d5cf, 1.44), sun, sun.target);
+  const ambient=new T.HemisphereLight();
+  scene.add(sky, ambient, sun, sun.target);
+  lights=lighting(scene,sun,sky,ambient,cfg.lights);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048);
   Object.assign(sun.shadow.camera, {
@@ -177,10 +187,10 @@ function batchTrees(root) {
     const groups = new Map();
     for (let i = 0; i < src.count; i++) {
       const a = src.instanceMatrix.array;
-      const x = Math.floor(a[i * 16 + 12] / 384),
-        z = Math.floor(a[i * 16 + 14] / 384);
+      const x = Math.floor(a[i * 16 + 12] / 256),
+        z = Math.floor(a[i * 16 + 14] / 256);
       const k = x * 1000 + z;
-      if (!groups.has(k)) groups.set(k, { x: x * 384 + 192, z: z * 384 + 192, ids: [] });
+      if (!groups.has(k)) groups.set(k, { x: x * 256 + 128, z: z * 256 + 128, ids: [] });
       groups.get(k).ids.push(i);
     }
     for (const { x, z, ids } of groups.values()) {
@@ -191,7 +201,7 @@ function batchTrees(root) {
       });
       group.castShadow = true;
       group.receiveShadow = true;
-      group.boundingSphere = new T.Sphere(new T.Vector3(x, 25, z), 320);
+      group.boundingSphere = new T.Sphere(new T.Vector3(x, 25, z), 227);
       treeCells.push({ group, x, z });
       src.parent.add(group);
     }
@@ -217,11 +227,11 @@ function stone(material) {
         `
       #include <color_fragment>
       vec2 cell=surfacePos.xz+surfacePos.y*vec2(0.0,0.57);
-      float nit=fract(52.982*fract(dot(floor(cell*24.),vec2(.06711056,.00583715))));
+      float nit=fract(52.982*fract(dot(floor(cell*19.),vec2(.06711056,.00583715))));
       float grain=1.-smoothstep(.04,.10,length(fwidth(cell)));
       float fine=1.-smoothstep(.01,.027,length(fwidth(cell)));
       float tone=sin(cell.x*1.9+sin(cell.y*1.48))*sin(cell.y*1.51);
-      diffuseColor.rgb*=1.+(nit-.5)*.31*fine+tone*.046*grain;
+      diffuseColor.rgb*=1.+(nit-.5)*.18*fine+tone*.046*grain;
       `,
       );
   };
@@ -231,6 +241,8 @@ function mount(root) {
   const materials = new Set();
   root.traverse((obj) => {
     if (!obj.isMesh) return;
+    // The stand-alone GLB contains a subset of the streamed ground cover.
+    if(cfg.habitat && (obj.userData.group || obj.parent.userData.group)==='grove')obj.visible=false;
     obj.castShadow = !obj.name.startsWith('Terrain');
     obj.receiveShadow = true;
     obj.material.shadowSide = T.FrontSide;
@@ -247,6 +259,8 @@ function mount(root) {
     if (m.name.startsWith('Water tone')) m.color.lerp(new T.Color(0x47757a), 0.32);
 
     if (m.map) m.map.anisotropy = 4;
+    if (/^Vehicle | enamel$/i.test(m.name)) { m.roughness=.36; m.metalness=.14; }
+    if (/^Vehicle glazing/.test(m.name)) { m.roughness=.17; m.metalness=.29; }
     const match = /^Ortho (\d+) E (\d+) N$/.exec(m.name);
     if (match) {
       const [, e, n] = match;
@@ -256,6 +270,9 @@ function mount(root) {
   batchTrees(root);
   updateForest = detailForest(root, T);
   updateWalls = cladding(root, T, ground);
+  root.traverse(m=>{if(m.isMesh)lights.decorate(m.material);});
+  drawLists=visibility(root,scene);
+  updateHabitat=habitat(cfg,ground,root);
   scene.add(root);
   entryIndex = entrances(root);
   surveys = groundSites(cfg.survey,ground,entryIndex.list.length);
@@ -373,19 +390,66 @@ function face(target) {
   yaw = Math.atan2(v.x, -v.z);
   pitch = Math.atan2(v.y, Math.hypot(v.x, v.z));
 }
-function setMode(walk) {
+function setMode(walk, drive = false) {
   inspector.clear();
   walking = walk;
+  driving = drive;
   touchFlight = 0;
-  for (const key of ['walk', 'fly']) {
-    const active = walking === (key === 'walk');
+  touchBrake = false;
+  document.body.classList.toggle('driving', drive);
+  $('roadInfo').hidden = $('roadHints').hidden = $('brake').hidden = !drive;
+  $('normalHints').hidden = drive;
+  for (const key of ['walk', 'fly', 'drive']) {
+    const active = key === (drive ? 'drive' : walk ? 'walk' : 'fly');
     $(key).classList.toggle('active', active);
     $(key).setAttribute('aria-pressed', String(active));
   }
-  $('rise').hidden = walking;
+  $('rise').hidden = walking || drive;
   $('vertical').hidden = walking;
   dirty = true;
   detail();
+}
+// First-person road view. Keep the car on the graph even when looking aside.
+function driveView(state, dt = 0, looking = false) {
+  const y = ground(state.x, state.z);
+  const ahead = ground(state.x + 7 * Math.sin(state.yaw), state.z - 7 * Math.cos(state.yaw));
+  const grade = ahead == null ? 0 : clamp(Math.atan2(ahead - y, 7), -.18, .18);
+  const aim = grade - .055;
+  if (!dt) {
+    yaw = state.yaw;
+    pitch = aim;
+  } else {
+    yaw += Math.atan2(Math.sin(state.yaw - roadState.yaw), Math.cos(state.yaw - roadState.yaw));
+    if (!looking && Math.abs(state.speed) > .05) {
+      const blend = 1 - Math.exp(-4 * dt);
+      yaw += Math.atan2(Math.sin(state.yaw - yaw), Math.cos(state.yaw - yaw)) * blend;
+      pitch += (aim - pitch) * blend;
+    }
+  }
+  pos.set(state.x, y + 1.32, state.z);
+  const mph = Math.round(Math.abs(state.speed) * 2.23694);
+  const display = (state.speed < -.03 ? 'R ' : '') + mph;
+  if ($('mph').textContent !== display) $('mph').textContent = display;
+  if ($('roadName').textContent !== state.street) $('roadName').textContent = state.street;
+  if (!dt || state.speed || roadState.speed || state.yaw !== roadState.yaw) dirty = true;
+  roadState = state;
+}
+function startDrive(x = pos.x, z = pos.z, facing = yaw) {
+  if (!ready) return;
+  if (room) leave();
+  clearMotion();
+  car ??= driver(cfg, ground);
+  const state = car.start(x, z, facing);
+  if (!state) {
+    hud('No drivable street within 700 m. Choose a Bentonville destination to drive.');
+    return false;
+  }
+  driveView(state);
+  const first = !driving;
+  setMode(false, true);
+  if (first && getComputedStyle($('joy')).display !== 'none')
+    hud('Push up to drive. Lean left or right before a turn.');
+  return true;
 }
 // For sites lacking a measured eye-level camera, approach along the
 // existing aerial sightline and stop outside the projected roof edges.
@@ -421,7 +485,7 @@ function walkStart(site) {
 function enter(s) {
   if (!ready || room) return;
   if (!s) return hud('Select a building or walk closer to one');
-  outside = { pos:pos.clone(), yaw, pitch, walking };
+  outside = { pos:pos.clone(), yaw, pitch, walking, driving, roadYaw:roadState?.yaw };
   const survey = s.type==='survey';
   room = survey ? walkSite(s,ground,pos,$('plan'),scene) : interior(s,ground,pos,$('plan'));
   clearMotion();
@@ -450,7 +514,8 @@ function leave() {
   yaw=outside.yaw;
   pitch=outside.pitch;
   clearMotion();
-  setMode(outside.walking);
+  if (outside.driving) startDrive(pos.x, pos.z, outside.roadYaw);
+  else setMode(outside.walking);
   document.body.classList.remove('indoors');
   $('inside').hidden = true;
   dirty = true;
@@ -463,6 +528,12 @@ function jump() {
   place = places.find((p) => p.id === $('place').value) || places[0];
   area.jump(place);
   $('destination').textContent = place.name;
+  if (driving) {
+    const goal = point(place.target);
+    const start = point(place.position);
+    if (startDrive(goal.x, goal.z, Math.atan2(goal.x - start.x, start.z - goal.z))) return;
+    setMode(false);
+  }
   if (walking && !walkStart(place)) {
     setMode(false);
     hud('No nearby walking surface');
@@ -476,7 +547,8 @@ function jump() {
 }
 function changeMode(walk) {
   leave();
-  if (!ready || walking === walk) return;
+  if (!ready || (!driving && walking === walk)) return;
+  clearMotion();
   if (walk) {
     if (pos.distanceTo(point(place.position)) < 5 && walkStart(place)) {
       setMode(true);
@@ -497,6 +569,7 @@ function changeMode(walk) {
 }
 function clearMotion() {
   keys.clear();
+  touchBrake = false;
   shiftX = shiftY = touchFlight = 0;
   stick = look = null;
   $('lever').style.transform = '';
@@ -526,8 +599,24 @@ function controls() {
     $('glass').setAttribute('aria-pressed',String(glass));
     dirty=true;
   };
+  $('drive').onclick = () => { if (!driving) startDrive(); };
+  $('freeway').onclick = () => startDrive(3257.23, -2192.51, 2.321);
+  $('brake').onpointerdown = e => {
+    $('brake').setPointerCapture(e.pointerId);
+    touchBrake = true;
+  };
+  $('brake').onlostpointercapture = () => { touchBrake = false; };
   $('walk').onclick = () => changeMode(true);
   $('fly').onclick = () => changeMode(false);
+  $('twilight').onclick=()=>{
+    if(!ready)return;
+    night=!night;
+    lights.setNight(night);
+    $('twilight').setAttribute('aria-pressed',String(night));
+    $('twilight').title=night?'Return to daylight (N)':'Night lighting (N)';
+    renderer.shadowMap.needsUpdate=true;
+    dirty=true;
+  };
   $('reset').onclick = jump;
   $('place').onchange = () => {
     $('place').blur();
@@ -562,9 +651,15 @@ function controls() {
       else enter(selected || surveys.nearest(pos.x,pos.z,.001) || entryIndex.nearest(pos.x,pos.z,9) || surveys.nearest(pos.x,pos.z,9));
     }
     if (k === 'b' && !e.repeat) $('buildings').click();
+    if (k === 'n' && !e.repeat) $('twilight').click();
     if (k === 'r') jump();
     if (k === 'f') changeMode(false);
     if (k === 'g') changeMode(true);
+    if (k === 'v' && !e.repeat && !driving) startDrive();
+    if (driving && k === ' ') {
+      keys.add(k);
+      e.preventDefault();
+    }
     if (
       [
         'w',
@@ -610,7 +705,7 @@ function controls() {
   };
   canvas.onwheel = (e) => {
     e.preventDefault();
-    if (!ready || walking) return;
+    if (!ready || walking || driving) return;
     const floor = ground(pos.x, pos.z);
     pos.y =
       floor +
@@ -654,7 +749,7 @@ function controls() {
     };
     $(id).onlostpointercapture = () => (touchFlight = 0);
     $(id).onclick = (e) => {
-      if (ready && !walking && e.detail === 0) {
+      if (ready && !walking && !driving && e.detail === 0) {
         const h = ground(pos.x, pos.z);
         pos.y = h + clamp(pos.y - h + dir * 10, 3, 3400);
         dirty = true;
@@ -674,6 +769,12 @@ function move(dt) {
   const side = pair('d', 'a') + shiftX,
     forward = pair('w', 's') + shiftY,
     vertical = walking ? 0 : pair('e', 'q') + touchFlight;
+  if (driving) {
+    if ($('directory').open || $('info').open || document.hidden) return;
+    const state = car.step(dt, forward, side, touchBrake || keys.has(' '));
+    driveView(state, dt, look || spin || tilt);
+    return;
+  }
   if (!(side || forward || vertical)) return;
   const terrain = ground(pos.x, pos.z),
     alt = pos.y - terrain;
@@ -724,19 +825,21 @@ function draw(t) {
     sun.position.set(lx + 355, y + 753, lz + 735);
     renderer.shadowMap.needsUpdate = true;
   }
-  const reach = Math.min(5300, 1550 + agl * 1.7);
+  drawLists.update(pos,agl);
+  const reach = Math.min(4850, 640 + agl * 1.5);
   for (const cell of treeCells)
     cell.group.visible = (cell.x - pos.x) ** 2 + (cell.z - pos.z) ** 2 < reach ** 2;
-  scene.fog.density = 0.00052 / (1 + agl / 780);
+  scene.fog.density = (night?.00138:.00088) / (1 + agl / 450);
   if (t - lastTiles > 450) {
     lastTiles = t;
     detail();
   }
+  if (updateHabitat?.(pos)) renderer.shadowMap.needsUpdate=true;
   if (updateForest?.(pos)) renderer.shadowMap.needsUpdate = true;
   if (updateWalls?.(pos)) renderer.shadowMap.needsUpdate = true;
   if (!room || glass || room.type==='survey') renderer.render(scene, camera);
   if (room) room.draw(renderer,camera,yaw,glass);
-  area.draw(!!room);
+  area.draw(!!room || driving);
   dirty = false;
 }
 function tick(t) {

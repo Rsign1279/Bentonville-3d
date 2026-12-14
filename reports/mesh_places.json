@@ -1,0 +1,9 @@
+{
+  "asset": "places",
+  "vertices": 94397,
+  "faces": 150994,
+  "unpaired_edges": 0,
+  "repeated_pairs": 0,
+  "min_area_m2": 0.0002409219741821289,
+  "signed_m3": 3960.384948120211
+}

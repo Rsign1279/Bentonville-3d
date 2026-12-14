@@ -156,8 +156,8 @@ inputs = {
     'vegetation': 'buildings.parquet chm.tif dem.tif dsm.json references/index.json roads.parquet',
     'materials': 'ground8.npz ortho.tif roads.parquet water.parquet landmarks.json dem.tif',
     'depth': 'clarendon_2025.tif community_2025.tif ground8.npz ground32.npz ortho.tif structures.npz modeled.parquet trees.npz dsm.tif',
-    'master': 'standing.npz current_trees.npz bcc8.npz bcc_shell8.npz bcc_site8.npz clarendon8.npz clarendon_roads8.npz clarendon_trim8.npz paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
-    'realtime': 'current_trees.npz bcc.npz bcc_shell.npz bcc_site.npz clarendon.npz clarendon_roads.npz clarendon_trim.npz paving.npz water.npz markings.npz facade_depth.npz infill.npz ground32.npz structures.npz modeled.parquet trees.npz styles.json',
+    'master': 'full_trees.npz understory.npz west8.npz west_ground8.npz west_details8.npz places8.npz streetscape8.npz corridors8.npz standing.npz current_trees.npz bcc8.npz bcc_shell8.npz bcc_site8.npz clarendon8.npz clarendon_roads8.npz clarendon_trim8.npz paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
+    'realtime': 'full_trees.npz grove.npz west.npz west_ground.npz west_details.npz places.npz streetscape.npz corridors.npz current_trees.npz bcc.npz bcc_shell.npz bcc_site.npz clarendon.npz clarendon_roads.npz clarendon_trim.npz paving.npz water.npz markings.npz facade_depth.npz infill.npz ground32.npz structures.npz modeled.parquet trees.npz styles.json',
     'controls': 'ground8.npz ground32.npz structures.npz modeled.parquet routes.npz ortho.tif references/index.json',
 }
 for name in inputs.get(first,'').split():
@@ -286,6 +286,22 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             run_py bcc_site
             run_py clarendon_trim
             run_py refresh
+            if ((offline)); then
+                run_py pass1_references --offline
+                test -s raw/west/383000_4026000.laz || fail 'Missing cached West High 3DEP survey'
+            else
+                run_py pass1_references
+            fi
+            run_py west_cloud
+            run_py west
+            run_py corridors
+            run_py streetscape
+            run_py places
+            run_py drive
+            run_py plantings
+            run_py understory
+            run_py bake_grove
+            run_py tours
             run_py depth
             run_py verify_infill
             run_py ground_visits

@@ -35,7 +35,7 @@ assert sum(o.type=='LIGHT' for o in scene.objects)>=1
 stats=dict(cameras=len(cam),images=len(images),geometry={},trees=0)
 names={'Ground':'ground8','Buildings':'standing','Furniture':'furniture',**{f'Crown {i}':f'tree{i}' for i in range(5)}}
 for key in json.loads((report.parent/'depth.json').read_text()):
-    if key.endswith('8') and key!='paving8': names[key]=key
+    if key.endswith('8') and key not in ('paving8','grove8'): names[key]=key
 names.update(streets8='streets8',paths8='paths8')
 for mesh in bpy.data.meshes:
     if mesh.name.startswith('Canopy sites'):
@@ -64,13 +64,27 @@ for mesh in bpy.data.meshes:
     dig.update(ids.tobytes())
     stats['geometry'][model]=dict(vertices=count,faces=nf,sha256=dig.hexdigest())
 assert len(stats['geometry'])==len(names)
-assert stats['trees']==json.loads((report.parent/'refresh.json').read_text())['forest']['stems']
+plants=json.loads((report.parent/'plantings.json').read_text())
+assert plants['base_stems']==json.loads((report.parent/'refresh.json').read_text())['forest']['stems']
+assert stats['trees']==plants['stems']==plants['base_stems']+plants['added']
+assert plants['added']>0
 for o in scene.objects:
     if o.name.startswith('Canopy sites'):
         assert o.modifiers[0].show_render
         graph=o.modifiers[0].node_group
         proto=next(n for n in graph.nodes if n.type=='OBJECT_INFO').inputs['Object'].default_value
         assert proto and proto.data.name.startswith('Crown')
+sys.path.insert(0,str((folder.parent/'scripts').resolve()))
+import blend_grove
+stats['understory']=blend_grove.verify(folder.parent, reference='--reference' in sys.argv)
+lamps=[o.data for o in scene.objects if o.type=='LIGHT' and o.data.type=='POINT']
+assert len(lamps)==len(json.loads((report.parent/'streetscape.json').read_text())['lights8'])==8
+sun=next(o.data for o in scene.objects if o.type=='LIGHT' and o.data.type=='SUN')
+scene.frame_set(2)
+assert sun.energy<.4 and min(l.energy for l in lamps)>450
+scene.frame_set(1)
+assert sun.energy>5. and max(l.energy for l in lamps)==0.
+stats['night_lamps']=len(lamps)
 print('Verified',len(images),'images',stats['trees'],'tree sites',len(cam),'cameras',flush=True)
 if '--reference' in sys.argv:
     report.write_text(json.dumps(stats,indent=2,sort_keys=True)+'\n')

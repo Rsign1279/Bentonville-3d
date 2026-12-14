@@ -8,6 +8,8 @@ import bpy
 from mathutils import Vector
 import numpy as np
 
+sys.path.insert(0,str(Path('scripts').resolve()))
+import facade_uv
 ROOT=Path('master').resolve()
 FINISH=ROOT/'finishes'
 ORIGIN=np.array([391000.,4025000.,350.])
@@ -80,6 +82,13 @@ def bitmap(tree,path,x,y,srgb=True):
     return node
 
 
+def cycle(socket,day,night,attr='default_value'):
+    for t,value in ((1,day),(2,night)):
+        setattr(socket,attr,value)
+        socket.keyframe_insert(data_path=attr,frame=t)
+    setattr(socket,attr,day)
+
+
 def material(name,code='#b5b5b5',rough=.7,metal=0,tex=None,mask=None,repeat=True,tint=False,bump=0):
     mat=bpy.data.materials.new(name)
     mat.diffuse_color=color(code)
@@ -108,6 +117,24 @@ def material(name,code='#b5b5b5',rough=.7,metal=0,tex=None,mask=None,repeat=True
         if not repeat: m.extension='EXTEND'
         tree.links.new(m.outputs['Color'],p.inputs['Roughness'])
         if tint:tree.links.new(m.outputs['Color'],mix.inputs[0])
+    glass=('glazing' in name.lower() and 'Vehicle' not in name) or name in ('Diffuser','Lamp glass','Window glass')
+    if (tint and mask) or glass:
+        p.inputs['Emission Color'].default_value=color('#ffc37d')
+        strength=p.inputs['Emission Strength']
+        if glass:
+            cycle(strength,0.,6. if name in ('Diffuser','Lamp glass') else .86)
+        else:
+            windows=tree.nodes.new('ShaderNodeMath')
+            windows.operation='LESS_THAN'
+            windows.inputs[1].default_value=.42
+            windows.location=(-670,-100)
+            tree.links.new(m.outputs['Color'],windows.inputs[0])
+            level=tree.nodes.new('ShaderNodeMath')
+            level.operation='MULTIPLY'
+            level.location=(-460,-120)
+            tree.links.new(windows.outputs[0],level.inputs[0])
+            cycle(level.inputs[1],0.,1.25)
+            tree.links.new(level.outputs[0],strength)
     if bump:
         relief=tree.nodes.new('ShaderNodeBump')
         relief.location=(-240,-270)
@@ -120,6 +147,9 @@ def material(name,code='#b5b5b5',rough=.7,metal=0,tex=None,mask=None,repeat=True
             socket=noise.outputs['Fac']
         tree.links.new(socket,relief.inputs['Height'])
         tree.links.new(relief.outputs['Normal'],p.inputs['Normal'])
+    if name=='Porcelain sign':
+        p.inputs['Emission Color'].default_value=color('#ffdfbd')
+        cycle(p.inputs['Emission Strength'],0.,1.8)
     return mat
 
 
@@ -149,7 +179,7 @@ def ground_materials(tiles):
     mats=[]
     for x,y in tiles:
         key=f'{x}_{y}'
-        mats.append(material('ADOP · '+key,'#727657',tex=ROOT/'tiles'/(key+'.jpg'),
+        mats.append(material('USDA NAIP 2025 · '+key,'#727657',tex=ROOT/'tiles'/(key+'.jpg'),
                              mask=ROOT/'tiles'/(key+'_r.png'),repeat=False,bump=.014))
     return mats
 
@@ -174,19 +204,20 @@ def buildings():
     data=np.load('derived/standing.npz')
     v,f,mat,uv,labels=[data[k] for k in ('v','f','mat','uv','labels')]
     mats=ground_materials(np.load('derived/ground8.npz')['tiles'])
+    facade_uv.rechart(v,f,uv,mat,labels,len(mats))
     styles=json.loads(Path('derived/styles.json').read_text())
     kinds={'siding':('siding','#d1c6b4'),'brick':('brick','#bc8166'),
            'industrial':('metal','#b9b6ab'),'sandstone':('concrete','#d4c9b8')}
     for key,style in styles.items():
         kinds[key]=(style['facade'].split('_')[0],style['hex'])
-    colors={'white':'#dddcd2','grey':'#878787','copper':'#794935','silver':'#a3a7a6',
+    colors={'white':'#dddcd2','grey':'#878787','peel':'#c47f77','copper':'#c1c3bd','silver':'#a3a7a6',
             'glass':'#567789','dark':'#494a4b','gravel':'#aa9e8d'}
     for label in labels.tolist():
         if label=='base':
             m=material('Footing','#64564a')
         elif label.startswith('roof_'):
             k=label[5:]
-            m=material('Roof · '+k,colors[k],.24 if k=='glass' else .57,.46 if k in ['silver','copper'] else 0,bump=.018)
+            m=material('Roof · '+k,colors[k],.24 if k=='glass' else .57,.46 if k=='silver' else .23 if k=='copper' else 0,bump=.018)
         elif label in ['walmart_museum','courthouse']:
             m=material('Front · '+label,tex=FINISH/(label+'.png'),repeat=False,bump=.04)
         else:
@@ -197,6 +228,7 @@ def buildings():
         mats.append(m)
     obj=add('Roof survey & envelopes',make_mesh('Buildings',v,f,mats,mat,uv),coll)
     obj['count']=json.loads(Path('reports/refresh.json').read_text())['architecture']['retained']
+    details(extra=True)
     return 'Architecture'
 
 
@@ -235,13 +267,15 @@ def furniture():
     palette=[material('Steel','#2c3839',.38,.6),material('Timber','#94623f'),material('Galvanized','#999a92',.45,.45),
              material('Diffuser','#e8e6cf',.21),material('Rubber','#171a1a'),
              material('Square · bed','#697046',bump=.04),material('Square · coping','#c3bfa9',bump=.012),
-             material('Square · winter profile','#35492e',bump=.05)]
+             material('Square · winter profile','#35492e',bump=.05),
+             material('Signal green','#22604a',.22),material('Signal amber','#7b501f',.22),
+             material('Signal red','#9e3022',.22)]
     add('OSM · street assets',make_mesh('Furniture',data['v'],data['f'],palette,data['mat']),group('03   Streetscape'))
 
 
 def forest():
     trees=group('04   Canopy')
-    data=np.load('derived/current_trees.npz')
+    data=np.load('derived/full_trees.npz')
     points,h,r,c=[data[k] for k in ('v','h','r','c')]
     rng=np.random.default_rng(123)
     species=np.where(c,4,rng.integers(0,4,len(c)))
@@ -316,11 +350,22 @@ def light():
     env.image=bpy.data.images.load(str(FINISH/'ozark.exr'))
     env.location=(-660,290)
     tree.links.new(env.outputs['Color'],tree.nodes['Background'].inputs['Color'])
-    tree.nodes['Background'].inputs['Strength'].default_value=.28
+    cycle(tree.nodes['Background'].inputs['Strength'],.28,.024)
     sun=bpy.data.lights.new('42° elevation','SUN')
-    sun.energy=5.1
+    cycle(sun,5.1,.34,'energy')
     sun.angle=math.radians(.54)
-    sun.color=(1,.88,.72)
+    cycle(sun,(1,.88,.72),(.41,.57,1.),'color')
+    lights=group('09   Mapped streetlights')
+    for i,center in enumerate(json.loads(Path('reports/streetscape.json').read_text())['lights8']):
+        lamp=bpy.data.lights.new(f'Lamp {i+1}','POINT')
+        lamp.color=(1,.63,.29)
+        lamp.shadow_soft_size=.30
+        cycle(lamp,0.,490.,'energy')
+        add(lamp.name,lamp,lights).location=Vector(center)+Vector((.24,.19,-.25))
+    scene.frame_end=2
+    scene.timeline_markers.new('Afternoon',frame=1)
+    scene.timeline_markers.new('Blue hour',frame=2)
+    scene.frame_set(1)
     obj=add('Southwest daylight',sun,scene.collection)
     obj.rotation_euler=Vector((.65,.715,-.87)).to_track_quat('-Z','Y').to_euler()
     obj.location=(0,0,1000)
@@ -342,18 +387,65 @@ def cameras():
         if site['id']=='square': scene.camera=obj
 
 
-def details(roads=False):
+def details(roads=False,extra=False):
     coll=group('06   Streets' if roads else '07   Paths, water and architectural relief')
     names=['streets8'] if roads else ['paths8']+[
         k for k in json.loads(Path('reports/depth.json').read_text()) if k.endswith('8') and k!='paving8']
+    expansion=['corridors8','streetscape8','places8','west_ground8','west8','west_details8']
+    if extra:
+        coll.name='08   Districts & details'
+        names=expansion
+    else:
+        names=[n for n in names if n not in expansion and n!='grove8']
     for key in names:
         with np.load('derived/'+key+'.npz') as src:
             mats=[]
             for label,rgb in zip(src['names'],src['colors']):
                 code='#'+bytes(rgb.astype('uint8')).hex()
                 glossy=str(label).startswith('Water tone') or 'glazing' in str(label).lower()
-                mats.append(material(str(label),code,.19 if glossy else .84,.12 if glossy else 0.))
-            m=make_mesh(key,src['v'],src['f'],mats,src['mat'])
+                if label in ('Canvas','Striped shade'):
+                    mats.append(material(str(label),tex=FINISH/'canvas.png',repeat=False,bump=.003))
+                elif label in ('Shade green','Leaf green','Tip green','Grass bed','Topiary'):
+                    leaf=material(str(label),code,rough=.77,bump=.021)
+                    tree=leaf.node_tree
+                    noise=next(n for n in tree.nodes if n.type=='TEX_NOISE')
+                    geometry=tree.nodes.new('ShaderNodeNewGeometry')
+                    geometry.location=(-1070,-170)
+                    tree.links.new(geometry.outputs['Position'],noise.inputs['Vector'])
+                    noise.inputs['Scale'].default_value=14 if label=='Grass bed' else 6.
+                    ramp=tree.nodes.new('ShaderNodeValToRGB')
+                    ramp.location=(-420,260)
+                    for e,bound,factor in zip(ramp.color_ramp.elements,(.28,.73),(.32,1.58)):
+                        e.position=bound
+                        e.color=tuple(c*factor for c in color(code)[:3])+(1.,)
+                    tree.links.new(noise.outputs['Fac'],ramp.inputs[0])
+                    tree.links.new(ramp.outputs['Color'],tree.nodes['Principled BSDF'].inputs['Base Color'])
+                    mats.append(leaf)
+                elif label in ('West roof','West terrain'):
+                    mats.append(material(str(label),tex=FINISH/'west.jpg',repeat=False,bump=.012))
+                elif label=='West walls':
+                    mats.append(material(str(label),code,tex=FINISH/'brick.jpg',mask=FINISH/'brick_r.png',tint=True,bump=.046))
+                elif label=='Infill walls':
+                    mats.append(material(str(label),code,tex=FINISH/'siding.jpg',mask=FINISH/'siding_r.png',tint=True,bump=.05))
+                else:
+                    mats.append(material(str(label),code,.19 if glossy else .84,.12 if glossy else 0.))
+            coords=None
+            if key=='facade_depth8':
+                tex=facade_uv.canvas(src['v'],json.loads(Path('reports/facade_depth.json').read_text()))
+                coords=tex[src['f']]
+            if key in ('west8','west_ground8'):
+                vertices,faces=src['v'],src['f']
+                coords=((vertices[:,:2]+[7896.,-1144.])/960.)[faces]
+                if key=='west8':
+                    select=src['mat']==2
+                    uv=facade_uv.chart(vertices,faces[select],63.799)
+                    uv[:,1]=1.-uv[:,1]
+                    coords[select]=uv[faces[select]]
+            if key=='infill8':
+                tex=facade_uv.chart(src['v'],src['f'])
+                tex[:,1]=1.-tex[:,1]
+                coords=tex[src['f']]
+            m=make_mesh(key,src['v'],src['f'],mats,src['mat'],coords)
             add(key[:-1].replace('_',' ').title(),m,coll)
 
 
@@ -371,6 +463,8 @@ def main():
     guides()
     furniture()
     forest()
+    import blend_grove
+    blend_grove.build()
     light()
     cameras()
     for screen in bpy.data.screens:

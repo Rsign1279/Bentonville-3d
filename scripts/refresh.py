@@ -20,8 +20,20 @@ def architecture():
         assert np.all(((f<first)|(f>=last))==keep[:,None])
         tri=f[keep]
         tri[tri>=last]-=last-first
+        # The red roof of Peel Mansion is distinct from the dark roof
+        # on the Compton building. Preserve the survey's original indexing.
+        row=base[base.identifier=='w1002587034'].iloc[0]
+        materials=data['mat'].copy()
+        labels=data['labels'].tolist()
+        start=int(row.v0)
+        stop=start+int(row.n_roof)
+        k=len(np.load('derived/ground8.npz')['tiles'])
+        red=(f[:,0]>=start)&(f[:,0]<stop)&(materials==k+labels.index('roof_dark'))
+        assert red.sum()==2052
+        materials[red]=k+len(labels)
+        labels.append('roof_peel')
         np.savez('derived/standing.npz',v=np.concatenate([v[:first],v[last:]]),f=tri,
-                 mat=data['mat'][keep],uv=data['uv'][keep],labels=data['labels'])
+                 mat=materials[keep],uv=data['uv'][keep],labels=np.asarray(labels))
     check('standing')
     return dict(original_count=len(base),retained=len(base)-1,removed=BCC)
 

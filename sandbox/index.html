@@ -571,7 +571,38 @@
       #leave {flex:1}
       #aerial {width:100%;margin-top:7px;border-radius:9px;border:1px solid var(--line);padding:8px;font-size:12px}
       #aerial:hover {background:#ffffff15}
-      .indoors .modes, .indoors .hints {display:none}
+      .indoors .modes, .indoors .hints, .driving #context {display:none}
+      #roadInfo {
+        width: min(358px, calc(100vw - 36px)); gap: 12px;
+        pointer-events: auto; padding: 8px 9px 8px 15px;
+      }
+      #roadInfo .data {display:flex; align-items:baseline; gap:5px; white-space:nowrap;}
+      #mph {font-size:21px; color:var(--accent); font-weight:500; min-width:1.2em; text-align:right}
+      #roadInfo .caption {font-size:10px;letter-spacing:.6px}
+      #roadName {
+        flex: 1; min-width:0; border-left:1px solid var(--line); padding-left:12px;
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px;
+      }
+      #freeway {font-size:12px; border:1px solid var(--line); padding:8px 10px; border-radius:10px}
+      #freeway svg {width:14px;height:14px}
+      #freeway:hover {background:#ffffff17}
+      #brake {display:none; touch-action:none; width:54px; height:54px; font-size:12px}
+      #brake:active {color:#19231e;background:var(--accent)}
+      @media (pointer:coarse), (max-width:860px) {
+        #brake {display:inline-flex}
+        .driving .controls {bottom:calc(var(--space) + 30px)}
+        #roadInfo {margin-bottom:20px}
+      }
+      @media(max-width:520px) {
+        .modes svg {display:none}
+        .modes button {padding:0 9px}
+        #roadInfo {position:fixed;bottom:calc(100% + 34px);left:calc(50% - 22px);transform:translateX(-50%);margin:0}
+        .driving #msg {bottom:194px; width:max-content}
+      }
+      @media(max-width:365px) {
+        .modes button {padding:0 7px}
+        #brake {width:42px;height:48px;font-size:11px}
+      }
       @media(max-width:730px), (max-height:550px) {
         #inside {top:calc(var(--space) + 110px); width:205px; padding:10px 12px;}
         #plan {width:79px;height:79px}
@@ -615,6 +646,10 @@
       #directory .caption {color:var(--accent);margin:14px 0 6px}
       #directory p {margin:8px 0}
       @media (max-width:375px) {.tools button{width:32px} .brand{padding:0 9px}.brand .emblem{display:none}}
+      #twilight[aria-pressed="true"] {background:#ffda96;color:#253041;border-radius:50%}
+      @media (max-width: 840px) and (min-width:731px) {#jump{max-width:245px}}
+      @media (max-width: 430px) {.tools button{width:33px} .brand .emblem{display:none}}
+      @media (max-width: 360px) {.tools button{width:30px} .brand b{font-size:15px}}
     </style>
   </head>
   <body>
@@ -642,6 +677,9 @@
         <select id="place" aria-label="Jump to a landmark" disabled></select
       ></label>
       <div class="row glass tools">
+        <button id="twilight" aria-label="Night lighting" title="Night lighting (N)" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
+        </button>
         <button id="buildings" title="Find a building (B)" aria-label="Find a building" disabled>
           <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h9v18M14 9h5v12M8.5 7h2M8.5 11h2M8.5 15h2"/></svg>
         </button>
@@ -677,6 +715,7 @@
         </div>
       </div>
       <div id="joy"><div id="lever"></div></div>
+      <button id="brake" class="glass" title="Hold to brake" hidden>Brake</button>
       <div class="row glass" id="rise">
         <button id="up" title="Ascend (E)" aria-label="Ascend">
           <svg viewBox="0 0 24 24"><path d="M5 14 12 7l7 7" /></svg></button
@@ -686,6 +725,13 @@
       </div>
     </footer>
     <section class="controls">
+      <div class="glass row" id="roadInfo" hidden>
+        <div class="data"><b id="mph">0</b><span class="caption">MPH</span></div>
+        <span id="roadName"></span>
+        <button id="freeway" title="Start southbound on I-49" aria-label="Drive south on I-49">
+          I-49<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </button>
+      </div>
       <div class="glass row modes">
         <button id="fly" class="active" aria-pressed="true">
           <svg viewBox="0 0 24 24">
@@ -699,8 +745,17 @@
             <path d="m6 13 2-4 5-1 3 4 3 1m-6-5-2 7 4 2 2 5m-5-11-2 7-5 3" /></svg
           >Walk
         </button>
+        <button id="drive" aria-pressed="false" title="Drive the nearest street (V)">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10 5.4 5h13.2l2.4 5m-18 0h18v7H3zm3 3h2m8 0h2M5 17v2m14-2v2M1 9h2m18 0h2"/>
+          </svg>Drive
+        </button>
       </div>
-      <div class="hints">
+      <div class="hints" id="roadHints" hidden>
+        <span><kbd>W S</kbd>Drive / reverse</span><span><kbd>A D</kbd>Turn</span>
+        <span><kbd>Space</kbd>Brake</span><span><kbd>Drag</kbd>Look</span>
+      </div>
+      <div class="hints" id="normalHints">
         <span><kbd>W A S D</kbd>Move</span><span><kbd>Drag</kbd>Look</span
         ><span id="vertical"><kbd>Q E</kbd>Height</span><span><kbd>Click</kbd>Dimensions</span>
       </div>
@@ -805,6 +860,10 @@
           <dd>Exit or Escape</dd>
         </div>
         <div>
+          <dt>Day / night</dt>
+          <dd>Moon icon or <kbd>N</kbd></dd>
+        </div>
+        <div>
           <dt>Look around</dt>
           <dd>Drag or use arrow keys</dd>
         </div>
@@ -821,14 +880,19 @@
           <dd>Hold <kbd>Shift</kbd></dd>
         </div>
         <div>
-          <dt>Fly / walk</dt>
-          <dd><kbd>F</kbd> <kbd>G</kbd></dd>
+          <dt>Fly / walk / drive</dt>
+          <dd><kbd>F</kbd> <kbd>G</kbd> <kbd>V</kbd></dd>
         </div>
         <div>
           <dt>Reset selected view</dt>
           <dd><kbd>R</kbd></dd>
         </div>
       </dl>
+      <p>
+        Drive follows mapped streets. Use W and S to drive or reverse, A and D to choose a turn,
+        and Space to brake. On touchscreens, use the stick and Brake. Tap I-49 to start on the
+        interstate. Reverse out of dead ends or pick another destination.
+      </p>
       <p>
         Height is above the modeled ground. This is a partial outdoor reconstruction. Interiors show the modeled shell with a walkable plane. Some buildings and street features are missing. The walk camera follows the paving and steps. Trees and small street fixtures do not
         block movement.

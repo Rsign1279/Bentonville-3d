@@ -4,6 +4,15 @@ import numpy as np
 BAY, COURSE = 3.8, 3.3
 
 
+def canvas(v,report):
+    """Along-wall coordinate for a striped awning and its vertical valance."""
+    start=np.array([553.832201,936.380731])
+    axis=np.array([553.647750,961.789738])-start
+    s=(v[:,:2]-start)@(axis/np.linalg.norm(axis))
+    lo,hi=report['awning']['span_m']
+    return np.column_stack([np.clip((s-lo)/(hi-lo),0.,1.),np.full(len(v),.5)])
+
+
 def repeats(lengths):
     """Mirror whole bays at corners so an indexed ring closes with no UV seam.
 

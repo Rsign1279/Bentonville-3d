@@ -10,15 +10,17 @@ The viewer selects by distance from the camera to an approximate crown center, 4
 
 | Detail | Selection | Broadleaf triangles per tree | Needleleaf triangles per tree |
 | --- | --- | ---: | ---: |
-| Near | Closest 80 sites inside 65 m | 4,456 | 4,212 |
+| Near | Closest 44 sites inside 65 m | 4,456 | 4,212 |
 | Medium | Remaining selected sites inside 205 m | 572 | 640 |
 | Far | All other sites | Original GLB geometry | Original GLB geometry |
 
-The two enhanced levels together allow up to 600 sites and eight instanced draws, with each selected site removed from both original trunk and canopy draws. Distant batches retain their spatial culling. A fixed seed per prototype controls the branch layout and the asymmetry of individual foliage clusters.
+The two enhanced levels together allow up to 260 sites and eight instanced draws, with each selected site removed from both original trunk and canopy draws. Distant batches retain their spatial culling. A fixed seed per prototype controls the branch layout and the asymmetry of individual foliage clusters.
 
 Each branch is a tapered, capped solid with a ring at either end. The broadleaf forms use forked branching and layered crowns. Needleleaf forms use whorls that taper toward the leader. Individual foliage masses are closed three-dimensional shells. Neighboring parts overlap at joints so they stay attached. The parts are separate solids in one mesh per prototype.
 
-## Checks on the delivered GLB
+Far trees use 256 m cells with a 227 m bounding sphere. The horizontal center range is 640 m plus 1.5 times the height above ground, capped at 4,850 m. Beyond this distance the base photograph still shows the canopy. [Visibility tests](../sandbox/check_visibility.mjs) verify the tree transforms, cell bounds and tree promotion at 99 camera positions in the current 115,000-instance build.
+
+## Earlier prototype validation
 
 A Node test loaded the city with Three.js, applied the viewer's tree batching and tested the eight enhanced prototypes. Each component had oppositely paired directed edges, positive signed volume and nonzero depth. Triangle intersection and containment tests linked all components to the stem in each prototype. The maximum radius agreed with one unit to within 0.000001. The highest vertex reached one unit and the lowest lay below ground.
 

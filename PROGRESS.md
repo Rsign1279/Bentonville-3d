@@ -150,3 +150,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Review the new camera views, fine-tune materials and finish the Blender, GLB and viewer builds.
 
 **Next** · Repeat browser controls, render checks, matched frame measurements, GitHub verification and portable package checks.
+
+### 19 · Integrated master, GLB and interactive city
+
+**Completed** · Reopened the linked Blender project with factory settings and compared its saved faces to the generated data. Verified 319 images, 115,000 tree placements, nine ground-cover variants, eight lamp positions and separate day and night frames. The GLB has 82,443 closed components before instancing and 312,435 measured parts after expansion. Verified 17,412 sandbox shells and 1,955 ground visits, including the West High terrain and entry. Both packaged and served viewers reconstructed the 92,585,668-byte export. The new driving, habitat, selection and camera tests passed. Updated the museum frontage using the October 2026 photograph and corrected the Peel Mansion and Crystal Bridges roof colors.
+
+**In progress** · Capture final images, review day and night views, repeat desktop and touch navigation on the final export and measure frame times in the same browser as phase 17.
+
+**Next** · Regenerate both galleries, finalize the evidence and documentation, push, then independently verify the remote checkout, regenerated browser files and downloads.

@@ -42,6 +42,7 @@ export function cladding(root, T, ground) {
       roughness,
       metalness: roughness < 0.4 ? 0.28 : 0.04,
     });
+    if(roughness<0.4)material.name='Window glass';
     const block = new T.InstancedMesh(new T.BoxGeometry(), material, limit);
     block.castShadow = true;
     block.receiveShadow = true;
@@ -79,7 +80,7 @@ export function cladding(root, T, ground) {
         for (const wall of bin) {
           const [x, z, u, v, len, yl, yr] = wall;
           const dist = Math.hypot(x + u * len * 0.5 - cx, z + v * len * 0.5 - cz, cy - yl);
-          if (dist < 242 + len * 0.5) edges.push({ dist, wall });
+          if (dist < 165 + len * 0.5) edges.push({ dist, wall });
         }
       }
     edges.sort((a, b) => a.dist - b.dist);

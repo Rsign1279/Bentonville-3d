@@ -14,6 +14,7 @@ import trimesh
 from ground import ground
 from limits import ORIGIN
 import street_assets
+import facade_uv
 
 TARGET = Path("realtime/Bentonville.glb")
 PITCH = 32
@@ -322,26 +323,33 @@ def buildings(model, imagery, table):
             xy,cap,side=cap_mesh(geom)
             section=np.column_stack((np.tile(xy,(2,1)),np.repeat([lo,hi],len(xy))))
         mat,uv = imagery.roof(xy+ORIGIN[:2])
-        group = groups.setdefault(mat,dict(pos=[],uv=[],color=[],roof=[],wall=[],n=0))
+        group = groups.setdefault(mat,dict(pos=[],uv=[],kind=[],grade=[],roof=[],wall=[],n=0))
         group["pos"].append(section)
         group["uv"].append(np.tile(uv,(2,1)))
-        group["color"].append(np.tile(facade(info.type),(2*len(xy),1)))
+        family = 1 if info.type in ('retail','hotel','commercial','school','apartments','church','office') else (
+            2 if info.type in ('industrial','hangar','warehouse') else
+            3 if geom.area>850 else 0)
+        group["kind"].append(np.full(len(side),family,dtype=np.uint8))
+        group["grade"].append(np.full(len(section),info.grade_z-ORIGIN[2]))
         group["roof"].append(cap+group["n"])
         group["wall"].append(side+group["n"])
         group["n"] += 2*len(xy)
     imagery.finish()
-    masonry = model.material("Facade and footing",(255,255,255),rough=.87)
+    masonry = [model.cladding("Facade and footing",rgb,finish) for finish,rgb in [
+        ("siding",(234,225,209)),("brick",(211,157,125)),("metal",(187,203,206)),("concrete",(214,202,186))]]
     triangles = 0
     for key,g in groups.items():
         pos = np.vstack(g["pos"])
         roof,wall = np.vstack(g["roof"]),np.vstack(g["wall"])
         triangles += len(roof)+len(wall)
-        color = (np.vstack(g["color"])/255.)**2.2
+        kind = np.concatenate(g["kind"])
         mat = imagery.materials[key] if key<0 else key
         upper = model.primitive(pos,roof,mat,np.vstack(g["uv"]))
-        sides = dict(attributes=dict(POSITION=upper["attributes"]["POSITION"],COLOR_0=model.array(color)),
-                     indices=model.array(wall,index=True),material=masonry, mode=4)
-        model.add(f"Buildings {mat}",[upper,sides],"buildings")
+        tex=facade_uv.chart(pos,wall,np.concatenate(g["grade"]))
+        attrs=dict(POSITION=upper["attributes"]["POSITION"],TEXCOORD_0=model.array(tex))
+        sides=[dict(attributes=attrs,indices=model.array(wall[kind==i],index=True),material=masonry[i],mode=4)
+               for i in np.unique(kind)]
+        model.add(f"Buildings {mat}",[upper,*sides],"buildings")
     return dict(buildings=len(active)+selected.sum().item(), footprint_rows=len(table),
                 landmark_solids=len(special),landmark_triangles=sum(special.values()),special=special,
                 building_triangles=triangles+sum(special.values()),
@@ -357,7 +365,9 @@ def furniture(model):
         ("Powder coat",(61,69,65),.45,.65), ("Timber",(151,97,64),0.,.84),
         ("Galvanized steel",(164,174,175),.67,.51), ("Lamp glass",(223,220,178),0.,.22),
         ("Black housing",(33,36,36),.19,.72), ("Square bed",(105,112,70),0.,.76),
-        ("Fountain rim",(195,191,169),0.,.67), ("Winter profile",(53,73,46),0.,.75))):
+        ("Fountain rim",(195,191,169),0.,.67), ("Winter profile",(53,73,46),0.,.75),
+        ("Signal green",(34,96,74),0.,.22), ("Signal amber",(123,80,31),0.,.22),
+        ("Signal red",(158,48,34),0.,.22))):
         pts,tri,_ = subset(v,f[mat==index])
         items.append(model.primitive(pts,tri,model.material(name,rgb,rough,metal)))
     model.add("Street assets",items,"furniture")
@@ -365,7 +375,7 @@ def furniture(model):
 
 
 def trees(model):
-    with np.load("derived/current_trees.npz") as data:
+    with np.load("derived/full_trees.npz") as data:
         xy,h = data["v"][:,:2].astype(float),data["h"].ravel().astype(float)
         r,c = data["r"].ravel(),data["c"].ravel()
     assert len(xy)==len(h) and np.isfinite(h).all() and h.min()>0
@@ -398,11 +408,13 @@ def trees(model):
             crown = trimesh.creation.cone(radius=1,height=.82,sections=8)
             crown.apply_translation([0,0,.18])
         else:
-            crown = trimesh.creation.icosphere(subdivisions=0)
+            crown = trimesh.creation.icosphere(subdivisions=1)
+            crown.vertices *= np.random.default_rng(569+typ).uniform(.82,1.11,(len(crown.vertices),1))
             crown.apply_scale([1.,1.,.39/np.max(crown.vertices[:,2])])
             crown.apply_translation([0,0,.61])
         leaf = model.material("Needleleaf" if typ==3 else f"Broadleaf {typ+1}",color,rough=.94)
-        components = [model.primitive(np.asarray(part.vertices),np.asarray(part.faces),mat)
+        components = [model.primitive(np.asarray(part.vertices),np.asarray(part.faces),mat,
+                                    normals=part.vertex_normals if mat==leaf else None)
                       for part,mat in ((trunk,bark),(crown,leaf))]
         attrib = dict(TRANSLATION=model.array(yup(pos[select])),SCALE=model.array(np.column_stack((r[select],h[select],r[select]))))
         model.add(f"Canopy {typ+1}",components,"trees",extensions={INSTANCE:dict(attributes=attrib)})
@@ -414,8 +426,9 @@ def landmarks(model,rows,styles):
     with np.load("derived/structures.npz") as data:
         v,f,mat,uv,labels = (data[k] for k in ("v","f","mat","uv","labels"))
     roof = dict(grey=(138,142,145), dark=(74,73,70), silver=(188,194,194),
-                copper=(141,85,58), white=(222,222,216), gravel=(176,170,161), glass=(105,142,157))
+                peel=(196,127,119), copper=(193,195,189), white=(222,222,216), gravel=(176,170,161), glass=(105,142,157))
     tile_count = len(np.load("derived/ground32.npz")["tiles"])
+    facade_uv.rechart(v,f,uv,mat,labels,tile_count)
     limits = np.maximum.accumulate(f[:,0])
     materials = {}
     counts = {}
@@ -434,6 +447,8 @@ def landmarks(model,rows,styles):
         for idx in np.unique(mat[a:b]):
             assert idx>=tile_count
             label = str(labels[idx-tile_count])
+            if row.identifier=='w1002587034' and label=='roof_dark':
+                label='roof_peel'
             selected = mat[a:b]==idx
             face = triangles[selected]
             custom = label in ("courthouse","walmart_museum")
@@ -455,7 +470,7 @@ def landmarks(model,rows,styles):
                     finish = style["facade"].split("_")[0]
                     materials[label] = model.cladding(label,rgb,finish)
                 else:
-                    materials[label] = model.material(label,rgb,.42 if is_metal else .84,.48 if is_metal else 0,pixels)
+                    materials[label] = model.material(label,rgb,.42 if is_metal else .84,.23 if label=="roof_copper" else .48 if is_metal else 0,pixels)
             if custom or panel:
                 xyz = points[face].reshape(-1,3)
                 tex = uv[a:b][selected].reshape(-1,2).copy()
@@ -468,7 +483,9 @@ def landmarks(model,rows,styles):
                     scale=tex[floor,1]/(old_z[floor]-(row.grade_z-ORIGIN[2]))
                     tex[floor,1]+=(xyz[floor,2]-old_z[floor])*scale
                 tex[:,1] = 1-tex[:,1]
-                components.append(model.primitive(xyz,np.arange(len(xyz)).reshape(-1,3),materials[label],tex,repeat=True))
+                # Index the joined position and UV tuples. Keep discontinuities at seams.
+                chart,remap=np.unique(np.column_stack([xyz,tex]),axis=0,return_inverse=True)
+                components.append(model.primitive(chart[:,:3],remap.reshape(-1,3),materials[label],chart[:,3:],repeat=True))
             else:
                 xyz,tri,_ = subset(points,face)
                 components.append(model.primitive(xyz,tri,materials[label]))
@@ -489,9 +506,15 @@ def main():
     from depth import layers, pack
     report['added_layers']={key:pack(model,key) for key in layers()}
     report['buildings_before_infill']=report['buildings']
-    for layer in ('infill','bcc_shell','clarendon'):
+    for layer in ('infill','bcc_shell','clarendon','west'):
         report['buildings']+=report['added_layers'][layer]['solids']
         report['building_triangles']+=report['added_layers'][layer]['triangles']
+    report['outlying_buildings']=report['added_layers']['west']['solids']
+    report['city_buildings']=report['buildings']-report['outlying_buildings']
+    model.doc['extras']['lamp_centres_ENU_m']=json.loads(Path('reports/streetscape.json').read_text())['lights']
+    for m in model.doc['materials']:
+        if m['name'] in ('Lamp glass','Diffuser'):
+            m['emissiveFactor']=[.45,.35,.19]
     print(report,flush=True)
     TARGET.parent.mkdir(exist_ok=True)
     temp = Path("derived/Bentonville.candidate.glb")

@@ -420,8 +420,8 @@
     {
       "posting_m": 32,
       "solids": 3626,
-      "triangles": 103508,
-      "vertices": 58910,
+      "triangles": 193028,
+      "vertices": 103670,
       "minimum_xyz_span_m": [
         0.01397705078125,
         0.013916015625,
@@ -500,8 +500,8 @@
     {
       "posting_m": 8,
       "solids": 3626,
-      "triangles": 114280,
-      "vertices": 64296,
+      "triangles": 561880,
+      "vertices": 288096,
       "minimum_xyz_span_m": [
         0.01397705078125,
         0.013916015625,

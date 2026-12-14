@@ -5,7 +5,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-LAYERS=('paving','water','markings','facade_depth','infill','bcc_shell','bcc','bcc_site','clarendon','clarendon_roads','clarendon_trim')
+LAYERS=('paving','water','markings','facade_depth','infill','bcc_shell','bcc','bcc_site','clarendon','clarendon_roads','clarendon_trim','corridors','streetscape','places','west_ground','west','west_details','grove')
 
 
 def layers():
@@ -32,7 +32,30 @@ def pack(model,key):
     mats=[]
     for name,rgb in zip(names,colors):
         reflect=name.startswith('Water tone') or 'glazing' in name.lower()
-        mats.append(model.material(name,rgb,.19 if reflect else .84,.12 if reflect else 0.))
+        if name in ('Canvas','Striped shade'):
+            from PIL import Image
+            if not hasattr(model,'canvas'):
+                with Image.open('master/finishes/canvas.png') as image:
+                    model.canvas=model.material('Striped canvas',(255,255,255),pixels=np.asarray(image))
+            # Two independent GLB primitives share the same sheet and
+            # position accessor. Give each a distinct named material.
+            if name=='Canvas':
+                mats.append(model.canvas)
+            else:
+                mats.append(model.append('materials',dict(model.doc['materials'][model.canvas],name=name)))
+        elif name in ('West terrain','West roof'):
+            if not hasattr(model,'west_image'):
+                from PIL import Image
+                with Image.open('master/finishes/west.jpg') as im:
+                    model.west_image=model.material('West campus · USDA NAIP 2025',(255,255,255),
+                        pixels=np.array(im.convert('RGB').resize((1024,1024),Image.Resampling.LANCZOS)))
+            mats.append(model.west_image)
+        elif name=='West walls':
+            mats.append(model.cladding(name,rgb,'brick'))
+        elif name=='Infill walls':
+            mats.append(model.cladding(name,(232,221,207),'siding'))
+        else:
+            mats.append(model.material(name,rgb,.19 if reflect else .84,.12 if reflect else 0.))
     edges=f.ravel()
     graph=coo_matrix((np.ones(len(edges),dtype='uint8'),(edges,np.roll(f,-1,axis=1).ravel())),shape=(len(v),len(v)))
     n,labels=connected_components(graph,directed=False)
@@ -55,8 +78,22 @@ def pack(model,key):
         idx,faces=np.unique(a.ravel(),return_inverse=True)
         faces=faces.reshape(-1,3)
         pos=model.array(v[idx][:,[0,2,1]]*[1.,1.,-1.])
-        parts=[dict(attributes=dict(POSITION=pos),indices=model.array(faces[m==i],index=True),
-                    material=mats[i],mode=4) for i in np.unique(m)]
+        parts=[]
+        for i in np.unique(m):
+            attrs=dict(POSITION=pos)
+            if names[i] in ('Canvas','Striped shade'):
+                from facade_uv import canvas
+                attrs['TEXCOORD_0']=model.array(canvas(v[idx],json.loads(Path('reports/facade_depth.json').read_text())))
+            if names[i] in ('West terrain','West roof'):
+                xy=(v[idx,:2]+[7896.,-1144.])/960.
+                assert xy.min()>=-.001 and xy.max()<=1.001
+                xy[:,1]=1.-xy[:,1]
+                attrs['TEXCOORD_0']=model.array(np.clip(xy,0,1))
+            if names[i] in ('Infill walls','West walls'):
+                from facade_uv import chart
+                attrs['TEXCOORD_0']=model.array(chart(v[idx],faces[m==i],63.654 if key=='west' else None))
+            parts.append(dict(attributes=attrs,indices=model.array(faces[m==i],index=True),
+                              material=mats[i],mode=4))
         model.add(key+' '+str(part+1),parts,key)
     return dict(solids=int(n),triangles=len(f),batches=int(chunk+1))
 

@@ -21,6 +21,10 @@ The page includes the city model and works offline. Give it a moment to load.
 Choose a place from the menu at the top. Select Walk to explore at street level or
 Fly for an aerial view. Drag to look around. Move with WASD or the touch joystick.
 In flight, use Q to descend and E to climb. Press R to reset the selected view.
+Choose Drive or press V near a mapped city street. Use W and S to drive and
+reverse, A and D to choose turns, and Space to brake. Press N for night lighting.
+For Bentonville West High School, select its campus from the destination menu.
+This separate site in Centerton is outside the city. Use Walk or Fly there.
 Select a building and choose Enter building. Use Exit or Escape to return.
 The interiors show walkable shells. Real rooms and private layouts are unknown.
 Use the building icon or B to visit by number or enter the nearest building.
@@ -30,7 +34,7 @@ The four city projects listed for 2027 are estimates. Aerial photography is from
 Click or tap a modeled part to inspect its dimensions in meters.
 
 The dimensions describe the model. Some details are approximate or missing.
-See SOURCES.md for credits and data rights.
+See SOURCES.md and CREDITS.md for data rights and photographic references.
 
 If your device limits local HTML, see the local server guide at
 https://github.com/Rsign1279/Bentonville-3d/tree/main/sandbox
@@ -54,13 +58,33 @@ def check(label, cfg, expected):
     coverage=json.loads((ROOT/'reports/coverage.json').read_bytes())['footprints']
     if (cfg['survey']!=records or len(records)!=coverage['unknown']+1 or
             len(records)!=rooms['siteVisits'] or rooms['sha256']!=digest or
-            rooms['buildings']!=coverage['solid_count'] or rooms['failures']):
+            rooms['cityBuildings']!=coverage['solid_count'] or rooms['cityBuildings']!=17411 or
+            rooms['westBuildings']!=1 or rooms['tally']['west']!=1 or
+            rooms['buildings']!=rooms['cityBuildings']+rooms['westBuildings'] or
+            rooms['steps']!=2*rooms['buildings'] or rooms['failures']):
         raise ValueError(f'{label} visit records disagree with the saved model')
     places = [p['id'] for p in cfg['sites'] if p['view'] == 'aerial']
     if len(cfg['plat']['lots'])!=74 or len(cfg['changes'])!=12:
         raise ValueError('Missing update records')
     if len(places) != 32 or len(set(places)) != 32:
         raise ValueError(f'{label} needs 32 unique aerial destinations')
+    tours = [p['id'] for p in cfg['tours']]
+    if 'tour_west' not in tours or len(set(places+tours)) != len(places)+len(tours):
+        raise ValueError(f'{label} needs distinct tour destinations including West High')
+    west = next(p for p in cfg['tours'] if p['id']=='tour_west')
+    east, north, _ = west['target']
+    if not (-7896 <= east <= -6936 and 1144 <= north <= 2104):
+        raise ValueError(f'{label} West High camera points outside its terrain')
+    for key, filename in [('sites','cameras'), ('tours','tours'), ('drive','drive'), ('changes','changes')]:
+        if cfg[key] != json.loads((ROOT / 'reports' / (filename+'.json')).read_bytes()):
+            raise ValueError(f'{label} has stale {key} data')
+    if cfg['lights'] != json.loads((ROOT / 'reports/streetscape.json').read_bytes())['lights']:
+        raise ValueError(f'{label} street lighting differs from the saved inventory')
+    if base64.b64decode(cfg['habitat'], validate=True) != (ROOT / 'reports/habitat.bin').read_bytes():
+        raise ValueError(f'{label} planting data differs from the saved inventory')
+    for source in ('CREDITS.md','SOURCES.md'):
+        if (ROOT / source).read_bytes().decode('utf-8') not in cfg['credit']:
+            raise ValueError(f'{label} needs current {source}')
     offline = label == 'portable'
     if offline and len(cfg['blobs']) != count:
         raise ValueError('Missing embedded chunks')
@@ -76,7 +100,7 @@ def check(label, cfg, expected):
         h.update(raw)
     if (total, h.hexdigest()) != (size, digest):
         raise ValueError(f'{label} reconstructed GLB differs from the original')
-    print(f'{label} verified {count} gzip chunks, {total} bytes, {len(places)} destinations, SHA-256 {digest}')
+    print(f'{label} verified {count} gzip chunks, {total} bytes, {len(places)} aerial destinations and {len(tours)} tours, SHA-256 {digest}')
 
 
 def main():
@@ -92,7 +116,9 @@ def main():
         raise ValueError('Inconsistent camera metadata between builds')
     check('served', served, report)
     check('portable', portable, report)
-    members = {HTML.name: html, 'START HERE.txt': GUIDE.encode(), 'SOURCES.md': (ROOT / 'SOURCES.md').read_bytes()}
+    members = {HTML.name: html, 'START HERE.txt': GUIDE.encode(),
+               'SOURCES.md': (ROOT / 'SOURCES.md').read_bytes(),
+               'CREDITS.md': (ROOT / 'CREDITS.md').read_bytes()}
     with tempfile.TemporaryDirectory(dir=ARCHIVE.parent) as folder:
         staged = Path(folder) / ARCHIVE.name
         with zipfile.ZipFile(staged, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=3) as z:
