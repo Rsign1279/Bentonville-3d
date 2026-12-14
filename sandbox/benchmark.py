@@ -4,7 +4,8 @@ import os,sys,json,threading,statistics,math,time,hashlib,shutil
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 os.chdir(Path(__file__).resolve().parents[1])
-out=Path('docs/realism')
+indoor_revision=os.environ.get('INDOOR_REVISION')=='1'
+out=Path('docs/inside/exterior' if indoor_revision else 'docs/realism')
 out.mkdir(exist_ok=True)
 stage=sys.argv[1]
 assert stage in ('before','after')
@@ -92,7 +93,7 @@ with sync_playwright() as pw:
         page.screenshot(path=out/'square_night.jpg',quality=92)
     assert not errors,errors
     report['median_ms']=statistics.median(x for c in report['camera'].values() for x in c['times'])
-    Path('reports/benchmark_'+stage+'.json').write_text(json.dumps(report,indent=2)+'\n')
+    Path(('reports/exterior_' if indoor_revision else 'reports/benchmark_')+stage+'.json').write_text(json.dumps(report,indent=2)+'\n')
     print('PASS',stage,report['median_ms'],flush=True)
     browser.close()
 server.shutdown()

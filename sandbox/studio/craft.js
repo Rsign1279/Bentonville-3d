@@ -169,16 +169,17 @@ function shader(mat,kind,s){
  mat.customProgramCacheKey=()=>kind+' '+[s.w,s.d,s.h].join('/');
 }
 export function craft(s,{exporting=false,detail=true}={}){
- const root=new T.Group(),actors=[],bins=new Map(),materials=new Map();
+ const root=new T.Group(),actors=[],joints=[],bins=new Map(),materials=new Map();
  const floor=floorMap(s,exporting||detail),signs=lettering(s);
  for(const item of s.items){
-   const k=item.actor>=0?'visitor'+item.actor:item.type==='sign'?'Lettering':item.mat;
+   const k=item.actor>=0?'visitor'+item.actor+(!exporting&&item.joint?item.joint.key:''):item.type==='sign'?'Lettering':item.mat;
    if(!bins.has(k))bins.set(k,[]);
    bins.get(k).push(item);
  }
  for(const [key,items] of bins){
    const actor=items[0].actor,kind=actor<0?key:'plain';
-   const origin=actor<0?[0,0,0]:s.actors[actor].p;
+   const joint=!exporting&&items[0].joint;
+   const origin=joint?joint.p:actor<0?[0,0,0]:s.actors[actor].p;
    const {g,faces}=batch(items,origin,s,exporting,detail);
    let material=materials.get(kind);
    if(!material){
@@ -196,14 +197,38 @@ export function craft(s,{exporting=false,detail=true}={}){
    }
    const mesh=new T.Mesh(g,material);mesh.name=key;
    mesh.userData.solidFaces=faces;mesh.position.fromArray(origin);
-   if(actor>=0){mesh.userData.activity=s.actors[actor].action;actors.push(mesh);}
+   if(actor>=0){
+     mesh.userData.activity=s.actors[actor].action;
+     if(joint)joints.push({mesh,joint,actor});else actors.push(mesh);
+   }
    root.add(mesh);
  }
+ function illumination(night){
+   for(const [kind,m] of materials){
+     if(kind==='glow'||kind==='Lettering')continue;
+     if(!night)m.color.setRGB(1,1,1);
+     else if(kind==='ceiling')m.color.setRGB(.45,.43,.40);
+     else m.color.setRGB(.77,.65,.56);
+   }
+ }
  function animate(t){
-   for(let i=0;i<actors.length;i++){
-     const a=actors[i],p=i*2.7+t*.0016,busy=['type','read','sit'].includes(a.userData.activity);
-     a.rotation.y=Math.sin(p)*(.035+(!busy?.056:0));
-     a.scale.y=1+.004*Math.sin(p*1.72);
+   for(const {mesh,joint,actor} of joints){
+     const action=mesh.userData.activity,phase=actor*2.7+t*.0016;
+     let axis=new T.Vector3(Math.cos(joint.yaw),0,-Math.sin(joint.yaw)),angle=0;
+     if(joint.key==='head'){
+       const reading=action==='read'||action==='type';
+       mesh.quaternion.setFromAxisAngle(up,Math.sin(phase)*(reading?.068:.23));
+       angle=(reading?.27:.025)+Math.sin(phase*1.63)*.046;
+       mesh.quaternion.multiply(new T.Quaternion().setFromAxisAngle(axis,angle));
+     }else{
+       if(action==='wave'){
+         axis.set(Math.sin(joint.yaw),0,Math.cos(joint.yaw));
+         angle=Math.sin(phase*3)*.31;
+       }else if(action==='talk')angle=Math.sin(phase*1.9)*.16;
+       else if(action==='type')angle=-.056*(1+Math.sin(phase*5+(joint.key==='left'?Math.PI:0)));
+       else angle=Math.sin(phase)*.045;
+       mesh.quaternion.setFromAxisAngle(axis,angle);
+     }
    }
  }
  function dispose(){
@@ -211,5 +236,5 @@ export function craft(s,{exporting=false,detail=true}={}){
    for(const material of materials.values())material.dispose();
    floor.dispose();signs.dispose();
  }
- return {root,animate,dispose};
+ return {root,animate,illumination,dispose};
 }

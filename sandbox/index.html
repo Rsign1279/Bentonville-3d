@@ -650,6 +650,40 @@
       @media (max-width: 840px) and (min-width:731px) {#jump{max-width:245px}}
       @media (max-width: 430px) {.tools button{width:33px} .brand .emblem{display:none}}
       @media (max-width: 360px) {.tools button{width:30px} .brand b{font-size:15px}}
+
+      #venue,#rooms {color:var(--accent);border:1px solid #d2fe793b;background:#253333;
+        font-size:13px; font-weight:650;padding:10px 7px;border-radius:9px; min-width:0;width:100%;cursor:pointer}
+      #venue {font-size:15px;padding:12px}
+      #insideType {display:flex;justify-content:space-between;align-items:center;gap:4px}
+      #insideType #glass {padding:5px 6px;flex:0 0 auto;font:500 10px Plex,monospace;color:#f6f8f1;border-radius:5px}
+      #inside #roomNav {display:flex;align-items:stretch;gap:5px;margin:9px 0}
+      #roomNav button {border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:19px}
+      #inside button:hover,#roomNav button:hover {background:#ffffff28;color:white}
+      #inside.study {width:244px;padding:12px 14px}
+      #inside.study #shellArea {font:500 11px Plex,monospace;white-space:pre}
+      #inside.study #shellNote {margin:3px 0 9px}
+      #inside.study strong {margin-top:8px;line-height:1.25}
+      #inside.study #leave {font-size:13px; padding:9px 12px;flex:1}
+      #inside.study #aerial {flex:2;margin:0;padding:8px 6px}
+      #inside.study #insideType {font-size:10px;letter-spacing:.06em}
+      #inside.study #rooms {font-size:14px}
+      #inside.study .actions {display:flex}
+      #inside.study #basic {display:none}
+      #inside:not(.study) .actions {display:block}
+      #inside:not(.study) #roomNav {margin:5px 0}
+      @media(max-width:730px){
+        #inside.study {width:min(258px,calc(100vw - 2 * var(--space)));padding:9px 12px;top:auto;bottom:calc(var(--space) + 96px);left:auto;right:var(--space)}
+        #inside.study strong {font-size:14px;margin-top:5px}
+        #inside.study #roomNav{margin:6px 0}
+        #inside.study #shellNote {font-size:11px;margin-bottom:6px}
+      }
+      @media(max-height:550px){
+        #inside {max-height:calc(100vh - 100px);overflow:auto}
+        #inside.study {top:auto;bottom:var(--space);right:var(--space);left:auto;width:228px;max-height:calc(100vh - 85px)}
+        #inside.study #shellNote {font-size:10px;margin:0 0 6px}
+        #inside.study #shellArea {display:none}
+        #inside.study #roomNav{margin:6px 0}
+      }
     </style>
   </head>
   <body>
@@ -802,14 +836,21 @@
     <aside id="inside" class="glass" hidden>
       <div id="insideType" class="caption">INSIDE · OPEN SHELL</div>
       <strong id="shellName"></strong>
-      <canvas id="plan" width="302" height="302" aria-label="North-up outline and your position"></canvas>
+      <div id="roomNav" hidden>
+        <button id="priorRoom" aria-label="Previous room" title="Previous room ( [ )">‹</button>
+        <select id="rooms" aria-label="Choose a room"></select>
+        <button id="nextRoom" aria-label="Next room" title="Next room ( ] )">›</button>
+      </div>
+      <canvas id="plan"  width="302" height="302" aria-label="North-up outline and your position"></canvas>
       <div id="shellArea"></div>
       <p id="shellNote">Walk the footprint. Room layouts and finishes are unverified.</p>
-      <div class="row">
-        <button id="glass" aria-pressed="true">X-ray on</button>
+      <div class="actions">
+      <div class="row" id="basic">
+        <button id="glass"  aria-pressed="true">X-ray on</button>
         <button id="leave" class="active">Exit</button>
       </div>
       <button id="aerial">See from above</button>
+      </div>
     </aside>
     <div id="load" class="glass">
       <strong id="loadingTitle">Opening Bentonville</strong>
@@ -824,6 +865,8 @@
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
         </button>
       </div>
+      <div class="caption">EXPLORE INSIDE</div>
+      <select id="venue" aria-label="Visit a furnished building"><option value="">Choose a featured interior…</option></select>
       <div class="caption">CITY INVENTORY</div>
       <p id="inventory"></p>
       <form id="lookup">
@@ -848,7 +891,7 @@
         Pick a landmark or dated project at the top. The map uses July 2025 aerial imagery. The 2027 entries are city estimates. Switch to Walk to land on nearby open terrain.
         Fly lifts you back above the same spot. Click or tap a 3D part to see its bounding box.
         The readout gives east–west, north–south and vertical spans in the model. Joined roads
-        can span several blocks. Use the building icon or B to visit a numbered building. Where a mapped footprint lacks a height, select its ground to walk the outline. Other aerial details select the terrain beneath them.
+        can span several blocks. Use the building icon or B for featured interiors or a numbered building. Where a mapped footprint lacks a height, select its ground to walk the outline. Other aerial details select the terrain beneath them.
       </p>
       <dl>
         <div>
@@ -894,7 +937,7 @@
         interstate. Reverse out of dead ends or pick another destination.
       </p>
       <p>
-        Height is above the modeled ground. This is a partial outdoor reconstruction. Interiors show the modeled shell with a walkable plane. Some buildings and street features are missing. The walk camera follows the paving and steps. Trees and small street fixtures do not
+        Height is above the modeled ground. This is a partial outdoor reconstruction. Furnished rooms are illustrative. Use the room selector or [ and ] to switch rooms. Open shell reveals the original measured outline and X-ray controls. Some buildings and street features are missing. The walk camera follows the paving and steps. Trees and small street fixtures do not
         block movement.
       </p>
       <p>

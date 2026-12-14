@@ -106,7 +106,7 @@ For resuming the requested GitHub transfer after connectivity returns, `bash scr
 
 ## Gallery checks and archives
 
-With Chromium and the Python Playwright package available, run `python scripts/check_gallery.py` from the project root. This opens both galleries on loopback, cycles all 62 pages at four widths, checks links into all three sections of the district gallery and moves every split control to both ends and the center. To reproduce the screenshot sheet after capturing the before and after pairs, run the following in Bash with ImageMagick.
+With Chromium and the Python Playwright package available, run `python scripts/check_gallery.py` from the project root. This opens all three galleries on loopback, cycles all 113 pages at four widths, checks links into all three sections of the district gallery and moves every split control to both ends and the center. To reproduce the screenshot sheet after capturing the before and after pairs, run the following in Bash with ImageMagick.
 
 ```bash
 montage docs/realism/{square_walk,crystal_bridges}_{before,after}.jpg -tile 2x -geometry 600x375+3+3 -background '#182623' docs/pass1-comparison.jpg
@@ -115,3 +115,60 @@ montage docs/realism/{square_walk,crystal_bridges}_{before,after}.jpg -tile 2x -
 For a clean checkout on main with *all historical LFS objects* present locally, run `python scripts/package.py` followed by `python scripts/verify_packages.py`. A normal clone fetches only current LFS data. Use `git lfs fetch --all origin` if the history archive is required and sufficient space is available. The history ZIP stores the Git bundle and every referenced LFS object. The project ZIP expands the current tree. The gallery ZIP includes the offline comparisons and attributions. The sandbox ZIP contains the one-file viewer. All four archives are local build products under `packages/`. The repository includes the standalone sandbox ZIP via LFS.
 
 The optional `python3 scripts/stage_gallery.py` step places the current gallery files under the web server root at `.tmp/sandbox-public`. With that folder served locally, the sandbox is at `/`, the comparison atlas at `/gallery/` and the new tour, slider and night sections at `/gallery/pass1.html`.
+
+## Realism pass 2
+
+Start at the project root with current LFS files, Node 24, Python with the project dependencies, Shapely 2, Playwright and Chromium. The [use register](interior_uses.md) can be checked from a clean clone. Replaying the initial GIS classification requires the separate GIS caches described in that guide. The following commands validate the attached room studies and the interactive version.
+
+```bash
+mkdir -p .tmp/p2
+npm ci --prefix sandbox --ignore-scripts
+node sandbox/shells.mjs
+python scripts/interior_uses.py --check
+node sandbox/fit_interiors.mjs --check
+python scripts/verify_layouts.py
+node sandbox/check_studio.mjs
+python scripts/verify_interiors.py
+python scripts/assemble_building.py --check
+npm run offline --prefix sandbox
+python scripts/package_sandbox.py
+python scripts/realism_check.py --delivery --portable
+python scripts/indoor_check.py
+python scripts/interiors_gallery.py --check
+python scripts/stage_gallery.py
+python scripts/check_gallery.py
+python sandbox/check_browser.py
+python sandbox/check_browser.py --touch
+python sandbox/check_visitors.py
+python sandbox/check_visitors.py --touch
+```
+
+The following optional regeneration replaces generated assets. Work from a disposable project copy if you need the originals. Run after the shell extraction above. Use Blender 4.3.2 and a matching Chromium build. Browser image encoders and different font installations can change checksums. See [the building exporter](assemble_building.md) for the new-file rule on cutaways.
+
+```bash
+node sandbox/fit_interiors.mjs
+node sandbox/check_studio.mjs --report
+python scripts/export_interiors.py
+python scripts/verify_interiors.py --report
+for building in 10 17412 17339; do
+  python scripts/assemble_building.py "$building" --cutaway -o ".tmp/p2/$building.glb"
+  cmp ".tmp/p2/$building.glb" "realtime/cutaways/$building.glb"
+done
+blender -b --factory-startup --offline-mode --python-exit-code 1 -P scripts/blend_interiors.py -- build
+blender -b --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_interiors.py -- attach
+blender -b --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py
+blender -b --factory-startup --offline-mode master/Interiors.blend --python-exit-code 1 -P scripts/blend_interiors.py -- render
+```
+
+For timing, use the materialized offline HTML from commit `277c2e1` for the baseline and the current offline build for the repeat. The previous city timing record is already stored in `reports/benchmark_after.json`. These commands replace the measured evidence. The archived samples remain the record of the delivered run. The gallery is served under `/gallery/interiors.html`.
+
+```bash
+git show 277c2e1:sandbox/BentonvilleSandbox.zip | git lfs smudge >.tmp/p2/prior.zip
+unzip -p .tmp/p2/prior.zip BentonvilleWalk.html >.tmp/p2/prior.html
+python sandbox/benchmark_inside.py before .tmp/p2/prior.html
+python sandbox/benchmark_inside.py after
+INDOOR_REVISION=1 python sandbox/benchmark.py after
+python scripts/interiors_gallery.py
+montage docs/inside/{bhs,bcc,home}_{before,after}.jpg -tile 2x -background '#172625' -geometry 516x323+2+2 docs/inside-comparison.jpg
+python scripts/stage_gallery.py
+```

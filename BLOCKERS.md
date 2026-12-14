@@ -16,7 +16,7 @@ The initial Git and Git LFS transfers stalled at `76e75f7` with upstream HTTP 50
 
 ## Building access
 
-The sandbox supports all 17,411 city shells and the additional West High building. The other 1,954 mapped footprints have [ground visits](docs/ground_visits.md) and lack measured building volumes. Verified plans for room divisions, upper storeys, interior fittings and door locations were unavailable. The walkable interior uses the exterior footprint. Lot 37 in Clarendon Heights was still being built during the January 2025 survey. The center’s window layout, the house trim and many planting heights are approximate. See [the indoor guide](docs/entry.md).
+The sandbox supports all 17,411 city shells and the additional West High building. The other 1,954 mapped footprints have [ground visits](docs/ground_visits.md) and lack measured building volumes. Verified plans for room divisions, upper storeys, interior fittings and door locations were unavailable. The optional Open shell view uses the full footprint. Lot 37 in Clarendon Heights was still being built during the January 2025 survey. The center’s window layout, the house trim and many planting heights are approximate. See [the indoor guide](docs/entry.md).
 
 ## Realism pass 1
 
@@ -29,3 +29,11 @@ The lighting, vegetation shapes, parking proxies, window patterns and many stree
 ## Accuracy and modeling limits
 
 The [acceptance report](VALIDATION.md) includes every sampled control and visual review. Road and landmark checks exceed 2 m at multiple locations. Repeated airborne observations and Microsoft height estimates disagree by more than 10% for many buildings. Neither supplies an independent current survey of roof heights. The model leaves 1,954 footprints without volumes and 49 building pairs have overlapping plan areas. Mesh and file checks passed for the properties tested. Complete absence of interpenetration, z-fighting and airborne components remains unverified. A fully surveyed, current and photorealistic city would require new observations and further modeling.
+
+## Realism pass 2
+
+**Accuracy of rooms.** All 17,412 existing entries have furnishings, but there is no comprehensive licensed survey of actual room layouts, ceiling heights, furniture or occupants. Public names, mapped themes and envelope sizes inform these examples. [5,515 sites have unknown use](docs/interior_uses.md) and 7,829 use a broader land-use classification. The 1,955 ground visits include the north addition at Crystal Bridges and remain outlines only. Private and future interiors cannot be verified from exterior imagery.
+
+**Scope of exploration.** Walk around a furnished room and use the controls to visit another. A continuous network of connecting doors, corridors and floors would require information missing from the survey. Open shell still provides free movement in the full footprint. Horizontal checks cannot establish actual ceiling clearance or detect every intersection between props. In the separate GLB and Blender examples, signs and colors can be reused from the example venue. Ambient characters are fictional and move only in the sandbox.
+
+**Frame budget.** Hiding the outdoor draw while viewing a furnished room reduced the median to 61.7 ms in the CPU test. The outdoor median was 691.15 ms. Neither achieves 30 frames per second here. Hardware acceleration is recommended. The test checks desktop and simulated touch navigation, without physical phone or hardware GPU measurements.

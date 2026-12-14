@@ -1,4 +1,4 @@
-![The Square with illuminated windows in the sandbox](docs/realism/square_night.jpg)
+![A furnished classroom in the interactive Bentonville High School study](docs/inside/tour/classroom.jpg)
 
 # Bentonville, Arkansas · 3D city model
 
@@ -12,17 +12,27 @@ This georeferenced reconstruction covers the full 92.72 km² municipal terrain. 
 
 * The starting view shows [Clarendon Heights](docs/clarendon.md). Select **Show lots** for all 74 parcels or **Enter a home…** for any of the 72 residential lots. Lot 37 uses a measured construction frame. Inspect the [sidewalks and driveways](docs/clarendon_roads.md) and [illustrative exterior trim](docs/clarendon_trim.md) up close.
 * Choose **Bentonville Community Center** to see the [roof and entry](docs/bcc.md), [courts, parking and planting](docs/bcc_site.md). The menu includes 48 places and 12 dated project records.
-* Click a building to see its dimensions and choose **Enter building**. Each of the 17,411 city buildings and the additional [West High campus building](docs/west.md) has a walkable [open interior](docs/entry.md) in the sandbox. The floor and wall display illustrate the measured envelope. Real rooms, doors and private floor plans are unverified. **Exit** or **Esc** returns you outside.
+* Select a building and choose **Enter building**. Each of the 17,411 city volumes and the [West High building](docs/west.md) has [furnished rooms](docs/entry.md). Switch rooms from the menu, walk with WASD or the joystick, drag to look and press **Esc** or **Exit** to return. **Open shell** shows the complete footprint.
 * Press **B** or the building icon to jump to any inventory number. The 1,954 sites without supported heights and the Crystal Bridges north addition offer [ground visits](docs/ground_visits.md) within their mapped outlines. Choose **See from above** to locate the site in the surrounding neighborhood.
 * Select **Drive** or press **V**. Hold **W** to accelerate, use **A** and **D** to choose turns, **S** to reverse and **Space** to brake. The **I-49** button jumps to the interstate. The car follows [mapped roads](docs/driving.md). Press **N** or select the moon for night lighting.
 * Open [the district gallery](gallery/pass1.html) locally for 16 new views, six before-and-after sliders and three night scenes. [Photo credits](CREDITS.md) identify the photographers, licenses and the features visible in each reference.
 
-![Community center viewed from the air](gallery/bcc.jpg)
+## Realism pass 2 · Visit the interiors
+
+Press **B** and choose a featured interior. Try **Bentonville High School** (10), **Bentonville West High School** (17412) and **Bentonville Community Center** (17339). The schools each have a classroom, locker hall, gym, cafeteria, library, front office and lab. At the center, visit the welcome desk, pool, courts, fitness room and studio. Use the arrows or **[** and **]** to visit each room. The schools and center feature positive, family-friendly activities.
+
+Explore the [room gallery](gallery/interiors.html) for all 37 designs, eight entry comparisons and six Blender renders. [45,381 placements](reports/interior_layouts.json) fit the mapped outlines in plan. Rooms are separate illustrations. Dimensions, floor plans, furniture, signs and fictional occupants are inferred. The model cannot establish conditions inside a particular home or reproduce a verified 2027 interior.
+
+![Bentonville High, the Community Center and a Clarendon Heights home, original entries on the left and furnished studies on the right](docs/inside-comparison.jpg)
+
+In Blender, use the scene selector and search for **Interior study**. Press Numpad 0 for the room camera and F12 to render it. The master starts outdoors. The city GLB retains its original measured shells. The [room GLBs](realtime/interiors) supply the furnished models separately, keeping the city lightweight. Use the [assembly guide](docs/assemble_building.md) to export a building by number, or open these cutaways directly.
+
+[High School](realtime/cutaways/10.glb) · [West High](realtime/cutaways/17412.glb) · [Community Center](realtime/cutaways/17339.glb) · [Frame times and checks](VALIDATION.md#13--realism-pass-2) · [Original work and source credits](CREDITS.md)
 
 | File | What to do |
 |---|---|
-| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
-| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 92.6 MB model uses a 32 m terrain grid, measured roof relief where supported and 115,000 tree instances. [Compatibility and checks](docs/realtime.md). |
+| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Interiors.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [Exterior city GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 92.6 MB model uses a 32 m terrain grid, measured roof relief where supported and 115,000 tree instances. [Compatibility and checks](docs/realtime.md). |
 | [Dimensions in metres](reports/dimensions.csv) | Read the axis spans and volume of each connected part in the optimized model, including separate tree trunks and crowns. See the [measurement guide](docs/volumes.md). |
 | [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 32 aerial and five eye-level renders with annotated USDA imagery at 32 locations. All reference images look down from above. |
 | [Landmark register](docs/landmarks.md) | Inspect the mapped sites, roof traces, facade references and construction-date exclusions. |

@@ -199,6 +199,7 @@ export function person(s,x,z,yaw=0,action='stand',color='#386574',y=0) {
       s.ball(0,hip+.233,lean*.52,.366,.542,.254,color,0,'cloth');
       s.ball(0,shoulder-.036,lean,.408,.181,.212,color,0,'cloth');
       s.cyl(0,hip+.487,lean,.061,.162,skin);
+      const neck=s.pivot("head",0,head-.119,lean);
       s.ball(0,head,lean,.213,.261,.232,skin);
       // A swept fringe with several different silhouettes. The face is
       // deliberately simple, avoiding photographic or individual likenesses.
@@ -211,6 +212,7 @@ export function person(s,x,z,yaw=0,action='stand',color='#386574',y=0) {
       s.ball(0,head-.023,lean+.113,.025,.033,.025,skin);
       s.rod(-.019,head-.049,lean+.105,.019,head-.049,lean+.105,.005,'#804134');
 
+      s.rig(neck);
       for(const side of [-1,1]) {
         const right=side===1;
         // Elbow and hand positions in the visitor's local coordinate system.
@@ -243,8 +245,10 @@ export function person(s,x,z,yaw=0,action='stand',color='#386574',y=0) {
         }
         s.rod(side*.159,shoulder-.007,lean,...elbow,.061,color,'cloth');
         s.ball(...elbow,.104,.104,.104,skin);
+        const wrist=s.pivot(right?"right":"left",...elbow);
         s.rod(...elbow,...hand,.043,skin);
         s.ball(...hand,.086,.106,.085,skin);
+        if(action==='type'||(right&&['talk','wave','reach'].includes(action)))s.rig(wrist);
       }
       if(action==='read') {
         s.box(0,.872,.335,.331,.028,.209,'#994839',0,'cloth');

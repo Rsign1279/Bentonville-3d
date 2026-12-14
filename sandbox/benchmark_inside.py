@@ -50,6 +50,9 @@ with sync_playwright() as pw:
         settle()
         assert str(f'{number:,}') in page.locator('#insideType').inner_text()
         print(name,page.locator('#shellName').inner_text())
+        if stage=='after':
+            assert page.locator('#inside').get_attribute('data-kind')
+            assert int(page.locator('#inside').get_attribute('data-actors'))>0
         page.screenshot(path=out/(name+'_'+stage+'.jpg'),quality=92)
         assert not errors,errors
         if not perf:

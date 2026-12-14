@@ -53,7 +53,7 @@ Revisions included the surveyed plaza rim, fixed-height texture charts on the tw
 
 ## 4 · Technical review
 
-* [Blender file check](reports/master.json) opened the saved master with factory settings, loaded its three relative libraries, decoded 319 distinct image files and compared serialized vertices, triangles and face material indices with the build. All 37 cameras, five canopy prototypes and nine ground-cover prototypes were present. The gallery was rendered with Cycles on CPU.
+* [Blender file check](reports/master.json) opened the saved master with factory settings, loaded its four relative libraries, verified 74 packed room textures and decoded 319 distinct exterior image files and compared serialized vertices, triangles and face material indices with the build. All 37 cameras, five canopy prototypes and nine ground-cover prototypes were present. The gallery was rendered with Cycles on CPU.
 * [Master terrain](reports/mesh_ground8.json), [buildings](reports/mesh_structures.json), [street assets](reports/mesh_furniture.json) and the five crown prototypes passed directed-edge pairing, repeated-pair, nonzero triangle area and signed volume tests. The optional GIS wire guides are intentionally open. They are excluded from rendering.
 * [Wall probe results](reports/solid_controls.json) cover 796,157 locations. No tested wall base was above terrain. No wall top was buried at a tested point. The maximum deviation of the upper-quartile roof value from the stored design value was under 0.00004 m. This checks serialization only.
 * [Cross-object overlap](reports/overlap.json) found 49 solid pairs with positive plan overlap above 0.001 m², totaling 703.41 m², and 107 pairs with shared boundary lines. None of the overlapping pairs had nominal roof levels within 1 cm. Shared walls and intersections can still create artifacts. Absence of z-fighting, hidden self-intersections, floating subcomponents and all normal errors has not been proven.
@@ -159,3 +159,41 @@ The pooled nearest-rank 90th percentile went from 1,733.4 to 840.3 ms. Median su
 [The 40-frame review](docs/reference_review.md) compares the final renders with the [credited sources](CREDITS.md). Aerial windows supplement 13 licensed Commons photographs. The source audit checked all 13 photo records and eight July 2025 USDA windows, including 65 color observations. The downtown storefront now has the pale wall, raised red letters and striped awning seen in the October 2026 view. The revised Peel Mansion roof and Crystal Bridges gallery colors are visible in the overhead views. Explore the remaining two untimed comparisons at [Memorial Park](gallery/pass1.html#compare-memorial-park) and [the Greenway](gallery/pass1.html#compare-greenway).
 
 The [remaining discrepancies](BLOCKERS.md) include false tree placements, a filled-in museum span, missing architectural recesses and uncertain grade separation. Eight mapped lamps and illustrative window emission support the night scenes. The city has uneven detail, and the available imagery cannot establish full photographic fidelity or verified 2027 conditions.
+
+## 13 · Realism pass 2
+
+### Room coverage and geometry
+
+The exterior city hash and [open-shell entry checks](reports/rooms.json) remain unchanged. The [use register](docs/interior_uses.md) describes the evidence behind the assignments. Entry 17,412 is the separate West High site in Centerton. The 1,955 outline visits still lack modeled volumes. All assigned rooms are interpretations of a possible use. See [limitations](BLOCKERS.md#realism-pass-2).
+
+| Test | Result |
+|---|---|
+| [Layout fitting](reports/interior_layouts.json) | 17,412 volumes with 45,381 rooms. 45,347 at design size, 34 scaled to 80–95% horizontally. |
+| [Independent plan audit](scripts/verify_layouts.py) | 202,868 boundary segments including courtyards and 49,456 room pairs. Wall thickness included. Minimum outward clearance 0.014622 m, minimum separation 0.029978 m. No contact or overlap in plan. |
+| [Movement and occupancy](reports/interior_walk.json) | 544,572 motion steps. All 458,693 sampled open grid points across 41 collision layouts were reachable from entry. 55,412 character placements, 66,878 signs and 107,021 lights summed across assignments. Only the current room is drawn. |
+| [GLB geometry](reports/interior_audit.json) | 37 modular studies, 491 meshes, 23,315 solids, 1,127,148 triangles and 74 embedded textures. Verified oriented edge pairs, areas, signed volumes, cameras and asset hashes. |
+| [Assembly](scripts/assemble_building.py) | All assignments and 37 hashes checked. Built 12 examples in memory. Compared the three school and community cutaway files byte-for-byte with new assemblies. |
+| [Blender](scripts/open_check.py) | Master reopened with four relative libraries. 37 linked room scenes with 74 packed textures. Rendered six room cameras in Cycles at 960 × 600. |
+| [Browser controls](sandbox/check_browser.py) and [visits](sandbox/check_visitors.py) | Desktop and touch suites passed. Walk, fly, drive, entry, room switching, shell, night, exit and ground visits covered. The new tours visited 22 rooms across both schools, the center and the public library with 81 occupants on each platform. |
+| [Galleries](scripts/check_gallery.py) | 113 pages across three galleries at widths of 320, 390, 768 and 1,360 pixels, including 14 comparison sliders. [Image audit](scripts/indoor_check.py) checked 66 unique captures, renders and repeat exterior views. |
+
+### Default entry performance
+
+Chromium 156.0.8078.79 used SwiftShader CPU WebGL at 960 × 600. The [indoor replay](sandbox/benchmark_inside.py) opens the same six building numbers in each version, warms up with two turns and measures ten keyboard turns per location with a one-pixel synchronized readback. The original X-ray camera drew the city through translucent walls. The new camera starts inside a furnished scene, with the city retained in memory and excluded from the draw. These are default entry comparisons. Camera positions and visible content differ. The exterior run uses four matched poses.
+
+| Median frame time in ms | [Before](reports/indoor_before.json) | [After](reports/indoor_after.json) |
+|---|---:|---:|
+| Bentonville High School | 2,336.15 | 60.15 |
+| West High School | 1,155.35 | 64.80 |
+| Community Center | 317.90 | 63.90 |
+| Clarendon Heights home | 381.90 | 64.20 |
+| Public library | 1,601.90 | 59.55 |
+| Crystal Bridges | 2,275.90 | 61.90 |
+| **All 60 indoor frames per run** | **1,343.50** | **61.70** |
+| [Outdoor baseline](reports/benchmark_after.json) and [repeat](reports/exterior_after.json), 40 frames per run | 703.50 | 691.15 |
+
+Indoor median time fell 95.4%. The nearest-rank 90th percentile went from 2,365.0 to 74.3 ms. Median submitted triangles fell from 388,120 to 24,540 and calls from 312 to 13.5. Outdoor p90 went from 840.3 to 821.4 ms. Outdoor work remained at 557,282 triangles and 400.5 calls at the median. The 1.8% outdoor change is small enough to be run-to-run variation. Time to the first settled scene was 12.74 and 16.75 s for the indoor tests and 10.44 and 11.26 s for the outdoor tests. Load times are single observations. The before HTML hash matches the prior outdoor run. Both after reports identify the exact HTML in the current portable ZIP. A hardware GPU and physical mobile device remain untested.
+
+### Visual comparisons
+
+The [eight comparisons](gallery/interiors.html#compare-bhs) show each default view before and after. [Furnished scenes](gallery/interiors.html#tour-classroom) use the geometry exported to GLB. [Cycles renders](gallery/interiors.html#cycles-pool) show the classroom, West gym, pool, living room, gallery and cafe with softer bounce light and a different exposure. The furniture arrangements and sign content carry through to Blender. The simplified characters, repeated room designs and simulated lighting remain apparent. These comparisons test consistency and detail. No interior survey photographs are claimed.

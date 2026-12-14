@@ -1,4 +1,4 @@
-"""Walk both local galleries on desktop and at phone widths using Chromium."""
+"""Walk all three local galleries on desktop and at phone widths using Chromium."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 import shutil
@@ -15,13 +15,13 @@ def check(page, root):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
-    for name, count in [('index',37),('pass1',25)]:
+    for name, count in [('index',37),('pass1',25),('interiors',51)]:
         page.goto(root + '/gallery/' + name + '.html')
         if name=='index':
             assert page.locator('nav button').count()==count
         else:
             assert page.locator('article').count()==count
-            assert page.locator('input[type=range]').count()==6
+            assert page.locator('input[type=range]').count()==(6 if name=='pass1' else 8)
         page.evaluate("Array.from(document.images, img => img.loading='eager')")
         sliders=0
         for i in range(count):
@@ -46,6 +46,11 @@ def check(page, root):
             assert sliders==6
             for tag in ('compare-square-walk','tour-amazeum','night-sandbox'):
                 page.goto(root + '/gallery/pass1.html#' + tag)
+                page.locator('#'+tag).wait_for(state='visible',timeout=5000)
+        if name=='interiors':
+            assert sliders==8
+            for tag in ('tour-west-hall','compare-bhs','cycles-pool'):
+                page.goto(root + '/gallery/interiors.html#' + tag)
                 page.locator('#'+tag).wait_for(state='visible',timeout=5000)
         print(name, count,'plates passed at four widths',sliders,'comparison sliders')
     assert not errors,errors

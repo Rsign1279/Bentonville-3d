@@ -11,6 +11,8 @@ import { detailForest } from './forest.js';
 import { cladding } from './cladding.js';
 import { inspection } from './inspect.js';
 import { entrances } from './rooms.js';
+import { furnished } from './studio/visitor.js';
+import { types, sizes } from './studio/catalog.js';
 import { interior } from './inside.js';
 import { groundSites, walkSite } from './visits.js';
 let surveys;
@@ -279,7 +281,21 @@ function mount(root) {
   const allSites = [...entryIndex.list,...surveys.sites];
   const format = n=>n.toLocaleString('en-US');
   const volumeCount = entryIndex.list.length;
-  $('inventory').textContent = '1–'+format(volumeCount)+' have walkable shells. '+
+  for(const [id,name] of Object.entries(cfg.use.names)){
+    const entry=entryIndex.list[id-1];
+    if(entry && entry.type==='buildings')entry.name=name;
+  }
+  const featured=[10,17412,17339,2,16,1,17397,...Object.values(cfg.use.heroes)];
+  for(const id of new Set(featured)){
+    const s=entryIndex.list[id-1],title=cfg.use.names[id]||s.name;
+    $('venue').append(new Option(title,String(id)));
+  }
+  $('venue').onchange=()=>{
+    const id=Number($('venue').value);
+    $('venue').value='';
+    if(id)visit(entryIndex.list[id-1]);
+  };
+  $('inventory').textContent = '1–'+format(volumeCount)+' have furnished studies. '+
     format(volumeCount+1)+'–'+format(allSites.length)+' are ground visits, including the Crystal Bridges north wing.';
   $('number').max = String(allSites.length);
   function visit(s) {
@@ -321,6 +337,7 @@ function mount(root) {
 }
 let loading = 0;
 function detail() {
+  if(room?.furnished)return;
   const desktopMax = mobile ? 2 : 4;
   const closest = tiles
     .map((t) => ({ t, d: Math.hypot(pos.x - t.x, pos.z - t.z) }))
@@ -482,12 +499,13 @@ function walkStart(site) {
   pitch = clamp(pitch, -0.08, 0.08);
   return true;
 }
-function enter(s) {
+function enter(s,num=0) {
   if (!ready || room) return;
   if (!s) return hud('Select a building or walk closer to one');
   outside = { pos:pos.clone(), yaw, pitch, walking, driving, roadYaw:roadState?.yaw };
   const survey = s.type==='survey';
-  room = survey ? walkSite(s,ground,pos,$('plan'),scene) : interior(s,ground,pos,$('plan'));
+  room = survey ? walkSite(s,ground,pos,$('plan'),scene)
+    : num<0 ? interior(s,ground,pos,$('plan')) : furnished(s,ground,pos,cfg,num,mobile);
   clearMotion();
   setMode(true);
   pos.set(room.start[0],room.floor+room.eye,room.start[1]);
@@ -496,15 +514,56 @@ function enter(s) {
     (pos.x < (s.x1+s.x0)/2 ? 1.35 : -1.35) :
     (pos.z < (s.z1+s.z0)/2 ? Math.PI-.21 : .21);
   pitch = survey ? -.34 : -.08;
-  $('insideType').textContent = (survey?'GROUND VISIT':'OPEN SHELL')+' · '+s.id.toLocaleString('en-US');
+  const show=!!room.furnished, options=survey?[]:cfg.interiors.layout[s.id-1];
+  if(show){yaw=room.heading;pitch=room.pitch;}
+  const safe=['bhs','west','school','bcc'].includes(cfg.use.kinds[s.id-1]);
+  $('basic').prepend($('glass'));
+  $('basic').append($('leave'));
+  $('insideType').textContent = (survey?'GROUND VISIT':show?(safe?'SAFE ZONE':'INTERIOR'):'OPEN SHELL')+' · '+s.id.toLocaleString('en-US');
   $('glass').hidden = survey;
+  $('glass').textContent=show?'Open shell':(glass?'X-ray on':'X-ray off');
+  $('glass').setAttribute('aria-pressed',String(!show&&glass));
+  $('plan').hidden=show;
+  $('rooms').hidden=survey;
   $('shellName').textContent = s.name;
-  detail();
-  $('shellArea').textContent = Math.round(room.area).toLocaleString('en-US')+' m² · North up';
-  $('shellNote').textContent = survey ? 'Walk the mapped site. Height unknown. The line marks the footprint.' : s.lot === 37 ? 'Measured construction frame. Finished roof and rooms unverified.' : 'Walk the footprint. Room layouts and finishes are unverified.';
+  $('destination').textContent = s.name;
+  $('rooms').replaceChildren(...options.map(([i],k)=>new Option(sizes[types[i]][3],k)));
+  if(!survey && !show)$('rooms').append(new Option('Full footprint',-1));
+  $('rooms').value=String(num);
+  $('roomNav').hidden=survey;
+  $('priorRoom').hidden=$('nextRoom').hidden=options.length<2 && show;
+  $('inside').classList.toggle('study',show);
+  $('inside').dataset.kind=show?room.type:'';
+  $('inside').dataset.actors=show?String(room.record.actors.length):'0';
+  $('shellArea').textContent=show?
+    'Room '+(num+1)+' / '+options.length+'   ·   '+(room.record.w*room.scale).toFixed(1)+' × '+(room.record.d*room.scale).toFixed(1)+' m':
+    Math.round(room.area).toLocaleString('en-US')+' m² · North up';
+  $('shellNote').textContent = survey ? 'Walk the mapped site. Height unknown. The line marks the footprint.' :
+    s.lot===37?'Construction frame · illustrative finish':
+    show?(cfg.use.kinds[s.id-1]==='generic'?'Illustrative use and layout':'Illustrative room layout'):'Explore the measured outline. Use the menu to return to a room.';
+  if(show){
+    $('glass').textContent='OPEN SHELL';
+    $('insideType').append($('glass'));
+    $('aerial').parentElement.prepend($('leave'));
+  }
+  if(!show)detail();
   $('inside').hidden = false;
   document.body.classList.add('indoors');
   dirty = true;
+}
+function changeRoom(num){
+  if(!room||room.type==='survey')return;
+  const s=room.shell,previous=outside;
+  room.dispose();
+  room=null;
+  enter(s,num);
+  outside=previous;
+  $('rooms').blur();
+}
+function relativeRoom(n){
+  if(!room||room.type==='survey')return;
+  const count=cfg.interiors.layout[room.shell.id-1].length;
+  changeRoom(room.furnished?(room.num+n+count)%count:0);
 }
 function leave() {
   if (!room) return;
@@ -518,6 +577,8 @@ function leave() {
   else setMode(outside.walking);
   document.body.classList.remove('indoors');
   $('inside').hidden = true;
+  $('destination').textContent=place.name;
+  renderer.shadowMap.needsUpdate=true;
   dirty = true;
 }
 function jump() {
@@ -593,7 +654,11 @@ function controls() {
     detail();
     hud(site.name);
   };
+  $('rooms').onchange=()=>changeRoom(Number($('rooms').value));
+  $('priorRoom').onclick=()=>relativeRoom(-1);
+  $('nextRoom').onclick=()=>relativeRoom(1);
   $('glass').onclick = () => {
+    if(room?.furnished){glass=true;changeRoom(-1);return;}
     glass = !glass;
     $('glass').textContent = glass ? 'X-ray on' : 'X-ray off';
     $('glass').setAttribute('aria-pressed',String(glass));
@@ -650,6 +715,7 @@ function controls() {
       if (room) leave();
       else enter(selected || surveys.nearest(pos.x,pos.z,.001) || entryIndex.nearest(pos.x,pos.z,9) || surveys.nearest(pos.x,pos.z,9));
     }
+    if ((k==='['||k===']') && !e.repeat) relativeRoom(k==='['?-1:1);
     if (k === 'b' && !e.repeat) $('buildings').click();
     if (k === 'n' && !e.repeat) $('twilight').click();
     if (k === 'r') jump();
@@ -779,7 +845,7 @@ function move(dt) {
   const terrain = ground(pos.x, pos.z),
     alt = pos.y - terrain;
   const speed =
-    (walking ? 3.4 : clamp(alt * 0.66, 15, 550)) * (keys.has('shift') ? (walking ? 2.65 : 3) : 1);
+    (room?.furnished ? 1.8*room.scale : walking ? 3.4 : clamp(alt * 0.66, 15, 550)) * (keys.has('shift') ? (walking ? 2.65 : 3) : 1);
   const dist = (dt * speed) / Math.max(1, Math.hypot(side, forward));
   const count = Math.max(1, Math.ceil(dist / (room ? room.margin*.7 : walking ? 0.21 : 8)));
   const dx = ((Math.sin(yaw) * forward + Math.cos(yaw) * side) * dist) / count;
@@ -817,6 +883,11 @@ function draw(t) {
   $('bearing').textContent = String(heading).padStart(3, '0') + '°';
   $('needle').style.transform = 'rotate(' + -heading + 'deg)';
   $('agl').textContent = (agl < 10 ? agl.toFixed(1) : Math.round(agl)) + ' m';
+  if(room?.furnished){
+    room.draw(renderer,camera,yaw,t,night);
+    dirty=false;
+    return;
+  }
   if (Math.hypot(lx - pos.x, lz - pos.z) > 92) {
     lx = pos.x;
     lz = pos.z;
@@ -847,7 +918,7 @@ function tick(t) {
   const dt = Math.min(0.08, Math.max(0.001, (t - last) / 1000));
   last = t;
   move(dt);
-  if (dirty) draw(t);
+  if (dirty || room?.refresh?.(t)) draw(t);
   requestAnimationFrame(tick);
 }
 async function main() {
@@ -866,6 +937,14 @@ async function main() {
     mount(gltf.scene);
     ready = true;
     jump();
+    const link=/^#inside=(\d+)(?:\/([a-z]+))?$/.exec(location.hash);
+    if(link){
+      const s=entryIndex.list[Number(link[1])-1];
+      if(s){
+        const k=cfg.interiors.layout[s.id-1].findIndex(([i])=>types[i]===link[2]);
+        enter(s,Math.max(0,k));
+      }
+    }
     $('progress').value = 95;
     $('status').textContent = 'Drawing Clarendon Heights…';
     await new Promise((r) => setTimeout(r, 16));

@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Bentonville · Room studies</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f7f1;--ink:#162f2a;--muted:#53635e;--line:#bcc7bd;--red:#a34027;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+html{color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif}
+body{margin:auto;max-width:min(1640px,max(1090px,156vh));padding:0 clamp(16px,3.4vw,55px) 28px}
+a,button,select{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button,select{background:none;border:1px solid var(--line);border-radius:0}
+button:hover,select:hover{border-color:var(--ink);background:#e9eee8}
+a{text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.micro,dt,.safe{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.095em}
+.brand,.top,.top nav,.head,.tabs,.under,.kicker,.volume,.navigation,.steer,footer,.count{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top{padding:12px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:725;gap:10px;font-size:16px;letter-spacing:-.045em}
+.brand svg{width:27px;height:27px;color:var(--red)}
+.brand small{margin-left:3px;border-left:1px solid var(--line);padding-left:14px;color:var(--muted)}
+.top nav{gap:26px}
+.top a,.tabs a{text-decoration:none}
+.head{padding:14px 0 17px;align-items:baseline;border-bottom:2px solid}
+h1,h2{font:400 clamp(44px,4.75vw,80px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.054em;margin:0}
+h1 i{color:var(--red)}
+.tabs{gap:clamp(18px,2.45vw,39px)}
+.tabs a{font-size:15px;padding-block:7px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=true]{color:var(--red);border-color:currentColor}
+.tabs small{font:11px var(--mono);vertical-align:super;margin-left:5px}
+article{display:grid;grid-template-columns:minmax(0,2.38fr) minmax(255px,1fr);gap:clamp(20px,3.35vw,62px);padding:18px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:200px}
+[hidden],.active{display:none!important}
+.js .active{display:flex!important}
+.photo{align-self:start;min-width:0}
+figure{margin:0}
+.frame{isolation:isolate;position:relative;background:#e3e6dc;touch-action:pan-y pinch-zoom}
+figure img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
+figcaption{padding:.35rem 1rem}
+.js figcaption,.frame:not(.pair) figcaption{display:none}
+.js .frame.pair figure:first-child{position:absolute;inset:0;z-index:1;clip-path:inset(0 calc(100% - var(--cut,50%)) 0 0)}
+.slider{position:absolute;inset:0;overflow:hidden;z-index:2;justify-content:space-between;align-items:flex-start;padding:14% 2% 0;pointer-events:none}
+.slider:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.slider span{color:white;background:#142c28e8;letter-spacing:.1em;padding:7px 10px;text-transform:uppercase;font:600 11px var(--mono)}
+.line{position:absolute;top:0;bottom:0;left:var(--cut,50%);background:white;width:2px;box-shadow:0 0 4px #0006}
+.line b{position:absolute;top:50%;transform:translate(-50%,-50%);background:white;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--ink);font:23px/1 sans-serif;box-shadow:0 1px 8px #0006}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:auto;cursor:ew-resize;touch-action:pan-y}
+.under{font-size:13px;color:var(--muted);padding-top:8px}
+.under a{margin-left:14px;white-space:nowrap}
+.under div{flex-shrink:0}
+.note{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:5px 0 27px}
+.kicker{gap:8px;color:var(--red)}
+.kicker span:last-child{color:var(--muted);font-weight:400;display:flex;align-items:center;gap:9px}
+.kicker span:last-child::before{content:'';display:block;width:25px;height:1px;background:var(--line)}
+h2{font-size:clamp(36px,4vw,66px);line-height:.99;margin:.44em 0 .36em;text-wrap:balance;overflow-wrap:anywhere}
+.note p{font-size:clamp(15px,1.18vw,20px);margin:0;max-width:40ch;text-wrap:pretty;line-height:1.56}
+.safe{margin:14px 0 0;color:#2c6051;letter-spacing:.025em;font-size:11px;text-transform:none}
+.safe::before{content:'';display:inline-block;width:7px;height:7px;border-radius:100%;background:#538669;margin-right:7px}
+.volume{margin-top:auto;justify-content:flex-start;padding-top:18px;gap:7%}
+.volume svg{width:44%;max-height:150px;color:#507e6f}
+.volume>div{border-left:1px solid var(--line);padding-left:6%;color:var(--muted);flex:1}
+.volume span{font-size:10px}
+dl{display:grid;grid-template-columns:1fr auto;gap:3px 6px;margin:9px 0 0}
+dt{font-size:10px;align-self:center}
+dd{margin:0;text-align:right;color:var(--ink);font:14px/1.55 var(--mono)}
+.return{display:block;margin-top:auto;padding-top:20px;font-weight:500;text-underline-offset:.38em;font-size:14px}
+.navigation{padding:12px 0}
+.count{gap:12px}
+#page{white-space:nowrap}
+select{max-width:35vw;padding:8px;font-size:14px;text-overflow:ellipsis}
+.steer{gap:6px}
+.steer button{padding:7px 14px;font-size:14px}
+.js #strip.active{display:grid!important;grid-auto-flow:column;grid-auto-columns:clamp(113px,10vw,162px);gap:12px;overflow-x:auto;padding:4px 4px 12px;scroll-padding:4px;scrollbar-width:thin;scrollbar-color:#829988 transparent}
+#strip a{display:block;position:relative;text-decoration:none}
+#strip a img{display:block;width:100%;height:auto;aspect-ratio:8/5}
+#strip a:hover img{opacity:.82}
+#strip a[aria-current=true]{outline:3px solid var(--red);outline-offset:0}
+#strip a[aria-current=true]:focus-visible{outline-offset:2px}
+#strip span{position:absolute;bottom:0;left:0;background:#122722e8;color:white;padding:2px 7px;font:11px/1.5 var(--mono)}
+#strip [aria-current=true] span{background:var(--red)}
+footer{border-top:1px solid var(--line);margin-top:17px;padding:15px 0 3px;color:var(--muted);font-size:13px;gap:48px;align-items:baseline}
+footer p{margin:0;max-width:87ch}
+footer nav{white-space:nowrap}
+footer a+a{margin-left:13px}
+@media(max-height:790px) and (min-width:901px){
+ .top{padding:8px 0}.head{padding:9px 0 13px}h1{font-size:48px}
+ article{padding:13px 0 10px}.note{padding:4px 0 20px}.note p{font-size:15px}h2{font-size:42px}
+ .navigation{padding:8px 0}.volume{padding-top:11px}.safe{margin-top:10px}
+}
+@media(max-width:960px){
+ article{grid-template-columns:minmax(0,1.86fr) minmax(228px,1fr);gap:19px}
+ h1{font-size:44px}.tabs a{font-size:14px}
+ .note{padding-top:0;padding-bottom:8px}h2{font-size:33px}
+ .note p{font-size:14px;line-height:1.45}
+ .safe{margin-top:8px;font-size:10px}.volume{gap:5%;padding-top:10px}.volume svg{width:37%}.volume>div{padding-left:5%}
+ .volume span{letter-spacing:.04em}dl{margin-top:4px;gap:2px 4px}dd{font-size:12px}
+ .kicker{font-size:10px}.kicker span:last-child::before{display:none}
+ footer{gap:12px;flex-wrap:wrap}
+}
+@media(max-width:760px){
+ .top{padding:10px 0;gap:7px}.top nav{gap:15px;font-size:10px}.brand{gap:6px}.brand small{display:none}
+ .head{display:block;padding:12px 0 7px}h1{font-size:clamp(39px,9vw,53px)}.tabs{justify-content:flex-start;gap:22px;margin-top:6px}
+ .tabs a{font-size:14px;padding:7px 0}
+ article{display:block;padding:11px 0 5px}
+ .under{font-size:12px;padding-top:6px;gap:8px}.under a{margin-left:9px}
+ .note{padding-top:13px}.kicker span:last-child::before{display:block}
+ .note p{font-size:15px;max-width:67ch}
+ h2{font-size:clamp(32px,7.3vw,42px);margin:.25em 0}
+ .volume{gap:13px}.volume svg{width:71px}.volume>div{padding-left:13px;flex:0 1 245px}
+ dl{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;gap:0 6px;margin-top:2px}
+ dd{text-align:left}.volume span{font-size:10px}.safe{font-size:11px}
+ .return{padding-top:10px}
+ #page{font-size:10px}.navigation{padding:10px 0;gap:10px}
+ .steer button{padding:7px 11px;font-size:13px}.count{min-width:0}.count select{max-width:48vw;min-width:0;font-size:13px}
+ .js #strip.active{grid-auto-columns:106px;gap:10px}
+}
+@media(max-width:565px){
+ .tabs{justify-content:space-between;gap:7px}#page{display:none}
+ .steer button{padding:7px 10px;height:38px}.steer button span{display:none}.steer button b{font-size:17px;line-height:1}
+ .count{flex:1}.count select{flex:1;max-width:100%;height:38px}
+ .slider span{font-size:9px;padding:4px 6px}.line b{width:30px;height:30px;font-size:18px}
+}
+@media(max-width:415px){
+ .tabs small{display:none}.tabs a{font-size:13px}.under{font-size:11px;align-items:baseline}
+ .top nav{gap:11px;letter-spacing:.05em}.brand{font-size:14px}.brand svg{width:23px;height:23px}
+ .volume>div{padding-left:9px}.volume{gap:10px}.safe{font-size:10px}.top{gap:0}
+}
+@media print{
+ @page{size:landscape;margin:11mm}
+ body{padding:0;max-width:none}.js .active,.js #strip.active,.tabs,.top nav,.under,.return,footer{display:none!important}
+ .top{padding:0 0 4px}.head{padding:7px 0}h1{font-size:23pt}
+ article,article[hidden]{display:grid!important;grid-template-columns:2.3fr 1fr;gap:9mm;break-before:page;break-inside:avoid;padding:6mm 0;border:0}
+ article:first-of-type{break-before:auto}.note{padding:0}.note p{font-size:11pt}
+ h2{font-size:25pt}.frame.pair{display:flex;flex-direction:column;gap:3mm;background:none}
+ .js .frame.pair figure:first-child{clip-path:none;position:relative}
+ .frame.pair img{height:67mm;object-fit:contain}.js .pair figcaption{display:block;padding:2px}
+}
+</style></head><body>
+<header>
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 9l14-7 14 7v14l-14 7-14-7ZM2 9l14 7 14-7M16 16v14M9 12.5V6l14 7v13.5M2 23l7-3.5V12"/></svg>
+      Bentonville 3D <small class="micro">Study 02</small></div>
+    <nav class="micro" aria-label="Other galleries"><a href="index.html">City atlas</a><a href="pass1.html">Districts</a></nav>
+  </div>
+  <div class="head"><h1>Inside <i>Bentonville</i></h1>
+    <nav class="tabs" aria-label="Interior galleries">
+      <a data-section="tour" href="#tour-classroom">Room tour<small>37</small></a>
+      <a data-section="compare" href="#compare-bhs">Before &amp; after<small>08</small></a>
+      <a data-section="cycles" href="#cycles-classroom">Blender<small>06</small></a>
+    </nav>
+  </div>
+</header>
+<main><article id="tour-classroom" data-section="tour" data-category="0" aria-labelledby="label-tour-classroom">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/classroom.jpg" width="1200" height="750" alt="Bentonville High School, Classroom · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/classroom.jpg" aria-label="Open Bentonville High School, Classroom · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville High School</span><span>01</span></div>
+      <h2 id="label-tour-classroom">Classroom</h2><p>An algebra lesson on slope fills the board. Paired desks face the diagram, with a broad aisle down the middle.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10.86,60.43L66.80,28.14L66.80,6.50L10.86,38.80Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M66.80,28.14L117.14,57.20L117.14,35.57L66.80,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M66.80,28.14L117.14,57.20L61.20,89.50L10.86,60.43Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M10.86,38.80L61.20,67.86L117.14,35.57M61.20,67.86L61.20,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>9 m</dd><dt>Depth</dt><dd>10 m</dd><dt>Height</dt><dd>3.35 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-hall" data-section="tour" data-category="0" aria-labelledby="label-tour-hall">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/hall.jpg" width="1200" height="750" alt="Bentonville High School, Locker hall · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/hall.jpg" aria-label="Open Bentonville High School, Locker hall · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville High School</span><span>02</span></div>
+      <h2 id="label-tour-hall">Locker hall</h2><p>Charcoal lockers line the passage. A bulletin board and bench give students a place to check club notices between classes.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8.71,73.54L91.65,25.65L91.65,6.50L8.71,54.38Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M91.65,25.65L119.29,41.62L119.29,22.46L91.65,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M91.65,25.65L119.29,41.62L36.35,89.50L8.71,73.54Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M8.71,54.38L36.35,70.35L119.29,22.46M36.35,70.35L36.35,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>6 m</dd><dt>Depth</dt><dd>18 m</dd><dt>Height</dt><dd>3.6 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-gym" data-section="tour" data-category="0" aria-labelledby="label-tour-gym">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/gym.jpg" width="1200" height="750" alt="Bentonville High School, Gymnasium · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/gym.jpg" aria-label="Open Bentonville High School, Gymnasium · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville High School</span><span>03</span></div>
+      <h2 id="label-tour-gym">Gymnasium</h2><p>A marked basketball court sits between the team banners and stepped bleachers. The scoreboard is set for practice.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.50,61.89L73.11,24.01L73.11,6.75L7.50,44.63Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M73.11,24.01L120.50,51.37L120.50,34.11L73.11,6.75Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M73.11,24.01L120.50,51.37L54.89,89.25L7.50,61.89Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.50,44.63L54.89,71.99L120.50,34.11M54.89,71.99L54.89,89.25" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>26 m</dd><dt>Depth</dt><dd>36 m</dd><dt>Height</dt><dd>8.2 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-cafeteria" data-section="tour" data-category="0" aria-labelledby="label-tour-cafeteria">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/cafeteria.jpg" width="1200" height="750" alt="Bentonville High School, Cafeteria · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/cafeteria.jpg" aria-label="Open Bentonville High School, Cafeteria · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville High School</span><span>04</span></div>
+      <h2 id="label-tour-cafeteria">Cafeteria</h2><p>The serving counter opens onto groups of tables. Look for lunch trays and the overhead signs for fresh fruit and greens.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.97,56.03L62.07,24.80L62.07,6.50L7.97,37.74Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M62.07,24.80L120.03,58.26L120.03,39.97L62.07,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M62.07,24.80L120.03,58.26L65.93,89.50L7.97,56.03Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.97,37.74L65.93,71.20L120.03,39.97M65.93,71.20L65.93,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>15 m</dd><dt>Depth</dt><dd>14 m</dd><dt>Height</dt><dd>4.1 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-stacks" data-section="tour" data-category="0" aria-labelledby="label-tour-stacks">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/stacks.jpg" width="1200" height="750" alt="Bentonville High School, School library · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/stacks.jpg" aria-label="Open Bentonville High School, School library · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville High School</span><span>05</span></div>
+      <h2 id="label-tour-stacks">School library</h2><p>Bookshelves frame places to sit, browse or study. Each shelf carries short runs of bindings in different heights and colors.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.50,56.85L64.00,24.23L64.00,6.52L7.50,39.15Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M64.00,24.23L120.50,56.85L120.50,39.15L64.00,6.52Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M64.00,24.23L120.50,56.85L64.00,89.48L7.50,56.85Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.50,39.15L64.00,71.77L120.50,39.15M64.00,71.77L64.00,89.48" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>14 m</dd><dt>Depth</dt><dd>14 m</dd><dt>Height</dt><dd>3.8 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-office" data-section="tour" data-category="0" aria-labelledby="label-tour-office">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/office.jpg" width="1200" height="750" alt="Bentonville High School, Front office · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/office.jpg" aria-label="Open Bentonville High School, Front office · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville High School</span><span>06</span></div>
+      <h2 id="label-tour-office">Front office</h2><p>A staff member greets visitors from behind the wood-trimmed reception counter. Oak slats frame a front office sign.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11.33,57.30L60.90,28.68L60.90,6.50L11.33,35.12Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M60.90,28.68L116.67,60.88L116.67,38.70L60.90,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M60.90,28.68L116.67,60.88L67.10,89.50L11.33,57.30Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M11.33,35.12L67.10,67.32L116.67,38.70M67.10,67.32L67.10,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>9 m</dd><dt>Depth</dt><dd>8 m</dd><dt>Height</dt><dd>3.1 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-lab" data-section="tour" data-category="0" aria-labelledby="label-tour-lab">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/lab.jpg" width="1200" height="750" alt="Bentonville High School, Science lab · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/lab.jpg" aria-label="Open Bentonville High School, Science lab · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville High School</span><span>07</span></div>
+      <h2 id="label-tour-lab">Science lab</h2><p>A leaf diagram introduces a life science activity. Microscopes and sample stations give students room to work in small groups.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9.47,58.02L64.00,26.53L64.00,6.50L9.47,37.98Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M64.00,26.53L118.53,58.02L118.53,37.98L64.00,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M64.00,26.53L118.53,58.02L64.00,89.50L9.47,58.02Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M9.47,37.98L64.00,69.47L118.53,37.98M64.00,69.47L64.00,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>11 m</dd><dt>Depth</dt><dd>11 m</dd><dt>Height</dt><dd>3.5 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-west-classroom" data-section="tour" data-category="1" aria-labelledby="label-tour-west-classroom">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/west-classroom.jpg" width="1200" height="750" alt="Bentonville West High School, Classroom · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/west-classroom.jpg" aria-label="Open Bentonville West High School, Classroom · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville West High School</span><span>08</span></div>
+      <h2 id="label-tour-west-classroom">Classroom</h2><p>Four groups of tables bring students face to face for a lesson on similar triangles. Look for the pencil cups between seats.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10.86,60.43L66.80,28.14L66.80,6.50L10.86,38.80Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M66.80,28.14L117.14,57.20L117.14,35.57L66.80,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M66.80,28.14L117.14,57.20L61.20,89.50L10.86,60.43Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M10.86,38.80L61.20,67.86L117.14,35.57M61.20,67.86L61.20,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>9 m</dd><dt>Depth</dt><dd>10 m</dd><dt>Height</dt><dd>3.35 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-west-hall" data-section="tour" data-category="1" aria-labelledby="label-tour-west-hall">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/west-hall.jpg" width="1200" height="750" alt="Bentonville West High School, Locker hall · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/west-hall.jpg" aria-label="Open Bentonville West High School, Locker hall · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville West High School</span><span>09</span></div>
+      <h2 id="label-tour-west-hall">Locker hall</h2><p>Blue locker doors and gold edging repeat along the corridor. Suspended signs point toward a reading lounge and student commons.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8.71,73.54L91.65,25.65L91.65,6.50L8.71,54.38Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M91.65,25.65L119.29,41.62L119.29,22.46L91.65,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M91.65,25.65L119.29,41.62L36.35,89.50L8.71,73.54Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M8.71,54.38L36.35,70.35L119.29,22.46M36.35,70.35L36.35,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>6 m</dd><dt>Depth</dt><dd>18 m</dd><dt>Height</dt><dd>3.6 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-west-gym" data-section="tour" data-category="1" aria-labelledby="label-tour-west-gym">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/west-gym.jpg" width="1200" height="750" alt="Bentonville West High School, Gymnasium · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/west-gym.jpg" aria-label="Open Bentonville West High School, Gymnasium · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville West High School</span><span>10</span></div>
+      <h2 id="label-tour-west-gym">Gymnasium</h2><p>The West court carries blue and sand accents from the painted lines up to the banners above the bleachers.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.50,61.89L73.11,24.01L73.11,6.75L7.50,44.63Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M73.11,24.01L120.50,51.37L120.50,34.11L73.11,6.75Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M73.11,24.01L120.50,51.37L54.89,89.25L7.50,61.89Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.50,44.63L54.89,71.99L120.50,34.11M54.89,71.99L54.89,89.25" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>26 m</dd><dt>Depth</dt><dd>36 m</dd><dt>Height</dt><dd>8.2 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-west-cafeteria" data-section="tour" data-category="1" aria-labelledby="label-tour-west-cafeteria">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/west-cafeteria.jpg" width="1200" height="750" alt="Bentonville West High School, Cafeteria · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/west-cafeteria.jpg" aria-label="Open Bentonville West High School, Cafeteria · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville West High School</span><span>11</span></div>
+      <h2 id="label-tour-west-cafeteria">Cafeteria</h2><p>Round tables with blue chairs replace the long benches of the Bentonville High design. Each table seats four people.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.97,56.03L62.07,24.80L62.07,6.50L7.97,37.74Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M62.07,24.80L120.03,58.26L120.03,39.97L62.07,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M62.07,24.80L120.03,58.26L65.93,89.50L7.97,56.03Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.97,37.74L65.93,71.20L120.03,39.97M65.93,71.20L65.93,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>15 m</dd><dt>Depth</dt><dd>14 m</dd><dt>Height</dt><dd>4.1 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-west-stacks" data-section="tour" data-category="1" aria-labelledby="label-tour-west-stacks">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/west-stacks.jpg" width="1200" height="750" alt="Bentonville West High School, School library · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/west-stacks.jpg" aria-label="Open Bentonville West High School, School library · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville West High School</span><span>12</span></div>
+      <h2 id="label-tour-west-stacks">School library</h2><p>The bookcases angle inward toward staggered study tables. Look for the subject signs at the ends of the shelves.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.50,56.85L64.00,24.23L64.00,6.52L7.50,39.15Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M64.00,24.23L120.50,56.85L120.50,39.15L64.00,6.52Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M64.00,24.23L120.50,56.85L64.00,89.48L7.50,56.85Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.50,39.15L64.00,71.77L120.50,39.15M64.00,71.77L64.00,89.48" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>14 m</dd><dt>Depth</dt><dd>14 m</dd><dt>Height</dt><dd>3.8 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-west-office" data-section="tour" data-category="1" aria-labelledby="label-tour-west-office">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/west-office.jpg" width="1200" height="750" alt="Bentonville West High School, Front office · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/west-office.jpg" aria-label="Open Bentonville West High School, Front office · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville West High School</span><span>13</span></div>
+      <h2 id="label-tour-west-office">Front office</h2><p>Twin pendant lights hang over a blue reception desk. A waiting bench sits beneath the campus calendar.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11.33,57.30L60.90,28.68L60.90,6.50L11.33,35.12Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M60.90,28.68L116.67,60.88L116.67,38.70L60.90,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M60.90,28.68L116.67,60.88L67.10,89.50L11.33,57.30Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M11.33,35.12L67.10,67.32L116.67,38.70M67.10,67.32L67.10,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>9 m</dd><dt>Depth</dt><dd>8 m</dd><dt>Height</dt><dd>3.1 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-west-lab" data-section="tour" data-category="1" aria-labelledby="label-tour-west-lab">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/west-lab.jpg" width="1200" height="750" alt="Bentonville West High School, Science lab · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/west-lab.jpg" aria-label="Open Bentonville West High School, Science lab · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville West High School</span><span>14</span></div>
+      <h2 id="label-tour-west-lab">Science lab</h2><p>Long benches run parallel to the center aisle. Microscopes share the dark worktops with boxes of slides and color-coded sample jars.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9.47,58.02L64.00,26.53L64.00,6.50L9.47,37.98Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M64.00,26.53L118.53,58.02L118.53,37.98L64.00,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M64.00,26.53L118.53,58.02L64.00,89.50L9.47,58.02Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M9.47,37.98L64.00,69.47L118.53,37.98M64.00,69.47L64.00,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>11 m</dd><dt>Depth</dt><dd>11 m</dd><dt>Height</dt><dd>3.5 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-welcome" data-section="tour" data-category="2" aria-labelledby="label-tour-welcome">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/welcome.jpg" width="1200" height="750" alt="Bentonville Community Center, Welcome desk · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/welcome.jpg" aria-label="Open Bentonville Community Center, Welcome desk · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville Community Center</span><span>15</span></div>
+      <h2 id="label-tour-welcome">Welcome desk</h2><p>Visitors meet at a wood-trimmed check-in counter. The display of programs and the seats nearby share the lobby.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10.47,57.12L61.45,27.69L61.45,6.50L10.47,35.93Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M61.45,27.69L117.53,60.07L117.53,38.88L61.45,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M61.45,27.69L117.53,60.07L66.55,89.50L10.47,57.12Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M10.47,35.93L66.55,68.31L117.53,38.88M66.55,68.31L66.55,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>11 m</dd><dt>Depth</dt><dd>10 m</dd><dt>Height</dt><dd>3.6 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-pool" data-section="tour" data-category="2" aria-labelledby="label-tour-pool">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/pool.jpg" width="1200" height="750" alt="Bentonville Community Center, Aquatics · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/pool.jpg" aria-label="Open Bentonville Community Center, Aquatics · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville Community Center</span><span>16</span></div>
+      <h2 id="label-tour-pool">Aquatics</h2><p>Numbered starting blocks and strings of floats divide the lap lanes. The surrounding deck has benches and walking reminders.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.50,61.70L73.04,23.86L73.04,6.90L7.50,44.74Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M73.04,23.86L120.50,51.26L120.50,34.30L73.04,6.90Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M73.04,23.86L120.50,51.26L54.96,89.10L7.50,61.70Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.50,44.74L54.96,72.14L120.50,34.30M54.96,72.14L54.96,89.10" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>21 m</dd><dt>Depth</dt><dd>29 m</dd><dt>Height</dt><dd>6.5 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-court" data-section="tour" data-category="2" aria-labelledby="label-tour-court">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/court.jpg" width="1200" height="750" alt="Bentonville Community Center, Gym courts · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/court.jpg" aria-label="Open Bentonville Community Center, Gym courts · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville Community Center</span><span>17</span></div>
+      <h2 id="label-tour-court">Gym courts</h2><p>Hoops, court markings and a scoreboard set the scene for an open gym session. A bench faces the playing area.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8.09,64.47L76.55,24.94L76.55,6.50L8.09,46.02Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M76.55,24.94L119.91,49.98L119.91,31.53L76.55,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M76.55,24.94L119.91,49.98L51.45,89.50L8.09,64.47Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M8.09,46.02L51.45,71.06L119.91,31.53M51.45,71.06L51.45,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>19 m</dd><dt>Depth</dt><dd>30 m</dd><dt>Height</dt><dd>7 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-fitness" data-section="tour" data-category="2" aria-labelledby="label-tour-fitness">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/fitness.jpg" width="1200" height="750" alt="Bentonville Community Center, Fitness room · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/fitness.jpg" aria-label="Open Bentonville Community Center, Fitness room · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville Community Center</span><span>18</span></div>
+      <h2 id="label-tour-fitness">Fitness room</h2><p>Treadmills and stationary bicycles occupy separate rows. Look for the drive wheels, side rails and small control panels.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8.71,57.58L64.00,25.65L64.00,6.50L8.71,38.42Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M64.00,25.65L119.29,57.58L119.29,38.42L64.00,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M64.00,25.65L119.29,57.58L64.00,89.50L8.71,57.58Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M8.71,38.42L64.00,70.35L119.29,38.42M64.00,70.35L64.00,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>12 m</dd><dt>Depth</dt><dd>12 m</dd><dt>Height</dt><dd>3.6 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-studio" data-section="tour" data-category="2" aria-labelledby="label-tour-studio">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/studio.jpg" width="1200" height="750" alt="Bentonville Community Center, Activity studio · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/studio.jpg" aria-label="Open Bentonville Community Center, Activity studio · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville Community Center</span><span>19</span></div>
+      <h2 id="label-tour-studio">Activity studio</h2><p>Open art tables invite visitors to sit and make something together. Supplies and colors carry through to the walls.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10.65,57.08L61.19,27.90L61.19,6.50L10.65,35.68Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M61.19,27.90L117.35,60.32L117.35,38.92L61.19,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M61.19,27.90L117.35,60.32L66.81,89.50L10.65,57.08Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M10.65,35.68L66.81,68.10L117.35,38.92M66.81,68.10L66.81,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>10 m</dd><dt>Depth</dt><dd>9 m</dd><dt>Height</dt><dd>3.3 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-reading" data-section="tour" data-category="3" aria-labelledby="label-tour-reading">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/reading.jpg" width="1200" height="750" alt="Bentonville Public Library, Reading room · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/reading.jpg" aria-label="Open Bentonville Public Library, Reading room · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville Public Library</span><span>20</span></div>
+      <h2 id="label-tour-reading">Reading room</h2><p>Bookcases, reading tables and individual seats offer different places to pause. Small signs mark the collections.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10.84,57.58L61.87,28.11L61.87,6.50L10.84,35.97Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M61.87,28.11L117.16,60.03L117.16,38.42L61.87,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M61.87,28.11L117.16,60.03L66.13,89.50L10.84,57.58Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M10.84,35.97L66.13,67.89L117.16,38.42M66.13,67.89L66.13,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>13 m</dd><dt>Depth</dt><dd>12 m</dd><dt>Height</dt><dd>4.4 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-gallery" data-section="tour" data-category="4" aria-labelledby="label-tour-gallery">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/gallery.jpg" width="1200" height="750" alt="Arts &amp; culture, Art gallery · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/gallery.jpg" aria-label="Open Arts &amp; culture, Art gallery · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Arts &amp; culture</span><span>21</span></div>
+      <h2 id="label-tour-gallery">Art gallery</h2><p>Sculptures on plinths and a timber relief form an original exhibition called Ozark Light. The bench looks across the gallery.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12.36,60.88L66.07,29.87L66.07,6.50L12.36,37.51Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M66.07,29.87L115.64,58.49L115.64,35.12L66.07,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M66.07,29.87L115.64,58.49L61.93,89.50L12.36,60.88Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M12.36,37.51L61.93,66.13L115.64,35.12M61.93,66.13L61.93,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>12 m</dd><dt>Depth</dt><dd>13 m</dd><dt>Height</dt><dd>4.9 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-exhibit" data-section="tour" data-category="4" aria-labelledby="label-tour-exhibit">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/exhibit.jpg" width="1200" height="750" alt="Arts &amp; culture, Exhibit hall · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/exhibit.jpg" aria-label="Open Arts &amp; culture, Exhibit hall · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Arts &amp; culture</span><span>22</span></div>
+      <h2 id="label-tour-exhibit">Exhibit hall</h2><p>A striped canopy and a five-and-dime counter evoke a historic shop. Display cases hold miniature scenes of town life.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12.22,61.36L67.05,29.71L67.05,6.50L12.22,38.15Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M67.05,29.71L115.78,57.85L115.78,34.64L67.05,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M67.05,29.71L115.78,57.85L60.95,89.50L12.22,61.36Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M12.22,38.15L60.95,66.29L115.78,34.64M60.95,66.29L60.95,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>8 m</dd><dt>Depth</dt><dd>9 m</dd><dt>Height</dt><dd>3.3 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-discovery" data-section="tour" data-category="4" aria-labelledby="label-tour-discovery">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/discovery.jpg" width="1200" height="750" alt="Arts &amp; culture, Discovery lab · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/discovery.jpg" aria-label="Open Arts &amp; culture, Discovery lab · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Arts &amp; culture</span><span>23</span></div>
+      <h2 id="label-tour-discovery">Discovery lab</h2><p>A marble run winds past exhibits about gears and bridges. Suspended planets bring a little of the solar system into the room.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12.34,58.38L61.75,29.84L61.75,6.50L12.34,35.03Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M61.75,29.84L115.66,60.97L115.66,37.62L61.75,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M61.75,29.84L115.66,60.97L66.25,89.50L12.34,58.38Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M12.34,35.03L66.25,66.16L115.66,37.62M66.25,66.16L66.25,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>12 m</dd><dt>Depth</dt><dd>11 m</dd><dt>Height</dt><dd>4.5 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-cafe" data-section="tour" data-category="5" aria-labelledby="label-tour-cafe">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/cafe.jpg" width="1200" height="750" alt="Shops &amp; workplaces, Coffee bar · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/cafe.jpg" aria-label="Open Shops &amp; workplaces, Coffee bar · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Shops &amp; workplaces</span><span>24</span></div>
+      <h2 id="label-tour-cafe">Coffee bar</h2><p>Pendant lights hang over the order counter. Three menu boards list espresso, coffee and baked goods.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M13.62,62.35L67.36,31.32L67.36,6.50L13.62,37.53Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M67.36,31.32L114.38,58.47L114.38,33.65L67.36,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M67.36,31.32L114.38,58.47L60.64,89.50L13.62,62.35Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M13.62,37.53L60.64,64.68L114.38,33.65M60.64,64.68L60.64,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>7 m</dd><dt>Depth</dt><dd>8 m</dd><dt>Height</dt><dd>3.2 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-shop" data-section="tour" data-category="5" aria-labelledby="label-tour-shop">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/shop.jpg" width="1200" height="750" alt="Shops &amp; workplaces, Shop floor · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/shop.jpg" aria-label="Open Shops &amp; workplaces, Shop floor · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Shops &amp; workplaces</span><span>25</span></div>
+      <h2 id="label-tour-shop">Shop floor</h2><p>Day packs, flasks and hiking supplies sit on display stands in a small shop inspired by the local trail network.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14.82,63.29L67.78,32.71L67.78,6.50L14.82,37.08Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M67.78,32.71L113.18,58.92L113.18,32.71L67.78,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M67.78,32.71L113.18,58.92L60.22,89.50L14.82,63.29Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M14.82,37.08L60.22,63.29L113.18,32.71M60.22,63.29L60.22,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>6 m</dd><dt>Depth</dt><dd>7 m</dd><dt>Height</dt><dd>3 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-market" data-section="tour" data-category="5" aria-labelledby="label-tour-market">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/market.jpg" width="1200" height="750" alt="Shops &amp; workplaces, Market hall · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/market.jpg" aria-label="Open Shops &amp; workplaces, Market hall · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Shops &amp; workplaces</span><span>26</span></div>
+      <h2 id="label-tour-market">Market hall</h2><p>Striped awnings mark four stalls. Under them, rows of produce, bread and potted flowers sit in labeled bins.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11.41,59.13L64.00,28.77L64.00,6.50L11.41,36.87Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M64.00,28.77L116.59,59.13L116.59,36.87L64.00,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M64.00,28.77L116.59,59.13L64.00,89.50L11.41,59.13Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M11.41,36.87L64.00,67.23L116.59,36.87M64.00,67.23L64.00,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>12 m</dd><dt>Depth</dt><dd>12 m</dd><dt>Height</dt><dd>4.4 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-work" data-section="tour" data-category="5" aria-labelledby="label-tour-work">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/work.jpg" width="1200" height="750" alt="Shops &amp; workplaces, Office · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/work.jpg" aria-label="Open Shops &amp; workplaces, Office · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Shops &amp; workplaces</span><span>27</span></div>
+      <h2 id="label-tour-work">Office</h2><p>A project team works at paired desks. Three columns on the planning board track ideas, work in progress and review.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12.66,61.83L67.42,30.21L67.42,6.50L12.66,38.12Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M67.42,30.21L115.34,57.88L115.34,34.17L67.42,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M67.42,30.21L115.34,57.88L60.58,89.50L12.66,61.83Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M12.66,38.12L60.58,65.79L115.34,34.17M60.58,65.79L60.58,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>7 m</dd><dt>Depth</dt><dd>8 m</dd><dt>Height</dt><dd>3 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-workshop" data-section="tour" data-category="5" aria-labelledby="label-tour-workshop">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/workshop.jpg" width="1200" height="750" alt="Shops &amp; workplaces, Workshop · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/workshop.jpg" aria-label="Open Shops &amp; workplaces, Workshop · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Shops &amp; workplaces</span><span>28</span></div>
+      <h2 id="label-tour-workshop">Workshop</h2><p>Pairs of worktables hold pottery wheels. Shelves behind the benches display rows of clay vessels in contrasting glazes.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M13.09,61.83L66.99,30.71L66.99,6.50L13.09,37.62Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M66.99,30.71L114.91,58.38L114.91,34.17L66.99,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M66.99,30.71L114.91,58.38L61.01,89.50L13.09,61.83Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M13.09,37.62L61.01,65.29L114.91,34.17M61.01,65.29L61.01,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>8 m</dd><dt>Depth</dt><dd>9 m</dd><dt>Height</dt><dd>3.5 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-garage" data-section="tour" data-category="5" aria-labelledby="label-tour-garage">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/garage.jpg" width="1200" height="750" alt="Shops &amp; workplaces, Garage · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/garage.jpg" aria-label="Open Shops &amp; workplaces, Garage · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Shops &amp; workplaces</span><span>29</span></div>
+      <h2 id="label-tour-garage">Garage</h2><p>A red car and tool cart stand beside a bicycle care station. Yellow stripes mark off the parking bay.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M17.49,65.09L68.23,35.79L68.23,6.50L17.49,35.79Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M68.23,35.79L110.51,60.21L110.51,30.91L68.23,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M68.23,35.79L110.51,60.21L59.77,89.50L17.49,65.09Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M17.49,35.79L59.77,60.21L110.51,30.91M59.77,60.21L59.77,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>5 m</dd><dt>Depth</dt><dd>6 m</dd><dt>Height</dt><dd>3 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-hangar" data-section="tour" data-category="5" aria-labelledby="label-tour-hangar">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/hangar.jpg" width="1200" height="750" alt="Shops &amp; workplaces, Hangar · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/hangar.jpg" aria-label="Open Shops &amp; workplaces, Hangar · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Shops &amp; workplaces</span><span>30</span></div>
+      <h2 id="label-tour-hangar">Hangar</h2><p>An aircraft occupies the high central bay. Rolling carts, cabinets and crates sit around the edge of the hangar.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8.40,59.75L68.07,25.29L68.07,6.50L8.40,40.95Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M68.07,25.29L119.60,55.05L119.60,36.25L68.07,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M68.07,25.29L119.60,55.05L59.93,89.50L8.40,59.75Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M8.40,40.95L59.93,70.71L119.60,36.25M59.93,70.71L59.93,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>19 m</dd><dt>Depth</dt><dd>22 m</dd><dt>Height</dt><dd>6 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-living" data-section="tour" data-category="6" aria-labelledby="label-tour-living">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/living.jpg" width="1200" height="750" alt="At home, Living room · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/living.jpg" aria-label="Open At home, Living room · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>At home</span><span>31</span></div>
+      <h2 id="label-tour-living">Living room</h2><p>A patterned rug, low table and shaded lamps define a reading area. A record player sits on the side cabinet.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M15.50,61.50L64.00,33.50L64.00,6.50L15.50,34.50Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M64.00,33.50L112.50,61.50L112.50,34.50L64.00,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M64.00,33.50L112.50,61.50L64.00,89.50L15.50,61.50Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M15.50,34.50L64.00,62.50L112.50,34.50M64.00,62.50L64.00,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>5.6 m</dd><dt>Depth</dt><dd>5.6 m</dd><dt>Height</dt><dd>2.7 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-kitchen" data-section="tour" data-category="6" aria-labelledby="label-tour-kitchen">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/kitchen.jpg" width="1200" height="750" alt="At home, Kitchen · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/kitchen.jpg" aria-label="Open At home, Kitchen · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>At home</span><span>32</span></div>
+      <h2 id="label-tour-kitchen">Kitchen</h2><p>A run of paneled cabinets wraps around the cooking area. Fruit and jars add color to the worktops.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M18.71,64.49L65.97,37.20L65.97,6.50L18.71,33.79Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M65.97,37.20L109.29,62.21L109.29,31.51L65.97,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M65.97,37.20L109.29,62.21L62.03,89.50L18.71,64.49Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M18.71,33.79L62.03,58.80L109.29,31.51M62.03,58.80L62.03,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>4.4 m</dd><dt>Depth</dt><dd>4.8 m</dd><dt>Height</dt><dd>2.7 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-bedroom" data-section="tour" data-category="6" aria-labelledby="label-tour-bedroom">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/bedroom.jpg" width="1200" height="750" alt="At home, Bedroom · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/bedroom.jpg" aria-label="Open At home, Bedroom · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>At home</span><span>33</span></div>
+      <h2 id="label-tour-bedroom">Bedroom</h2><p>Bedside furniture and a quiet reading spot share this compact bedroom. The textiles vary with the home palette.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M19.08,65.29L66.99,37.62L66.99,6.50L19.08,34.17Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M66.99,37.62L108.92,61.83L108.92,30.71L66.99,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M66.99,37.62L108.92,61.83L61.01,89.50L19.08,65.29Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M19.08,34.17L61.01,58.38L108.92,30.71M61.01,58.38L61.01,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>4.2 m</dd><dt>Depth</dt><dd>4.8 m</dd><dt>Height</dt><dd>2.7 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-loft" data-section="tour" data-category="6" aria-labelledby="label-tour-loft">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/loft.jpg" width="1200" height="750" alt="At home, Loft · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/loft.jpg" aria-label="Open At home, Loft · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>At home</span><span>34</span></div>
+      <h2 id="label-tour-loft">Loft</h2><p>Storage drawers tuck under a daybed opposite a small galley, keeping the center of the room open.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M19.35,65.61L67.27,37.94L67.27,6.50L19.35,34.17Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M67.27,37.94L108.65,61.83L108.65,30.39L67.27,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M67.27,37.94L108.65,61.83L60.73,89.50L19.35,65.61Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M19.35,34.17L60.73,58.06L108.65,30.39M60.73,58.06L60.73,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>3.8 m</dd><dt>Depth</dt><dd>4.4 m</dd><dt>Height</dt><dd>2.5 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-nook" data-section="tour" data-category="6" aria-labelledby="label-tour-nook">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/nook.jpg" width="1200" height="750" alt="At home, Study · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/nook.jpg" aria-label="Open At home, Study · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>At home</span><span>35</span></div>
+      <h2 id="label-tour-nook">Study</h2><p>A monitor, keyboard and notes fit on a compact desk. A single chair faces the work surface.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M23.91,67.15L65.38,43.21L65.38,6.50L23.91,30.44Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M65.38,43.21L104.09,65.56L104.09,28.85L65.38,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M65.38,43.21L104.09,65.56L62.62,89.50L23.91,67.15Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M23.91,30.44L62.62,52.79L104.09,28.85M62.62,52.79L62.62,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>2.8 m</dd><dt>Depth</dt><dd>3 m</dd><dt>Height</dt><dd>2.3 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-shed" data-section="tour" data-category="6" aria-labelledby="label-tour-shed">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/shed.jpg" width="1200" height="750" alt="At home, Tool room · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/shed.jpg" aria-label="Open At home, Tool room · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>At home</span><span>36</span></div>
+      <h2 id="label-tour-shed">Tool room</h2><p>A potting bench holds young plants and a hand trowel. Labeled bins organize pots, soil and seeds.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M24.54,68.34L66.82,43.93L66.82,6.50L24.54,30.91Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M66.82,43.93L103.46,65.09L103.46,27.66L66.82,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M66.82,43.93L103.46,65.09L61.18,89.50L24.54,68.34Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M24.54,30.91L61.18,52.07L103.46,27.66M61.18,52.07L61.18,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>2.6 m</dd><dt>Depth</dt><dd>3 m</dd><dt>Height</dt><dd>2.3 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="tour-micro" data-section="tour" data-category="6" aria-labelledby="label-tour-micro">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/tour/micro.jpg" width="1200" height="750" alt="At home, Reading nook · sandbox view" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Web sandbox</span><div><a target="_blank" rel="noopener" href="../docs/inside/tour/micro.jpg" aria-label="Open At home, Reading nook · sandbox view in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>At home</span><span>37</span></div>
+      <h2 id="label-tour-micro">Reading nook</h2><p>A seat and an open book make a small reading corner in the narrowest room study.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M31.84,72.03L65.89,52.37L65.89,6.50L31.84,26.16Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M65.89,52.37L96.16,69.84L96.16,23.97L65.89,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M65.89,52.37L96.16,69.84L62.11,89.50L31.84,72.03Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M31.84,26.16L62.11,43.63L96.16,23.97M62.11,43.63L62.11,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>1.6 m</dd><dt>Depth</dt><dd>1.8 m</dd><dt>Height</dt><dd>2.1 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="compare-bhs" data-section="compare" data-category="0" aria-labelledby="label-compare-bhs">
+    <div class="photo">
+      <div class="frame pair"><figure><img src="../docs/inside/bhs_before.jpg" width="960" height="600" alt="Building 10, Bentonville High School · Before" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../docs/inside/bhs_after.jpg" width="960" height="600" alt="Building 10, Bentonville High School · After" decoding="async"><figcaption>After</figcaption></figure><div class="slider active"><span class="left">Before</span><span class="right">After</span>
+        <div class="line"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50"
+        aria-label="Before portion of Bentonville High School" aria-valuetext="50% before, 50% after"></div></div>
+      <div class="under"><span>Drag the divider or use arrow keys</span><div><a target="_blank" rel="noopener" href="../docs/inside/bhs_before.jpg" aria-label="Open Building 10, Bentonville High School · Before in a new tab">Before <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a> <a target="_blank" rel="noopener" href="../docs/inside/bhs_after.jpg" aria-label="Open Building 10, Bentonville High School · After in a new tab">After <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Building 10</span><span>38</span></div>
+      <h2 id="label-compare-bhs">Bentonville High School</h2><p>Compare the original shell with the furnished room at the same building. The entry viewpoint changes with the layout.</p><div class="safe">Safe zone · Positive activities only</div><a class="return" href="#tour-classroom">See the classroom study →</a>
+    </div>
+    </article>
+<article id="compare-west" data-section="compare" data-category="1" aria-labelledby="label-compare-west">
+    <div class="photo">
+      <div class="frame pair"><figure><img src="../docs/inside/west_before.jpg" width="960" height="600" alt="Building 17,412, Bentonville West High School · Before" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../docs/inside/west_after.jpg" width="960" height="600" alt="Building 17,412, Bentonville West High School · After" decoding="async"><figcaption>After</figcaption></figure><div class="slider active"><span class="left">Before</span><span class="right">After</span>
+        <div class="line"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50"
+        aria-label="Before portion of Bentonville West High School" aria-valuetext="50% before, 50% after"></div></div>
+      <div class="under"><span>Drag the divider or use arrow keys</span><div><a target="_blank" rel="noopener" href="../docs/inside/west_before.jpg" aria-label="Open Building 17,412, Bentonville West High School · Before in a new tab">Before <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a> <a target="_blank" rel="noopener" href="../docs/inside/west_after.jpg" aria-label="Open Building 17,412, Bentonville West High School · After in a new tab">After <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Building 17,412</span><span>39</span></div>
+      <h2 id="label-compare-west">Bentonville West High School</h2><p>Compare the original shell with the furnished room at the same building. The entry viewpoint changes with the layout.</p><div class="safe">Safe zone · Positive activities only</div><a class="return" href="#tour-west-classroom">See the classroom study →</a>
+    </div>
+    </article>
+<article id="compare-bcc" data-section="compare" data-category="2" aria-labelledby="label-compare-bcc">
+    <div class="photo">
+      <div class="frame pair"><figure><img src="../docs/inside/bcc_before.jpg" width="960" height="600" alt="Building 17,339, Bentonville Community Center · Before" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../docs/inside/bcc_after.jpg" width="960" height="600" alt="Building 17,339, Bentonville Community Center · After" decoding="async"><figcaption>After</figcaption></figure><div class="slider active"><span class="left">Before</span><span class="right">After</span>
+        <div class="line"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50"
+        aria-label="Before portion of Bentonville Community Center" aria-valuetext="50% before, 50% after"></div></div>
+      <div class="under"><span>Drag the divider or use arrow keys</span><div><a target="_blank" rel="noopener" href="../docs/inside/bcc_before.jpg" aria-label="Open Building 17,339, Bentonville Community Center · Before in a new tab">Before <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a> <a target="_blank" rel="noopener" href="../docs/inside/bcc_after.jpg" aria-label="Open Building 17,339, Bentonville Community Center · After in a new tab">After <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Building 17,339</span><span>40</span></div>
+      <h2 id="label-compare-bcc">Bentonville Community Center</h2><p>Compare the original shell with the furnished room at the same building. The entry viewpoint changes with the layout.</p><div class="safe">Safe zone · Positive activities only</div><a class="return" href="#tour-welcome">See the welcome desk study →</a>
+    </div>
+    </article>
+<article id="compare-home" data-section="compare" data-category="6" aria-labelledby="label-compare-home">
+    <div class="photo">
+      <div class="frame pair"><figure><img src="../docs/inside/home_before.jpg" width="960" height="600" alt="Building 17,397, Clarendon Heights · Before" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../docs/inside/home_after.jpg" width="960" height="600" alt="Building 17,397, Clarendon Heights · After" decoding="async"><figcaption>After</figcaption></figure><div class="slider active"><span class="left">Before</span><span class="right">After</span>
+        <div class="line"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50"
+        aria-label="Before portion of Clarendon Heights" aria-valuetext="50% before, 50% after"></div></div>
+      <div class="under"><span>Drag the divider or use arrow keys</span><div><a target="_blank" rel="noopener" href="../docs/inside/home_before.jpg" aria-label="Open Building 17,397, Clarendon Heights · Before in a new tab">Before <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a> <a target="_blank" rel="noopener" href="../docs/inside/home_after.jpg" aria-label="Open Building 17,397, Clarendon Heights · After in a new tab">After <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Building 17,397</span><span>41</span></div>
+      <h2 id="label-compare-home">Clarendon Heights</h2><p>Compare the original shell with the furnished room at the same building. The entry viewpoint changes with the layout.</p><a class="return" href="#tour-living">See the living room study →</a>
+    </div>
+    </article>
+<article id="compare-library" data-section="compare" data-category="3" aria-labelledby="label-compare-library">
+    <div class="photo">
+      <div class="frame pair"><figure><img src="../docs/inside/library_before.jpg" width="960" height="600" alt="Building 2, Bentonville Public Library · Before" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../docs/inside/library_after.jpg" width="960" height="600" alt="Building 2, Bentonville Public Library · After" decoding="async"><figcaption>After</figcaption></figure><div class="slider active"><span class="left">Before</span><span class="right">After</span>
+        <div class="line"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50"
+        aria-label="Before portion of Bentonville Public Library" aria-valuetext="50% before, 50% after"></div></div>
+      <div class="under"><span>Drag the divider or use arrow keys</span><div><a target="_blank" rel="noopener" href="../docs/inside/library_before.jpg" aria-label="Open Building 2, Bentonville Public Library · Before in a new tab">Before <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a> <a target="_blank" rel="noopener" href="../docs/inside/library_after.jpg" aria-label="Open Building 2, Bentonville Public Library · After in a new tab">After <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Building 2</span><span>42</span></div>
+      <h2 id="label-compare-library">Bentonville Public Library</h2><p>Compare the original shell with the furnished room at the same building. The entry viewpoint changes with the layout.</p><a class="return" href="#tour-reading">See the reading room study →</a>
+    </div>
+    </article>
+<article id="compare-bridges" data-section="compare" data-category="4" aria-labelledby="label-compare-bridges">
+    <div class="photo">
+      <div class="frame pair"><figure><img src="../docs/inside/bridges_before.jpg" width="960" height="600" alt="Building 16, Crystal Bridges · Before" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../docs/inside/bridges_after.jpg" width="960" height="600" alt="Building 16, Crystal Bridges · After" decoding="async"><figcaption>After</figcaption></figure><div class="slider active"><span class="left">Before</span><span class="right">After</span>
+        <div class="line"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50"
+        aria-label="Before portion of Crystal Bridges" aria-valuetext="50% before, 50% after"></div></div>
+      <div class="under"><span>Drag the divider or use arrow keys</span><div><a target="_blank" rel="noopener" href="../docs/inside/bridges_before.jpg" aria-label="Open Building 16, Crystal Bridges · Before in a new tab">Before <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a> <a target="_blank" rel="noopener" href="../docs/inside/bridges_after.jpg" aria-label="Open Building 16, Crystal Bridges · After in a new tab">After <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Building 16</span><span>43</span></div>
+      <h2 id="label-compare-bridges">Crystal Bridges</h2><p>Compare the original shell with the furnished room at the same building. The entry viewpoint changes with the layout.</p><a class="return" href="#tour-gallery">See the art gallery study →</a>
+    </div>
+    </article>
+<article id="compare-cafe" data-section="compare" data-category="5" aria-labelledby="label-compare-cafe">
+    <div class="photo">
+      <div class="frame pair"><figure><img src="../docs/inside/cafe_before.jpg" width="960" height="600" alt="Building 5,685, Neighborhood café · Before" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../docs/inside/cafe_after.jpg" width="960" height="600" alt="Building 5,685, Neighborhood café · After" decoding="async"><figcaption>After</figcaption></figure><div class="slider active"><span class="left">Before</span><span class="right">After</span>
+        <div class="line"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50"
+        aria-label="Before portion of Neighborhood café" aria-valuetext="50% before, 50% after"></div></div>
+      <div class="under"><span>Drag the divider or use arrow keys</span><div><a target="_blank" rel="noopener" href="../docs/inside/cafe_before.jpg" aria-label="Open Building 5,685, Neighborhood café · Before in a new tab">Before <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a> <a target="_blank" rel="noopener" href="../docs/inside/cafe_after.jpg" aria-label="Open Building 5,685, Neighborhood café · After in a new tab">After <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Building 5,685</span><span>44</span></div>
+      <h2 id="label-compare-cafe">Neighborhood café</h2><p>Compare the original shell with the furnished room at the same building. The entry viewpoint changes with the layout.</p><a class="return" href="#tour-cafe">See the coffee bar study →</a>
+    </div>
+    </article>
+<article id="compare-museum" data-section="compare" data-category="4" aria-labelledby="label-compare-museum">
+    <div class="photo">
+      <div class="frame pair"><figure><img src="../docs/inside/museum_before.jpg" width="960" height="600" alt="Building 1, Walmart Museum · Before" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="../docs/inside/museum_after.jpg" width="960" height="600" alt="Building 1, Walmart Museum · After" decoding="async"><figcaption>After</figcaption></figure><div class="slider active"><span class="left">Before</span><span class="right">After</span>
+        <div class="line"><b>‹ ›</b></div><input type="range" min="0" max="100" value="50"
+        aria-label="Before portion of Walmart Museum" aria-valuetext="50% before, 50% after"></div></div>
+      <div class="under"><span>Drag the divider or use arrow keys</span><div><a target="_blank" rel="noopener" href="../docs/inside/museum_before.jpg" aria-label="Open Building 1, Walmart Museum · Before in a new tab">Before <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a> <a target="_blank" rel="noopener" href="../docs/inside/museum_after.jpg" aria-label="Open Building 1, Walmart Museum · After in a new tab">After <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Building 1</span><span>45</span></div>
+      <h2 id="label-compare-museum">Walmart Museum</h2><p>Compare the original shell with the furnished room at the same building. The entry viewpoint changes with the layout.</p><a class="return" href="#tour-exhibit">See the exhibit hall study →</a>
+    </div>
+    </article>
+<article id="cycles-classroom" data-section="cycles" data-category="0" aria-labelledby="label-cycles-classroom">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/cycles/classroom.jpg" width="1200" height="750" alt="Bentonville High School, Classroom · Blender render" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a target="_blank" rel="noopener" href="../docs/inside/cycles/classroom.jpg" aria-label="Open Bentonville High School, Classroom · Blender render in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville High School</span><span>46</span></div>
+      <h2 id="label-cycles-classroom">Classroom</h2><p>An algebra lesson on slope fills the board. Paired desks face the diagram, with a broad aisle down the middle.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10.86,60.43L66.80,28.14L66.80,6.50L10.86,38.80Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M66.80,28.14L117.14,57.20L117.14,35.57L66.80,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M66.80,28.14L117.14,57.20L61.20,89.50L10.86,60.43Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M10.86,38.80L61.20,67.86L117.14,35.57M61.20,67.86L61.20,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>9 m</dd><dt>Depth</dt><dd>10 m</dd><dt>Height</dt><dd>3.35 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="cycles-west-gym" data-section="cycles" data-category="1" aria-labelledby="label-cycles-west-gym">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/cycles/west-gym.jpg" width="1200" height="750" alt="Bentonville West High School, Gymnasium · Blender render" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a target="_blank" rel="noopener" href="../docs/inside/cycles/west-gym.jpg" aria-label="Open Bentonville West High School, Gymnasium · Blender render in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville West High School</span><span>47</span></div>
+      <h2 id="label-cycles-west-gym">Gymnasium</h2><p>The West court carries blue and sand accents from the painted lines up to the banners above the bleachers.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.50,61.89L73.11,24.01L73.11,6.75L7.50,44.63Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M73.11,24.01L120.50,51.37L120.50,34.11L73.11,6.75Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M73.11,24.01L120.50,51.37L54.89,89.25L7.50,61.89Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.50,44.63L54.89,71.99L120.50,34.11M54.89,71.99L54.89,89.25" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>26 m</dd><dt>Depth</dt><dd>36 m</dd><dt>Height</dt><dd>8.2 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="cycles-pool" data-section="cycles" data-category="2" aria-labelledby="label-cycles-pool">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/cycles/pool.jpg" width="1200" height="750" alt="Bentonville Community Center, Aquatics · Blender render" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a target="_blank" rel="noopener" href="../docs/inside/cycles/pool.jpg" aria-label="Open Bentonville Community Center, Aquatics · Blender render in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Bentonville Community Center</span><span>48</span></div>
+      <h2 id="label-cycles-pool">Aquatics</h2><p>Numbered starting blocks and strings of floats divide the lap lanes. The surrounding deck has benches and walking reminders.</p><div class="safe">Safe zone · Positive activities only</div><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7.50,61.70L73.04,23.86L73.04,6.90L7.50,44.74Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M73.04,23.86L120.50,51.26L120.50,34.30L73.04,6.90Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M73.04,23.86L120.50,51.26L54.96,89.10L7.50,61.70Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M7.50,44.74L54.96,72.14L120.50,34.30M54.96,72.14L54.96,89.10" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>21 m</dd><dt>Depth</dt><dd>29 m</dd><dt>Height</dt><dd>6.5 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="cycles-living" data-section="cycles" data-category="6" aria-labelledby="label-cycles-living">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/cycles/living.jpg" width="1200" height="750" alt="At home, Living room · Blender render" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a target="_blank" rel="noopener" href="../docs/inside/cycles/living.jpg" aria-label="Open At home, Living room · Blender render in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>At home</span><span>49</span></div>
+      <h2 id="label-cycles-living">Living room</h2><p>A patterned rug, low table and shaded lamps define a reading area. A record player sits on the side cabinet.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M15.50,61.50L64.00,33.50L64.00,6.50L15.50,34.50Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M64.00,33.50L112.50,61.50L112.50,34.50L64.00,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M64.00,33.50L112.50,61.50L64.00,89.50L15.50,61.50Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M15.50,34.50L64.00,62.50L112.50,34.50M64.00,62.50L64.00,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>5.6 m</dd><dt>Depth</dt><dd>5.6 m</dd><dt>Height</dt><dd>2.7 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="cycles-gallery" data-section="cycles" data-category="4" aria-labelledby="label-cycles-gallery">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/cycles/gallery.jpg" width="1200" height="750" alt="Arts &amp; culture, Art gallery · Blender render" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a target="_blank" rel="noopener" href="../docs/inside/cycles/gallery.jpg" aria-label="Open Arts &amp; culture, Art gallery · Blender render in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Arts &amp; culture</span><span>50</span></div>
+      <h2 id="label-cycles-gallery">Art gallery</h2><p>Sculptures on plinths and a timber relief form an original exhibition called Ozark Light. The bench looks across the gallery.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12.36,60.88L66.07,29.87L66.07,6.50L12.36,37.51Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M66.07,29.87L115.64,58.49L115.64,35.12L66.07,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M66.07,29.87L115.64,58.49L61.93,89.50L12.36,60.88Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M12.36,37.51L61.93,66.13L115.64,35.12M61.93,66.13L61.93,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>12 m</dd><dt>Depth</dt><dd>13 m</dd><dt>Height</dt><dd>4.9 m</dd></dl></div></div>
+    </div>
+    </article>
+<article id="cycles-cafe" data-section="cycles" data-category="5" aria-labelledby="label-cycles-cafe">
+    <div class="photo">
+      <div class="frame"><figure><img src="../docs/inside/cycles/cafe.jpg" width="1200" height="750" alt="Shops &amp; workplaces, Coffee bar · Blender render" decoding="async"><figcaption>Full image</figcaption></figure></div>
+      <div class="under"><span>Blender · Cycles</span><div><a target="_blank" rel="noopener" href="../docs/inside/cycles/cafe.jpg" aria-label="Open Shops &amp; workplaces, Coffee bar · Blender render in a new tab">Full image <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 11L10 2M2 2H10V10"/></svg></a></div></div>
+    </div>
+    <div class="note">
+      <div class="kicker micro"><span>Shops &amp; workplaces</span><span>51</span></div>
+      <h2 id="label-cycles-cafe">Coffee bar</h2><p>Pendant lights hang over the order counter. Three menu boards list espresso, coffee and baked goods.</p><div class="volume"><svg viewBox="0 0 128 96" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+    <path d="M13.62,62.35L67.36,31.32L67.36,6.50L13.62,37.53Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M67.36,31.32L114.38,58.47L114.38,33.65L67.36,6.50Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M67.36,31.32L114.38,58.47L60.64,89.50L13.62,62.35Z" fill="currentColor" fill-opacity=".34"/>
+    <path d="M13.62,37.53L60.64,64.68L114.38,33.65M60.64,64.68L60.64,89.50" stroke-dasharray="3 2"/>
+    </svg><div><span class="micro">Model dimensions</span>
+    <dl><dt>Width</dt><dd>7 m</dd><dt>Depth</dt><dd>8 m</dd><dt>Height</dt><dd>3.2 m</dd></dl></div></div>
+    </div>
+    </article></main>
+<nav class="navigation active" aria-label="View controls">
+  <div class="count"><span class="micro" id="page"></span>
+    <select aria-label="Jump to an interior view" id="pick"><optgroup label="Room tour">
+<option value="tour-classroom">01  Bentonville High School · Classroom</option>
+<option value="tour-hall">02  Bentonville High School · Locker hall</option>
+<option value="tour-gym">03  Bentonville High School · Gymnasium</option>
+<option value="tour-cafeteria">04  Bentonville High School · Cafeteria</option>
+<option value="tour-stacks">05  Bentonville High School · School library</option>
+<option value="tour-office">06  Bentonville High School · Front office</option>
+<option value="tour-lab">07  Bentonville High School · Science lab</option>
+<option value="tour-west-classroom">08  Bentonville West High School · Classroom</option>
+<option value="tour-west-hall">09  Bentonville West High School · Locker hall</option>
+<option value="tour-west-gym">10  Bentonville West High School · Gymnasium</option>
+<option value="tour-west-cafeteria">11  Bentonville West High School · Cafeteria</option>
+<option value="tour-west-stacks">12  Bentonville West High School · School library</option>
+<option value="tour-west-office">13  Bentonville West High School · Front office</option>
+<option value="tour-west-lab">14  Bentonville West High School · Science lab</option>
+<option value="tour-welcome">15  Bentonville Community Center · Welcome desk</option>
+<option value="tour-pool">16  Bentonville Community Center · Aquatics</option>
+<option value="tour-court">17  Bentonville Community Center · Gym courts</option>
+<option value="tour-fitness">18  Bentonville Community Center · Fitness room</option>
+<option value="tour-studio">19  Bentonville Community Center · Activity studio</option>
+<option value="tour-reading">20  Bentonville Public Library · Reading room</option>
+<option value="tour-gallery">21  Arts &amp; culture · Art gallery</option>
+<option value="tour-exhibit">22  Arts &amp; culture · Exhibit hall</option>
+<option value="tour-discovery">23  Arts &amp; culture · Discovery lab</option>
+<option value="tour-cafe">24  Shops &amp; workplaces · Coffee bar</option>
+<option value="tour-shop">25  Shops &amp; workplaces · Shop floor</option>
+<option value="tour-market">26  Shops &amp; workplaces · Market hall</option>
+<option value="tour-work">27  Shops &amp; workplaces · Office</option>
+<option value="tour-workshop">28  Shops &amp; workplaces · Workshop</option>
+<option value="tour-garage">29  Shops &amp; workplaces · Garage</option>
+<option value="tour-hangar">30  Shops &amp; workplaces · Hangar</option>
+<option value="tour-living">31  At home · Living room</option>
+<option value="tour-kitchen">32  At home · Kitchen</option>
+<option value="tour-bedroom">33  At home · Bedroom</option>
+<option value="tour-loft">34  At home · Loft</option>
+<option value="tour-nook">35  At home · Study</option>
+<option value="tour-shed">36  At home · Tool room</option>
+<option value="tour-micro">37  At home · Reading nook</option>
+</optgroup>
+<optgroup label="Before and after">
+<option value="compare-bhs">38  Bentonville High School</option>
+<option value="compare-west">39  Bentonville West High School</option>
+<option value="compare-bcc">40  Bentonville Community Center</option>
+<option value="compare-home">41  Clarendon Heights</option>
+<option value="compare-library">42  Bentonville Public Library</option>
+<option value="compare-bridges">43  Crystal Bridges</option>
+<option value="compare-cafe">44  Neighborhood café</option>
+<option value="compare-museum">45  Walmart Museum</option>
+</optgroup>
+<optgroup label="Blender">
+<option value="cycles-classroom">46  Bentonville High School · Classroom</option>
+<option value="cycles-west-gym">47  Bentonville West High School · Gymnasium</option>
+<option value="cycles-pool">48  Bentonville Community Center · Aquatics</option>
+<option value="cycles-living">49  At home · Living room</option>
+<option value="cycles-gallery">50  Arts &amp; culture · Art gallery</option>
+<option value="cycles-cafe">51  Shops &amp; workplaces · Coffee bar</option>
+</optgroup></select>
+  </div>
+  <div class="steer"><button id="prev" aria-label="Previous view" aria-keyshortcuts="ArrowLeft"><b aria-hidden="true">←</b><span> Previous</span></button>
+  <button id="next" aria-label="Next view" aria-keyshortcuts="ArrowRight"><span>Next </span><b aria-hidden="true">→</b></button></div>
+</nav>
+<nav class="active" id="strip" aria-label="Gallery thumbnails"></nav>
+<div id="announce" aria-live="polite" aria-atomic="true" style="height:1px;width:1px;position:absolute;overflow:hidden;clip-path:inset(100%)"></div>
+<footer>
+  <p>These interiors are original interpretations. Room sizes describe the models. Floor plans, furnishings and activities are illustrative.
+  Use the left and right arrow keys to browse. On a touch screen, swipe a single view or drag the divider between paired views.</p>
+  <nav aria-label="Credits and data"><a href="../CREDITS.md">Credits</a><a href="../SOURCES.md">Data sources</a></nav>
+</footer><script>
+const all = (query,root=document) => [...root.querySelectorAll(query)];
+const one = (query,root=document) => root.querySelector(query);
+const slides=all('article'), tabs=all('.tabs a'), strip=one('#strip'), pick=one('#pick');
+const ids=new Map(), pad=n=>String(n).padStart(2,'0');
+let current=0;
+const thumbs=slides.map((article,i)=>{
+  ids.set('#'+article.id,i);
+  const title=pick.options[i].text, tag=document.createElement('a');
+  const thumb=all('img',article).at(-1).cloneNode(), n=document.createElement('span');
+  tag.title=title;tag.href='#'+article.id;
+  tag.setAttribute('aria-label',pad(i+1)+' '+title);
+  n.textContent=pad(i+1);thumb.alt='';thumb.loading='lazy';
+  tag.append(thumb,n);strip.append(tag);
+  const frame=one('.frame',article), slider=one('input',article);
+  if(slider){
+    function move(){
+      const cut=Number(slider.value);
+      frame.style.setProperty('--cut',cut+'%');
+      slider.setAttribute('aria-valuetext',cut+'% before, '+(100-cut)+'% after');
+      one('.left',frame).style.visibility=cut<23?'hidden':'visible';
+      one('.right',frame).style.visibility=cut>77?'hidden':'visible';
+    }
+    slider.addEventListener('input',move);move();
+  }else{
+    let start;
+    frame.addEventListener('touchstart',e=>{
+      start=e.touches.length===1 ? e.touches[0] : null;
+    },{passive:true});
+    frame.addEventListener('touchend',e=>{
+      if(!start || e.touches.length)return;
+      const dx=e.changedTouches[0].clientX-start.clientX, dy=e.changedTouches[0].clientY-start.clientY;
+      if(Math.abs(dx)>52 && Math.abs(dx)>1.8*Math.abs(dy))go(current+(dx<0?1:-1));
+      start=null;
+    },{passive:true});
+  }
+  return tag;
+});
+function show(i) {
+  current=i;
+  const target=slides[i], section=target.dataset.section;
+  slides.forEach((slide,j)=>{
+    slide.hidden=i!==j;
+    thumbs[j].hidden=slide.dataset.section!==section;
+    thumbs[j].setAttribute('aria-current',String(i===j));
+  });
+  tabs.forEach(tab=>tab.setAttribute('aria-current',String(tab.dataset.section===section)));
+  pick.selectedIndex=i;
+  const title=pick.options[i].text;
+  document.title=title+' · Inside Bentonville';
+  one('#announce').textContent=title+', image '+(i+1)+' of '+slides.length;
+  one('#page').textContent=pad(i+1)+' / '+slides.length;
+  const t=thumbs[i].getBoundingClientRect(), b=strip.getBoundingClientRect();
+  strip.scrollLeft+=t.left-b.left+(t.width-b.width)/2;
+}
+function go(i){
+  i=(i+slides.length)%slides.length;
+  const hash='#'+slides[i].id;
+  if(hash!==location.hash){
+    try{history.pushState(null,'',hash)}catch{location.hash=hash}
+  }
+  show(i);
+}
+const fromHash=()=>show(ids.get(location.hash)??0);
+one('#prev').onclick=()=>go(current-1);
+one('#next').onclick=()=>go(current+1);
+pick.onchange=()=>go(pick.selectedIndex);
+for(const link of [...tabs,...thumbs,...all('.return')])link.onclick=e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();go(ids.get(link.hash));
+  if(link.classList.contains('return'))pick.focus({preventScroll:true});
+};
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.matches('input,select'))return;
+  const jump={ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:slides.length-1};
+  if(!Object.hasOwn(jump,e.key))return;
+  e.preventDefault();go(jump[e.key]);
+});
+addEventListener('hashchange',fromHash);
+addEventListener('popstate',fromHash);
+document.documentElement.classList.add('js');
+fromHash();
+</script></body></html>

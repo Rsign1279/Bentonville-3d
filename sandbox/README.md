@@ -13,6 +13,8 @@ Drag the scene to look around. Select **Walk** for a pedestrian view or **Fly** 
 | Find by number or proximity | B or the building icon | Building icon |
 | View an entered site from the air | See from above | See from above |
 | Enter a building | Select it, then Enter, or press Enter nearby | Tap building, then Enter building |
+| Change furnished rooms | [ and ] or room menu | Left and right buttons or room menu |
+| View complete footprint | Open shell | Open shell |
 | Leave the building | Escape | Exit |
 | Inspect a part | Click | Tap |
 | Clear selection | Escape or close | Close |
@@ -29,9 +31,15 @@ Drag the scene to look around. Select **Walk** for a pedestrian view or **Fly** 
 | Reset selected view | R | Circular arrow |
 | Help and attribution | ? | Question mark |
 
-![Looking out from inside the community center in X-ray mode](../docs/indoor.jpg)
+![An indoor pool in the Community Center](../docs/inside/tour/pool.jpg)
 
-The [indoor mode](../docs/entry.md) lets you walk inside the exterior envelope. Open floor areas and display finishes are illustrative. Walking follows the terrain at an eye height of 1.68 m. Pavement, steps and markings supply the walking height. Building roof projections, the 51 modeled car bodies and open water without a mapped crossing block walking. Trees, railings and street furniture do not. Flying allows free exploration and can enter a solid. Reset the view if needed. Full interiors, street photographs and some recent buildings are absent. See the [validation results](../VALIDATION.md).
+## Explore indoors
+
+Press **B** or tap the building icon. Choose a featured interior or enter a number. Visit a school (10 or 17412), pool (17339) or home (17397). Walk with WASD or the joystick. Use the room menu to switch scenes. Select **Open shell** to see the whole outline and toggle X-ray. The same menu takes you back into furnished rooms. **See from above** takes you to the exterior. The [indoor guide](../docs/entry.md) explains the limits of these illustrative spaces. To open a room on launch, append `#inside=10/classroom`, `#inside=17412/gym` or `#inside=17339/pool` to the viewer URL.
+
+## Outside
+
+Walking follows the terrain at an eye height of 1.68 m. Pavement, steps and markings supply the walking height. Building roof projections, the 51 modeled car bodies and open water without a mapped crossing block walking. Trees, railings and street furniture do not. Flying allows free exploration and can enter a solid. Reset the view if needed. Surveyed room plans, street photographs and some recent buildings are absent. See the [validation results](../VALIDATION.md).
 
 ## Routes and lighting
 
@@ -77,9 +85,11 @@ The first command checks sample picks against [the dimension table](../reports/d
 
 Install Python Playwright and a Chromium browser for the optional [navigation test](check_browser.py). Tests used Playwright 1.62.0. Set `CHROMIUM` to the browser executable if it is outside PATH. After running the offline build, use `python3 sandbox/check_browser.py` and `python3 sandbox/check_browser.py --touch`. Both tests serve only local files over loopback and write screenshots to `.tmp/browser-tests/`. The second uses the packaged HTML at a 390 × 810 touch viewport.
 
-## Matched frame times
+After building the portable version, also run `python3 sandbox/check_visitors.py` and `python3 sandbox/check_visitors.py --touch`. For the current indoor and outdoor timing commands, see [rebuilding the indoor gallery](../docs/rebuild.md#realism-pass-2). See [the results](../VALIDATION.md#13--realism-pass-2) for the difference between furnished and open-shell entry views.
 
-The [camera replay](benchmark.py) serves only the single-file HTML from localhost. It launches headless Chromium on the CPU using SwiftShader. It saves 960 × 600 screenshots in `docs/realism`. From the project root use Python with Playwright installed. Supply the previous unzipped HTML from commit `f455de2` to the first command. The second uses the newly rebuilt offline HTML. Both commands overwrite the indicated run’s evidence.
+## Matched frame times for pass 1
+
+The [camera replay](benchmark.py) serves only the single-file HTML from localhost. It launches headless Chromium on the CPU using SwiftShader. It saves 960 × 600 screenshots in `docs/realism`. From the project root use Python with Playwright installed. For this historical comparison, supply the previous unzipped HTML from commit `f455de2` to the first command and run the second from commit `277c2e1`. Both commands overwrite the indicated run’s evidence.
 
 ```sh
 python3 sandbox/benchmark.py before .tmp/previous/BentonvilleWalk.html

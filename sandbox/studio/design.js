@@ -33,6 +33,10 @@ export function design(kind,seed=1,west=false,name='Bentonville'){
      blocks.push([a,b,w,d,r+origin[3]]);
    },
    group(x,y,z,r,fn){const prev=origin;origin=[...point(x,y,z),r+origin[3]];fn();origin=prev;},
+   pivot(key,x,y,z){
+     return {key,p:point(x,y,z),yaw:origin[3],start:items.length};
+   },
+   rig(joint){for(let i=joint.start;i<items.length;i++)items[i].joint=joint;},
    actor(action,fn){const prev=actor;actor=actors.length;actors.push({action,p:origin.slice(0,3)});fn();actor=prev;}
  };
  s.view(0,d*.36,0,-.11,Math.min(1.68,h-.35));

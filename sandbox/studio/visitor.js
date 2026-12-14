@@ -23,7 +23,7 @@ export function furnished(s,ground,pos,cfg,num,mobile) {
  scene.add(asset.root);
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  let last=-1;
- function draw(renderer,camera,heading,t){
+ function draw(renderer,camera,heading,t,night){
    const [a,b]=local(pos.x,pos.z);
    lens.position.set(a,eye,b);
    const fov=camera.aspect<1?81:record.w<4?74:58;
@@ -31,10 +31,11 @@ export function furnished(s,ground,pos,cfg,num,mobile) {
      lens.fov=fov;lens.aspect=camera.aspect;lens.updateProjectionMatrix();
    }
    lens.rotation.set(camera.rotation.x,-heading-r,0,'YXZ');
+   asset.illumination(night);
    if(!motion.matches)asset.animate(t);
    renderer.render(scene,lens);last=t;
  }
  return {...shell,start,eye,allows,margin:.152*scale,draw,dispose:asset.dispose,
-   refresh:t=>!motion.matches&&!document.hidden&&t-last>(mobile?115:83),
+   refresh:t=>!motion.matches&&!document.hidden&&t-last>(mobile?65:33),
    furnished:true,num,type,scale,heading:-yaw-r,pitch,record};
 }

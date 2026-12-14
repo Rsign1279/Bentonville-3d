@@ -26,7 +26,10 @@ reverse, A and D to choose turns, and Space to brake. Press N for night lighting
 For Bentonville West High School, select its campus from the destination menu.
 This separate site in Centerton is outside the city. Use Walk or Fly there.
 Select a building and choose Enter building. Use Exit or Escape to return.
-The interiors show walkable shells. Real rooms and private layouts are unknown.
+Press B and choose a featured interior, or enter any numbered building.
+Use the room menu or [ and ] to move between rooms. Open shell returns to the
+footprint. Rooms are original illustrations. Actual room locations, headroom,
+furniture and private layouts are unknown. Schools and BCC are safe zones.
 Use the building icon or B to visit by number or enter the nearest building.
 Where no reliable height exists, walk the mapped outline on the actual terrain.
 The lot menu gives direct access to all 72 homes at Clarendon Heights.
@@ -63,6 +66,12 @@ def check(label, cfg, expected):
             rooms['buildings']!=rooms['cityBuildings']+rooms['westBuildings'] or
             rooms['steps']!=2*rooms['buildings'] or rooms['failures']):
         raise ValueError(f'{label} visit records disagree with the saved model')
+    uses=json.loads((ROOT/'reports/interior_uses.json').read_bytes())
+    layout=json.loads((ROOT/'reports/interior_layouts.json').read_bytes())
+    if cfg['use']!={k:uses[k] for k in ('kinds','names','heroes')} or cfg['interiors']['layout']!=layout['layout']:
+        raise ValueError(f'{label} indoor room programs differ from the model')
+    if len(layout['layout'])!=17412 or not all(layout['layout']) or sum(map(len,layout['layout']))!=45381:
+        raise ValueError('Incomplete interior assignments')
     places = [p['id'] for p in cfg['sites'] if p['view'] == 'aerial']
     if len(cfg['plat']['lots'])!=74 or len(cfg['changes'])!=12:
         raise ValueError('Missing update records')
