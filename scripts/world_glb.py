@@ -66,11 +66,14 @@ def previous():
     return data, buffers
 
 
-def join(data, buffers):
-    blob = (FILES/'Ozarks.glb').read_bytes()
+def join(data, buffers, source='Ozarks.glb'):
+    blob = (FILES/source).read_bytes()
     layer, binary = parse(blob)
     assert len(layer['scenes']) == 1 and not any(layer.get(k) for k in ['skins','animations','cameras'])
-    assert INSTANCE in layer['extensionsUsed']
+    if source=='Ozarks.glb':
+        assert INSTANCE in layer['extensionsUsed']
+    else:
+        assert source=='Portals.glb' and len(layer['scenes'][0]['nodes'])==2
     keys = ('nodes','meshes','materials','accessors','bufferViews','images','samplers','textures')
     offset = {k:len(data[k]) for k in keys}
     for k in ['extensionsUsed','extensionsRequired']:
@@ -120,7 +123,7 @@ def join(data, buffers):
         rebind(mat)
     for key in keys:
         data[key].extend(layer.get(key, []))
-    data['buffers'].append(dict(uri='Ozarks.glb', byteLength=len(blob)))
+    data['buffers'].append(dict(uri=source, byteLength=len(blob)))
     buffers.append(blob)
     data['scenes'][0]['nodes'].extend(i+offset['nodes'] for i in layer['scenes'][0]['nodes'])
 

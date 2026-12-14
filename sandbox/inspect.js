@@ -95,7 +95,7 @@ export function measure(hit, terrain) {
   return { box, title:m.userData.habitatLabel || title, note };
 }
 
-export function inspection(root, scene, camera, redraw, select) {
+export function inspection(root, scene, camera, redraw, select, supplement) {
   const ray = new T.Raycaster();
   ray.layers.enable(1);
   const terrain = new T.Box3();
@@ -130,9 +130,14 @@ export function inspection(root, scene, camera, redraw, select) {
       if (m.isInstancedMesh && !m.frustumCulled) m.computeBoundingSphere();
       meshes.push(m);
     });
+    const extra=supplement?.();
+    if(extra)meshes.push(extra);
     const hit = ray.intersectObjects(meshes, false).find(h=>!h.object.userData.drawnFace || h.object.userData.drawnFace(h.faceIndex));
     if (!hit) return clear();
-    const { box, title, note } = measure(hit, terrain);
+    let { box, title, note } = measure(hit, terrain);
+    if(extra && hit.object===extra){
+      title='Inferred building'; note='Mapped outline · height and roof estimated';
+    }
     const size = box.getSize(new T.Vector3());
     if (Math.min(size.x, size.y, size.z) <= 0) return clear();
     frame.box.copy(box);

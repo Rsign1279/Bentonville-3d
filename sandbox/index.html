@@ -761,6 +761,11 @@
       #chase[aria-pressed=true] {background:#ffffff14;color:var(--accent)}
       @media(max-width:840px){.tools button{width:30px}}
       @media(max-width:398px){.tools button{width:28px}#roadInfo{gap:6px}.brand{padding:0 6px}.brand b{font-size:13px}}
+    #doorGuide {position:absolute;bottom:clamp(92px,14vh,155px);left:50%;transform:translateX(-50%);background:#102427e8;border:1px solid #f6f9e139;color:#f0f4d6;border-radius:999px;padding:10px 17px;max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font-size:13px;font-weight:650}
+      #doorGuide::before {content:'↗';color:var(--accent);margin-right:8px}
+      #lamp {width:36px;min-width:34px;flex:0 0 36px;display:grid;place-content:center;color:#d4ded5;border:1px solid var(--line);border-radius:9px;padding:0}
+      #lamp[aria-pressed=true] {color:#fbeaa2;background:#ffd76a1c}
+      #inside.study .actions #aerial {padding-inline:6px}
     </style>
   </head>
   <body>
@@ -940,6 +945,7 @@
         Enter building
       </button>
     </aside>
+    <div id="doorGuide" role="status" hidden></div>
     <aside id="inside" class="glass" hidden>
       <div id="insideType" class="caption">INSIDE · OPEN SHELL</div>
       <strong id="shellName"></strong>
@@ -957,6 +963,9 @@
         <button id="leave" class="active">Exit</button>
       </div>
       <button id="aerial">See from above</button>
+      <button id="lamp" aria-label="Room lights" aria-pressed="true" title="Switch lights off (I)" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 17c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8zM9 20h6m-4 2h2M12 17v-6m-2-2 2 2 2-2"/></svg>
+      </button>
       </div>
     </aside>
     <div id="load" class="glass">
@@ -983,9 +992,10 @@
           <button type="submit" class="active">Visit</button>
         </div>
       </form>
+      <button id="approach" class="outline">Go to front door</button>
       <button id="nearest" class="outline">Enter nearest modeled building</button>
-      <button id="survey" class="outline">Walk nearest footprint without a roof</button>
-      <p>Ground visits follow the mapped outline and terrain. Roof heights and room layouts are unknown.</p>
+      <button id="survey" class="outline">Inspect original survey outline</button>
+      <p>Survey mode shows the original outlines without inferred buildings. Room layouts are illustrative.</p>
     </dialog>
     <aside id="campusDock" class="row glass" hidden>
       <select id="campusLight" aria-label="Time of day"><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select>
@@ -1021,7 +1031,7 @@
         Press L for seven landmark views with adjustable daylight, dusk and night lighting. Pick a landmark or dated project at the top. The map uses July 2025 aerial imagery. The 2027 entries are city estimates. Switch to Walk to land on nearby open terrain.
         Fly lifts you back above the same spot. Click or tap a 3D part to see its bounding box.
         The readout gives east–west, north–south and vertical spans in the model. Joined roads
-        can span several blocks. Use the building icon or B for featured interiors or a numbered building. Where a mapped footprint lacks a height, select its ground to walk the outline. Other aerial details select the terrain beneath them.
+        can span several blocks. Use the building icon or B for featured interiors or a numbered building. Press G to approach a front door. Walk through it to enter, then use I to switch the lights. Other aerial details select the terrain beneath them.
       </p>
       <dl>
         <div>
@@ -1067,7 +1077,7 @@
         interstate. Reverse out of dead ends or pick another destination.
       </p>
       <p>
-        Height is above the modeled ground. This is a partial outdoor reconstruction. Furnished rooms are illustrative. Use the room selector or [ and ] to switch rooms. Open shell reveals the original measured outline and X-ray controls. Some buildings and street features are missing. The walk camera follows the paving and steps. Rapier tests the movement path against nearby surfaces and obstacles.
+        Height is above the modeled ground. This is a partial outdoor reconstruction. Furnished rooms are illustrative. Walk through the interior doors or use [ and ] to switch rooms. Open shell reveals the original measured outline and X-ray controls. Some buildings and street features are missing. The walk camera follows the paving and steps. Rapier tests the movement path against nearby surfaces and obstacles.
       </p>
       <p>
         Select Swim (M), walk into a mapped shore or enter the Community Center pool.

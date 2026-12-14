@@ -288,3 +288,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Refine estimated elevations and thresholds against the terrain and Rapier sweeps. Test the streamed interior templates, street approach and exit, collision layers and game package.
 
 **Next** · Compare the finished portable viewer with the original release, verify Blender and tile loads, capture the door walks and publish the combined artifacts.
+
+### 35 · Buildings, interior routes and game tiles
+
+**Completed** · All 19,365 city footprints now have modeled volumes. The two supplemental sites bring the register to 19,367. The final static sweep passed 77,468 threshold tests, 244,348 room exits, 21,024 ascents and 21,024 descents. After repairing the Crystal Bridges roof seam, all 1,797,669 wall samples passed terrain checks. The full report keeps low thresholds, canopy overhangs and original overlapping plans visible. The Blender master passed a fresh open with its eighth library. The packed exterior passed binary readback. The 155-tile package passed all five loader tests and eight browser starts. BTA source remains unchanged.
+
+**In progress** · Verify the final offline and split builds on touch and desktop. Collect the six gallery walks and compare frame times with the previous sandbox under the same conditions.
+
+**Next** · Publish the measured release, clone it independently, render a verification frame and compare the rebuilt files with the served preview.

@@ -1,0 +1,3677 @@
+{
+  "schema": 1,
+  "sha256": {
+    "volume": "6d954b4ce7d004c4411dbf2cabe02a1ce9593a96f86c903b757a2da6917c81d9",
+    "trim": "d2030e858842f570a8548b3b9994ef4a1c9ed1d6d5fc19af4b5bc20ab56a07f9",
+    "treecuts": "f65877ce1216636d70eab65cae923701d95a1abfbee0efa298f03fd921c0645b",
+    "city": "14e64522bb2a529d241db7781c985a94a5db2d1f24b31328db8edde77979ddf7",
+    "creeks": "ae63726146d51f8367a540a6b2b9f01e9cdfe92c4a9922ae858a87177b60f4ab",
+    "interiors": "70363a814482078edfdc1caa3ddb2aa5e20f68782151b2c5d3b189152737d9e5",
+    "habitat": "f966faf03431f7f87996cf01aa2741efcdb333a94f08d43aba3305181ad301a9",
+    "verges": "c48eaed5782cbe687936c3ec9a123db547f4363e063fa6a7aa0d1da15bb19ed0",
+    "campuses": {
+      "crystal": "7bd0280e6d8778420b46916e5221de2e2b010efaeaf24322ee46e94e7739e466",
+      "bcc": "f6f856b169ef5cf0386f0cc454c957701fdf2b11a63ab5a267e867accae0b9fd",
+      "bhs": "4374aca739dc22757f2025c6df7b73e7f77ad1bd1592a29c8b6a33bb83959545",
+      "west": "0b1981b56e80b6e00ed00aacd95da6da7d88896897e657f87295195e69694df0"
+    }
+  },
+  "scope": "Headless runs at static obstacles. Interior car speeds are probes, not vehicle controls. Traffic excluded.",
+  "units": "Metres in Three east/up/south. Speed in m/s, 50 ms pressure frames.",
+  "total": {
+    "sites": 19367,
+    "movementPass": 19367,
+    "supportAndClearancePass": 19367,
+    "combinedPass": 19367,
+    "lowAtDoor": 24,
+    "crownProjection": 483,
+    "sourceFootprintOverlap": 122
+  },
+  "summaryByKind": {
+    "bcc": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "bhs": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "cafe": {
+      "sites": 87,
+      "movementPass": 87,
+      "supportAndClearancePass": 87,
+      "combinedPass": 87,
+      "lowAtDoor": 0,
+      "crownProjection": 2,
+      "sourceFootprintOverlap": 3
+    },
+    "civic": {
+      "sites": 80,
+      "movementPass": 80,
+      "supportAndClearancePass": 80,
+      "combinedPass": 80,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 6
+    },
+    "discovery": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "exhibit": {
+      "sites": 3,
+      "movementPass": 3,
+      "supportAndClearancePass": 3,
+      "combinedPass": 3,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "fitness": {
+      "sites": 11,
+      "movementPass": 11,
+      "supportAndClearancePass": 11,
+      "combinedPass": 11,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "gallery": {
+      "sites": 5,
+      "movementPass": 5,
+      "supportAndClearancePass": 5,
+      "combinedPass": 5,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "garage": {
+      "sites": 61,
+      "movementPass": 61,
+      "supportAndClearancePass": 61,
+      "combinedPass": 61,
+      "lowAtDoor": 1,
+      "crownProjection": 2,
+      "sourceFootprintOverlap": 1
+    },
+    "generic": {
+      "sites": 6131,
+      "movementPass": 6131,
+      "supportAndClearancePass": 6131,
+      "combinedPass": 6131,
+      "lowAtDoor": 16,
+      "crownProjection": 221,
+      "sourceFootprintOverlap": 62
+    },
+    "hangar": {
+      "sites": 22,
+      "movementPass": 22,
+      "supportAndClearancePass": 22,
+      "combinedPass": 22,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "home": {
+      "sites": 11998,
+      "movementPass": 11998,
+      "supportAndClearancePass": 11998,
+      "combinedPass": 11998,
+      "lowAtDoor": 4,
+      "crownProjection": 238,
+      "sourceFootprintOverlap": 28
+    },
+    "market": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "reading": {
+      "sites": 2,
+      "movementPass": 2,
+      "supportAndClearancePass": 2,
+      "combinedPass": 2,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "school": {
+      "sites": 60,
+      "movementPass": 60,
+      "supportAndClearancePass": 60,
+      "combinedPass": 60,
+      "lowAtDoor": 0,
+      "crownProjection": 2,
+      "sourceFootprintOverlap": 3
+    },
+    "shed": {
+      "sites": 129,
+      "movementPass": 129,
+      "supportAndClearancePass": 129,
+      "combinedPass": 129,
+      "lowAtDoor": 2,
+      "crownProjection": 2,
+      "sourceFootprintOverlap": 0
+    },
+    "shop": {
+      "sites": 231,
+      "movementPass": 231,
+      "supportAndClearancePass": 231,
+      "combinedPass": 231,
+      "lowAtDoor": 0,
+      "crownProjection": 6,
+      "sourceFootprintOverlap": 5
+    },
+    "west": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "work": {
+      "sites": 478,
+      "movementPass": 478,
+      "supportAndClearancePass": 478,
+      "combinedPass": 478,
+      "lowAtDoor": 1,
+      "crownProjection": 8,
+      "sourceFootprintOverlap": 9
+    },
+    "workshop": {
+      "sites": 64,
+      "movementPass": 64,
+      "supportAndClearancePass": 64,
+      "combinedPass": 64,
+      "lowAtDoor": 0,
+      "crownProjection": 2,
+      "sourceFootprintOverlap": 2
+    }
+  },
+  "byLayer": {
+    "bcc_shell": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "buildings": {
+      "sites": 15992,
+      "movementPass": 15992,
+      "supportAndClearancePass": 15992,
+      "combinedPass": 15992,
+      "lowAtDoor": 21,
+      "crownProjection": 448,
+      "sourceFootprintOverlap": 113
+    },
+    "clarendon": {
+      "sites": 72,
+      "movementPass": 72,
+      "supportAndClearancePass": 72,
+      "combinedPass": 72,
+      "lowAtDoor": 0,
+      "crownProjection": 1,
+      "sourceFootprintOverlap": 0
+    },
+    "infill": {
+      "sites": 1330,
+      "movementPass": 1330,
+      "supportAndClearancePass": 1330,
+      "combinedPass": 1330,
+      "lowAtDoor": 3,
+      "crownProjection": 12,
+      "sourceFootprintOverlap": 5
+    },
+    "landmarks": {
+      "sites": 16,
+      "movementPass": 16,
+      "supportAndClearancePass": 16,
+      "combinedPass": 16,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 4
+    },
+    "visits": {
+      "sites": 1955,
+      "movementPass": 1955,
+      "supportAndClearancePass": 1955,
+      "combinedPass": 1955,
+      "lowAtDoor": 0,
+      "crownProjection": 22,
+      "sourceFootprintOverlap": 0
+    },
+    "west": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    }
+  },
+  "byMappedType": {
+    "apartments": {
+      "sites": 331,
+      "movementPass": 331,
+      "supportAndClearancePass": 331,
+      "combinedPass": 331,
+      "lowAtDoor": 0,
+      "crownProjection": 6,
+      "sourceFootprintOverlap": 1
+    },
+    "barn": {
+      "sites": 3,
+      "movementPass": 3,
+      "supportAndClearancePass": 3,
+      "combinedPass": 3,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "bridge": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "church": {
+      "sites": 19,
+      "movementPass": 19,
+      "supportAndClearancePass": 19,
+      "combinedPass": 19,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 2
+    },
+    "college": {
+      "sites": 8,
+      "movementPass": 8,
+      "supportAndClearancePass": 8,
+      "combinedPass": 8,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "commercial": {
+      "sites": 90,
+      "movementPass": 90,
+      "supportAndClearancePass": 90,
+      "combinedPass": 90,
+      "lowAtDoor": 0,
+      "crownProjection": 1,
+      "sourceFootprintOverlap": 3
+    },
+    "construction": {
+      "sites": 6,
+      "movementPass": 6,
+      "supportAndClearancePass": 6,
+      "combinedPass": 6,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "detached": {
+      "sites": 109,
+      "movementPass": 109,
+      "supportAndClearancePass": 109,
+      "combinedPass": 109,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "farm_auxiliary": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "garage": {
+      "sites": 39,
+      "movementPass": 39,
+      "supportAndClearancePass": 39,
+      "combinedPass": 39,
+      "lowAtDoor": 1,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "grandstand": {
+      "sites": 2,
+      "movementPass": 2,
+      "supportAndClearancePass": 2,
+      "combinedPass": 2,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "greenhouse": {
+      "sites": 6,
+      "movementPass": 6,
+      "supportAndClearancePass": 6,
+      "combinedPass": 6,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "hangar": {
+      "sites": 17,
+      "movementPass": 17,
+      "supportAndClearancePass": 17,
+      "combinedPass": 17,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "hospital": {
+      "sites": 2,
+      "movementPass": 2,
+      "supportAndClearancePass": 2,
+      "combinedPass": 2,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "hotel": {
+      "sites": 5,
+      "movementPass": 5,
+      "supportAndClearancePass": 5,
+      "combinedPass": 5,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "house": {
+      "sites": 3157,
+      "movementPass": 3157,
+      "supportAndClearancePass": 3157,
+      "combinedPass": 3157,
+      "lowAtDoor": 0,
+      "crownProjection": 99,
+      "sourceFootprintOverlap": 12
+    },
+    "hut": {
+      "sites": 3,
+      "movementPass": 3,
+      "supportAndClearancePass": 3,
+      "combinedPass": 3,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "industrial": {
+      "sites": 8,
+      "movementPass": 8,
+      "supportAndClearancePass": 8,
+      "combinedPass": 8,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "motel": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "museum": {
+      "sites": 2,
+      "movementPass": 2,
+      "supportAndClearancePass": 2,
+      "combinedPass": 2,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "office": {
+      "sites": 17,
+      "movementPass": 17,
+      "supportAndClearancePass": 17,
+      "combinedPass": 17,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "parking": {
+      "sites": 5,
+      "movementPass": 5,
+      "supportAndClearancePass": 5,
+      "combinedPass": 5,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "pavilion": {
+      "sites": 3,
+      "movementPass": 3,
+      "supportAndClearancePass": 3,
+      "combinedPass": 3,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "residential": {
+      "sites": 39,
+      "movementPass": 39,
+      "supportAndClearancePass": 39,
+      "combinedPass": 39,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "residential;retail": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "restaurant": {
+      "sites": 4,
+      "movementPass": 4,
+      "supportAndClearancePass": 4,
+      "combinedPass": 4,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "retail": {
+      "sites": 88,
+      "movementPass": 88,
+      "supportAndClearancePass": 88,
+      "combinedPass": 88,
+      "lowAtDoor": 0,
+      "crownProjection": 2,
+      "sourceFootprintOverlap": 4
+    },
+    "roof": {
+      "sites": 44,
+      "movementPass": 44,
+      "supportAndClearancePass": 44,
+      "combinedPass": 44,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 2
+    },
+    "ruins": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "school": {
+      "sites": 28,
+      "movementPass": 28,
+      "supportAndClearancePass": 28,
+      "combinedPass": 28,
+      "lowAtDoor": 0,
+      "crownProjection": 2,
+      "sourceFootprintOverlap": 1
+    },
+    "semidetached_house": {
+      "sites": 121,
+      "movementPass": 121,
+      "supportAndClearancePass": 121,
+      "combinedPass": 121,
+      "lowAtDoor": 0,
+      "crownProjection": 5,
+      "sourceFootprintOverlap": 0
+    },
+    "service": {
+      "sites": 3,
+      "movementPass": 3,
+      "supportAndClearancePass": 3,
+      "combinedPass": 3,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "shed": {
+      "sites": 113,
+      "movementPass": 113,
+      "supportAndClearancePass": 113,
+      "combinedPass": 113,
+      "lowAtDoor": 2,
+      "crownProjection": 2,
+      "sourceFootprintOverlap": 0
+    },
+    "temple": {
+      "sites": 1,
+      "movementPass": 1,
+      "supportAndClearancePass": 1,
+      "combinedPass": 1,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "terrace": {
+      "sites": 5,
+      "movementPass": 5,
+      "supportAndClearancePass": 5,
+      "combinedPass": 5,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 0
+    },
+    "warehouse": {
+      "sites": 4,
+      "movementPass": 4,
+      "supportAndClearancePass": 4,
+      "combinedPass": 4,
+      "lowAtDoor": 0,
+      "crownProjection": 0,
+      "sourceFootprintOverlap": 1
+    },
+    "yes": {
+      "sites": 15080,
+      "movementPass": 15080,
+      "supportAndClearancePass": 15080,
+      "combinedPass": 15080,
+      "lowAtDoor": 21,
+      "crownProjection": 366,
+      "sourceFootprintOverlap": 89
+    }
+  },
+  "exceptions": {
+    "movement": [],
+    "supportOrClearance": []
+  },
+  "inside": {
+    "inputs": {
+      "volume": "6d954b4ce7d004c4411dbf2cabe02a1ce9593a96f86c903b757a2da6917c81d9",
+      "trim": "d2030e858842f570a8548b3b9994ef4a1c9ed1d6d5fc19af4b5bc20ab56a07f9"
+    },
+    "stage": "inside",
+    "tally": {
+      "rooms": 61087,
+      "colliders": 20557244,
+      "roomsWithSolidProp": 55831,
+      "occupiedBounds": 55831,
+      "roomsWithPane": 55831,
+      "steps": 6253384,
+      "exits": 244348,
+      "ballCasts": 4765082,
+      "ceilingStops": 223324,
+      "wallStops": 223324,
+      "leafStops": 223324,
+      "propStops": 223324,
+      "paneStops": 223324,
+      "links": 51308,
+      "stairs": 5256,
+      "ascent": 21024,
+      "descent": 21024,
+      "sites": 19367
+    },
+    "error": {},
+    "counts": {
+      "exhibit": 6,
+      "shop": 228,
+      "cafe": 88,
+      "stairs": 5256,
+      "loft": 5672,
+      "reading": 54,
+      "nook": 955,
+      "work": 2918,
+      "gallery": 5,
+      "bedroom": 13321,
+      "market": 2,
+      "garage": 6299,
+      "classroom": 53,
+      "hall": 44,
+      "gym": 15,
+      "cafeteria": 36,
+      "stacks": 40,
+      "office": 61,
+      "lab": 35,
+      "living": 11959,
+      "kitchen": 11411,
+      "fitness": 11,
+      "court": 2,
+      "studio": 384,
+      "discovery": 3,
+      "workshop": 1577,
+      "shed": 152,
+      "micro": 121,
+      "mail": 331,
+      "sanctuary": 20,
+      "hangar": 18,
+      "freight": 4,
+      "dining": 4,
+      "welcome": 1,
+      "pool": 1
+    }
+  },
+  "outside": {
+    "inputs": {
+      "volume": "6d954b4ce7d004c4411dbf2cabe02a1ce9593a96f86c903b757a2da6917c81d9",
+      "trim": "d2030e858842f570a8548b3b9994ef4a1c9ed1d6d5fc19af4b5bc20ab56a07f9"
+    },
+    "stage": "outside",
+    "tally": {
+      "streetExits": 19367,
+      "modeRefusals": 58101,
+      "steps": 1806772,
+      "sites": 19367,
+      "extraLongestSpanProbes": 172
+    },
+    "error": {},
+    "stats": {
+      "engine": "Rapier 0.21.0",
+      "triangles": {
+        "terrain": 217872,
+        "edge": 9768,
+        "building": 1727424,
+        "pole": 554924,
+        "pavement": 1702821,
+        "car": 106336,
+        "structure": 988678,
+        "fence": 9864,
+        "tree": 127648,
+        "bridge": 3876
+      },
+      "tiles": 111361,
+      "trees": 115000,
+      "rockShapes": 7990,
+      "loaded": 33593,
+      "resident": 16,
+      "casts": 2181829,
+      "overlaps": 5448031,
+      "contacts": 232646
+    },
+    "trials": [
+      {
+        "speed": 3.4,
+        "entries": 19367,
+        "wall": 19367,
+        "roof": 19367,
+        "door": 19367
+      },
+      {
+        "speed": 9.01,
+        "entries": 19367,
+        "wall": 19367,
+        "roof": 19367,
+        "door": 19367
+      },
+      {
+        "speed": 30,
+        "entries": 19367,
+        "wall": 19367,
+        "roof": 19367,
+        "door": 19367
+      },
+      {
+        "speed": 90,
+        "entries": 19367,
+        "wall": 19367,
+        "roof": 19367,
+        "door": 19367
+      }
+    ],
+    "hits": {
+      "wall.building.swept": 66315,
+      "door.building.swept": 74194,
+      "roof.building.swept": 77358,
+      "door.tree.origin": 701,
+      "wall.tree.origin": 1174,
+      "door.structure.origin": 1055,
+      "door.structure.swept": 982,
+      "wall.building.origin": 9436,
+      "door.building.origin": 398,
+      "roof.building.origin": 85,
+      "wall.structure.origin": 207,
+      "wall.structure.swept": 238,
+      "wall.tree.swept": 23,
+      "door.terrain.swept": 1,
+      "door.pole.origin": 83,
+      "wall.pavement.origin": 8,
+      "door.pavement.swept": 30,
+      "door.pavement.origin": 13,
+      "door.pole.swept": 6,
+      "wall.pole.origin": 27,
+      "wall.rock.origin": 6,
+      "roof.structure.origin": 7,
+      "roof.structure.swept": 17,
+      "wall.fence.origin": 2,
+      "wall.fence.swept": 1,
+      "wall.pole.swept": 1,
+      "wall.pavement.swept": 19,
+      "wall.car.origin": 4,
+      "door.car.origin": 2,
+      "door.rock.origin": 3,
+      "wall.terrain.swept": 5,
+      "wall.terrain.origin": 2,
+      "roof.tree.origin": 1
+    },
+    "fallback": [
+      [
+        12901,
+        3,
+        1.25
+      ],
+      [
+        15937,
+        3,
+        1.25
+      ],
+      [
+        17085,
+        3,
+        1.25
+      ],
+      [
+        15361,
+        3,
+        1.25
+      ],
+      [
+        15332,
+        3,
+        1.25
+      ],
+      [
+        14182,
+        3,
+        1.25
+      ],
+      [
+        14048,
+        3,
+        1.25
+      ],
+      [
+        12838,
+        3,
+        1.25
+      ],
+      [
+        13884,
+        3,
+        1.25
+      ],
+      [
+        14009,
+        3,
+        1.25
+      ],
+      [
+        14017,
+        3,
+        1.25
+      ],
+      [
+        12078,
+        3,
+        1.25
+      ],
+      [
+        12069,
+        3,
+        1.25
+      ],
+      [
+        9184,
+        3,
+        1.25
+      ],
+      [
+        9167,
+        3,
+        1.25
+      ],
+      [
+        5282,
+        3,
+        1.25
+      ],
+      [
+        15571,
+        3,
+        1.25
+      ],
+      [
+        16345,
+        3,
+        1.25
+      ],
+      [
+        5058,
+        3,
+        1.25
+      ],
+      [
+        12543,
+        3,
+        1.25
+      ],
+      [
+        12583,
+        3,
+        1.25
+      ],
+      [
+        9530,
+        3,
+        1.25
+      ],
+      [
+        13597,
+        3,
+        1.25
+      ],
+      [
+        10422,
+        3,
+        1.25
+      ],
+      [
+        4528,
+        3,
+        1.25
+      ],
+      [
+        12700,
+        3,
+        1.25
+      ],
+      [
+        10282,
+        3,
+        1.25
+      ],
+      [
+        10521,
+        3,
+        1.25
+      ],
+      [
+        9695,
+        3,
+        1.25
+      ],
+      [
+        7244,
+        3,
+        1.25
+      ],
+      [
+        18624,
+        3,
+        1.25
+      ],
+      [
+        2439,
+        3,
+        1.25
+      ],
+      [
+        2330,
+        3,
+        1.25
+      ],
+      [
+        2392,
+        3,
+        1.25
+      ],
+      [
+        10937,
+        3,
+        1.25
+      ],
+      [
+        4379,
+        3,
+        1.25
+      ],
+      [
+        4227,
+        3,
+        1.25
+      ],
+      [
+        17543,
+        3,
+        1.25
+      ],
+      [
+        17422,
+        3,
+        1.25
+      ],
+      [
+        17424,
+        3,
+        1.25
+      ],
+      [
+        17425,
+        3,
+        1.25
+      ],
+      [
+        17428,
+        3,
+        1.25
+      ],
+      [
+        17427,
+        3,
+        1.25
+      ],
+      [
+        17539,
+        3,
+        1.25
+      ],
+      [
+        17429,
+        3,
+        1.25
+      ],
+      [
+        17426,
+        3,
+        1.25
+      ],
+      [
+        19309,
+        3,
+        1.25
+      ],
+      [
+        17553,
+        3,
+        1.25
+      ],
+      [
+        7219,
+        3,
+        1.25
+      ],
+      [
+        7218,
+        3,
+        1.25
+      ],
+      [
+        18799,
+        3,
+        1.25
+      ],
+      [
+        15496,
+        3,
+        1.25
+      ],
+      [
+        17434,
+        3,
+        1.25
+      ],
+      [
+        19080,
+        3,
+        1.25
+      ],
+      [
+        17526,
+        3,
+        1.25
+      ],
+      [
+        7868,
+        3,
+        1.25
+      ],
+      [
+        12392,
+        3,
+        1.25
+      ],
+      [
+        18871,
+        3,
+        1.25
+      ],
+      [
+        16638,
+        3,
+        1.25
+      ],
+      [
+        7671,
+        3,
+        1.25
+      ],
+      [
+        1788,
+        3,
+        1.25
+      ],
+      [
+        1853,
+        3,
+        1.25
+      ],
+      [
+        97,
+        3,
+        1.25
+      ],
+      [
+        5517,
+        3,
+        1.25
+      ],
+      [
+        17443,
+        3,
+        1.25
+      ],
+      [
+        7992,
+        3,
+        1.25
+      ],
+      [
+        7964,
+        3,
+        1.25
+      ],
+      [
+        19333,
+        3,
+        1.25
+      ],
+      [
+        24,
+        3,
+        1.25
+      ],
+      [
+        1746,
+        3,
+        1.25
+      ],
+      [
+        3460,
+        3,
+        1.25
+      ],
+      [
+        3385,
+        3,
+        1.25
+      ],
+      [
+        3386,
+        3,
+        1.25
+      ],
+      [
+        6670,
+        3,
+        1.25
+      ],
+      [
+        2849,
+        3,
+        1.25
+      ],
+      [
+        3014,
+        3,
+        1.25
+      ],
+      [
+        2754,
+        3,
+        1.25
+      ],
+      [
+        2559,
+        3,
+        1.25
+      ],
+      [
+        2753,
+        3,
+        1.25
+      ],
+      [
+        2541,
+        3,
+        1.25
+      ],
+      [
+        18615,
+        3,
+        1.25
+      ],
+      [
+        2806,
+        3,
+        1.25
+      ],
+      [
+        2554,
+        3,
+        1.25
+      ],
+      [
+        2736,
+        3,
+        1.25
+      ],
+      [
+        2744,
+        3,
+        1.25
+      ],
+      [
+        2553,
+        3,
+        1.25
+      ],
+      [
+        17494,
+        3,
+        1.25
+      ],
+      [
+        2570,
+        3,
+        1.25
+      ],
+      [
+        2550,
+        3,
+        1.25
+      ],
+      [
+        2997,
+        3,
+        1.25
+      ],
+      [
+        2551,
+        3,
+        1.25
+      ],
+      [
+        1,
+        3,
+        1.25
+      ],
+      [
+        2562,
+        3,
+        1.25
+      ],
+      [
+        2748,
+        3,
+        1.25
+      ],
+      [
+        2882,
+        3,
+        1.25
+      ],
+      [
+        2813,
+        3,
+        1.25
+      ],
+      [
+        3191,
+        3,
+        1.25
+      ],
+      [
+        17519,
+        3,
+        1.25
+      ],
+      [
+        2565,
+        3,
+        1.25
+      ],
+      [
+        17507,
+        3,
+        1.25
+      ],
+      [
+        2660,
+        3,
+        1.25
+      ],
+      [
+        3198,
+        3,
+        1.25
+      ],
+      [
+        17457,
+        3,
+        1.25
+      ],
+      [
+        2548,
+        3,
+        1.25
+      ],
+      [
+        5,
+        3,
+        1.25
+      ],
+      [
+        17508,
+        3,
+        1.25
+      ],
+      [
+        3238,
+        3,
+        1.25
+      ],
+      [
+        7777,
+        3,
+        1.25
+      ],
+      [
+        17510,
+        3,
+        1.25
+      ],
+      [
+        3289,
+        3,
+        1.25
+      ],
+      [
+        3034,
+        3,
+        1.25
+      ],
+      [
+        6352,
+        3,
+        1.25
+      ],
+      [
+        2544,
+        3,
+        1.25
+      ],
+      [
+        2863,
+        3,
+        1.25
+      ],
+      [
+        6480,
+        3,
+        1.25
+      ],
+      [
+        3393,
+        3,
+        1.25
+      ],
+      [
+        3392,
+        3,
+        1.25
+      ],
+      [
+        17417,
+        3,
+        1.25
+      ],
+      [
+        2870,
+        3,
+        1.25
+      ],
+      [
+        18305,
+        3,
+        1.25
+      ],
+      [
+        7313,
+        3,
+        1.25
+      ],
+      [
+        3397,
+        3,
+        1.25
+      ],
+      [
+        3377,
+        3,
+        1.25
+      ],
+      [
+        17515,
+        3,
+        1.25
+      ],
+      [
+        19256,
+        3,
+        1.25
+      ],
+      [
+        2868,
+        3,
+        1.25
+      ],
+      [
+        16,
+        3,
+        1.25
+      ],
+      [
+        18705,
+        3,
+        1.25
+      ],
+      [
+        2864,
+        3,
+        1.25
+      ],
+      [
+        2865,
+        3,
+        1.25
+      ],
+      [
+        9128,
+        3,
+        1.25
+      ],
+      [
+        8882,
+        3,
+        1.25
+      ],
+      [
+        8885,
+        3,
+        1.25
+      ],
+      [
+        9089,
+        3,
+        1.25
+      ],
+      [
+        5688,
+        3,
+        1.25
+      ],
+      [
+        19168,
+        3,
+        1.25
+      ],
+      [
+        5599,
+        3,
+        1.25
+      ],
+      [
+        9058,
+        3,
+        1.25
+      ],
+      [
+        18885,
+        3,
+        1.25
+      ],
+      [
+        4168,
+        3,
+        1.25
+      ],
+      [
+        9115,
+        3,
+        1.25
+      ],
+      [
+        19133,
+        3,
+        1.25
+      ],
+      [
+        19128,
+        3,
+        1.25
+      ],
+      [
+        6114,
+        3,
+        1.25
+      ],
+      [
+        13,
+        3,
+        1.25
+      ],
+      [
+        17479,
+        3,
+        1.25
+      ],
+      [
+        8956,
+        3,
+        1.25
+      ],
+      [
+        5681,
+        3,
+        1.25
+      ],
+      [
+        17492,
+        3,
+        1.25
+      ],
+      [
+        18447,
+        3,
+        1.25
+      ],
+      [
+        17490,
+        3,
+        1.25
+      ],
+      [
+        18446,
+        3,
+        1.25
+      ],
+      [
+        13799,
+        3,
+        1.25
+      ],
+      [
+        6997,
+        3,
+        1.25
+      ],
+      [
+        695,
+        3,
+        1.25
+      ],
+      [
+        5984,
+        3,
+        1.25
+      ],
+      [
+        5985,
+        3,
+        1.25
+      ],
+      [
+        5978,
+        3,
+        1.25
+      ],
+      [
+        3925,
+        3,
+        1.25
+      ],
+      [
+        16059,
+        3,
+        1.25
+      ],
+      [
+        7011,
+        3,
+        1.25
+      ],
+      [
+        7105,
+        3,
+        1.25
+      ],
+      [
+        3804,
+        3,
+        1.25
+      ],
+      [
+        12994,
+        3,
+        1.25
+      ],
+      [
+        13310,
+        3,
+        1.25
+      ],
+      [
+        13154,
+        3,
+        1.25
+      ],
+      [
+        3640,
+        3,
+        1.25
+      ],
+      [
+        3864,
+        3,
+        1.25
+      ],
+      [
+        3656,
+        3,
+        1.25
+      ],
+      [
+        15198,
+        3,
+        1.25
+      ],
+      [
+        15162,
+        3,
+        1.25
+      ]
+    ],
+    "example16": [
+      {
+        "speed": 3.4,
+        "p": {
+          "x": 1010.6926920536753,
+          "y": 16.786023320027418,
+          "z": -1895.9727581144575
+        },
+        "q": {
+          "x": 1010.8086929650394,
+          "y": 16.63545688381787,
+          "z": -1896.097031154827
+        },
+        "kind": "building",
+        "toi": 0.4882785677909851
+      },
+      {
+        "speed": 9.01,
+        "p": {
+          "x": 1010.5969913017998,
+          "y": 16.79061583656995,
+          "z": -1895.8702328561526
+        },
+        "q": {
+          "x": 1010.9043937169149,
+          "y": 16.63086440362382,
+          "z": -1896.1995564131316
+        },
+        "kind": "building",
+        "toi": 0.49559006094932556
+      },
+      {
+        "speed": 30,
+        "p": {
+          "x": 1008.9424430086801,
+          "y": 16.51001429091698,
+          "z": -1894.0976972406472
+        },
+        "q": {
+          "x": 1009.9659804618937,
+          "y": 16.460896843150397,
+          "z": -1895.1942240674368
+        },
+        "kind": "building",
+        "toi": 0.4855278730392456
+      },
+      {
+        "speed": 90,
+        "p": {
+          "x": 1007.9189055554665,
+          "y": 16.55913165168648,
+          "z": -1893.0011704138578
+        },
+        "q": {
+          "x": 1010.9895179151072,
+          "y": 16.26677947026048,
+          "z": -1896.2907508942264
+        },
+        "kind": "building",
+        "toi": 0.4985801577568054
+      }
+    ],
+    "nominalWallMisses": [],
+    "treeCutHash": "f65877ce1216636d70eab65cae923701d95a1abfbee0efa298f03fd921c0645b"
+  },
+  "support": {
+    "inputs": {
+      "volume": "6d954b4ce7d004c4411dbf2cabe02a1ce9593a96f86c903b757a2da6917c81d9",
+      "trim": "d2030e858842f570a8548b3b9994ef4a1c9ed1d6d5fc19af4b5bc20ab56a07f9"
+    },
+    "stage": "support",
+    "tally": {
+      "sites": 19367,
+      "wallSamples": 1797669
+    },
+    "error": {},
+    "minStanding": 0.9038900000000005,
+    "deepest": 0.10731564601883292,
+    "leastGround": -0.035104854799353546,
+    "datumError": 0.17299677413335246,
+    "partial": [],
+    "low": [
+      [
+        307,
+        0.9038900000000005
+      ],
+      [
+        319,
+        1.86721
+      ],
+      [
+        1403,
+        1.8582200000000029
+      ],
+      [
+        1435,
+        1.878070000000001
+      ],
+      [
+        1567,
+        1.8013400000000033
+      ],
+      [
+        1760,
+        1.8195799999999949
+      ],
+      [
+        3420,
+        1.7027399999999986
+      ],
+      [
+        3657,
+        1.862400000000001
+      ],
+      [
+        3660,
+        1.8432999999999993
+      ],
+      [
+        4097,
+        1.8695400000000006
+      ],
+      [
+        5080,
+        1.7636199999999995
+      ],
+      [
+        5393,
+        1.876170000000002
+      ],
+      [
+        5397,
+        1.8640900000000045
+      ],
+      [
+        5692,
+        1.706869999999995
+      ],
+      [
+        6005,
+        1.793369999999996
+      ],
+      [
+        9144,
+        1.885620000000003
+      ],
+      [
+        9727,
+        1.780159999999995
+      ],
+      [
+        9731,
+        1.8962799999999973
+      ],
+      [
+        11657,
+        1.8738899999999958
+      ],
+      [
+        12820,
+        1.534710000000004
+      ],
+      [
+        13804,
+        1.8820400000000035
+      ],
+      [
+        16083,
+        1.7169999999999987
+      ],
+      [
+        16086,
+        1.4198600000000035
+      ],
+      [
+        17263,
+        1.87082
+      ]
+    ]
+  },
+  "trim": {
+    "removed": 8691,
+    "added": 13334
+  },
+  "plans": {
+    "museumTerrain": {
+      "site": 16,
+      "node": 167,
+      "materials": [
+        {
+          "primitive": 1,
+          "vertices": 189,
+          "triangles": 411
+        },
+        {
+          "primitive": 3,
+          "vertices": 30,
+          "triangles": 62
+        }
+      ],
+      "roofTriangles": 25133,
+      "samples": 119247,
+      "minOriginal": -0.8047841325082778,
+      "minAdjusted": 0.13772028566423344,
+      "maxLift": 1.5647220611572266,
+      "unchangedPeak": 36.42022705078125
+    },
+    "roadTriangles": 224493,
+    "pathTriangles": 164257,
+    "trees": 115000,
+    "roadAreaRaw": {
+      "2": 2.300953863977441,
+      "3": 11.493380042936195,
+      "9": 387.8568063592759,
+      "18": 13.612864622660089,
+      "28": 36.71940453051197,
+      "40": 4.35487439155069,
+      "41": 16.71015953740026,
+      "43": 10.120806961073253,
+      "80": 0.48391269026088357,
+      "210": 9.138352916468254,
+      "296": 7.648272159506264,
+      "321": 9.992074119698025,
+      "342": 11.289553604441767,
+      "344": 82.20273875671744,
+      "350": 25.039270095369726,
+      "373": 12.496793237304328,
+      "379": 0.007000081382598042,
+      "427": 11.34916579718615,
+      "431": 11.01213635107525,
+      "458": 6.313525507749027,
+      "468": 5.817171076121154,
+      "472": 0.6524526320508264,
+      "519": 10.56930924865839,
+      "579": 9.999808055219095,
+      "581": 4.065232585967189,
+      "587": 22.632692087374647,
+      "686": 1.1320333145536332,
+      "753": 2.354600226554822,
+      "798": 19.612228411253408,
+      "799": 8.102667784507641,
+      "800": 12.984847595787521,
+      "817": 156.4614879771464,
+      "818": 117.2107470605266,
+      "820": 40.70238000496159,
+      "823": 24.035954738049753,
+      "826": 2.0982457998835895,
+      "829": 12.361632872785645,
+      "833": 9.936578351557372,
+      "836": 3.715395641379445,
+      "840": 0.18356667834328225,
+      "843": 11.817159703361035,
+      "847": 47.88605399500174,
+      "848": 104.29362093080515,
+      "851": 65.98777628162965,
+      "1082": 27.834882969243214,
+      "1083": 1540.2592991324395,
+      "1084": 116.06631156399348,
+      "1089": 109.86705159419056,
+      "1092": 75.05632286256792,
+      "1102": 6.990433474335932,
+      "1159": 0.7763940213011683,
+      "1164": 12.006450468404035,
+      "1325": 0.012238675191247038,
+      "1328": 5.6715753630088726,
+      "1332": 5.664705808140909,
+      "1336": 0.5294635620019056,
+      "1337": 11.75316821104195,
+      "1351": 2.114302185024402,
+      "1454": 0.5623935804677351,
+      "1458": 32.4821587859587,
+      "1514": 12.019297429717005,
+      "1515": 0.41477930478404595,
+      "1520": 2.251156717027993,
+      "1521": 1.3971559154180668,
+      "1522": 5.678272811808019,
+      "1525": 132.76997056351854,
+      "1529": 66.7191746030231,
+      "1550": 85.42071495424555,
+      "1565": 88.1988614379099,
+      "1577": 57.90444362385785,
+      "1590": 0.06679842071483894,
+      "1595": 92.31743724956502,
+      "1596": 1.9180666856145345,
+      "1597": 3.7632138902775374,
+      "1599": 16.880282115243677,
+      "1602": 50.76683142367097,
+      "1606": 0.2586728593526973,
+      "1612": 5.812626549509056,
+      "1626": 0.006181334380765764,
+      "1628": 4.61938016895693,
+      "1634": 11.200747461413396,
+      "1636": 33.71250347389941,
+      "1639": 23.682912296616955,
+      "1647": 25.197486514554058,
+      "1649": 32.90604596880085,
+      "1692": 11.120948192095474,
+      "2001": 60.1486456311014,
+      "2032": 4.366387973565259,
+      "2033": 20.352692136331555,
+      "2034": 2.6519019312891374,
+      "2036": 0.4220800953974564,
+      "2038": 69.7970083872257,
+      "2039": 64.29186166106489,
+      "2040": 96.28555525824606,
+      "2041": 94.59808154042848,
+      "2042": 7.83893040650332,
+      "2047": 0.32219897105738937,
+      "2050": 26.53760748684566,
+      "2456": 3.5133957521212875,
+      "2461": 12.59575737688853,
+      "2465": 96.78897658064356,
+      "2488": 0.5187126362019076,
+      "2498": 0.009055092841436675,
+      "2508": 1.163124984813981,
+      "2535": 55.85117398402389,
+      "2541": 5.327237320523043,
+      "2542": 1.0735676674609669,
+      "2544": 28.377026628178807,
+      "2545": 76.63722888964566,
+      "2555": 37.840401496326166,
+      "2556": 44.84371078584664,
+      "2559": 31.454085944044987,
+      "2561": 29.296337150842298,
+      "2562": 5.126364456275932,
+      "2563": 2.680991199041057,
+      "2566": 21.66400948731489,
+      "2567": 8.006864281766015,
+      "2578": 17.637108883282504,
+      "2580": 66.65557542199852,
+      "2593": 39.19529910398924,
+      "2616": 12.11773106818637,
+      "2682": 1.343189880789854,
+      "2735": 71.8863566367768,
+      "2748": 21.2300060153659,
+      "2757": 4.296738515329946,
+      "2761": 12.265744470970482,
+      "2787": 14.265528062115202,
+      "2808": 0.9124294554304382,
+      "2809": 111.40910579455601,
+      "2810": 52.25834054623332,
+      "2812": 2.5951798865487143,
+      "2830": 0.2881175935908139,
+      "2863": 45.20262506398613,
+      "2878": 26.017025610489824,
+      "2880": 2.9332382589241295,
+      "2882": 12.725300381433328,
+      "2891": 2.3320870101747517,
+      "2892": 5.664503691014968,
+      "2905": 118.10707974654979,
+      "2930": 65.00176431936931,
+      "2932": 19.607558188965236,
+      "2942": 31.136351612837096,
+      "2953": 108.44557914257369,
+      "2954": 335.39021490978075,
+      "2958": 113.08818760718215,
+      "2987": 34.839684185505874,
+      "2995": 19.165811835024204,
+      "3003": 34.52999562003885,
+      "3019": 4.471576511895922,
+      "3030": 1.2384264013273658,
+      "3171": 6.886074683813817,
+      "3172": 3.8929816602827954,
+      "3173": 38.69539503360923,
+      "3174": 5.649951321016699,
+      "3175": 5.640972389738674,
+      "3265": 8.779674376307058,
+      "3331": 25.070040196552696,
+      "3378": 92.08391674957231,
+      "3379": 2.1694235928181294,
+      "3380": 27.2362227367174,
+      "3381": 12.236000200170231,
+      "3382": 32.62299119668028,
+      "3383": 36.4692751935606,
+      "3396": 0.6327982301197654,
+      "3414": 32.147427818082484,
+      "3428": 1.928926805565244,
+      "3668": 459.61522064254206,
+      "3736": 4.968986268637941,
+      "3740": 1.3621635362782756,
+      "3897": 19.016311247738134,
+      "3903": 39.512299588859456,
+      "3904": 3.4638890376162084,
+      "3907": 62.53971201407067,
+      "3923": 22.164267013721528,
+      "4092": 3.1561840603186817,
+      "4105": 7.072586220046219,
+      "4107": 46.776823205770725,
+      "4143": 53.86849059914835,
+      "4146": 145.00676816085394,
+      "4148": 4.040956538391485,
+      "4156": 0.04546707407409506,
+      "4157": 29.95663074470879,
+      "4173": 32.578702292177006,
+      "4174": 4.513021077604419,
+      "4175": 3.1084880383791536,
+      "4180": 8.86033466216045,
+      "4181": 25.64697187000142,
+      "4182": 1.180650365683158,
+      "4183": 21.343850910303622,
+      "4184": 487.8302921401185,
+      "4185": 58.510068268159756,
+      "4195": 66.45428212626692,
+      "4196": 136.6957083343476,
+      "4198": 9.672990462823073,
+      "4199": 105.46610231272467,
+      "4201": 0.05469346781246423,
+      "4202": 1.101030892064199,
+      "4223": 4.100811260480404,
+      "4230": 3.141210407571956,
+      "4334": 0.07829609772906064,
+      "4438": 114.3590510028958,
+      "4444": 36.00128939796594,
+      "5084": 3.355498496143273,
+      "5091": 0.34431763169110174,
+      "5130": 498.94823584768545,
+      "5369": 19.18860074793964,
+      "5370": 3.1506853405940136,
+      "5387": 13.439058032115323,
+      "5397": 10.008710973218616,
+      "5400": 1.5674206522803067,
+      "5403": 5.663909789987998,
+      "5404": 4.756915091838355,
+      "5411": 131.6590211774437,
+      "5417": 3.230062298347154,
+      "5419": 8.77627326569509,
+      "5421": 170.43724831297072,
+      "5422": 126.44345984764566,
+      "5423": 189.50223754368517,
+      "5425": 22.119636863865903,
+      "5426": 51.4620413969703,
+      "5427": 110.84845972785546,
+      "5430": 1.0342608314119506,
+      "5434": 12.939217506877974,
+      "5438": 13.464624154199042,
+      "5440": 0.050800261289610786,
+      "5443": 0.4212907944317685,
+      "5447": 11.30482125499915,
+      "5454": 29.149353129942543,
+      "5504": 18.210120392237485,
+      "5512": 0.016433662600617675,
+      "5516": 29.86371908133273,
+      "5526": 1.0057419272851278,
+      "5679": 23.67682657580397,
+      "5687": 485.9250843560182,
+      "5696": 562.1888149693655,
+      "5698": 202.77803728137735,
+      "5700": 57.61399255499283,
+      "5703": 356.0373584917065,
+      "5709": 469.9924315739936,
+      "5712": 990.5659117040716,
+      "5713": 462.7087519094862,
+      "5716": 43.117693691109785,
+      "5721": 20.76872908245573,
+      "5723": 0.45351142849913645,
+      "5892": 3.7893617935894293,
+      "5910": 24.42922383352052,
+      "5923": 1.3358544967487913,
+      "6018": 19.846371212029894,
+      "6117": 75.95356269302899,
+      "6209": 6.254211790005048,
+      "6211": 238.1833287751572,
+      "6214": 28.504663380467434,
+      "6215": 1.9357293695900042,
+      "6227": 16.013707842574068,
+      "6231": 33.33821803831358,
+      "6232": 104.53475910002568,
+      "6233": 43.55212469863362,
+      "6234": 12.497200009578343,
+      "6236": 133.18879209175176,
+      "6241": 4.463888745532743,
+      "6284": 463.41303258252486,
+      "6313": 6.631761243582883,
+      "6315": 6.2798066282800376,
+      "6354": 1.1837114329226677,
+      "6364": 27.938785612486704,
+      "6365": 2.104434814354395,
+      "6368": 60.43505528866535,
+      "6370": 0.21182314797920282,
+      "6449": 11.673612128005063,
+      "6558": 1.4359659650284158,
+      "6564": 2.611348013220024,
+      "6627": 0.03417262536145036,
+      "6639": 0.5447419320998372,
+      "6670": 7.344035848434329,
+      "6888": 0.5594100589905735,
+      "6993": 25.74122766563213,
+      "7267": 14.152876426032261,
+      "7272": 10.99039141649733,
+      "7278": 79.39806411039208,
+      "7283": 20.383612252216324,
+      "7298": 3.1231519460794965,
+      "7301": 28.439783785936537,
+      "7308": 7.908360096713572,
+      "7316": 1039.4309568762455,
+      "7669": 22.84357507454721,
+      "7681": 14.940936518001061,
+      "7688": 1.2934001251152352,
+      "7734": 0.30769957896060113,
+      "7735": 1.6838777817374968,
+      "7738": 0.12735767621852737,
+      "7853": 1.398905345797794,
+      "7869": 5.650825112129992,
+      "7872": 67.61732257260898,
+      "7873": 483.71352327520333,
+      "7874": 487.381297683641,
+      "7875": 7.654317912027886,
+      "7881": 9.989362090995524,
+      "7991": 1.5006777154181716,
+      "8333": 126.02149956137201,
+      "8361": 2.152343075167296,
+      "8363": 0.6949359353567152,
+      "8366": 0.005807492740544281,
+      "8551": 105.62050317561396,
+      "8568": 0.29455486713938533,
+      "8572": 46.56658550191495,
+      "8670": 31.434759756543237,
+      "8674": 4.8452175160107345,
+      "8797": 29.640603542123262,
+      "8798": 4.9289453180824685,
+      "8808": 19.326935167421723,
+      "8841": 120.8845896628394,
+      "8879": 5.639740761518238,
+      "8882": 11.759763789640564,
+      "8914": 55.503380258698634,
+      "8918": 45.11608644829139,
+      "8921": 82.4505164568198,
+      "9050": 404.74177409101895,
+      "9051": 62.140749387624254,
+      "9052": 66.32742817121633,
+      "9108": 46.96718451061598,
+      "9109": 36.13520967328082,
+      "9114": 135.05534993584024,
+      "9119": 21.287083639088454,
+      "9129": 0.6355083812039569,
+      "9153": 5.646900422448897,
+      "9160": 28.05826486594858,
+      "9161": 84.74989643464997,
+      "9672": 0.11877970815838193,
+      "9765": 1.380357181412397,
+      "10071": 59.33559339819278,
+      "10074": 72.3832734369267,
+      "10076": 92.47211785834143,
+      "10088": 0.2417928776590063,
+      "10092": 1.255720790974785,
+      "10139": 6.280664057426646,
+      "10154": 0.15068964742680552,
+      "10191": 0.4360921354555697,
+      "10192": 2.0234696546108366,
+      "10205": 0.08651140355782,
+      "10211": 78.84480123884396,
+      "10212": 26.709914233333215,
+      "10213": 0.2643383992384019,
+      "10214": 28.561534480496412,
+      "10215": 0.000009878455304391236,
+      "10224": 363.7540800855013,
+      "10252": 16.981725713967727,
+      "10258": 145.22520205743487,
+      "10326": 23.60635998198299,
+      "10688": 221.4253023756365,
+      "10691": 121.81248797173676,
+      "10755": 0.30109288485091623,
+      "11086": 0.055037696626105956,
+      "11150": 1.005402652513574,
+      "11579": 0.032897809929411964,
+      "11580": 0.34579892926866607,
+      "11581": 0.32285910577553567,
+      "11583": 3.3582694392044266,
+      "11598": 2.462938969319734,
+      "11746": 77.41249606014885,
+      "11747": 63.47558918654195,
+      "11748": 13.969218697049783,
+      "11753": 0.24187761648976353,
+      "12332": 1.6516343521693801,
+      "12340": 0.3930432437793565,
+      "12348": 39.31712075703233,
+      "12349": 40.22169870046193,
+      "12350": 2.312642923893534,
+      "12351": 164.7992077304332,
+      "12352": 83.5428993177449,
+      "12353": 39.7734011452841,
+      "12354": 1.1881497935800513,
+      "12355": 2.5511597399127917,
+      "12356": 79.05273386060071,
+      "12366": 92.77573905254249,
+      "12369": 125.42056074209873,
+      "12377": 63.22728317273696,
+      "12380": 17.163924617360916,
+      "12390": 332.72687622564706,
+      "12403": 1.598105605346448,
+      "12520": 67.42429674756406,
+      "12837": 4.658599009846417,
+      "12859": 1.8172815217445946,
+      "12874": 51.840007448342725,
+      "12877": 6.115408211438033,
+      "12878": 2.4980233432675365,
+      "12879": 27.847717677290763,
+      "12880": 99.17714141979748,
+      "12903": 45.0611539310389,
+      "12907": 0.6155213510054665,
+      "12910": 15.974121998773136,
+      "12911": 2.4685748287796905,
+      "12914": 23.259662048353487,
+      "12920": 3.881290455753549,
+      "12926": 7.949564799038199,
+      "12927": 5.194039242491138,
+      "12929": 10.02537524849594,
+      "12930": 18.398386810383926,
+      "12931": 6.1763240311586785,
+      "12935": 39.43957844313568,
+      "12974": 0.0067654575900960735,
+      "12988": 6.780042735762236,
+      "13053": 0.3199479089038438,
+      "13070": 5.669651886473483,
+      "13228": 0.5142777731911085,
+      "13232": 47.399493716274435,
+      "13242": 16.131661727520452,
+      "13248": 79.64148094466253,
+      "13495": 3.8287775074144106,
+      "13504": 2.2110953618205738,
+      "13722": 99.37385682947978,
+      "13759": 0.31462601221931585,
+      "13761": 22.394791649588417,
+      "13764": 77.59206339941258,
+      "13765": 36.87970511475315,
+      "13766": 121.44880145046858,
+      "13767": 118.73616644795065,
+      "13768": 82.01702045420599,
+      "13770": 11.957965380059953,
+      "13772": 16.595290669008605,
+      "13795": 6.936263776960186,
+      "13796": 16.64021258612578,
+      "13797": 86.40144137201469,
+      "13803": 8.966989839062915,
+      "14302": 27.586606646758092,
+      "15223": 34.27423536470263,
+      "15306": 0.00878839957541421,
+      "15307": 0.536038431413864,
+      "15308": 118.39513275657637,
+      "15309": 159.97473892795196,
+      "15310": 117.29541075876887,
+      "15311": 133.0824539273328,
+      "15312": 69.37726245916113,
+      "15315": 131.78785213652745,
+      "15316": 103.71404817004874,
+      "15317": 69.27300815604104,
+      "15319": 6.261934308482475,
+      "15331": 28.168122310536734,
+      "15406": 0.12896544593372108,
+      "15434": 20.156049037502903,
+      "15435": 45.48165696734304,
+      "15459": 1.2180174720323664,
+      "15465": 4.210397754091814,
+      "15470": 27.70155092151777,
+      "15475": 1358.4705994985181,
+      "15478": 137.59685832883346,
+      "15479": 5.058737643472986,
+      "15482": 32.48180844390847,
+      "15582": 4.635492822088112,
+      "15675": 4.623243601412217,
+      "15738": 121.32189587941012,
+      "15857": 0.21936674844393367,
+      "15882": 0.4979301592905986,
+      "15890": 0.0015768867445229613,
+      "15893": 2.4172595261881744,
+      "15940": 498.76043258556695,
+      "15970": 39.946984453923214,
+      "15977": 1.2300142478370617,
+      "16001": 9.275319791136887,
+      "16008": 1.7096816973266293,
+      "16090": 2.9454842388186764,
+      "16151": 0.17442299432735917,
+      "16152": 0.0006110140403216151,
+      "16355": 13.031011903711981,
+      "16448": 0.038255251135953454,
+      "16450": 3.786418210010175,
+      "16980": 2.007873913943534,
+      "16992": 0.593390757751702,
+      "16993": 4.134706021569967,
+      "17000": 0.8736319400264598,
+      "17001": 5.430794496010186,
+      "17014": 1.1860246284471423,
+      "17021": 36.22807464571751,
+      "17028": 31.746931419901145,
+      "17029": 3.040684538958783,
+      "17030": 2.0359666440163946,
+      "17034": 4.631375158293427,
+      "17042": 7.299106799926202,
+      "17044": 22.121578484106237,
+      "17053": 0.09812253811719804,
+      "17061": 1.4257089574538637,
+      "17173": 7.63416500493767,
+      "17176": 0.014324837565072097,
+      "17184": 9.650001174475593,
+      "17185": 20.383852237352354,
+      "17186": 1.108285710771856,
+      "17190": 0.10506342412154723,
+      "17199": 26.6480574371802,
+      "17216": 8.492182346713246,
+      "17222": 4.771279058944728,
+      "17251": 8.63124151194933,
+      "17283": 20.100613377294625,
+      "17285": 316.9696594677904,
+      "17288": 4.783685027187905,
+      "17289": 10.115680154971301,
+      "17292": 37.00368206064451,
+      "17294": 74.4445823189663,
+      "17300": 37.92664699582572,
+      "17304": 48.60150704249624,
+      "17309": 118.8143284079407,
+      "17312": 2.4403561965224227,
+      "17313": 41.13477805327474,
+      "17315": 5.397656918598965,
+      "17317": 1.7316857458473225,
+      "17318": 114.89757379964502,
+      "17327": 70.48974183887115,
+      "17331": 79.33121186222675,
+      "17346": 7.169411932577281,
+      "17347": 7.233134456280576,
+      "17348": 9.190962801408691,
+      "17349": 0.9371860848717171,
+      "17350": 0.6722736170411938,
+      "17351": 0.7738464644462286,
+      "17352": 0.0006236701808680369,
+      "17353": 4.572193195540892,
+      "17356": 0.5953527683640665,
+      "17362": 3.5202023028227387,
+      "17363": 7.85874544507461,
+      "17365": 5.4966349565770845,
+      "17366": 10.567383882278877,
+      "17368": 5.457974875773582,
+      "17376": 4.325395986148987,
+      "17377": 7.266163459966493,
+      "17378": 4.481676847749897,
+      "17384": 0.7030021736188866,
+      "17396": 1.760106304131811,
+      "17397": 0.3719479724688116,
+      "17402": 0.0633370188143667,
+      "17403": 6.95082851932347,
+      "17404": 6.924396463976698,
+      "17407": 4.445938499571405,
+      "17408": 4.709743062866325,
+      "17410": 11.186107116965022,
+      "17416": 511.9919202780354,
+      "17456": 2.9606459313110243,
+      "17461": 0.34648753312904396,
+      "17470": 67.67529878520787,
+      "17474": 22.62616386970859,
+      "17475": 45.219388047188076,
+      "17478": 45.256350850428625,
+      "17480": 45.15081255826654,
+      "17483": 45.21382423605099,
+      "17490": 22.59727047596358,
+      "17491": 22.647221410663967,
+      "17495": 0.003027075730782503,
+      "17498": 42.26987092015024,
+      "17499": 47.51979113148302,
+      "17503": 15.521110397074713,
+      "17521": 194.8255445236065,
+      "17525": 52.41392808881496,
+      "17529": 86.0291208921552,
+      "17530": 0.9674490157163393,
+      "17559": 0.2488282124305478,
+      "17560": 58.128694591104654,
+      "17575": 26.074309379648717,
+      "17579": 11.322255623353815,
+      "17580": 19.40865153655696,
+      "17582": 68.5399285633885,
+      "17628": 0.4522252424058061,
+      "17631": 2.556675334762523,
+      "17634": 0.4601710703840353,
+      "17637": 1.2923583604679059,
+      "17653": 14.882561037195401,
+      "17690": 0.8162262596358854,
+      "17972": 14.101689859170293,
+      "17973": 28.29763457640034,
+      "17975": 14.894503192003889,
+      "17976": 12.03364301761701,
+      "17979": 51.74379690950564,
+      "18038": 2.9852787707570076,
+      "18154": 0.07374682203141053,
+      "18311": 109.0861351894724,
+      "18312": 220.68720988514588,
+      "18372": 0.2692111704229062,
+      "18446": 45.21634160615318,
+      "18467": 130.61282354589332,
+      "18476": 21.1194663297418,
+      "18477": 1.8784885815114387,
+      "18478": 38.55356379256857,
+      "18486": 0.45449006549317444,
+      "18487": 0.23397607999350128,
+      "18510": 3.9549016722452177,
+      "18516": 2.8807082775957427,
+      "18521": 0.34070509610765887,
+      "18576": 77.56030923061634,
+      "18604": 22.646864260793116,
+      "18605": 56.45890988759786,
+      "18608": 4.595982373874594,
+      "18611": 0.7192769508832065,
+      "18612": 1.0571262706427518,
+      "18613": 2.6067207995193074,
+      "18617": 35.83915885747485,
+      "18621": 38.34834955651548,
+      "18629": 7.079718832132198,
+      "18642": 0.651197583435908,
+      "18687": 38.35744655152238,
+      "18828": 63.31861530837614,
+      "18840": 8.403666209607586,
+      "18850": 0.8442463851475768,
+      "18858": 14.621697263435355,
+      "18869": 53.03733309543199,
+      "18879": 2.715107329260901,
+      "18882": 19.530104720016354,
+      "18898": 0.8893933313422206,
+      "18909": 5.996918622134395,
+      "18912": 0.1928963508922233,
+      "18913": 5.506031674775129,
+      "18929": 86.81034632085408,
+      "18934": 89.41243364406338,
+      "18942": 7.515903578157918,
+      "18943": 159.3356660804169,
+      "18944": 156.45219561702163,
+      "18953": 204.83582022679298,
+      "18957": 15.356826311844193,
+      "18960": 79.14818946784254,
+      "18962": 30.865085735180774,
+      "18964": 77.40536720842422,
+      "18965": 8.342845820632688,
+      "18969": 6.5748161160779945,
+      "18970": 13.857371403329667,
+      "18972": 4.145415587920231,
+      "18973": 185.7357509938679,
+      "18979": 110.41599760531753,
+      "18980": 182.34193382108276,
+      "18985": 0.705315170209628,
+      "18988": 59.16184317853142,
+      "18989": 4.420498406315915,
+      "18992": 59.71206579312984,
+      "18993": 133.03485417032513,
+      "18994": 108.89470172791086,
+      "18998": 331.4258468795694,
+      "19001": 72.93866968179928,
+      "19003": 110.11867799421614,
+      "19006": 61.246539499998434,
+      "19007": 271.59107971842644,
+      "19010": 2.8840895536949294,
+      "19013": 830.3163876179696,
+      "19014": 81.61388638082686,
+      "19015": 100.00369026264943,
+      "19017": 47.3827999635448,
+      "19018": 128.7918418793123,
+      "19019": 0.40172963787453636,
+      "19020": 164.5714774341503,
+      "19021": 50.41726670849147,
+      "19024": 56.1727713460218,
+      "19025": 9.360633917801962,
+      "19026": 198.08500035055897,
+      "19028": 12.513306017653692,
+      "19043": 146.22828107065237,
+      "19049": 23.593322222418273,
+      "19051": 76.47304762991845,
+      "19054": 7.904154667125467,
+      "19055": 9.607620400589507,
+      "19057": 11.96931080630279,
+      "19060": 64.60378641640077,
+      "19061": 147.67666459754676,
+      "19063": 11.712285103024268,
+      "19067": 60.32281349858516,
+      "19068": 44.802300653806654,
+      "19070": 34.655801601880654,
+      "19071": 128.81853972808148,
+      "19072": 0.012048497614024828,
+      "19073": 0.09151915385110579,
+      "19078": 31.67246912061355,
+      "19085": 12.439999153898825,
+      "19086": 44.90323708556258,
+      "19088": 38.121339345975734,
+      "19089": 409.18694026049747,
+      "19090": 1162.7201923738132,
+      "19094": 69.89411269279545,
+      "19095": 12.875331546729132,
+      "19096": 44.50186629834801,
+      "19097": 87.89522353882211,
+      "19101": 165.30864390570355,
+      "19103": 254.02169505417822,
+      "19104": 14.945596703811725,
+      "19112": 96.16339786937627,
+      "19113": 228.2925380122003,
+      "19114": 103.20500689020578,
+      "19124": 7.78251237701724,
+      "19128": 17.46095817508219,
+      "19129": 134.08769113234996,
+      "19134": 88.08803787224863,
+      "19136": 0.022401268283989532,
+      "19137": 267.03782938625335,
+      "19141": 22.552308408118403,
+      "19142": 3.439539851319865,
+      "19150": 139.33381550075566,
+      "19153": 94.01565205253611,
+      "19161": 0.10068744517655674,
+      "19163": 3.743613830026757,
+      "19168": 135.5865497584828,
+      "19171": 19.313243851273104,
+      "19174": 163.91471895706803,
+      "19177": 21.34351680715228,
+      "19179": 17.886220257914918,
+      "19180": 144.11843566531252,
+      "19194": 228.6793178473142,
+      "19198": 63.73944739809693,
+      "19201": 37.88093342474792,
+      "19208": 42.0051593554241,
+      "19210": 4.978318064764977,
+      "19216": 6.0224490369601025,
+      "19220": 0.5056708752323102,
+      "19226": 7.594535470469582,
+      "19227": 55.401693494656556,
+      "19229": 73.52478682374041,
+      "19238": 227.94088233475594,
+      "19243": 56.520359706246474,
+      "19244": 7.517005425302143,
+      "19249": 80.07908842581467,
+      "19253": 219.54441460373368,
+      "19254": 19.644120138244357,
+      "19265": 32.68992135426464,
+      "19268": 35.20619394629687,
+      "19272": 66.46569003635948,
+      "19273": 42.04284781126207,
+      "19275": 67.22122407066227,
+      "19278": 419.3945320931062,
+      "19280": 33.08082742188863,
+      "19290": 3.3397630155747766,
+      "19291": 14.339860115662287,
+      "19292": 34.7060543602316,
+      "19304": 25.408526060049,
+      "19305": 45.376746313869326,
+      "19310": 113.70197245489649,
+      "19320": 6.602364129421748,
+      "19331": 21.920378601189633,
+      "19339": 19.695525794525818,
+      "19346": 43.191328456176436,
+      "19356": 80.87593011337637,
+      "19359": 13.498445480106186
+    },
+    "roadArea": {},
+    "pathAreaRaw": {
+      "1": 0.02870855206730489,
+      "2": 1.9526064987853249,
+      "3": 0.512132137961668,
+      "7": 1.5292827733868863,
+      "9": 1.5208526356893954,
+      "10": 1.673080190770041,
+      "12": 1.5269103169875269,
+      "13": 5.159504072101662,
+      "14": 0.5163685658666002,
+      "15": 0.5035696963388956,
+      "16": 74.99130138666374,
+      "18": 0.514041818763697,
+      "21": 0.5131122465865703,
+      "299": 25.67966992587987,
+      "343": 0.506882952263709,
+      "344": 26.427479197062695,
+      "345": 2.033617822298101,
+      "349": 0.8652161399696264,
+      "350": 2.097511349045785,
+      "427": 1.0659268003779028,
+      "429": 0.5051088629235067,
+      "695": 0.37667227480386584,
+      "1082": 30.513049450368513,
+      "1083": 278.6230876301731,
+      "1090": 23.606692939405058,
+      "2116": 1.0075725188361728,
+      "2445": 0.5073219705499804,
+      "2457": 0.5088580319180613,
+      "2525": 0.5492242378610093,
+      "2542": 1.5303675649688366,
+      "2555": 0.8912606396661038,
+      "2559": 0.5062508708535531,
+      "2566": 0.17151218271763138,
+      "2598": 0.27422190322255346,
+      "2626": 0.8032974012914951,
+      "2744": 0.5119803104595212,
+      "2803": 0.5078068463749325,
+      "2804": 1.6407825997524088,
+      "2806": 11.818706419008032,
+      "2808": 1773.6664828550195,
+      "2810": 7.07270610183856,
+      "2878": 14.709573852870117,
+      "2895": 0.5045613760532809,
+      "2897": 0.5219047925723956,
+      "2898": 0.5269107283009021,
+      "2913": 10.668670645951261,
+      "2964": 11.845630197263775,
+      "2966": 8.530653205218202,
+      "2982": 15.098381942758564,
+      "3033": 1.5338130322341066,
+      "3034": 2.044118292910411,
+      "3035": 0.5118996294276048,
+      "3054": 0.5083476986214888,
+      "3164": 0.5079094917142188,
+      "3265": 0.7172478334978223,
+      "3289": 1.0229095318524695,
+      "3385": 2.075731048587471,
+      "3386": 0.48064409410623476,
+      "3387": 2.644739739639562,
+      "3389": 0.056065660844515405,
+      "3488": 0.5122093287562761,
+      "3489": 0.5096454732884699,
+      "3905": 0.5446889587609008,
+      "3908": 1.0072271635042929,
+      "3923": 0.5180774053562931,
+      "3929": 2.048007036602388,
+      "3930": 43.238860801200985,
+      "4168": 0.5126817663311032,
+      "5093": 0.5058562905750443,
+      "5418": 0.5114195881495014,
+      "5532": 2.961984878026856,
+      "5680": 3.639674515356311,
+      "5684": 0.4951715833361083,
+      "5685": 296.84579528302083,
+      "5686": 1.423548737353658,
+      "5690": 3.8714342719569306,
+      "5691": 0.19102792857803697,
+      "5695": 1.8167431457309524,
+      "5698": 57.602731841854265,
+      "5700": 13.110776423918876,
+      "5701": 157.94630997022884,
+      "5706": 3.427520191200232,
+      "5709": 6.076992451537378,
+      "5712": 223.20494168501907,
+      "5713": 299.8230868881898,
+      "5978": 0.19520932975138913,
+      "6113": 0.047391659888118276,
+      "6115": 5.0510373410885965,
+      "6209": 24.783209020000008,
+      "6211": 1.016041862338786,
+      "6214": 2.5608072663618406,
+      "6227": 37.57147988126051,
+      "6240": 10.09620148188088,
+      "6286": 12.960958566382509,
+      "6287": 20.657068403546717,
+      "6444": 1.918587188562252,
+      "6997": 18.03701797590971,
+      "6998": 17.63863205271071,
+      "7216": 12.032719955987364,
+      "7219": 1.0196733945526135,
+      "7220": 2.034059426543428,
+      "7222": 0.5091171654148391,
+      "7223": 1.0155395308374537,
+      "7224": 1.0197360213324542,
+      "7225": 1.0201405746751995,
+      "7258": 0.5101295973601443,
+      "7415": 18.7945134707523,
+      "7676": 1.0210333318824536,
+      "7678": 0.5069398361237276,
+      "7868": 0.513936342707244,
+      "8012": 1.610848541569826,
+      "8230": 0.5222843155550213,
+      "8355": 0.5127242823157064,
+      "8359": 0.25276160873754283,
+      "8830": 0.22150795265972156,
+      "8836": 338.023877447207,
+      "8841": 14.475740509624185,
+      "8884": 0.5106303376198869,
+      "8919": 0.032653318187494,
+      "8925": 1.9874351465871354,
+      "9090": 0.5843344947271816,
+      "9114": 20.260029242582537,
+      "9161": 12.683775888587085,
+      "9768": 1.2710428243645022,
+      "10145": 54.40521055182299,
+      "10146": 94.1021870996725,
+      "10242": 0.5169027884996603,
+      "11744": 7.682550113495935,
+      "11746": 14.344743969938097,
+      "11748": 44.24876572113496,
+      "12387": 0.5115324040284999,
+      "12392": 0.5084530052494126,
+      "12518": 2.9019382584430025,
+      "12520": 10.039807131695651,
+      "12524": 55.15152810818463,
+      "13768": 19.103846053553536,
+      "13769": 53.29628351090386,
+      "15475": 603.5484839091849,
+      "16031": 0.5472140168581687,
+      "16066": 3.2778424895919667,
+      "16345": 10.438951981436126,
+      "16348": 9.371136037899676,
+      "16355": 0.509295915571794,
+      "16638": 0.5078690482857866,
+      "16909": 0.30609691233030667,
+      "16994": 0.5029125690223111,
+      "17002": 0.5070546086675114,
+      "17197": 8.614394124976728,
+      "17215": 11.007244164284824,
+      "17221": 14.420645012335099,
+      "17303": 0.04227976207849386,
+      "17304": 11.985861615310393,
+      "17306": 1.4063059589903548,
+      "17311": 49.15958548032797,
+      "17312": 23.785954319039632,
+      "17317": 24.19712196676619,
+      "17318": 10.185813314713041,
+      "17334": 21.075119995956182,
+      "17339": 0.07928198402400599,
+      "17415": 0.25381426683636016,
+      "17416": 11.709393497827296,
+      "17417": 0.7274013919564422,
+      "17419": 0.5061714035070721,
+      "17421": 0.5074074101724443,
+      "17422": 1.0158579633864397,
+      "17423": 1.0191967538153814,
+      "17424": 0.5101381699975501,
+      "17425": 0.5062367977113014,
+      "17426": 0.5089235829775486,
+      "17427": 1.0199674343922644,
+      "17428": 2.027192031815433,
+      "17429": 1.0159844082492926,
+      "17430": 2.038573514770206,
+      "17434": 0.23113523259900318,
+      "17440": 24.529451895667925,
+      "17441": 0.5124225358798041,
+      "17442": 0.25343745706896065,
+      "17445": 0.1231834619253954,
+      "17446": 1.0187505007866497,
+      "17447": 66.02970381919958,
+      "17448": 0.5110641095720868,
+      "17449": 35.18262471759918,
+      "17454": 24.30685935954453,
+      "17457": 0.7731156080574628,
+      "17464": 13.069394264239234,
+      "17469": 4.201695222037699,
+      "17470": 1.2367107375968338,
+      "17471": 1.2906393778028842,
+      "17472": 2.5547740734805378,
+      "17473": 48.98201513992017,
+      "17474": 5.0909454951213,
+      "17475": 11.259523838051111,
+      "17476": 1.5509543981016214,
+      "17477": 1.0122658592562017,
+      "17479": 11.975783218995268,
+      "17480": 0.5102075873699232,
+      "17481": 1.0197010042344437,
+      "17482": 1.5307713586999097,
+      "17484": 130.79418815255025,
+      "17485": 2.8239036194728397,
+      "17486": 4.786853183039646,
+      "17487": 0.5064572455633665,
+      "17488": 1.0174867780059398,
+      "17489": 0.507140125354922,
+      "17491": 3.6290478942189393,
+      "17492": 0.5090210935052847,
+      "17494": 1.0156876708706397,
+      "17496": 0.024652014869279648,
+      "17504": 26.421076619625254,
+      "17508": 1.0171973384230093,
+      "17510": 55.20328952894779,
+      "17512": 52.81283286135901,
+      "17514": 42.901290618822,
+      "17515": 19.614412435607928,
+      "17519": 2.1108796690263745,
+      "17520": 6.6412096013523305,
+      "17525": 9.913232538674105,
+      "17526": 0.5102053730665244,
+      "17545": 1.020599642814839,
+      "17546": 1.0178599507685937,
+      "17547": 2.0358866550698793,
+      "17548": 2.023482161299934,
+      "17553": 0.5064245931800306,
+      "17591": 5.691795800780916,
+      "17650": 0.5122880555352407,
+      "17979": 0.5135015905613111,
+      "18036": 0.5079548113019265,
+      "18363": 0.5064065373856932,
+      "18372": 0.509339848094612,
+      "18448": 5.452703641407401,
+      "18449": 1.587454975440207,
+      "18450": 16.41726254792333,
+      "18501": 0.5073494142966287,
+      "18604": 166.97302935208035,
+      "18607": 1.4985474488711097,
+      "18608": 0.5085595747186709,
+      "18610": 0.5089567856770891,
+      "18611": 0.5084963367109936,
+      "18612": 0.5063336512513912,
+      "18617": 24.15205730585967,
+      "18898": 18.0826198263279,
+      "18899": 4.15741677713759,
+      "18956": 22.15217370568581,
+      "18964": 5.0507995852044125,
+      "18969": 10.477030326909583,
+      "19014": 16.024487160683343,
+      "19056": 91.28011939206957,
+      "19060": 7.452428679037375,
+      "19089": 17.180653473143373,
+      "19094": 36.10822467981654,
+      "19096": 46.33186196040204,
+      "19101": 1.042426332940505,
+      "19112": 19.952458053734233,
+      "19116": 8.22206017582744,
+      "19129": 2.6283075111824785,
+      "19131": 7.134578547568162,
+      "19134": 0.00006906001887320781,
+      "19136": 6.538288923745021,
+      "19168": 2.391522447554677,
+      "19182": 42.255123130939396,
+      "19243": 3.5147599331767636,
+      "19254": 43.47370056492588,
+      "19255": 1.549969682272196,
+      "19256": 5.836283906997297,
+      "19260": 20.65316228836686,
+      "19288": 0.8198930599331676,
+      "19290": 17.34341360908814,
+      "19291": 13.396485947282986,
+      "19299": 19.079561432136714,
+      "19304": 6.286609177005159,
+      "19305": 20.049369666725077,
+      "19354": 1.2624811726176148,
+      "19367": 13.262856587517243
+    },
+    "pathArea": {},
+    "treeCentres": [],
+    "barkEnvelopes": [],
+    "siteBarkTriangles": 8952,
+    "siteBarkRemaining": 8880,
+    "municipalTreeIDsSuppressed": [
+      2500,
+      2501,
+      2509
+    ],
+    "siteTreeHitsRaw": [
+      18953
+    ],
+    "siteTreeHits": [],
+    "crownOverhangSites": [
+      23,
+      51,
+      123,
+      132,
+      136,
+      138,
+      153,
+      184,
+      187,
+      224,
+      241,
+      246,
+      252,
+      257,
+      275,
+      294,
+      362,
+      387,
+      400,
+      423,
+      619,
+      681,
+      709,
+      754,
+      772,
+      811,
+      896,
+      958,
+      959,
+      965,
+      984,
+      1012,
+      1032,
+      1033,
+      1073,
+      1122,
+      1128,
+      1144,
+      1145,
+      1167,
+      1195,
+      1219,
+      1249,
+      1260,
+      1289,
+      1303,
+      1311,
+      1312,
+      1362,
+      1425,
+      1432,
+      1506,
+      1510,
+      1540,
+      1570,
+      1573,
+      1579,
+      1623,
+      1662,
+      1701,
+      1727,
+      1744,
+      1754,
+      1777,
+      1824,
+      1852,
+      1861,
+      1883,
+      1902,
+      1913,
+      1916,
+      1940,
+      1954,
+      1959,
+      1989,
+      1996,
+      2022,
+      2044,
+      2070,
+      2278,
+      2359,
+      2363,
+      2415,
+      2434,
+      2436,
+      2571,
+      2611,
+      2667,
+      2677,
+      2713,
+      2794,
+      2818,
+      2822,
+      2829,
+      2940,
+      2951,
+      2969,
+      3010,
+      3021,
+      3064,
+      3100,
+      3113,
+      3132,
+      3133,
+      3154,
+      3161,
+      3181,
+      3232,
+      3241,
+      3246,
+      3254,
+      3259,
+      3265,
+      3267,
+      3269,
+      3270,
+      3274,
+      3282,
+      3287,
+      3294,
+      3328,
+      3329,
+      3352,
+      3355,
+      3368,
+      3402,
+      3427,
+      3472,
+      3600,
+      3626,
+      3627,
+      3631,
+      3640,
+      3649,
+      3725,
+      3734,
+      3839,
+      3857,
+      3870,
+      3877,
+      4016,
+      4042,
+      4057,
+      4072,
+      4190,
+      4234,
+      4289,
+      4306,
+      4315,
+      4323,
+      4363,
+      4378,
+      4410,
+      4414,
+      4515,
+      4775,
+      4873,
+      4962,
+      4969,
+      5017,
+      5060,
+      5435,
+      5452,
+      5453,
+      5466,
+      5477,
+      5498,
+      5506,
+      5521,
+      5522,
+      5523,
+      5534,
+      5559,
+      5593,
+      5595,
+      5604,
+      5607,
+      5626,
+      5627,
+      5632,
+      5653,
+      5656,
+      5658,
+      5675,
+      5728,
+      5735,
+      5740,
+      5752,
+      5775,
+      5802,
+      5803,
+      5839,
+      5844,
+      5848,
+      5883,
+      5903,
+      5905,
+      5907,
+      5918,
+      5924,
+      5930,
+      5931,
+      5936,
+      5942,
+      5949,
+      5954,
+      5958,
+      5959,
+      5975,
+      5994,
+      6017,
+      6025,
+      6297,
+      6400,
+      6411,
+      6443,
+      6450,
+      6573,
+      6578,
+      6598,
+      6618,
+      6666,
+      6673,
+      6695,
+      6761,
+      6764,
+      6784,
+      6816,
+      6817,
+      6824,
+      6867,
+      6942,
+      6948,
+      6951,
+      7005,
+      7017,
+      7033,
+      7034,
+      7035,
+      7038,
+      7069,
+      7098,
+      7105,
+      7115,
+      7184,
+      7194,
+      7195,
+      7199,
+      7390,
+      7414,
+      7420,
+      7427,
+      7432,
+      7434,
+      7436,
+      7450,
+      7454,
+      7458,
+      7490,
+      7501,
+      7520,
+      7524,
+      7527,
+      7538,
+      7545,
+      7558,
+      7572,
+      7575,
+      7580,
+      7614,
+      7649,
+      7660,
+      7669,
+      7672,
+      7676,
+      7720,
+      7734,
+      7742,
+      7761,
+      7765,
+      7769,
+      7783,
+      7793,
+      7816,
+      7851,
+      7866,
+      7920,
+      7993,
+      8000,
+      8208,
+      8244,
+      8274,
+      8306,
+      8311,
+      8313,
+      8319,
+      8476,
+      8531,
+      8585,
+      8608,
+      8667,
+      8700,
+      8707,
+      8728,
+      8736,
+      8767,
+      8773,
+      8806,
+      8861,
+      8874,
+      8878,
+      8925,
+      8947,
+      9007,
+      9084,
+      9099,
+      9122,
+      9608,
+      9657,
+      9667,
+      9694,
+      9784,
+      9834,
+      9926,
+      10146,
+      10159,
+      10180,
+      10747,
+      10748,
+      10764,
+      10774,
+      10790,
+      10834,
+      10839,
+      10854,
+      10859,
+      10864,
+      10872,
+      10900,
+      10936,
+      11027,
+      11087,
+      11110,
+      11114,
+      11128,
+      11129,
+      11132,
+      11156,
+      11161,
+      11166,
+      11168,
+      11215,
+      11240,
+      11244,
+      11254,
+      11275,
+      11321,
+      11368,
+      11386,
+      11394,
+      11396,
+      11398,
+      11411,
+      11429,
+      11448,
+      11458,
+      11464,
+      11567,
+      11570,
+      11655,
+      11749,
+      11844,
+      12353,
+      12379,
+      12446,
+      12512,
+      12518,
+      12529,
+      12551,
+      12560,
+      12614,
+      12679,
+      12683,
+      12725,
+      12754,
+      12777,
+      12778,
+      12894,
+      13044,
+      13061,
+      13108,
+      13119,
+      13120,
+      13133,
+      13282,
+      13305,
+      13375,
+      13433,
+      13794,
+      13960,
+      14220,
+      14221,
+      14289,
+      14546,
+      14564,
+      14733,
+      14739,
+      14743,
+      14750,
+      14759,
+      14899,
+      14902,
+      14973,
+      15017,
+      15019,
+      15024,
+      15029,
+      15032,
+      15037,
+      15039,
+      15041,
+      15044,
+      15055,
+      15066,
+      15068,
+      15077,
+      15141,
+      15157,
+      15167,
+      15213,
+      15216,
+      15241,
+      15422,
+      15466,
+      15495,
+      15501,
+      15509,
+      15519,
+      15523,
+      15527,
+      15530,
+      15570,
+      15667,
+      15682,
+      15735,
+      15737,
+      15961,
+      15976,
+      16038,
+      16043,
+      16092,
+      16125,
+      16169,
+      16734,
+      16928,
+      16985,
+      17044,
+      17199,
+      17314,
+      17333,
+      17349,
+      17463,
+      17467,
+      17470,
+      17480,
+      17735,
+      17767,
+      17981,
+      17987,
+      18036,
+      18090,
+      18185,
+      18188,
+      18198,
+      18376,
+      18557,
+      18685,
+      18899,
+      18943,
+      19061,
+      19073,
+      19216,
+      19251
+    ],
+    "crownOverhangTrees": 497,
+    "pairs": [
+      [
+        1,
+        2549,
+        0.0004105463963171997
+      ],
+      [
+        1,
+        2891,
+        0.0003425009055887465
+      ],
+      [
+        6,
+        5689,
+        0.8758471684336593
+      ],
+      [
+        10,
+        8829,
+        0.004163565755758139
+      ],
+      [
+        14,
+        9114,
+        179.51473219455426
+      ],
+      [
+        304,
+        15428,
+        0.2659786933045454
+      ],
+      [
+        311,
+        315,
+        1.8644857119366895
+      ],
+      [
+        340,
+        856,
+        0.000014950210243849793
+      ],
+      [
+        340,
+        1085,
+        0.06010653834776958
+      ],
+      [
+        344,
+        16019,
+        0.01324153539712597
+      ],
+      [
+        483,
+        12860,
+        5.6782089038748484
+      ],
+      [
+        825,
+        843,
+        0.0010256000019626121
+      ],
+      [
+        825,
+        849,
+        0.7775338379339675
+      ],
+      [
+        868,
+        1076,
+        0.004636728068546705
+      ],
+      [
+        1650,
+        2009,
+        0.030673415310867584
+      ],
+      [
+        1694,
+        1695,
+        0.001050060626072738
+      ],
+      [
+        2035,
+        2112,
+        2.898415059568425
+      ],
+      [
+        2471,
+        16018,
+        0.010172390674495897
+      ],
+      [
+        2541,
+        2744,
+        0.042927582452507836
+      ],
+      [
+        2553,
+        2555,
+        0.00827354830625443
+      ],
+      [
+        2554,
+        2555,
+        0.00604082669363069
+      ],
+      [
+        2629,
+        2949,
+        0.1419941173404466
+      ],
+      [
+        2653,
+        2968,
+        0.45487224946418675
+      ],
+      [
+        2670,
+        2988,
+        8.92436446179089
+      ],
+      [
+        2717,
+        2979,
+        1.637116516077009
+      ],
+      [
+        2718,
+        2981,
+        8.600635572502084
+      ],
+      [
+        2868,
+        2982,
+        39.64016051034668
+      ],
+      [
+        2998,
+        3453,
+        2.179375538219941
+      ],
+      [
+        3056,
+        3469,
+        4.64757245783084
+      ],
+      [
+        3129,
+        3451,
+        3.508876652442404
+      ],
+      [
+        3439,
+        3483,
+        0.12245048712902981
+      ],
+      [
+        3490,
+        3665,
+        0.04643733595525029
+      ],
+      [
+        3548,
+        3661,
+        0.9844524728139528
+      ],
+      [
+        3688,
+        3900,
+        0.006181273179914585
+      ],
+      [
+        3925,
+        16059,
+        0.0016171195695591223
+      ],
+      [
+        3929,
+        3930,
+        0.12914491396599592
+      ],
+      [
+        4137,
+        4198,
+        6.567810925775977
+      ],
+      [
+        4797,
+        5079,
+        0.7816903242024527
+      ],
+      [
+        5407,
+        5503,
+        0.06958181641728925
+      ],
+      [
+        5506,
+        5520,
+        18.585859703220255
+      ],
+      [
+        5680,
+        5709,
+        199.48972305733068
+      ],
+      [
+        5888,
+        6013,
+        3.2386462747441707
+      ],
+      [
+        6209,
+        6227,
+        96.43782693690912
+      ],
+      [
+        6800,
+        6992,
+        0.5471734648925538
+      ],
+      [
+        6837,
+        6995,
+        0.05196707664211486
+      ],
+      [
+        6870,
+        6994,
+        0.22401791475156624
+      ],
+      [
+        7847,
+        7867,
+        3.576149583374077
+      ],
+      [
+        7871,
+        7873,
+        0.00000437250000390188
+      ],
+      [
+        8425,
+        8556,
+        0.12165364151085552
+      ],
+      [
+        8827,
+        8832,
+        0.382968062719408
+      ],
+      [
+        8909,
+        9131,
+        3.4914421199735157
+      ],
+      [
+        8912,
+        9161,
+        45.159923001837846
+      ],
+      [
+        8951,
+        9121,
+        1.9353524896984071
+      ],
+      [
+        10121,
+        17064,
+        0.0018325625899400233
+      ],
+      [
+        11742,
+        11747,
+        58.691141887639056
+      ],
+      [
+        12369,
+        16154,
+        0.00887342742250593
+      ],
+      [
+        12448,
+        12521,
+        0.05943833553440875
+      ],
+      [
+        13015,
+        13243,
+        0.567006892442728
+      ],
+      [
+        13256,
+        13435,
+        0.22462402049005142
+      ],
+      [
+        13283,
+        13437,
+        0.060337120116634335
+      ],
+      [
+        14631,
+        14764,
+        0.20720076321422545
+      ],
+      [
+        14636,
+        14765,
+        0.032610951117638474
+      ],
+      [
+        15111,
+        15225,
+        0.002871130198058368
+      ]
+    ]
+  }
+}

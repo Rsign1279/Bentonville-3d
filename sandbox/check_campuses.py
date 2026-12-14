@@ -223,6 +223,9 @@ def photograph(page, view, output, after):
 def enter(page, view, touch):
     number = view['building']
     name, kind, count = NAMES[number]
+    if number == 10:
+        assert count == 7
+        count += 2  # Original seven programs plus the stair hall and upper study.
     def activate(selector):
         item = page.locator(selector)
         item.tap() if touch else item.click()

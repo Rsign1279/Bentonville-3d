@@ -40,7 +40,10 @@ Use the room menu or [ and ] to move between rooms. Open shell returns to the
 footprint. Rooms are original illustrations. Actual room locations, headroom,
 furniture and private layouts are unknown. Schools and BCC are safe zones.
 Use the building icon or B to visit by number or enter the nearest building.
-Where no reliable height exists, walk the mapped outline on the actual terrain.
+Walk straight through a front door to enter without opening a menu. Walk back
+through the exit or press Esc to leave. Press G to approach a door and I
+for the indoor lights. The directory retains an outline survey mode.
+Previously unmeasured buildings use estimated geometry and example rooms.
 The lot menu gives direct access to all 72 homes at Clarendon Heights.
 The four city projects listed for 2027 are estimates. Aerial photography is from July 2025.
 Click or tap a modeled part to inspect its dimensions in meters.
@@ -206,7 +209,7 @@ def main():
                'CREDITS.md': (ROOT / 'CREDITS.md').read_bytes()}
     with tempfile.TemporaryDirectory(dir=ARCHIVE.parent) as folder:
         staged = Path(folder) / ARCHIVE.name
-        with zipfile.ZipFile(staged, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=3) as z:
+        with zipfile.ZipFile(staged, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=7) as z:
             for name, content in members.items():
                 z.writestr(name, content)
         with zipfile.ZipFile(staged) as z:

@@ -25,10 +25,13 @@ import { buildGround } from './ground.js';
 import { driver } from './driving.js';
 let car, roadState, driving = false, touchBrake = false;
 import { detailForest } from './forest.js';
-import { cladding } from './cladding.js';
+import { collision6,skin6 } from './skin6.js';
+import { portals6, approachClear6 } from './portals6.js';
+import { clipRoads6 } from './pressure6.js';
+let portals,skin,surveyView=false;
 import { inspection } from './inspect.js';
 import { entrances } from './rooms.js';
-import { furnished } from './studio/visitor.js';
+import { installRooms6, furnished } from './rooms6.js';
 import { types, sizes } from './studio/catalog.js';
 import { interior } from './inside.js';
 import { groundSites, walkSite } from './visits.js';
@@ -264,12 +267,17 @@ async function mount(root) {
     m.castShadow=false;
   });
   root.add(creeks.scene);
+  portals=portals6(cfg.volume6);
+  clipRoads6(root,cfg);
   ground = buildGround(root);
   const contact=await contactLayer(cfg);
   street=verges(cfg,ground);
-  root.add(contact,street.contacts);
+  // Use the exact solid mesh even before the visible LOD is streamed.
+  const shells6=new T.Mesh(collision6(cfg.volume6.buildings));
+  shells6.userData.group='buildings';
+  root.add(contact,street.contacts,shells6);
   physics = await createPhysics(root,ground,cfg);
-  root.remove(contact,street.contacts);
+  root.remove(contact,street.contacts,shells6);
   scene.add(street.group);
   traffic=createTraffic(scene,cfg,ground,physics);
   physics=traffic.physics;
@@ -309,7 +317,8 @@ async function mount(root) {
   });
   batchTrees(root);
   updateForest = detailForest(root, T);
-  updateWalls = cladding(root, T, ground);
+  skin=skin6(scene,cfg.volume6,ground,m=>lights.decorate(m));
+  updateWalls=p=>skin.update(p,quality.level);
   root.traverse(m=>{if(m.isMesh)lights.decorate(m.material);});
   updateWear=await finishes(root,cfg);
   drawLists=visibility(root,scene);
@@ -322,8 +331,10 @@ async function mount(root) {
   renderInstances=instancePass(scene,root);
   entryIndex = entrances(root);
   surveys = groundSites(cfg.survey,ground,entryIndex.list.length);
+  portals.addShells(entryIndex);
+  installRooms6(cfg,entryIndex.list,cfg.volume6);
   setupWater();
-  const allSites = [...entryIndex.list,...surveys.sites];
+  const allSites = entryIndex.list;
   const format = n=>n.toLocaleString('en-US');
   const volumeCount = entryIndex.list.length;
   for(const [id,name] of Object.entries(cfg.use.names)){
@@ -340,18 +351,24 @@ async function mount(root) {
     $('venue').value='';
     if(id)visit(entryIndex.list[id-1]);
   };
-  $('inventory').textContent = '1–'+format(volumeCount)+' have furnished studies. '+
-    format(volumeCount+1)+'–'+format(allSites.length)+' are ground visits, including the Crystal Bridges north wing.';
+  $('inventory').textContent = '1–'+format(volumeCount)+' have interiors. Walk through a door or jump to a building. Heights for the final 1,955 sites are estimated.';
   $('number').max = String(allSites.length);
   function visit(s) {
     $('directory').close();
     if (!s) return;
     leave();
+    surveyView=s.type==='survey';
     enter(s);
   }
   $('lookup').onsubmit=e=>{
     e.preventDefault();
     visit(allSites[$('number').valueAsNumber-1]);
+  };
+  $('approach').onclick=()=>{
+    const id=$('number').valueAsNumber;
+    if(!entryIndex.list[id-1])return;
+    $('directory').close();
+    approach(id);
   };
   $('nearest').onclick=()=>visit(entryIndex.nearest(pos.x,pos.z,Infinity));
   $('survey').onclick=()=>visit(surveys.nearest(pos.x,pos.z,Infinity));
@@ -373,12 +390,14 @@ async function mount(root) {
   }
   inspector = inspection(root, scene, camera, () => (dirty = true), (hit) => {
     selected = hit ? entryIndex.fromHit(hit) : null;
+    if(hit?.object===shells6)selected=portals.at(hit.point.x,hit.point.z,.012);
     if (hit && !selected && hit.object.material?.name?.startsWith('Ortho '))
-      selected=surveys.nearest(hit.point.x,hit.point.z,.001);
+      selected=surveyView ? surveys.nearest(hit.point.x,hit.point.z,.001) :
+        portals.at(hit.point.x,hit.point.z);
     $('enter').hidden = !selected;
     $('enter').lastChild.textContent=selected?.type==='survey'?' Walk footprint':' Enter building';
     return selected;
-  });
+  },()=>surveyView?null:shells6);
 }
 let loading = 0;
 function detail() {
@@ -430,6 +449,7 @@ function detail() {
 }
 const free = (x, z) =>
   ground(x, z) !== null &&
+  (typeof portals==='undefined' || !portals.blocked(x,z,.31)) &&
   !ground.blocked(x, z) &&
   !ground.blocked(x - 0.34, z) &&
   !ground.blocked(x + 0.34, z) &&
@@ -619,15 +639,75 @@ function walkStart(site) {
   pitch = clamp(pitch, -0.08, 0.08);
   return true;
 }
-function enter(s,num=0) {
+function toStreet(b,distance=1.25){
+  // Pick the nearest clear point on the approach if a vehicle or a tree
+  // currently occupies the preferred point. Never spawn inside a solid.
+  for(const d of [distance,1.25,1.02,1.5,1.8,2.1,2.5,3]){
+    const p=portals.outside(b,d);
+    if(d<=(b.trigger??.8)||!free(p.x,p.z))continue;
+    if(!approachClear6(b,d,free,ground))continue;
+    const here=new T.Vector3(p.x,ground(p.x,p.z)+eyeLevel,p.z);
+    const q=portals.outside(b,b.trigger??.8);
+    if(!physics.sweep(here,{...q,y:ground(q.x,q.z)+eyeLevel},'walk'))return here;
+  }
+  return null;
+}
+function approach(id,distance=3){
+  const b=cfg.volume6.buildings[id-1];
+  if(!b)return;
+  const p=toStreet(b,distance);
+  if(!p)return hud('The entrance is obstructed. Try again when the path clears.');
+  if(swim.active)swim.cancel();
+  leave();
+  surveyView=false;
+  clearCampus();clearMotion();setMode(true);
+  pos.copy(p);
+  yaw=Math.atan2(-b.normal[0],b.normal[1]);pitch=-.085;
+  $('destination').textContent=entryIndex.list[id-1].name;
+  canvas.dataset.approach=String(id);
+  area.jump({id:'street'});detail();dirty=true;
+}
+function elevationView(){
+  const s=cfg.volume6.buildings[Number(canvas.dataset.approach)-1];
+  if(!s||room||!walking||driving)return;
+  const [x,h,z]=s.door, [a,b]=s.normal;
+  const focus=new T.Vector3(x,h+Math.max(1.5,s.height*.41),z);
+  const range=clamp(Math.max(s.height*1.9,Math.sqrt(s.area)*.85),9,39);
+  for(const d of [range,range*.8,range*.6,6,4])for(const skew of [.36,-.36,0]){
+    const px=x+d*(a+b*skew),pz=z+d*(b-a*skew),y=ground(px,pz);
+    if(y===null)continue;
+    const cameraPos=new T.Vector3(px,Math.max(h+1.7+d*.26,y+3),pz);
+    if(physics.sweep(cameraPos,portalsEye(s),'fly'))continue;
+    clearMotion();setMode(false);
+    pos.copy(cameraPos);face(focus);dirty=true;detail();return;
+  }
+}
+function portalsEye(s){
+  const p=portals.outside(s,1.25);
+  return new T.Vector3(p.x,ground(p.x,p.z)+eyeLevel,p.z);
+}
+function doorTransition(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  canvas.animate([{filter:'brightness(.48)'},{filter:'brightness(1)'}],{duration:190,easing:'ease-out'});
+}
+function switchLamp(){
+  if(!room?.furnished||!room.toggleLight)return;
+  const enabled=room.toggleLight();
+  const lit=typeof enabled==='boolean'?enabled:$('lamp').getAttribute('aria-pressed')!=='true';
+  $('lamp').setAttribute('aria-pressed',String(lit));
+  $('lamp').title=lit?'Switch lights off (I)':'Switch lights on (I)';
+  dirty=true;
+}
+function enter(s,num=0,fromNum,threshold=false) {
   if (!ready || room) return;
   if (!s) return hud('Select a building or walk closer to one');
   if(swim.active)swim.cancel();
   swim.stop();
   outside = snapshot();
   const survey = s.type==='survey';
+  surveyView=survey;
   room = survey ? walkSite(s,ground,pos,$('plan'),scene)
-    : num<0 ? interior(s,ground,pos,$('plan')) : furnished(s,ground,pos,cfg,num,mobile);
+    : num<0 ? interior(s,ground,pos,$('plan')) : furnished(s,ground,pos,cfg,num,mobile,fromNum);
   clearMotion();
   setMode(true);
   pos.set(room.start[0],room.floor+room.eye,room.start[1]);
@@ -637,7 +717,18 @@ function enter(s,num=0) {
     (pos.z < (s.z1+s.z0)/2 ? Math.PI-.21 : .21);
   pitch = survey ? -.34 : -.08;
   const show=!!room.furnished, options=survey?[]:cfg.interiors.layout[s.id-1];
-  if(show){yaw=room.heading;pitch=room.pitch;}
+  if(show){
+    yaw=room.heading;pitch=room.pitch;
+    if(threshold && room.entryPose){
+      const p=room.entryPose;
+      pos.set(p.x,room.eyeAt?.(p.x,p.z)??room.floor+room.eye,p.z);
+      yaw=p.yaw;pitch=-.04;
+    }else if(room.eyeAt)pos.y=room.eyeAt(pos.x,pos.z);
+  }
+  if(threshold)doorTransition();
+  canvas.dataset.interior=String(s.id);
+  $('lamp').hidden=!show;
+  $('lamp').setAttribute('aria-pressed','true');
   const safe=['bhs','west','school','bcc'].includes(cfg.use.kinds[s.id-1]);
   $('basic').prepend($('glass'));
   $('basic').append($('leave'));
@@ -674,13 +765,13 @@ function enter(s,num=0) {
   document.body.classList.add('indoors');
   dirty = true;
 }
-function changeRoom(num){
+function changeRoom(num,threshold=false){
   if(!room||room.type==='survey')return;
   swim.stop();
-  const s=room.shell,previous=outside;
+  const s=room.shell,previous=outside,fromNum=room.num;
   room.dispose();
   room=null;
-  enter(s,num);
+  enter(s,num,fromNum,threshold);
   outside=previous;
   $('rooms').blur();
 }
@@ -689,12 +780,25 @@ function relativeRoom(n){
   const count=cfg.interiors.layout[room.shell.id-1].length;
   changeRoom(room.furnished?(room.num+n+count)%count:0);
 }
+function streetExit(){
+  const b=cfg.volume6.buildings[room.shell.id-1],p=toStreet(b);
+  if(!p&&!outside.walking){hud('Exit blocked. Use Exit to return.');return;}
+  leave();
+  if(p){
+    setMode(true);pos.copy(p);
+    yaw=Math.atan2(b.normal[0],-b.normal[1]);pitch=-.045;
+    clearCampus();area.jump({id:'street'});detail();
+    $('destination').textContent=entryIndex.list[b.id-1].name;
+  }
+  doorTransition();
+}
 function leave() {
   if (!room) return;
   swim.stop();
   $('swimGo').hidden=true;
   room.dispose();
   room = null;
+  delete canvas.dataset.interior;
   pos.copy(outside.pos);
   yaw=outside.yaw;
   pitch=outside.pitch;
@@ -769,6 +873,7 @@ function campusControls(){
   $('campusDismiss').onclick=()=>{clearCampus();$('destination').textContent=place.name;};
 }
 function jump() {
+  surveyView=false;
   clearCampus();
   swim?.stop();
   leave();
@@ -796,6 +901,7 @@ function jump() {
   detail();
 }
 function changeMode(walk) {
+  surveyView=false;
   if(swim?.active)swim.cancel();
   swim?.stop();
   leave();
@@ -840,6 +946,7 @@ function controls() {
     $('settings').close();startDrive(...drives.get(b.dataset.road));
   };
   campusControls();
+  $('lamp').onclick=()=>{switchLamp();$('lamp').blur();};
   $('enter').onclick = () => enter(selected);
   $('leave').onclick = leave;
   $('aerial').onclick = () => {
@@ -913,11 +1020,18 @@ function controls() {
       if(k==='enter')return;
     }
     if(k==='m'&&!e.repeat&&!swim.active){(room?.pool?$('swimGo'):$('swim')).click();return;}
+    if(k==='h'&&!e.repeat&&!room&&!swim.active){elevationView();return;}
+    if(k==='i'&&!e.repeat&&room?.furnished){switchLamp();return;}
+    if(k==='g'&&!e.repeat&&!room&&!swim.active){
+      const s=selected || entryIndex.nearest(pos.x,pos.z,Infinity);
+      if(s)approach(s.id);
+      return;
+    }
     if (k === 'escape') room ? leave() : inspector.clear();
     if (k === 'enter' && !e.repeat && e.target.tagName !== 'BUTTON') {
       e.preventDefault();
       if (room) leave();
-      else enter(selected || surveys.nearest(pos.x,pos.z,.001) || entryIndex.nearest(pos.x,pos.z,9) || surveys.nearest(pos.x,pos.z,9));
+      else enter(selected || entryIndex.nearest(pos.x,pos.z,9));
     }
     if ((k==='['||k===']') && !e.repeat) relativeRoom(k==='['?-1:1);
     if(k==='c'&&driving&&!e.repeat)$('chase').click();
@@ -1077,6 +1191,14 @@ function move(dt) {
     }
   }else{
     for(let i=0;i<count;i++){
+      const destX=pos.x+dx,destZ=pos.z+dz;
+      if(!room){
+        const b=portals.crossing(pos,{x:destX,y:pos.y,z:destZ});
+        if(b){
+          enter(entryIndex.list[b.id-1],0,undefined,true);
+          return;
+        }
+      }
       if(room?.pool||!room){
         // The walk capsule stops 34 cm short of wet ground. Test that
         // clearance ahead as well as the immediate proposed footstep.
@@ -1089,7 +1211,10 @@ function move(dt) {
         const px=x??pos.x;
         if(px===pos.x&&z===pos.z)continue;
         if(room && room.type!=='survey'){
-          if(room.allows(px,z))pos.set(px,room.floor+room.eye,z);
+          if(room.exitAt?.(px,z)){streetExit();return;}
+          const link=room.adjacentAt?.(px,z);
+          if(Number.isInteger(link)){changeRoom(link,true);return;}
+          if(room.allows(px,z))pos.set(px,room.eyeAt?.(px,z)??room.floor+room.eye,z);
           continue;
         }
         if((room&&!room.allows(px,z))||!free(px,z))continue;
@@ -1124,6 +1249,10 @@ function draw(t) {
   $('bearing').textContent = String(heading).padStart(3, '0') + '°';
   $('needle').style.transform = 'rotate(' + -heading + 'deg)';
   $('agl').textContent = (agl < 10 ? agl.toFixed(1) : Math.round(agl)) + ' m';
+  const doorNear=!room&&!driving&&walking&&!swim.active?portals.near(pos.x,pos.z):null;
+  $('doorGuide').hidden=!doorNear;
+  if(doorNear)$('doorGuide').textContent='Walk through the door  ·  '+entryIndex.list[doorNear.id-1].name;
+  skin.root.visible=!surveyView;
   if(room?.furnished){
     room.draw(renderer,camera,yaw,t,night);
     swim.draw(renderer,camera,t,night);
@@ -1205,6 +1334,7 @@ async function main() {
         enter(s,Math.max(0,k));
       }
     }
+    if(launch.has('door'))approach(Number(launch.get('door')),3);
     const trip=/^#swim=(pool|lake|jackson|pond|creek|outdoor)$/.exec(location.hash);
     if(trip){
       $('waterChoices').querySelector('[data-id="'+trip[1]+'"]')?.click();

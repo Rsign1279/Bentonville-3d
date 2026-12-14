@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 
 VENUES = {
-    10: ('Bentonville High School', 'classroom hall gym cafeteria stacks office lab'),
+    10: ('Bentonville High School', 'classroom hall gym cafeteria stacks office lab stairs loft'),
     17412: ('Bentonville West High School', 'classroom office hall stacks gym lab cafeteria'),
     17339: ('Bentonville Community Center', 'welcome pool court fitness studio'),
     2: ('Bentonville Public Library', 'reading nook work'),
@@ -82,7 +82,12 @@ def exercise(page, url, touch):
                     idx:q('rooms').value, count:q('rooms').options.length, area:q('shellArea').textContent,
                     exit:q('glass').textContent, detail:q('shellNote').textContent};
         }""")
-        assert info['study'] and info['kind'] == kinds[index] and info['actors'] > 0, info
+        # Additional stair circulation is deliberately clear. Every original
+        # room and the added upper study must still have visitors.
+        if number == 10 and index == 7:
+            assert info['study'] and info['kind'] == 'stairs' and info['actors'] == 0, info
+        else:
+            assert info['study'] and info['kind'] == kinds[index] and info['actors'] > 0, info
         assert title in info['name'] and info['count'] == len(kinds), info
         assert info['idx'] == str(index) and info['area'].startswith(f'Room {index+1} / {len(kinds)}'), info
         tag = 'INTERIOR' if number == 2 else 'SAFE ZONE'

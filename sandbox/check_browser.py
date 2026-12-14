@@ -139,6 +139,7 @@ with sync_playwright() as p:
     shot('walk')
     assert page.locator('#agl').inner_text()=='1.7 m'
     go('#fly');wait()
+    page.evaluate('() => new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))')
     assert page.locator('#agl').inner_text()!='1.7 m'
     go('#buildings')
     assert flag('#directory')

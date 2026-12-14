@@ -25,7 +25,13 @@ const rooms=JSON.parse(read('reports/interior_layouts.json'));
 const use=JSON.parse(read('reports/interior_uses.json'));
 if(use.kinds.length!==17412 || rooms.layout.length!==17412 || rooms.layout.some(a=>!a.length))
   throw Error('Incomplete room allocation');
+const volume6=JSON.parse(read('reports/volume6.json'));
+if (volume6.buildings.length!==19367 || volume6.buildings.some((a,i)=>a.id!==i+1))
+  throw Error('Incomplete Pass 6 registry');
 const config = {
+  volume6,
+  trim6:JSON.parse(read('reports/trim6.json')),
+  treecuts6:JSON.parse(read('reports/treecuts6.json')),
   parked:JSON.parse(read('reports/streetscape.json')).vehicles_local_e_n_deg_paint,
   traffic:JSON.parse(read('reports/traffic.json')),
   ridge:read('reports/ridge.bin').toString('base64'),

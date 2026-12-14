@@ -1,0 +1,30 @@
+{
+  "id": "bta6-1c53c2cf925054341eb0",
+  "counts": {
+    "roads": 15067,
+    "lanes": 31353,
+    "sidewalks": 16782,
+    "controls": 527,
+    "water": 18402,
+    "doors": 19367
+  },
+  "manifest": "c40bb99c7b6a90f42d496f3b0cd395c97ce18569fd9dc6ea38d70b98432d932d",
+  "sha256": "30fcae79b910c85c052a43457029d0ea4abbd2578882486a514bf24de00d4f11",
+  "parts": [
+    {
+      "file": "stream-00.part",
+      "bytes": 80000000,
+      "sha256": "d75f3a05dc5f2de46407d957f918089f1a2fa20c1c707f852bda9791cbefb126"
+    },
+    {
+      "file": "stream-01.part",
+      "bytes": 80000000,
+      "sha256": "fed91fae81402dcef0978da08f5209f6a6fa92b4d60bf042c6880c00b05b9ecb"
+    },
+    {
+      "file": "stream-02.part",
+      "bytes": 1014125,
+      "sha256": "ed73f650b530fb44fe02b5c2dcfab134285921123b884dbaca66019cabc3d961"
+    }
+  ]
+}
