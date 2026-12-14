@@ -309,6 +309,8 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
         master)
             run_blender scripts/sky.py
             for part in relief buildings pavement main; do run_blender scripts/blend.py -- "$part"; done
+            run_blender scripts/blend_interiors.py -- build
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_interiors.py -- attach
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py -- --reference
             ;;
         realtime)

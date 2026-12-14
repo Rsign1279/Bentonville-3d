@@ -1,0 +1,333 @@
+{
+  "inputs": {
+    "layoutHash": "70363a814482078edfdc1caa3ddb2aa5e20f68782151b2c5d3b189152737d9e5",
+    "useHash": "c1ec7e4bbef96263804ea47db88f110f6f2fbb6bc23b9d445733f79d5f60c9b8",
+    "glbHash": "14e64522bb2a529d241db7781c985a94a5db2d1f24b31328db8edde77979ddf7"
+  },
+  "buildings": 17412,
+  "rooms": 45381,
+  "parts": 15019045,
+  "props": 11932849,
+  "actors": 55412,
+  "signs": 66878,
+  "lights": 107021,
+  "blocks": 362984,
+  "moves": 544572,
+  "boundaryRejections": 181524,
+  "byKind": {
+    "exhibit": 4,
+    "shop": 204,
+    "cafe": 75,
+    "reading": 48,
+    "nook": 419,
+    "work": 2493,
+    "gallery": 3,
+    "bedroom": 9851,
+    "market": 2,
+    "garage": 5716,
+    "classroom": 40,
+    "hall": 34,
+    "gym": 12,
+    "cafeteria": 29,
+    "stacks": 32,
+    "office": 38,
+    "lab": 30,
+    "living": 10872,
+    "kitchen": 10337,
+    "fitness": 7,
+    "court": 2,
+    "studio": 322,
+    "discovery": 3,
+    "workshop": 1404,
+    "loft": 3177,
+    "shed": 115,
+    "micro": 95,
+    "hangar": 15,
+    "welcome": 1,
+    "pool": 1
+  },
+  "byAction": {
+    "wave": 10813,
+    "stand": 5940,
+    "talk": 1737,
+    "reach": 3150,
+    "sit": 5196,
+    "read": 21551,
+    "type": 5469,
+    "walk": 22,
+    "carry": 1534
+  },
+  "minimumPropParts": 33,
+  "maximumPropParts": 1241,
+  "maxMountDepthM": 0.030329,
+  "localRadiusM": 0.16,
+  "localStepM": 0.05,
+  "stepsPerRoute": 6,
+  "routesPerRoom": 2,
+  "distinctNavigationLayouts": 41,
+  "allLayoutCells": 458693,
+  "allReachableCells": 458693,
+  "showcaseGridM": 0.1,
+  "showcaseCells": 454933,
+  "connectivity": [
+    {
+      "id": 10,
+      "kind": "classroom",
+      "free": 5919,
+      "reachable": 5919,
+      "proportion": 1
+    },
+    {
+      "id": 10,
+      "kind": "hall",
+      "free": 8078,
+      "reachable": 8078,
+      "proportion": 1
+    },
+    {
+      "id": 10,
+      "kind": "gym",
+      "free": 71522,
+      "reachable": 71522,
+      "proportion": 1
+    },
+    {
+      "id": 10,
+      "kind": "cafeteria",
+      "free": 11228,
+      "reachable": 11228,
+      "proportion": 1
+    },
+    {
+      "id": 10,
+      "kind": "stacks",
+      "free": 14607,
+      "reachable": 14607,
+      "proportion": 1
+    },
+    {
+      "id": 10,
+      "kind": "office",
+      "free": 5234,
+      "reachable": 5234,
+      "proportion": 1
+    },
+    {
+      "id": 10,
+      "kind": "lab",
+      "free": 8676,
+      "reachable": 8676,
+      "proportion": 1
+    },
+    {
+      "id": 17339,
+      "kind": "welcome",
+      "free": 8716,
+      "reachable": 8716,
+      "proportion": 1
+    },
+    {
+      "id": 17339,
+      "kind": "pool",
+      "free": 17038,
+      "reachable": 17038,
+      "proportion": 1
+    },
+    {
+      "id": 17339,
+      "kind": "court",
+      "free": 52645,
+      "reachable": 52645,
+      "proportion": 1
+    },
+    {
+      "id": 17339,
+      "kind": "fitness",
+      "free": 10202,
+      "reachable": 10202,
+      "proportion": 1
+    },
+    {
+      "id": 17339,
+      "kind": "studio",
+      "free": 6708,
+      "reachable": 6708,
+      "proportion": 1
+    },
+    {
+      "id": 2,
+      "kind": "reading",
+      "free": 11103,
+      "reachable": 11103,
+      "proportion": 1
+    },
+    {
+      "id": 5685,
+      "kind": "cafe",
+      "free": 3131,
+      "reachable": 3131,
+      "proportion": 1
+    },
+    {
+      "id": 342,
+      "kind": "shop",
+      "free": 2578,
+      "reachable": 2578,
+      "proportion": 1
+    },
+    {
+      "id": 16,
+      "kind": "gallery",
+      "free": 13911,
+      "reachable": 13911,
+      "proportion": 1
+    },
+    {
+      "id": 1,
+      "kind": "exhibit",
+      "free": 5522,
+      "reachable": 5522,
+      "proportion": 1
+    },
+    {
+      "id": 2863,
+      "kind": "garage",
+      "free": 1436,
+      "reachable": 1436,
+      "proportion": 1
+    },
+    {
+      "id": 2530,
+      "kind": "hangar",
+      "free": 36106,
+      "reachable": 36106,
+      "proportion": 1
+    },
+    {
+      "id": 6,
+      "kind": "market",
+      "free": 10965,
+      "reachable": 10965,
+      "proportion": 1
+    },
+    {
+      "id": 2808,
+      "kind": "work",
+      "free": 3528,
+      "reachable": 3528,
+      "proportion": 1
+    },
+    {
+      "id": 2998,
+      "kind": "workshop",
+      "free": 4376,
+      "reachable": 4376,
+      "proportion": 1
+    },
+    {
+      "id": 6113,
+      "kind": "discovery",
+      "free": 10003,
+      "reachable": 10003,
+      "proportion": 1
+    },
+    {
+      "id": 17397,
+      "kind": "living",
+      "free": 1827,
+      "reachable": 1827,
+      "proportion": 1
+    },
+    {
+      "id": 17397,
+      "kind": "kitchen",
+      "free": 1133,
+      "reachable": 1133,
+      "proportion": 1
+    },
+    {
+      "id": 17397,
+      "kind": "bedroom",
+      "free": 978,
+      "reachable": 978,
+      "proportion": 1
+    },
+    {
+      "id": 38,
+      "kind": "loft",
+      "free": 846,
+      "reachable": 846,
+      "proportion": 1
+    },
+    {
+      "id": 2,
+      "kind": "nook",
+      "free": 436,
+      "reachable": 436,
+      "proportion": 1
+    },
+    {
+      "id": 312,
+      "kind": "shed",
+      "free": 349,
+      "reachable": 349,
+      "proportion": 1
+    },
+    {
+      "id": 319,
+      "kind": "micro",
+      "free": 109,
+      "reachable": 109,
+      "proportion": 1
+    },
+    {
+      "id": 17412,
+      "kind": "classroom",
+      "free": 5571,
+      "reachable": 5571,
+      "proportion": 1
+    },
+    {
+      "id": 17412,
+      "kind": "hall",
+      "free": 8078,
+      "reachable": 8078,
+      "proportion": 1
+    },
+    {
+      "id": 17412,
+      "kind": "gym",
+      "free": 71887,
+      "reachable": 71887,
+      "proportion": 1
+    },
+    {
+      "id": 17412,
+      "kind": "cafeteria",
+      "free": 12053,
+      "reachable": 12053,
+      "proportion": 1
+    },
+    {
+      "id": 17412,
+      "kind": "stacks",
+      "free": 14577,
+      "reachable": 14577,
+      "proportion": 1
+    },
+    {
+      "id": 17412,
+      "kind": "office",
+      "free": 5089,
+      "reachable": 5089,
+      "proportion": 1
+    },
+    {
+      "id": 17412,
+      "kind": "lab",
+      "free": 8768,
+      "reachable": 8768,
+      "proportion": 1
+    }
+  ]
+}

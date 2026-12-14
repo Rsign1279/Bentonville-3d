@@ -176,3 +176,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Fit interpretive room studies to the public building outlines. Use public place and land-use evidence for programs, and keep actual private layouts unknown. Use original furniture, positive activities and procedural finishes. Keep the original full footprint available for inspection.
 
 **Next** · Verify the room footprints, optimize the visitor, build the Blender and GLB room assets, then repeat the browser, performance, gallery and checkout tests.
+
+### 22 · Model construction and geometry audit
+
+**Completed** · Assigned 45,381 room studies to 17,412 enterable volumes. Checked all room rectangles including wall thickness against 202,868 model boundary segments and 49,456 pairs of rooms within buildings. No courtyard crossings, wall contacts or overlaps were found in that horizontal check. Floor height and room use remain interpretive. Repeated 544,572 motion probes and sampled the open areas of 41 distinct collision layouts. The 37 GLB studies pass schema, component, texture and camera checks. The master reopened with all four relative libraries, 319 exterior images and 74 packed room textures. The original outdoor geometry report remained unchanged.
+
+**In progress** · Draw the new rooms in the browser, check desktop and touch navigation and compare the six new Blender renders with the same room cameras in the viewer.
+
+**Next** · Time the final build, create the comparison gallery, regenerate the downloads and repeat the independent checkout verification.

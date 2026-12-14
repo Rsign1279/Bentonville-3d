@@ -62,3 +62,7 @@ Mapped features also use © OpenStreetMap contributors under ODbL 1.0. Roof and 
 ## Realism pass 1
 
 See [CREDITS.md](CREDITS.md) for the 13 photographs, 8 aerial comparisons, creators, source links, individual licenses and changes. The [West High patch](docs/west.md) adds USGS public-domain 3DEP survey 15SUA830260, USDA NAIP July 2025 and the adjoining OSM building in Centerton. [Planting](docs/plantings.md), [ground cover](docs/understory.md), [streetscape](docs/streetscape.md), [corridor](docs/corridors.md), [driving](docs/driving.md), [landmark](docs/places.md) and [facade](docs/finishes.md) notes identify geographic evidence and design estimates. The original geographic inputs retain their individual terms.
+
+## Indoor programs and furniture
+
+The [use classification](docs/interior_uses.md) is a derivative of the previously credited Arkansas OpenStreetMap extract, © OpenStreetMap contributors under [ODbL 1.0](https://www.openstreetmap.org/copyright), and the existing building inventory. The [interior studies](CREDITS.md) use original procedural artwork, metric furnishings, fictional positive activities and generated surface maps. No additional remote data or private floor plan was used. Palette and placement choices are illustrative. The rooms fit the horizontal extents of modeled shells, including mapped courtyard exclusions. Height, access and room connectivity are unverified.
