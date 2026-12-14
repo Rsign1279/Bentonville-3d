@@ -10,12 +10,12 @@ The [coupe](../sandbox/motoring.js) is an original design in metres. Its 2.754 m
 
 | Web detail | Draws | Triangles per car |
 | --- | ---: | ---: |
-| Player on Medium, High and Ultra | 10 | 10,864 |
+| Player on Medium, High and Ultra | 10 | 10,664 |
 | Player on Low and nearby traffic | 6 | 2,252 |
 | Distant traffic | 3 | 340 |
 | Parked inserts | 1 per batch | 420 |
 
-These are colour-pass costs for the models. The player additionally has a two-triangle contact shadow. Low draws up to 12 parked inserts within 34 m. Distant cars use painted lamp lenses. The Blender and glTF exports capture three static driving views. Interactive lights, steering, simulation and camera controls run in the sandbox.
+These are colour-pass costs for the web models. The standalone car uses 200 extra triangles for the rear defroster wires. The live camera filters this pattern on the glass to avoid shimmer. The player additionally has a two-triangle contact shadow. Low draws up to 12 parked inserts within 34 m. Distant cars use painted lamp lenses. The Blender and glTF exports capture three static driving views. Interactive lights, steering, simulation and camera controls run in the sandbox.
 
 ## Alignment and limitations
 
@@ -39,3 +39,8 @@ node sandbox/check_ozarks.mjs --packed
 The [motoring regression](../sandbox/check_motoring.mjs) exercises all three street starts with the road surfaces, creek geometry and street contact volumes. It checks car dimensions, finite positions, per-face normal orientation, lighting, axle motion, lane transitions, camera recovery on obstruction and draw failure, switching views, orbit, field of view and steering lag. Its Low sweep visits each of the 182 parked cars and counts the player, shadow and visible inserts.
 
 The [assembly regression](../sandbox/check_ozarks.mjs) loads the new layer, linked assembly and packed download with Three.js. It checks the original canopy placement against all 115,000 replacements, the relief grid against the elevation file, the foliage atlas against generated pixels and the packed payload against all seven linked buffers. It also checks the four campus records, vehicle batches, people, fittings, indices, transforms, texture data and positive oriented volume of each new mesh. Positive aggregate volume does not rule out every possible local intersection.
+
+
+## Moving shadows
+
+During the first highway comparison the cached sun shadow fell behind a moving car. Street traffic uses a shared contact batch in [contacts.js](../sandbox/contacts.js). Each draw updates its transforms from the animated meshes. The player has a separate shadow under the chassis. The cached sun passes still include stationary objects. Vehicles and walkers use approximations of their contact area, without a long moving sun silhouette. Run `node sandbox/check_contacts.mjs` to check motion, slopes and pooling.

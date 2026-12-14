@@ -26,6 +26,13 @@ const use=JSON.parse(read('reports/interior_uses.json'));
 if(use.kinds.length!==17412 || rooms.layout.length!==17412 || rooms.layout.some(a=>!a.length))
   throw Error('Incomplete room allocation');
 const config = {
+  parked:JSON.parse(read('reports/streetscape.json')).vehicles_local_e_n_deg_paint,
+  traffic:JSON.parse(read('reports/traffic.json')),
+  ridge:read('reports/ridge.bin').toString('base64'),
+  verges:read('reports/verges.bin').toString('base64'),
+  finishes:Object.fromEntries(readdirSync('../realtime/finishes').filter(x=>x.endsWith('.jpg')).sort()
+    .map(x=>[x.slice(0,-4),read('realtime/finishes/'+x).toString('base64')])),
+
   creeks:read('realtime/Creeks.glb').toString('base64'),
   interiors:{layout:rooms.layout},
   use:{names:use.names,kinds:use.kinds,heroes:use.heroes},

@@ -213,54 +213,6 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 
 **Completed** · Added the [combined GLB](realtime/BentonvilleWater.glb), playable aquatic environments, streamed contact checks, first-person strokes, underwater scenes and [15 gallery views](gallery/tide.html). The final served and portable builds passed browser navigation, room visits, pool and lake tests. A creek climb and walk back into water also passed. Verified the four galleries, image hashes, credits and offline HTML. [Performance results](VALIDATION.md#14--realism-pass-3) show a slower median and a lower 90th percentile on software WebGL.
 
-**In progress at this checkpoint** · Scan the commit and publish to main, regenerate all four download archives, verify a fresh GitHub checkout with LFS in Blender and compare the rebuilt sandbox to the running preview. The local delivery receipt goes in packages/LOCAL_CHECKS.txt after the checks.
+**Validation** · Timed 180 synchronized frames. The six matched starts produced median times of 604.20 ms in the previous release, 949.00 ms on High and 163.15 ms on automatic Low. Verified graphics and drive controls, building entries, visitors, landmark lighting, swimming and gameplay in the desktop and touch tours. All seven landmark links and six water links passed. Checked the six browser pairs and four new Cycles renders, staging, archive hashes and linked model. See the [results](VALIDATION.md#16--realism-pass-5) for remaining limits.
 
-**Next** · Measure on a hardware GPU and physical touch device when available. Depth and wildlife remain illustrative. The [scope of testing](BLOCKERS.md#realism-pass-3) leaves other possible routes and edge contacts unverified.
-
-### 27 · Memorial Park entry and repeat performance tests
-
-**Completed** · Phase 26 reached GitHub at `57892e2`. The new six-link preview check exposed a collision with a Memorial Park lane separator. Moved the start into a clear lane and oriented it along the pool. The [Rapier tests](sandbox/check_aquatic.mjs) passed all five outdoor entries and round-trip depth checks plus a 40 m lane traverse. The [six browser routes](sandbox/check_water_links.py) passed, including a forward swim, dive and return to the surface at [Memorial Park](docs/memorial-lane.jpg). The nested clone opened and rendered in Blender. Shortened the Chromium socket path after the impact test hit a Linux path limit there. The city and fixture impact results were identical after the harness change.
-
-**In progress at this checkpoint** · Retain measurements for both benchmark pairs, verify the corrected delivery and all prior checks, scan and push the follow-up commit. Check the archives, compare main against the new remote clone, render the fresh checkout and compare every rebuilt public asset against the running server. The local verification receipt records the commit and package hashes after those steps.
-
-**Next** · The [validation record](VALIDATION.md#14--realism-pass-3) distinguishes simulated depth and movement from the mapped geometry. Contact along other paths and hardware performance remain open for further sampling.
-
-### 28 · Landmark registration and procedural materials
-
-**Completed** · Resumed at `3b18726` and checked the GitHub main branch. Preserved the previous offline HTML, then matched seven view directions to the projected city, LiDAR shells and aerial photography. The first browser survey identified trees blocking the Community Center pond angle. Adjusted that camera and the West High lens framing. The shared model toolkit produced a closed museum study with 77,424 triangles in its first full export. The material generator uses original patterns. The seven photographs remain outside the project.
-
-**In progress** · Tune four registered architectural layers, prepare 8 m and 32 m terrain variants, integrate the site selector and lighting, and retest all seven camera positions.
-
-**Next** · Review renders against the seven supplied views. Check entry, safety labels, culling, geometry, rendering, archives and the full rebuild from GitHub.
-
-### 29 · Four registered campuses in Blender and glTF
-
-**Completed** · Phase 28 reached GitHub at `72b3293`. All 14,414 new components passed the closed-solid test. Verified 267,768 triangles, 98 material batches, 46 embedded images, all 334 scene nodes and the five glTF buffers. The Blender master reopened with all six external libraries and the new seven-camera study. The [site records](reports/campuses.json) retain the existing IDs and the [architectural review](docs/campus_blender.md) documents the seven views.
-
-**In progress** · Integrate daylight, dusk and night in the viewer. Compare the previous and new portable builds with no concurrent rendering. Complete the online and offline interaction tests, gallery and documentation.
-
-**Next** · Retain both timing reports, verify the model and photo chooser, publish the complete viewer and compare with a clean GitHub checkout.
-
-### 30 · Interactive landmarks and comparison gallery
-
-**Completed** · GitHub received the four-campus master at `1c634ed`. Checked each of the seven direct links, per-site downloads, previous and current camera headings, entry and exit at all four sites, safe-zone labels, the 21 rendered views and the local photo chooser. Verified the standalone GLB, 267,768 contact faces and 512 sweeps. The portable and hosted builds matched their source data. The [timing table](VALIDATION.md#15--realism-pass-4) retains the slower software result and the intermediate run.
-
-**In progress at this checkpoint** · Replay desktop and touch tours, recheck water launches and bank exits, scan and push main. Verify the expanded downloads, open the remote checkout with Blender and rebuild the web files from that exact commit. The delivery process records these post-commit results in `packages/LOCAL_CHECKS.txt` alongside the downloadable archives.
-
-**Next** · Hardware GPU measurements, calibrated photography and an independent site survey would resolve the [remaining limitations](BLOCKERS.md#realism-pass-4). The seven private references remain outside the repository.
-
-### 31 · Citywide material and terrain inputs
-
-**Completed** · Verified main at `d9133b5` locally and remotely and preserved the exact portable page for a six-camera baseline. Recovered 3 GB from temporary verification products. Measured 60 software-rendered frames, recorded the six prior views and checked twelve original PBR maps. The USGS 3DEP horizon contains 40,401 samples. It recesses 1,593 locations where it would interfere with the surveyed city relief.
-
-**In progress** · Integrate the street and traffic data, instanced trees, graphics profiles and chase view into the project. Build the new 8 m and 32 m presentations from matching sources.
-
-**Next** · Verify controls, benchmark the release, compare the same camera starts, render, scan, publish and rebuild the GitHub checkout.
-
-### 32 · Shared streets, vegetation and exterior models
-
-**Completed** · Verified the phase 31 push at `7dcb9eb`. Repeated the entire baseline after moving the East Central start 12 m west for a clear lane. Rebuilt both terrain variants of the street layer. The 32 m layer has 115,000 trees, 65,202 fitting and lamp instances and 182 parked-car inserts. Verified 511 nodes and 381 images in the linked city and the 150,039,988-byte single-file export. The new Blender master passed its full opening check, including linked studies and material bindings.
-
-**In progress** · Test the browser integration. A detail swap revealed missing bounds during a graphics preset change. The corrected instance renderer passed the regression and the original frustum checks.
-
-**Next** · Finish matched browser and Cycles shots, validate the four profiles, benchmark and check the historical tours. Rebuild downloads, publish the final viewer and validate from a fresh clone.
+**Release checks** · After committing and pushing, verify the GitHub revision in an independent checkout, open the linked master, render, rebuild the web viewer and validate the downloads. The post-commit receipt lives in `packages/LOCAL_CHECKS.txt` beside the local archives. Remaining work that requires better data and hardware is documented in [limitations](BLOCKERS.md#realism-pass-5).

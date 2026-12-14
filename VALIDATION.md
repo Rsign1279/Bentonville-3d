@@ -289,3 +289,55 @@ All seven poses fit the 1,550-call and 1,350,000-triangle ceilings. At each matc
 The [interior checks](reports/campus_after.json) entered the museum, center and both schools and returned to the camera. The rooms and visitors loaded and the three safe-zone labels matched. The [limitations](BLOCKERS.md#realism-pass-4) describe the absence of a separate mission or save system in the source checkout.
 
 All seven [direct links](sandbox/check_landmark_links.py) launched the matching detailed model as the sole requested campus bundle. At each stop a pointer drag changed the heading, R restored it and L opened the selector. The [offline gallery check](scripts/check_campus_gallery.py) passed at 1,440, 768, 390 and 320 px. It exercised all 21 images, keyboard and history navigation, a local file chosen from the rendered fixtures, replacement, rejection of unsupported media and object-URL cleanup with networking disabled. The preview staging check verified 214 gallery files.
+
+## 16 · Realism pass 5
+
+### What was compared
+
+Both portable pages used the same six destination inputs and daytime lighting mode. The recorded starting compass bearings agree. They include three drives, two pedestrian views and one hill panorama. The new driving views follow the travel lane and trail the car. The lens and camera position differ from the original driver’s seat. East Central was moved approximately 12 m west in **both** runs to avoid a tree at the new lane start. The earlier trial is retained in the phase 31 history. The screenshots are project output. No part of the supplied visual reference is included.
+
+[Interactive comparisons](gallery/world.html) · [Contact sheet](docs/world-comparison.jpg) · [Baseline data](reports/world_before.json) · [Updated data](reports/world_after.json) · [Checks](scripts/world_delivery.py)
+
+### Synchronized browser performance
+
+The [browser test](sandbox/check_world.py) uses the same headless Chromium and SwiftShader renderer for all three runs. At each stop it warms up the view with two turns, then records ten pointer turns with a one-pixel WebGL readback and a count of submitted calls and triangles. Every figure is a wall-clock frame time, including scheduling and GPU synchronization. These are short samples on shared hardware. Frame times for an extended cross-city drive, high speed streaming and physical GPUs remain unverified.
+
+| View | Bearing | Before at 960 × 600 | High at 960 × 600 | Auto Low at 576 × 360 |
+|---|---:|---:|---:|---:|
+| Southwest Twining | 002° | 520.85 ms | 1021.65 ms | 183.95 ms |
+| East Central | 272° | 888.65 ms | 1608.65 ms | 215.75 ms |
+| Interstate 49 | 133° | 247.55 ms | 702.70 ms | 102.15 ms |
+| Square | 256° | 818.90 ms | 870.85 ms | 169.30 ms |
+| Clarendon Heights | 036° | 590.80 ms | 1095.00 ms | 164.85 ms |
+| Ozark foothills | 355° | 641.60 ms | 746.10 ms | 78.55 ms |
+| **Median** | | 604.20 ms | 949.00 ms | 163.15 ms |
+| **90th percentile** | | 937.00 ms | 1590.70 ms | 225.40 ms |
+| Peak draws | | 444 | 453 | 255 |
+| Peak triangles | | 575,517 | 595,284 | 458,224 |
+
+High increased median frame time by 57.1% at the same output size. Automatic selected Low on this machine. Low reduced median frame time by 73.0% while rendering 36% as many pixels. It also lowers the scene radius and skips dynamic sun shadows and full-screen lens effects. The updated page loaded in 14.10 s compared with 13.95 s previously. Software rendering still falls short of smooth play. Each timed view stayed within the 1,550-draw and 1,350,000-triangle limits. Map refreshes and other poses may exceed those sampled maxima.
+
+### Geometry, appearance and interactions
+
+* [Blender](docs/world_blender.md) retains the original cameras and checks. A factory open verified the master and linked assets including the street study, 335 surface bindings, 12 packed finish maps and six new cameras. The 8 m detail layer contains 181 batches and 178,654 instance transforms. A reference run compared these to the input GLB. Near and far tree selection summed to 115,000 at both Twining and the hill camera. Four 1200 × 675 Cycles renders use 16 samples each.
+* The [world export](scripts/world_glb.py) contains 511 nodes and 381 images. The [reader test](sandbox/check_ozarks.mjs) verified the new layer, linked glTF and single-file 150,039,988-byte GLB. The web terrain layer contains 180,516 instances, including 115,000 tree locations, 65,202 street fittings and lamp lenses and 182 parked details. The road and terrain sampling differ between Blender and the web. The test checks the two variants separately.
+* The [street-edge test](sandbox/check_verges.mjs) sampled 76 views and verified wire endpoints within 5 cm in plan of their modeled supports. The [forest test](sandbox/check_woodland.mjs) checked 12 detail variants. The [traffic test](sandbox/check_traffic.mjs) exercised 27,443 directed travel segments, 12,371 footway segments and 104 signal approaches. The [occlusion test](sandbox/check_occlusion.mjs) independently ray-tested 5,040 hidden vertices and switched geometry in a live batch.
+* The [drive tests](sandbox/check_motoring.mjs) cover the orbit arm, wheel motion, lane alignment, impacts and camera lag. Additional browser checks exercise preset switching, day-to-night contrast, a stop after accelerating, the C key and camera control, and the portrait lens. The [road launch test](sandbox/check_scenic.py) observes the sizes of the two real High shadow passes and exercises lake refraction while diving.
+* Initial review identified a missing bounding box after a level-of-detail swap, aliased rear-glass lines, an obscured vehicle on touch displays and missing road shadows. The corrected batcher initializes new bounds when needed. The glass now uses filtered shader detail, the portrait camera has a longer arm, and the shadow calculation handles flat-shaded surfaces without vertex normals. Surface and underwater shaders account for linear color during post-processing.
+
+In the first full pass, the I-49 image showed a moving car separated from a cached shadow. The final [contact pass](sandbox/contacts.js) follows live traffic and walking poses in one instanced draw. The player uses a separate chassis contact. The benchmark and screenshots above use this revision. [Performance notes](docs/perf5.md) include the per-view figures and the exact test protocol.
+
+See [open limitations](BLOCKERS.md#realism-pass-5) and [data credits](CREDITS.md#world-rendering). The earlier GIS error measurements, incomplete footprint coverage and documented licensing qualifications still apply. No new ground survey was performed.
+
+### Review of the six browser pairs
+
+| View | Visible change in the High capture | Remaining limitation |
+|---|---|---|
+| East Central | The car sits in the right lane. Tree shade crosses the pavement and pedestrians are visible by the sidewalk. | Lane and pedestrian activity use simulated timing. |
+| Southwest Twining | The dark pavement, segmented drives, shrubs and mailboxes read separately from the lawns. | Planting is sparse and the same finishes repeat between houses. |
+| I-49 | Reflected sunlight catches the rear glass. The two cars ahead have contact shadows directly beneath them. | The median and verge still look soft at this distance. |
+| Square | A lamp, street activity and surface variation frame the existing storefronts. | The simpler parked vehicles have angular silhouettes. |
+| Clarendon Heights | Branches and finer leaves have replaced the coarse tree crown. The sidewalk is divided into slabs. | Several roof ridges show the triangular source mesh. |
+| Ozark foothills | Fine canopy detail and atmospheric haze separate the foreground trees from the distant ridge. | From this altitude the tree spacing and the gaps between crowns remain visible. |
+
+These comparisons use the previous and current renders. No camera calibration or photographic accuracy score was derived from the supplied example.

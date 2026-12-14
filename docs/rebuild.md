@@ -1,6 +1,6 @@
 # Rebuilding the Bentonville model
 
-The [build driver](../scripts/rebuild.sh) runs the source processors, assembles the linked Blender master, writes the real-time GLB and computes numeric checks. Run it from a dedicated project copy. It replaces generated files in that copy and keeps the source cache between runs. It does not install packages, remove files, reset Git, commit changes or upload anything. Gallery renders, the sandbox and inspection of a fresh clone are separate steps.
+The [build driver](../scripts/rebuild.sh) runs the source processors, assembles the linked Blender master, writes the real-time GLB and computes numeric checks. Run it from a dedicated project copy. It replaces generated files in that copy and keeps the source cache between runs. It does not install packages, remove files, reset Git, commit changes or upload anything. Gallery renders and inspection of a fresh clone are separate steps. The [world build guide](WORLD_BUILD.md) covers Node 24, npm, the current Blender libraries and the sandbox stage. Run `npm ci --prefix sandbox` before preflight.
 
 The depth stage runs `changes.py` for the [dated register](changes.md), `clarendon_roads.py --fetch` to cache the municipal layers, `clarendon.py` for the homes and `clarendon_roads.py` to fit the paving. Next it runs `bcc.py`, `bcc_site.py` and `clarendon_trim.py`. The script `refresh.py` removes the superseded center and 81 old tree positions before `depth.py` validates the solids. The final steps use `verify_infill.py` to check the supplemental elevations and `ground_visits.py` to export visitable outlines for the remaining sites. Preserve the site-specific LAZ, municipal and NAIP caches for offline builds.
 
@@ -35,7 +35,7 @@ bash "$build_dir/scripts/rebuild.sh" --preflight
 bash "$build_dir/scripts/rebuild.sh"
 ```
 
-The output directories are relative to the selected copy. Open `master/Bentonville.blend` with `Relief.blend`, `Architecture.blend`, `Streets.blend`, `Interiors.blend`, `Aquatics.blend`, `Campuses.blend`, `tiles/` and `finishes/` still beside it. The single-file alternative is `realtime/Bentonville.glb`. See [real-time viewer requirements](realtime.md).
+The output directories are relative to the selected copy. Open `master/Bentonville.blend` with `Relief.blend`, `Architecture.blend`, `Streets.blend`, `Interiors.blend`, `Aquatics.blend`, `Campuses.blend`, `Ozarks.blend`, `tiles/` and `finishes/` still beside it. The packed world export is `packages/BentonvilleWorld.glb`. The original base city remains available as `realtime/Bentonville.glb`. See [real-time viewer requirements](realtime.md).
 
 ## Stages and checkpoints
 
@@ -50,9 +50,11 @@ Use `--from` and `--through` with the following names. Both endpoints are includ
 | `vegetation` | Build the [selected canopy observations](forest.md) and run exclusion, height, spacing and grounding tests. |
 | `materials` | Fetch the [2025 imagery](refreshed_imagery.md) with `refreshed_imagery.py --city`. Prepare aerial tiles, roughness masks, wall textures, five tree prototypes and camera poses. Check prototype meshes. |
 | `depth` | Generate solid paving, water, vehicle, marking and architectural meshes at both grid spacings, process the [additional point clouds](infill.md), update guide lines, split streets into a separate library and verify the solids. This stage also caches credited photo references and the West High point cloud, builds the new planting layers, positions fixtures and road markings, and generates 16 destinations and the driving graph. |
-| `master` | Build both campus surface variants, bake the Nishita sky and link relief, street, architecture, room, water and campus libraries in the master. |
 | `realtime` | Assemble the GLB, validate it before publication in the working copy, then reopen the saved binary for a second check. Assemble and validate the city with water and all four campus layers. |
+| `world` | Generate the regional relief, surfaces, edge details, traffic data and 8 m and 32 m street layers. Assemble and verify the linked and packed city. |
+| `master` | Bake the Nishita sky and link relief, street, architecture, room, water, campus and Ozarks libraries in the master. |
 | `controls` | Register independent imagery, prepare reference sheets in `derived/`, and compare saved model geometry with [street, survey, roof and landmark controls](controls.md). |
+| `sandbox` | Test the scene modules and generate the split site, portable page and checked ZIP. |
 
 ```bash
 bash scripts/rebuild.sh --through sources

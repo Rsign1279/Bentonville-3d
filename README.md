@@ -1,4 +1,4 @@
-![Crystal Bridges at dusk, rendered from the Blender master](docs/campuses/cycles/crystal_dusk.jpg)
+[![East Central Avenue from the chase camera](docs/world/central_after.jpg)](gallery/world.html#central)
 
 # Bentonville, Arkansas · 3D city model
 
@@ -16,6 +16,14 @@ This georeferenced reconstruction covers the full 92.72 km² municipal terrain. 
 * Press **B** or the building icon to jump to any inventory number. The 1,954 sites without supported heights and the Crystal Bridges north addition retain their original [ground visits](docs/ground_visits.md) within their mapped outlines. Choose **See from above** to locate the site in the surrounding neighborhood.
 * Select **Drive** or press **V**. Hold **W** to accelerate, use **A** and **D** to choose turns, **S** to reverse and **Space** to brake. The **I-49** button jumps to the interstate. The car follows [mapped roads](docs/driving.md). Press **N** or select the moon for night lighting.
 * Open [the district gallery](gallery/pass1.html) locally for 16 new views, six before-and-after sliders and three night scenes. [Photo credits](CREDITS.md) identify the photographers, licenses and the features visible in each reference.
+
+## Realism pass 5 · Street views and Ozark terrain
+
+Open **Graphics & drives** using the sliders in the upper right. Choose Southwest Twining Road, East Central Avenue or I-49. Press **W** to accelerate and **C** to switch between the chase view and the driver's seat. The camera holds its position behind the vehicle with a short delay and widens its field of view at speed. **Automatic** selects Low for software rendering and High for capable desktop GPUs. Medium and Ultra are also available. See the [sandbox guide](sandbox/README.md) for the manual settings and URL options.
+
+[Six interactive comparisons](gallery/world.html) · [Side-by-side screenshots](docs/world-comparison.jpg) · [Street studies in Blender](docs/world_blender.md) · [Validation](VALIDATION.md#16--realism-pass-5) · [Rebuild](docs/WORLD_BUILD.md)
+
+The city now uses a 64 km regional terrain backdrop from USGS 3DEP. The detailed survey area and playable boundary are unchanged. The shared model adds [street furniture and residential details](docs/verges5.md), [new tree meshes](docs/woodland5.md) at the existing 115,000 sites and [vehicle geometry](docs/drive5.md). [Traffic and pedestrians](docs/traffic5.md) move in the browser. Blender and glTF show representative poses at the drive starts. The new street views use original artwork and procedural finishes. See [credits](CREDITS.md#world-rendering) and [limitations](BLOCKERS.md#realism-pass-5).
 
 ## Realism pass 4 · Four landmarks in seven views
 
@@ -56,7 +64,8 @@ In Blender, use the scene selector and search for **Interior study**. Press Nump
 
 | File | What to do |
 |---|---|
-| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Aquatics.blend`, `Architecture.blend`, `Campuses.blend`, `Interiors.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Aquatics.blend`, `Architecture.blend`, `Campuses.blend`, `Interiors.blend`, `Ozarks.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [World model with the street layer](realtime/BentonvilleWorld.gltf) | Use the complete `realtime/` folder with a glTF 2.0 loader supporting `EXT_mesh_gpu_instancing`. The seven buffers include the four campuses, water city, street layer and material data. |
 | [City with all four campuses](realtime/BentonvilleCampuses.gltf) | Keep the `realtime/` folder intact. The glTF references `BentonvilleWater.glb` and [four separate GLB files](realtime/campuses). Use a glTF 2.0 loader with `EXT_mesh_gpu_instancing`. The sandbox handles interaction, room loading and changing illumination. |
 | [Exterior city GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 92.6 MB model uses a 32 m terrain grid, measured roof relief where supported and 115,000 tree instances. [Compatibility and checks](docs/realtime.md). |
 | [Dimensions in metres](reports/dimensions.csv) | Read the axis spans and volume of each connected part in the optimized model, including separate tree trunks and crowns. See the [measurement guide](docs/volumes.md). |
@@ -87,7 +96,9 @@ Coverage and visual fidelity vary by district. The shell model omits most real p
 
 ### Pack a single GLB
 
-The [full campus assembly](realtime/BentonvilleCampuses.gltf) uses five Git LFS buffers so no repository file exceeds 100 MB. For a single 115 MB exterior model, run `.venv/bin/python scripts/campus_glb.py` after installing the verification dependencies. Open `packages/BentonvilleCampuses.glb` in a loader with mesh instancing. Use the sandbox for the furnished interior transitions and lighting controls.
+For the **current exterior**, run `.venv/bin/python scripts/world_glb.py --pack` after installing the verification dependencies. Open `packages/BentonvilleWorld.glb` (150 MB). The [linked model](realtime/BentonvilleWorld.gltf) in Git LFS contains the same scene in smaller parts. Use the browser for streaming, animation, furnished rooms and lighting controls.
+
+The [earlier campus assembly](realtime/BentonvilleCampuses.gltf) uses five Git LFS buffers so no repository file exceeds 100 MB. For a single 115 MB exterior model, run `.venv/bin/python scripts/campus_glb.py` after installing the verification dependencies. Open `packages/BentonvilleCampuses.glb` in a loader with mesh instancing. Use the sandbox for the furnished interior transitions and lighting controls.
 
 ## Coordinates
 
@@ -95,7 +106,7 @@ Blender uses local east, north and up. Add 391,000 to X and 4,025,000 to Y for N
 
 ## Open and verify a checkout
 
-The expanded project ZIP already contains the binary assets. In a Git checkout, use Git LFS to materialize them. The [delivery record](BLOCKERS.md) documents the successful GitHub transfer and fresh clone check.
+The expanded project ZIP already contains the binary assets. In a Git checkout, use Git LFS to materialize them. The [delivery record](BLOCKERS.md) includes the earlier transfers and known limitations. To test the current main revision in a clean checkout run `bash scripts/verify_delivery.sh --remote` after setting up the verification dependencies.
 
 ```bash
 git lfs install --local
@@ -111,14 +122,19 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/realtime_check.py
 .venv/bin/python scripts/check_campus_models.py
 .venv/bin/python scripts/campus_delivery.py
+.venv/bin/python scripts/ozark_maps.py --check
+.venv/bin/python scripts/ridge.py --check
+.venv/bin/python scripts/world_glb.py --check
+.venv/bin/python scripts/world_delivery.py
 blender -b -t 4 --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py
 ```
 
 ## Rebuild from data
 
-Use a separate working copy. Processing writes generated assets in place. Install Bash, Python 3.12, Blender 4.3.2, Inkscape, DejaVu fonts and Poppler. Set up the Python environment above and follow the [stage-by-stage rebuild guide](docs/rebuild.md). Allow at least 12 GB free on a volume below 70% utilization. The raw source cache is excluded from Git. The source services and pinned daily extract must be available for a new download.
+Use a separate working copy. Processing writes generated assets in place. Install Bash, Python 3.12, Node 24 with npm, Blender 4.3.2, Inkscape, DejaVu fonts and Poppler. Set up the Python environment above and follow the [world build guide](docs/WORLD_BUILD.md) and [data preparation stages](docs/rebuild.md). Allow at least 12 GB free on a volume below 70% utilization. The raw source cache is excluded from Git. The source services and pinned daily extract must be available for a new download.
 
 ```bash
+npm ci --prefix sandbox
 bash scripts/rebuild.sh --preflight
 bash scripts/rebuild.sh
 bash scripts/gallery.sh

@@ -229,7 +229,8 @@ export function aquatic(root,scene,ground){
  function active(p){
    return p.y-ground(p.x,p.z)<27 && index.visible(p.x,p.z,38);
  }
- function update(pos,t,night){
+ function update(pos,t,night,hdr=false){
+   art.uniforms.hdr.value=hdr;
    const near=active(pos);
    // At a distance the 32 m terrain grid can protrude above the narrow
    // museum ponds. Reuse the same mask, at 25 cm per pixel, for the ravine.

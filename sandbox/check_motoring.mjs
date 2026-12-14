@@ -75,6 +75,17 @@ for(const [detail,draws,faces] of [['hero',10,11000],['traffic',6,2300],['far',3
   poseCar(car,(x,z)=>.057*x-.09*z,{x:4,z:1,yaw:0});
   assert(V(0,1,0).applyQuaternion(car.quaternion).dot(V(-.057,1,.09).normalize())>.99999);
 }
+// Fine rear-window wires use a filtered pass in the live view only. The
+// standalone car keeps all ten geometric wire elements when exported.
+const filtered=createCar({heatedGlass:true});
+costs.live=budget(filtered);
+assert.equal(costs.live.faces,costs.hero.faces-200);
+assert.equal(costs.live.draws,costs.hero.draws);
+const shader={...T.ShaderLib.standard,uniforms:{}};
+filtered.getObjectByName('Finish glass').material.onBeforeCompile(shader);
+assert(shader.vertexShader.includes('coupeLocal=position;'));
+assert(shader.fragmentShader.includes('fwidth(wire)'));
+for(const m of filtered.children)valid(m.geometry);
 // Fixture right-hand lanes with a turn onto a one-way road. Connected
 // junction vertices must still match exactly in both directions of travel.
 const straight=[1,0,0,1400,0,10000,0,5000,0,0],turn=[2,1,1,1200,0,0,10000,0];

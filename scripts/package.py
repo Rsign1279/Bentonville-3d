@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 import shutil
 import subprocess as sp
+import sys
 import zipfile
 import json
 
@@ -21,10 +22,24 @@ def digest(file):
     return h.hexdigest()
 
 
+def check_world_model():
+    # A single-file download may exceed the Git object limit. Keep it
+    # outside version control and verify it against the seven linked buffers.
+    model=OUT/'BentonvilleWorld.glb'
+    env=Path('.venv/bin/python')
+    cmd=[str(env) if env.is_file() else sys.executable,'scripts/world_glb.py','--check','--pack']
+    if not model.is_file():
+        raise FileNotFoundError('Run scripts/world_glb.py --pack before packaging the release')
+    sp.run(cmd,check=True)
+    return model
+
+
 def main():
+    if not __debug__:raise RuntimeError('Enable assertions')
     assert not git('status','--porcelain')
     assert shutil.disk_usage('.').free>3e9
     OUT.mkdir(exist_ok=True)
+    model=check_world_model()
     git('lfs','fsck')
     oid=git('rev-parse','main')
     assert git('rev-parse','HEAD')==oid
@@ -49,11 +64,12 @@ def main():
                 'requirements.txt','master/finishes/walmart_museum.png','master/finishes/canvas.png'):
                 z.write(path,'Bentonville/'+str(path))
         z.writestr('Bentonville/START.txt',
+            'Open gallery/world.html for six street and landscape comparisons and four Blender renders.\n'
             'Open gallery/campuses.html for seven landmark views, render comparisons and local photo review.\n'
             'Open gallery/tide.html for swimming, the underwater scenes and comparisons.\n'
             'Open gallery/interiors.html for the furnished room studies and interactive comparisons.\n'
             'Open gallery/pass1.html in your browser for the district tours, night views and six comparisons.\n'
-            'Open gallery/index.html for the 37 renders and source maps. All five galleries work offline.\n'
+            'Open gallery/index.html for the 37 renders and source maps. All six galleries work offline.\n'
             'See CREDITS.md, SOURCES.md and docs/reference_review.md. The 3D files and viewer ship separately.\n'
             'https://github.com/Rsign1279/Bentonville-3d/tree/'+oid+'\n')
     # A bundle preserves commit IDs and parentage. The LFS transfer store
@@ -75,6 +91,7 @@ def main():
     for p in [work,backup,archive,gallery]:
         with zipfile.ZipFile(p) as z:assert z.testzip() is None
         stats['packages'][p.name]={'size':p.stat().st_size,'sha256':digest(p)}
+    stats['packages'][model.name]={'size':model.stat().st_size,'sha256':digest(model)}
     (OUT/'checksums.json').write_text(json.dumps(stats,indent=2)+'\n')
     print(stats)
 

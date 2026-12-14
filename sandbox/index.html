@@ -750,6 +750,17 @@
       @media(max-width:340px){.tools button{width:27px}.brand b{font-size:12px}}
       @media(max-height:440px){#campusDock{top:calc(var(--space) + 61px)}}
       @media(max-width:620px) and (max-height:510px){#jump{max-width:calc(100% - 270px)}}
+      #settings {width:min(396px,93vw)}
+      #settings h2 {margin:0;font-size:19px}
+      #settings label,#settings h3 {display:block;color:var(--accent);font-size:12px;margin-top:20px;font-weight:700}
+      #quality,#settings [data-road] {display:block;position:static;width:100%;opacity:1;color:white;border:1px solid var(--line);padding:12px 14px;border-radius:10px;margin-top:7px;background:#273437;text-align:left;font:inherit;font-size:14px}
+      #settings [data-road]:hover {background:#364748}
+      #settings [data-road] span {float:right;color:var(--accent)}
+      #qualityInfo {min-height:40px}
+      #chase {padding:6px;border-radius:9px}
+      #chase[aria-pressed=true] {background:#ffffff14;color:var(--accent)}
+      @media(max-width:840px){.tools button{width:30px}}
+      @media(max-width:398px){.tools button{width:28px}#roadInfo{gap:6px}.brand{padding:0 6px}.brand b{font-size:13px}}
     </style>
   </head>
   <body>
@@ -788,6 +799,9 @@
         </button>
         <button id="reset" title="Reset this view (R)" aria-label="Reset view">
           <svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.8 10A8.5 8.5 0 1 1 6 18" /></svg>
+        </button>
+        <button id="graphics" title="Graphics and scenic drives" aria-label="Graphics and scenic drives" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
         </button>
         <button id="help" title="Controls and data sources (?)" aria-label="Help and credits">
           <svg viewBox="0 0 24 24">
@@ -831,6 +845,9 @@
       <div class="glass row" id="roadInfo" hidden>
         <div class="data"><b id="mph">0</b><span class="caption">MPH</span></div>
         <span id="roadName"></span>
+        <button id="chase" title="Toggle chase camera (C)" aria-pressed="true" aria-label="Chase camera">
+          <svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
         <button id="freeway" title="Start southbound on I-49" aria-label="Drive south on I-49">
           I-49<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
         </button>
@@ -981,6 +998,17 @@
       <div class="caption">FOUR PLACES · SEVEN VIEWS</div>
       <p>Choose a viewpoint, change the light or step inside. Drag to look around and use R to reset the camera.</p>
       <select id="campusView" aria-label="Landmark view"><option value="">Choose a view…</option></select>
+    </dialog>
+    <dialog id="settings" class="glass" aria-labelledby="settingsTitle">
+      <div class="row"><h2 id="settingsTitle">Graphics &amp; drives</h2><button class="close" id="graphicsClose" aria-label="Close settings">✕</button></div>
+      <label for="quality">Graphics quality</label>
+      <select id="quality"><option value="auto">Automatic</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select>
+      <p id="qualityInfo" aria-live="polite"></p>
+      <h3>Scenic drives</h3>
+      <button data-road="twining">Southwest Twining Road <span>↗</span></button>
+      <button data-road="central">East Central Avenue <span>↗</span></button>
+      <button data-road="interstate">Interstate 49 <span>↗</span></button>
+      <p>Press <kbd>C</kbd> or tap the camera to switch between the chase and driver views.</p>
     </dialog>
     <dialog id="info" class="glass">
       <div class="row">

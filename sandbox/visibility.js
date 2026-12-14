@@ -64,16 +64,17 @@ export function visibility(root,scene) {
   if(stats.input!==stats.output)throw Error('Incomplete triangle partition');
   stats.packets=chunks.length;
   let px=Infinity,pz=Infinity,alt=Infinity;
-  let active=[];
-  function update(pos,agl) {
-    if ((pos.x-px)**2+(pos.z-pz)**2<20**2 && Math.abs(agl-alt)<16)return;
-    px=pos.x;pz=pos.z;alt=agl;
+  let active=[],quality=-1;
+  function update(pos,agl,level=2) {
+    if (quality===level && (pos.x-px)**2+(pos.z-pz)**2<20**2 && Math.abs(agl-alt)<16)return;
+    px=pos.x;pz=pos.z;alt=agl;quality=level;
+    const range=[.42,.7,1,1.12][level];
     // At altitude keep the city visible past the footprint of the camera frustum.
     const extend=1.55*Math.max(0,agl-160);
     for (const c of active)c.draw.visible=false;
     container.clear();active=[];
     for(const c of chunks) {
-      if ((c.x-px)**2+(c.z-pz)**2>(c.limit+c.r+extend)**2)continue;
+      if ((c.x-px)**2+(c.z-pz)**2>(c.limit*range+c.r+extend)**2)continue;
       c.draw.visible=true;
       active.push(c);
       container.add(c.draw);

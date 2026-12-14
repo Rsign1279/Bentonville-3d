@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';form-action 'none';img-src 'self' file:;style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none'">
+<title>Streets &amp; woodlands · Bentonville 3D</title>
+<meta name="description" content="Explore six before and after views of Bentonville in the web sandbox and four Blender Cycles renders.">
+<style>
+:root{--paper:#f8f6ef;--ink:#192e2a;--dim:#4f625a;--accent:#a43e1c;--line:#bfc4b9;--soft:#e9e8df;--mono:ui-monospace,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+body{margin:auto;max-width:1620px;padding:0 clamp(17px,4.5vw,72px) 24px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+p,figure,h1,h2{margin:0}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--soft)}
+button,a{color:inherit;font:inherit;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;padding:0}
+a{text-decoration:none}
+button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mast,.brand,.links,.heading,.pager,.subhead,.caption,.options,.row,.legend,dialog header,.foot{display:flex;align-items:center}
+.mast,.heading,.subhead,.caption,.legend,dialog header,.foot{justify-content:space-between;gap:12px}
+.mast{border-bottom:1px solid var(--line);padding:17px 0}
+.brand{gap:10px;letter-spacing:-.04em;font-weight:700;font-size:17px;line-height:1}
+.brand svg{width:43px;color:var(--accent)}
+.links{font-size:14px;gap:clamp(14px,2.5vw,42px)}
+.links [aria-current]{color:var(--accent);font-weight:600}
+.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.heading{padding:clamp(18px,2.2vw,34px) 0 20px}
+.kicker,.legend,.place small,.foot small,.tag{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.kicker{color:var(--accent)}
+h1,h2{font:normal clamp(35px,4vw,67px)/1.07 Georgia,'DejaVu Serif',serif;letter-spacing:-.052em;text-wrap:balance}
+h1{margin-top:6px}
+.pager{gap:9px;flex-shrink:0}
+.pager button,.expand,#close{border:1px solid #9fa99e;width:45px;height:45px;border-radius:50%;display:grid;place-items:center}
+.pager button:hover,.expand:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.pager svg{width:23px}
+.pager span{font:600 14px var(--mono);color:var(--dim);margin-right:7px;white-space:nowrap}
+.pager b{color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(236px,23vw,335px);gap:clamp(20px,2.25vw,42px);align-items:start}
+.frame{position:relative;aspect-ratio:16/9;overflow:hidden;--cut:42%;background:var(--soft);isolation:isolate}
+.frame img,.frame input,.tag,#rule{position:absolute}
+.frame img,.frame input{inset:0}
+.frame input{width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
+.frame input::-webkit-slider-thumb{width:1px;appearance:none}
+.frame input::-moz-range-thumb{width:1px}
+.frame:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{top:14px;padding:5px 10px;background:#0e231fed;color:white;border-radius:3px;font-size:11px}
+#beforeLabel{left:14px}
+#afterLabel{right:14px}
+#rule{top:0;bottom:0;left:var(--cut);width:2px;transform:translateX(-50%);display:grid;align-items:center;justify-content:center;background:white;box-shadow:0 0 3px #16231a88}
+#rule svg{width:43px;background:white;color:var(--ink);padding:9px 5px;border-radius:50%;box-shadow:0 3px 14px #0b201d4d}
+.caption{margin:13px 0 8px;flex-wrap:wrap}
+.options{gap:1px;background:var(--soft);border-radius:4px;padding:3px}
+.options button{font-size:14px;font-weight:550;border-radius:3px;padding:7px 15px}
+.options button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.expand,#close{width:37px;height:37px}
+.expand svg,#close svg{width:18px}
+#note{color:var(--dim);font-size:15px;text-wrap:pretty;max-width:90ch}
+.legend{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.legend span{font-size:11px;color:var(--dim)}
+.row{position:relative;gap:clamp(10px,1.15vw,19px);padding:clamp(8px,.85vw,14px) 0;border-bottom:1px solid var(--line)}
+.row img{width:34%;height:auto;aspect-ratio:1.64;opacity:.8}
+.row[aria-current] img,.row:hover img{opacity:1}
+.row[aria-current]{color:var(--accent)}
+.row[aria-current]::before{content:"";position:absolute;left:-9px;width:3px;height:72%;background:currentColor}
+.place{font-weight:620;font-size:clamp(14px,1.1vw,17px);line-height:1.24;letter-spacing:-.02em}
+.place small{display:block;margin-top:6px;color:var(--dim);font-size:11px}
+.subhead{margin:clamp(25px,3vw,50px) 0 17px;border-top:1px solid var(--line);padding-top:18px}
+h2{font-size:clamp(28px,2.6vw,43px)}
+.subhead .kicker{white-space:nowrap}
+#cycles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,25px)}
+#cycles button{cursor:zoom-in;text-align:left;font-weight:600;letter-spacing:-.02em;font-size:14px;align-self:start}
+#cycles img{height:auto;aspect-ratio:16/9;margin-bottom:8px}
+#cycles button:hover img{outline:2px solid var(--accent);outline-offset:2px}
+.foot{font-size:13px;color:var(--dim);padding-top:15px;margin-top:22px;border-top:1px solid var(--line);align-items:baseline}
+.foot small{white-space:nowrap;font-size:11px}
+dialog{margin:auto;padding:0;border:0;background:#0e1e19;color:white;max-width:98vw;max-height:98dvh}
+dialog::backdrop{background:#091711f5}
+dialog header{padding:10px 11px 10px 16px;font-size:14px}
+dialog img{width:auto;max-width:96vw;max-height:calc(97dvh - 70px);height:auto;object-fit:contain;background:#0e1e19}
+#close{flex-shrink:0}
+#close:hover{color:var(--ink);background:white}
+@media(max-width:1040px){
+  .layout{grid-template-columns:1fr}
+  #strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+  .subhead{border-top:0;padding-top:0}
+}
+@media(max-width:800px){
+  .mast{padding:12px 0;flex-wrap:wrap}
+  .links{font-size:13px}
+  .heading{padding:17px 0}
+  .pager{gap:6px}
+  .pager button{width:39px;height:39px}
+  .pager span{font-size:12px;margin-right:4px}
+  .foot small{display:none}
+  #cycles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .links{flex-basis:100%;justify-content:space-between;gap:5px;flex-wrap:wrap}
+  .heading{position:relative;display:block}
+  .pager{position:absolute;right:0;top:10px}
+  .kicker{font-size:11px;line-height:24px;letter-spacing:.05em}
+  .heading .kicker{max-width:calc(100% - 152px)}
+  h1{margin-top:15px;font-size:clamp(32px,8.3vw,44px)}
+  .tag{top:8px;font-size:10px;padding:3px 6px}
+  #beforeLabel{left:8px}
+  #afterLabel{right:8px}
+  .caption{gap:4px}
+  .options button{font-size:13px;padding:8px 10px}
+  #rule svg{width:36px}
+  .row{gap:8px}
+  .place,#cycles button{font-size:13px}
+  .place small,.legend,.legend span{font-size:10px}
+  .row img{aspect-ratio:1.2}
+  #note{font-size:14px}
+}
+@media(max-width:440px){
+  #strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 11px}
+  .row{display:block;border-bottom:2px solid transparent}
+  .row[aria-current]{border-bottom-color:currentColor}
+  .row[aria-current]::before{display:none}
+  .row img{width:100%;aspect-ratio:1.65;margin-bottom:6px}
+  .place{display:block;font-size:12px}
+  .place small{letter-spacing:.02em}
+  .pager span{display:none}
+  .heading .kicker{max-width:calc(100% - 88px)}
+  .options button{font-size:12px;padding:8px}
+  .links{font-size:12px}
+}
+@media(max-width:360px){
+  .options button{padding:8px 5px}
+  .links{font-size:11px}
+  .kicker{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <a href="index.html" class="brand"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M1 18h42M4 18V8l4 2v8M40 18V8l-4 2v8M8 10Q22 0 36 10M8 10Q22 20 36 10M15 6.4v7.2M22 5v10M29 6.4v7.2M8 22h28"/></svg>Bentonville 3D</a>
+  <nav class="links" aria-label="Galleries">
+    <a href="index.html">City survey</a><a href="interiors.html">Interiors</a><a href="tide.html">Water</a><a href="campuses.html">Landmarks</a><a href="world.html" aria-current="page">Streets</a>
+  </nav>
+</header>
+<noscript>Enable JavaScript to compare the six locations and open the Blender renders.</noscript>
+<main>
+  <header class="heading">
+    <div aria-live="polite" aria-atomic="true"><div id="scene" class="kicker"></div><h1 id="title"></h1></div>
+    <nav class="pager" aria-label="View navigation">
+      <span><b id="number"></b> / 06</span>
+      <button id="prev" aria-label="Previous view" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+      <button id="next" aria-label="Next view" aria-keyshortcuts="ArrowRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+    </nav>
+  </header>
+  <div class="layout">
+    <figure>
+      <div class="frame" id="view">
+        <img id="after" alt="">
+        <img id="before" alt="">
+        <span class="tag" id="beforeLabel">Before</span><span class="tag" id="afterLabel">After</span>
+        <span id="rule"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="m11 6-6 6 6 6m10-12 6 6-6 6"/></svg></span>
+        <input id="split" type="range" min="0" max="100" value="42" aria-label="Percentage of previous view visible" aria-describedby="note">
+      </div>
+      <figcaption>
+        <div class="caption">
+          <div class="options" role="group" aria-label="Image selection">
+            <button data-mode="split" aria-pressed="true">Compare</button>
+            <button data-mode="before" aria-pressed="false">Before</button>
+            <button data-mode="after" aria-pressed="false">After</button>
+            <button data-mode="cycles" aria-pressed="false">Blender</button>
+          </div>
+          <button class="expand" aria-label="Enlarge current render" title="Enlarge current render"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+        </div>
+        <p id="note"></p>
+      </figcaption>
+    </figure>
+    <aside>
+      <div class="legend">Tour stops<span>Bentonville, AR</span></div>
+      <nav id="strip" aria-label="Choose a location"></nav>
+    </aside>
+  </div>
+  <section aria-labelledby="cyclesTitle">
+    <div class="subhead"><h2 id="cyclesTitle">Blender renders</h2><span class="kicker">Cycles · 04</span></div>
+    <div id="cycles"></div>
+  </section>
+</main>
+<footer class="foot">
+  <p>Each pair uses the same destination and compass heading. Driving views move into the travel lane and switch from the driver’s seat to a chase camera.</p>
+  <small>Streets &amp; woodlands · 05</small>
+</footer>
+<dialog aria-labelledby="caption">
+  <header><span id="caption"></span><button id="close" aria-label="Close enlarged view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></header>
+  <img id="large" alt="">
+</dialog>
+<script>
+const views = [
+  ['twining','Southwest Twining Road','Twining Road','Drive','002°',true,'The chase camera follows the car north through Clarendon Heights.'],
+  ['central','East Central Avenue','Central Avenue','Drive','272°',true,'West on Central Avenue, with the tree line and roadside buildings in view.'],
+  ['interstate','I-49 / US 71','I-49 / US 71','Drive','133°',false,'Southbound on the interstate. Follow the lane markings toward the horizon.'],
+  ['square','Bentonville Square','The Square','Walk','256°',true,'Looking across the Square toward the Walmart Museum and the neighboring storefronts.'],
+  ['yards','Clarendon Heights','Clarendon Heights','Walk','036°',false,'A residential street at walking height, looking northeast across the front yards.'],
+  ['hills','Slaughter Pen hills','Slaughter Pen','Fly','355°',true,'A northward view above the wooded hills and rooftops near Slaughter Pen.']
+].map(([id,title,short,mode,bearing,cycles,note])=>({id,title,short,mode,bearing,cycles,note}));
+const el=id=>document.getElementById(id), dialog=document.querySelector('dialog');
+const buttons=[...document.querySelectorAll('[data-mode]')];
+const address=(v,kind)=>'../docs/world/'+(kind==='cycles'?'cycles/'+v.id:v.id+'_'+kind)+'.jpg';
+const label=kind=>({before:'Before',after:'After',cycles:'Blender Cycles'})[kind];
+const split=el('split'), compare=el('view'), expand=document.querySelector('.expand');
+const positions=views.map(()=>42);
+let current=0, mode='split';
+function setImage(element,v,kind){
+  const url=address(v,kind);
+  if(element.getAttribute('src')!==url)element.src=url;
+  element.alt=v.title+' · '+label(kind);
+}
+function enlarge(v,kind){
+  setImage(el('large'),v,kind);
+  el('caption').textContent=el('large').alt;
+  dialog.showModal();
+}
+function slide(){
+  const value=Number(split.value);
+  positions[current]=value;
+  compare.style.setProperty('--cut',value+'%');
+  split.setAttribute('aria-valuetext',value+'% before, '+(100-value)+'% after');
+  el('beforeLabel').hidden=mode==='split'&&value<22;
+  el('afterLabel').hidden=mode==='split'&&value>78;
+}
+function show(kind){
+  const v=views[current];
+  mode=kind;
+  const comparing=mode==='split';
+  for(const button of buttons){
+    button.hidden=button.dataset.mode==='cycles'&&!v.cycles;
+    button.setAttribute('aria-pressed',button.dataset.mode===mode);
+  }
+  setImage(el('before'),v,'before');
+  setImage(el('after'),v,mode==='cycles'?'cycles':'after');
+  el('rule').hidden=split.hidden=!comparing;
+  split.value=positions[current];
+  slide();
+  if(!comparing){
+    compare.style.setProperty('--cut',mode==='before'?'100%':'0%');
+    el('beforeLabel').hidden=mode!=='before';
+    el('afterLabel').hidden=mode==='before';
+  }
+  el('afterLabel').textContent=mode==='cycles'?'Cycles':'After';
+  const largeKind=comparing?'after':mode;
+  expand.title='Enlarge · '+label(largeKind);
+  expand.setAttribute('aria-label',expand.title);
+  expand.onclick=()=>enlarge(v,largeKind);
+  el('note').textContent=(comparing?'Drag the divider to compare. ':'')+v.note;
+}
+for(const v of views){
+  const a=document.createElement('a');
+  a.href='#'+v.id;
+  a.className='row';
+  a.innerHTML='<img alt=""><span class="place">'+v.short+'<small>'+v.mode+' · '+v.bearing+'</small></span>';
+  a.firstChild.src=address(v,'after');
+  el('strip').append(a);
+  if(v.cycles){
+    const button=document.createElement('button');
+    button.innerHTML='<img alt="">'+v.title;
+    button.firstChild.src=address(v,'cycles');
+    button.onclick=()=>enlarge(v,'cycles');
+    el('cycles').append(button);
+  }
+}
+function navigate(){
+  current=Math.max(0,views.findIndex(v=>location.hash==='#'+v.id));
+  const v=views[current];
+  if(dialog.open)dialog.close();
+  [...el('strip').children].forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  el('number').textContent=String(current+1).padStart(2,'0');
+  el('scene').textContent='Sandbox · '+v.mode+' · '+v.bearing;
+  el('title').textContent=v.title;
+  document.title=v.title+' · Bentonville 3D';
+  show('split');
+  if(compare.getBoundingClientRect().top<0)document.querySelector('.heading').scrollIntoView();
+}
+function step(n){location.hash=views[(current+n+views.length)%views.length].id;}
+el('prev').onclick=()=>step(-1);
+el('next').onclick=()=>step(1);
+el('close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
+for(const button of buttons)button.onclick=()=>show(button.dataset.mode);
+split.oninput=slide;
+window.addEventListener('keydown',e=>{
+  if(dialog.open||e.target===split||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    step(e.key==='ArrowLeft'?-1:1);
+  }
+});
+window.addEventListener('hashchange',navigate);
+navigate();
+</script>
+</body>
+</html>

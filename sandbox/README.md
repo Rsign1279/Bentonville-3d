@@ -1,6 +1,6 @@
 # Explore Bentonville in a browser
 
-![First-person pool view](../docs/tide/tread.jpg)
+![East Central Avenue](../docs/world/central_after.jpg)
 
 [Download the portable ZIP](https://github.com/Rsign1279/Bentonville-3d/raw/refs/heads/main/sandbox/BentonvilleSandbox.zip), extract it and open `BentonvilleWalk.html`. Choose **Show lots** or **Enter a home…** to explore Clarendon Heights. Select **Bentonville Community Center** in the top menu and then **Enter building** for direct access to the center.
 
@@ -10,6 +10,8 @@ Drag the scene to look around. Select **Walk** for a pedestrian view or **Fly** 
 
 | Action | Keyboard and mouse | Touch |
 |---|---|---|
+| Choose a drive or graphics preset | Sliders in top bar | Sliders in top bar |
+| Chase or driver view | C while driving | Camera beside road name |
 | Choose a landmark view | L or Landmark views | Landmark views |
 | Change landmark lighting | Day, Dusk or Night | Day, Dusk or Night |
 | Choose water | Swim or M | Swim |
@@ -123,3 +125,18 @@ node sandbox/check_visibility.mjs --report
 ```
 
 At each timed pose the replay warms up with two turns, then measures ten right turns with a one-pixel WebGL readback to wait for submitted work. The figures include the browser event loop and synchronization. They cannot predict hardware GPU frame rates. [Baseline](../reports/benchmark_before.json) and [revised](../reports/benchmark_after.json) reports include raw samples, draw calls, submitted triangles, load time, browser identity and HTML hashes. The [visibility report](../reports/visibility.json) separately checks 99 camera positions using the saved geometry without a GPU.
+
+## Street rendering and camera controls
+
+Select **Graphics & drives** in the top toolbar. Pick a drive, then hold **W** or push the stick forward. To start at a specific view, append `#road=central`, `#road=twining` or `#road=interstate` to the served page or portable file URL. For example, `#road=central&quality=high` opens the Central Avenue chase view. The control panel shows the effective preset. Reloading restores the URL choice or Automatic.
+
+| Profile | Pixel ratio cap | Outdoor rendering |
+|---|---|---|
+| Low | 0.60 desktop, 0.75 touch | Reduced visibility range, lighter trees and cars, contact shading |
+| Medium | 1 | One local shadow map and procedural sky reflections |
+| High | 1.5 | Two blended shadow maps, screen-space ambient occlusion, bloom, lens blur and color grading |
+| Ultra | 2 | Three blended shadow maps, higher resolution and longer viewing distances |
+
+A total pixel budget also applies at each level. Automatic checks the WebGL renderer, memory, input mode, hardware concurrency and maximum texture size. It chooses Low on detected software renderers or devices reporting less than 4 GB memory, Medium for touch, limited thread counts or small maximum textures, and High otherwise. A WebGL 2 browser with hardware acceleration is recommended. The [software measurements](../VALIDATION.md#16--realism-pass-5) include slow frames.
+
+The [comparison gallery](../gallery/world.html) and [Blender camera guide](../docs/world_blender.md) cover all six compositions. The [build guide](../docs/WORLD_BUILD.md) includes the new asset dependencies. For browser verification run `python3 sandbox/check_world.py check` and repeat with `--touch`. With the split build served locally, `python3 sandbox/check_scenic.py --port 3000` also exercises the road URL, two depth passes and High-quality water.

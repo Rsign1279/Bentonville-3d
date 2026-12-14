@@ -1,4 +1,4 @@
-"""Add the four galleries and their sources to an existing built web sandbox."""
+"""Add all six galleries and their sources to an existing built web sandbox."""
 from filecmp import cmp
 from pathlib import Path
 import shutil
@@ -12,8 +12,10 @@ def main():
         raise RuntimeError('Enable assertions')
     assert (PUBLIC/'index.html').is_file(), 'First run npm run build --prefix sandbox'
     files=[ROOT/name for name in ('CREDITS.md','SOURCES.md','reports/registration.csv',
-                                  'gallery/index.html','gallery/pass1.html','gallery/interiors.html','gallery/tide.html','gallery/campuses.html')]
-    for directory, expected in [('gallery',69),('docs/realism',31),('docs/inside',66),('docs/tide',19),('docs/campuses',21)]:
+                                  'gallery/index.html','gallery/pass1.html','gallery/interiors.html','gallery/tide.html',
+                                  'gallery/campuses.html','gallery/world.html')]
+    for directory, expected in [('gallery',69),('docs/realism',31),('docs/inside',66),('docs/tide',19),('docs/campuses',21),
+                                ('docs/world',16)]:
         images=sorted((ROOT/directory).rglob('*.jpg'))
         assert len(images)==expected
         files.extend(images)

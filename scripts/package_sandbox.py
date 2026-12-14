@@ -28,6 +28,10 @@ Enter pool. Use T to change strokes, Q to dive and E to surface. X heads for
 the nearest exit. Escape returns to the entry view. Depths are illustrative.
 Choose Drive or press V near a mapped city street. Use W and S to drive and
 reverse, A and D to choose turns, and Space to brake. Press N for night lighting.
+Press C while driving to switch between the chase view and the driver's seat.
+Open Graphics to choose Auto, Low, Medium, High or Ultra. Start with Auto.
+Street activity, vehicles and yard details illustrate the neighborhoods.
+Traffic schedules and decorative fittings are estimates.
 For Bentonville West High School, select its campus from the destination menu.
 This separate site in Centerton is outside the city. Use Walk or Fly there.
 Select a building and choose Enter building. Use Exit or Escape to return.
@@ -53,6 +57,40 @@ def config(page):
     text = page.decode('utf-8')
     marker = 'window.explorer='
     return json.JSONDecoder().raw_decode(text, text.index(marker) + len(marker))[0]
+
+
+def check_world(label, cfg):
+    """Verify data from which the browser reconstructs the Pass 5 meshes."""
+    reports = ROOT / 'reports'
+    traffic = json.loads((reports / 'traffic.json').read_bytes())
+    roads = {str(row[0]) for row in cfg['drive']['ways']}
+    if (traffic != cfg['traffic'] or set(traffic['widths']) != roads or
+            not traffic['controls'] or not traffic['paths']):
+        raise ValueError(f'{label} incomplete road widths, walking paths or traffic controls')
+    parked = json.loads((reports / 'streetscape.json').read_bytes())['vehicles_local_e_n_deg_paint']
+    if cfg['parked'] != parked or len(parked) != 182:
+        raise ValueError(f'{label} parked car transforms differ from the street survey')
+    verges = json.loads((reports / 'verges.json').read_bytes())
+    for key in ['ridge', 'verges']:
+        raw = base64.b64decode(cfg[key], validate=True)
+        if raw != (reports / (key + '.bin')).read_bytes():
+            raise ValueError(f'{label} stale {key} data')
+        if key == 'ridge' and len(raw) != 201 * 201 * 2:
+            raise ValueError(f'{label} incomplete relief grid')
+        if key == 'verges' and (hashlib.sha256(raw).hexdigest() != verges['sha256'] or
+                len(raw) != verges['bytes'] or len(raw) != verges['stride'] * sum(verges['counts'].values())):
+            raise ValueError(f'{label} invalid verge inventory')
+    images = {kind+'-'+channel for kind in ('asphalt', 'walk', 'stucco', 'metal')
+              for channel in ('color', 'normal', 'orm')}
+    if set(cfg['finishes']) != images:
+        raise ValueError(f'{label} incomplete material maps')
+    for key in images:
+        source = ROOT / 'realtime' / 'finishes' / (key + '.jpg')
+        if base64.b64decode(cfg['finishes'][key], validate=True) != source.read_bytes():
+            raise ValueError(f'{label} stale texture {key}')
+    print(label, 'verified', len(roads), 'road widths,', len(traffic['paths']),
+          'paths,', len(traffic['controls']), 'controls,', len(parked), 'parked vehicles,',
+          sum(verges['counts'].values()), 'fittings, 40,401 elevation samples and 12 maps')
 
 
 def check(label, cfg, expected):
@@ -99,6 +137,7 @@ def check(label, cfg, expected):
         raise ValueError(f'{label} street lighting differs from the saved inventory')
     if base64.b64decode(cfg['habitat'], validate=True) != (ROOT / 'reports/habitat.bin').read_bytes():
         raise ValueError(f'{label} planting data differs from the saved inventory')
+    check_world(label, cfg)
     for source in ('CREDITS.md','SOURCES.md'):
         if (ROOT / source).read_bytes().decode('utf-8') not in cfg['credit']:
             raise ValueError(f'{label} needs current {source}')
@@ -151,7 +190,12 @@ def main():
             hashlib.sha256(model.read_bytes()).hexdigest() != report['sha256']):
         raise ValueError('Source GLB differs from reports/realtime.json')
     html = HTML.read_bytes()
-    served = config((PUBLIC / 'index.html').read_bytes())
+    index = (PUBLIC / 'index.html').read_bytes()
+    for page in (html, index):
+        for key in ('graphics', 'settings', 'quality', 'chase'):
+            if f'id="{key}"'.encode() not in page:
+                raise ValueError(f'Missing control {key}')
+    served = config(index)
     portable = config(html)
     if served['campuses'] != portable['campuses'] or served['sites'] != portable['sites']:
         raise ValueError('Inconsistent camera metadata between builds')
@@ -171,6 +215,8 @@ def main():
             for name, content in members.items():
                 if z.read(name) != content:
                     raise ValueError(f'ZIP readback failed for {name}')
+        if staged.stat().st_size >= 100_000_000:
+            raise ValueError('Offline ZIP exceeds the repository file budget')
         staged.replace(ARCHIVE)
     print(f'Validated {ARCHIVE.name} ({ARCHIVE.stat().st_size} bytes)')
 

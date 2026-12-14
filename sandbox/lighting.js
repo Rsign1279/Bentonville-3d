@@ -5,6 +5,8 @@ import * as T from 'three';
 const skySource=`
 varying vec3 d;
 uniform float dark;
+uniform vec3 solarDir;
+uniform bool linearSky;
 float hash(vec2 p) {
  vec3 a=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));
  a+=dot(a,a.yzx+19.19);
@@ -20,13 +22,21 @@ void main(){
  vec2 p=v.xz/(.15+h)*vec2(3.4,5.4);
  float c=noise(p)*.58+noise(p*2.07)*.26+noise(p*4.14)*.11+noise(p*8.29)*.05;
  float clouds=smoothstep(.52,.73,c)*smoothstep(.02,.38,h);
- vec3 day=mix(vec3(.81,.865,.90),vec3(.22,.51,.79),pow(h,.58));
+ vec3 day=mix(vec3(.84,.89,.925),vec3(.22,.51,.79),pow(h,.58));
  day=mix(day,vec3(.99,.974,.922),clouds*.87);
- float glare=max(dot(v,normalize(vec3(355.,753.,735.))),0.);
- day+=.235*pow(glare,16.)+.6*pow(glare,1100.);
+ float glare=max(dot(v,solarDir),0.);
+ // Approximate Rayleigh and forward-scattering aerosol phase functions.
+ float g=.76;
+ float phase=(1.-g*g)/pow(1.+g*g-2.*g*glare,1.5);
+ float path=1./max(.09,h+.055);
+ vec3 scatter=1.-exp(-vec3(.042,.081,.141)*path);
+ day=mix(day,day*.86+scatter*(.64+.23*glare*glare),.48);
+ day+=vec3(1.,.921,.79)*(.022*phase+1.9*smoothstep(.999971,.999992,glare))*(1.-.83*clouds);
  vec3 dusk=mix(vec3(.17,.217,.32),vec3(.022,.039,.092),pow(h,.48));
  dusk+=vec3(.13,.052,.014)*pow(glare,6.)*pow(1.-h,4.)+clouds*vec3(.04,.042,.06); dusk=mix(vec3(.216,.263,.345),dusk,smoothstep(0.,.15,h));
- gl_FragColor=vec4(mix(day,dusk,dark),1.);
+ day=mix(vec3(.84,.89,.925),day,smoothstep(.0,.095,h));
+ vec3 sky=mix(day,dusk,dark);
+ gl_FragColor=vec4(linearSky?pow(sky,vec3(2.2)):sky,1.);
 }`;
 export function lighting(scene,sun,sky,ambient,anchors) {
   const dark={value:0};
@@ -54,11 +64,11 @@ export function lighting(scene,sun,sky,ambient,anchors) {
     dark.value=v?1:0;
     ambient.color.set(v?0x8cabff:0xdce9ff);
     ambient.groundColor.set(v?0x6a779a:0xbab8ac);
-    ambient.intensity=v?.35:1.38;
+    ambient.intensity=v?.35:.93;
     sun.color.set(v?0x98bdff:0xffedd6);
-    sun.intensity=v?.46:2.5;
+    sun.intensity=v?.46:3.76;
     lamps.visible=v;
-    scene.fog.color.set(v?0x374358:0xcbdce6);
+    scene.fog.color.set(v?0x374358:0xd6e4ec);
   }
   function dusk(){
     dark.value=.73;
@@ -113,10 +123,17 @@ export function lighting(scene,sun,sky,ambient,anchors) {
         diffuseColor.rg+=vec2(.017,.014)*smoothstep(.28,.52,grain+tuft);
       `:ortho?`
         float nearField=1.-smoothstep(12.,95.,distance(cameraPosition,site));
-        float moss=smoothstep(0.008,.073,diffuseColor.g-max(diffuseColor.r,diffuseColor.b));
-        float fleck=.5+(valueAt(site.xz*vec2(32.,25.))-.5)*(1.-smoothstep(.015,.065,length(fwidth(site.xz))));
-        diffuseColor.rgb*=1.+nearField*((fleck-.5)*.39+sin(site.z*3.)*sin(site.x*3.2)*.032);
-        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.83,1.07,.79),moss*.59);
+        float excess=diffuseColor.g-dot(diffuseColor.rb,vec2(.54,.46));
+        float moss=smoothstep(-.003,.025,excess);
+        float grain=length(fwidth(site.xz));
+        float fleck=(valueAt(site.xz*vec2(36.,21.))-.5)*(1.-smoothstep(.017,.097,grain));
+        float clump=(valueAt(site.xz*4.8)-.5)*(1.-smoothstep(.09,.47,grain));
+        float patchTone=valueAt(site.xz*vec2(.62,.49));
+        vec3 turf=mix(vec3(.054,.108,.026),vec3(.203,.27,.065),patchTone);
+        turf*=1.+fleck*.94+clump*.69+.069*sin(site.x*2.+site.z*1.65);
+        diffuseColor.rgb=mix(diffuseColor.rgb*vec3(1.+.58*fleck+.30*clump),
+            turf*(.53+min(.78,diffuseColor.g*2.)),nearField*moss*.85);
+        diffuseColor.rgb*=mix(vec3(1.),vec3(.86,1.04,.77),moss*.54);
       `:lake?`
         float shore=sin(site.x*.76+site.z*.18)*sin(site.z*.83+1.4);
         vec3 look=normalize(cameraPosition-site);

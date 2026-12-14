@@ -31,7 +31,8 @@ def check():
     with zipfile.ZipFile('sandbox/BentonvilleSandbox.zip') as z:
         page=z.read('BentonvilleWalk.html')
         assert report('campus_before')['html_sha256']==after['html_sha256']
-        assert digest(page)==report('campus_after')['html_sha256']
+        assert report('campus_after')['html_sha256']==report('world_before')['html_sha256']
+        assert digest(page)==report('world_after')['html_sha256']!=report('campus_after')['html_sha256']
         for control in ['swimDock','swimMenu','swimGo','climb','oxygen','stroke','dive','swim','waterChoices']:
             assert f'id="{control}"'.encode() in page,control
         assert b'Apache License' in page and b'@dimforge/rapier3d-compat' in page

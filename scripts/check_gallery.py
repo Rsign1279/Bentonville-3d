@@ -19,6 +19,8 @@ def check(page, root):
         page.goto(root + '/gallery/' + name + '.html')
         if name=='index':
             assert page.locator('nav button').count()==count
+            links=page.locator('header a').evaluate_all("nodes=>nodes.map(a=>a.getAttribute('href'))")
+            assert links==['pass1.html','interiors.html','tide.html','campuses.html','world.html']
         else:
             assert page.locator('article').count()==count
             assert page.locator('input[type=range]').count()==(6 if name=='pass1' else 8)

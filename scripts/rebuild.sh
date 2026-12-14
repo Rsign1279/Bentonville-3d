@@ -3,9 +3,9 @@
 set -Eeuo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
-stages=(sources terrain buildings landmarks vegetation materials depth master realtime controls)
+stages=(sources terrain buildings landmarks vegetation materials depth realtime world master controls sandbox)
 first=sources
-last=controls
+last=sandbox
 check=0
 offline=0
 pbf=()
@@ -14,11 +14,13 @@ usage() {
 Usage: bash scripts/rebuild.sh [--offline] [--preflight] [--pbf raw/FILE.osm.pbf]
                                [--from STAGE] [--through STAGE]
 Stages in order:
-  sources terrain buildings landmarks vegetation materials depth master realtime controls
+  sources terrain buildings landmarks vegetation materials depth realtime world master controls sandbox
 The selected range is inclusive. Start with --preflight to check the environment
 without rebuilding. Use --offline only with a populated project cache.
 An actual rebuild replaces generated models and reports in this working copy.
-See docs/rebuild.md for disk needs, cache contents, and dependency installation.
+See docs/rebuild.md and docs/WORLD_BUILD.md for cache and tool requirements.
+The world stage needs built terrain, roads and the base real-time export.
+The sandbox stage can also run directly from a materialized LFS checkout.
 HELP
 }
 fail() { printf 'Rebuild stopped: %s\n' "$*" >&2; exit 2; }
@@ -52,7 +54,7 @@ finish=$(stage_index "$last")
 ((start <= finish)) || fail 'The starting stage is after the ending stage'
 selected() { local i; i=$(stage_index "$1"); ((start <= i && i <= finish)); }
 if (("${#pbf[@]}" > 0)); then
-    selected sources || fail '--pbf applies only to sources'
+    selected sources || selected world || fail '--pbf applies only to sources or world'
     [[ -s ${pbf[1]} && ${pbf[1]} == raw/* && ${pbf[1]} != *..* ]] ||
         fail 'Supply a local, nonempty file under raw/'
 fi
@@ -68,6 +70,21 @@ if selected sources || selected controls; then
     command -v pdftotext >/dev/null || fail 'Missing Poppler pdftotext'
 fi
 if selected master; then command -v "$BLENDER" >/dev/null || fail "Missing $BLENDER"; fi
+if selected world || selected sandbox; then
+    command -v node >/dev/null || fail 'Missing Node.js. See docs/WORLD_BUILD.md.'
+    (cd sandbox && node --input-type=module - <<'JS'
+import {crc32} from 'node:zlib';
+import {createRequire} from 'node:module';
+import {existsSync} from 'node:fs';
+const require=createRequire(import.meta.url);
+if(typeof crc32!=='function'||typeof atob!=='function')throw Error('Use a current Node.js release');
+for(const m of ['three','@dimforge/rapier3d-compat','esbuild'])require.resolve(m);
+for(const m of ['@fontsource-variable/manrope','@fontsource/ibm-plex-mono'])
+  if(!existsSync('node_modules/'+m+'/LICENSE'))throw Error('Install the sandbox packages');
+console.log('Sandbox packages found, Node',process.version);
+JS
+    ) || fail 'Install dependencies with npm ci --prefix sandbox.'
+fi
 
 # Direct generated application state and scratch space into the working copy.
 export TMPDIR="$PWD/.tmp" XDG_CACHE_HOME="$PWD/.cache" XDG_CONFIG_HOME="$PWD/.config"
@@ -156,18 +173,53 @@ inputs = {
     'vegetation': 'buildings.parquet chm.tif dem.tif dsm.json references/index.json roads.parquet',
     'materials': 'ground8.npz ortho.tif roads.parquet water.parquet landmarks.json dem.tif',
     'depth': 'clarendon_2025.tif community_2025.tif ground8.npz ground32.npz ortho.tif structures.npz modeled.parquet trees.npz dsm.tif',
-    'master': 'dem.tif west.npz full_trees.npz understory.npz west8.npz west_ground8.npz west_details8.npz places8.npz streetscape8.npz corridors8.npz standing.npz current_trees.npz bcc8.npz bcc_shell8.npz bcc_site8.npz clarendon8.npz clarendon_roads8.npz clarendon_trim8.npz paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
+    'world': 'ground32.npz west_ground.npz roads.parquet centerlines.parquet pois.parquet water.parquet buildings.parquet modeled.parquet clarendon_footprints.geojson full_trees.npz streetscape.npz naip_2025.tif dem.tif',
+    'master': 'Ozarks8.glb streets8.npz dem.tif west.npz full_trees.npz understory.npz west8.npz west_ground8.npz west_details8.npz places8.npz streetscape8.npz corridors8.npz standing.npz current_trees.npz bcc8.npz bcc_shell8.npz bcc_site8.npz clarendon8.npz clarendon_roads8.npz clarendon_trim8.npz paving8.npz water8.npz markings8.npz facade_depth8.npz infill8.npz remaining.npz ground8.npz structures.npz routes.npz unresolved.npz trees.npz tree0.npz furniture.npz styles.json',
     'realtime': 'dem.tif full_trees.npz grove.npz west.npz west_ground.npz west_details.npz places.npz streetscape.npz corridors.npz current_trees.npz bcc.npz bcc_shell.npz bcc_site.npz clarendon.npz clarendon_roads.npz clarendon_trim.npz paving.npz water.npz markings.npz facade_depth.npz infill.npz ground32.npz structures.npz modeled.parquet trees.npz styles.json',
     'controls': 'ground8.npz ground32.npz structures.npz modeled.parquet routes.npz ortho.tif references/index.json',
 }
 for name in inputs.get(first,'').split():
     if not (Path('derived') / name).is_file():
         errors.append('Missing upstream intermediate derived/' + name)
-if first in ('master','realtime') and not any(Path('master/tiles').glob('*.jpg')):
+def require_file(name):
+    p = Path(name)
+    if not p.is_file() or p.stat().st_size == 0:
+        errors.append('Missing input '+name)
+    elif p.stat().st_size < 256 and p.read_bytes().startswith(b'version https://git-lfs'):
+        errors.append('Git LFS pointer still present in '+name+'. Run git lfs pull.')
+if 'world' in stages and offline=='1':
+    require_file('raw/ozarks/relief.tif')
+if 'world' in stages and 'sources' not in stages:
+    require_file(pbf)
+    require_file('raw/city26915.geojson')
+if first=='world':
+    for name in ('realtime/Bentonville.glb','realtime/BentonvilleWater.glb','realtime/BentonvilleCampuses.gltf',
+                 'reports/campuses.json','reports/streetscape.json','reports/drive.json','reports/furniture.json',
+                 'reports/tours.json','reports/cameras.json'):
+        require_file(name)
+    for site in ('crystal','bcc','bhs','west'):
+        require_file('realtime/campuses/'+site+'.glb')
+if first in ('master','controls','sandbox') and set(stages).intersection({'master','sandbox'}):
+    for kind in ('asphalt','walk','stucco','metal'):
+        for channel in ('color','normal','orm'):
+            require_file(f'realtime/finishes/{kind}-{channel}.jpg')
+if first=='master':
+    require_file('realtime/Ozarks.glb')
+if 'sandbox' in stages:
+    require_file('gallery/clarendon.jpg')
+    for name in ('interior_layouts','interior_uses','rooms'):
+        require_file('reports/'+name+'.json')
+    if 'world' not in stages:
+        for name in ('reports/verges.bin','reports/ridge.bin','reports/traffic.json','reports/habitat.bin',
+                     'realtime/Bentonville.glb','realtime/Creeks.glb'):
+            require_file(name)
+        for site in ('crystal','bcc','bhs','west'):
+            require_file('realtime/campuses/'+site+'.glb')
+if first in ('master','realtime','sandbox') and not any(Path('master/tiles').glob('*.jpg')):
     errors.append('Run the materials stage to generate master/tiles.')
 if 'controls' in stages and offline == '1' and not Path('raw/controls/inventory.geojson').is_file():
     errors.append('Missing cached survey inventory in raw/controls.')
-if set(stages).intersection({'materials','master','realtime'}):
+if set(stages).intersection({'materials','master','realtime','sandbox'}):
     for f in Path('master/tiles').glob('*'):
         if f.is_file() and f.stat().st_size < 256 and f.read_bytes().startswith(b'version https://git-lfs'):
             errors.append("Fetch LFS texture data with git lfs pull --include='master/tiles/*'.")
@@ -307,25 +359,42 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             run_py verify_infill
             run_py ground_visits
             ;;
-        master)
-            run_py campus_models --layers
-            run_blender scripts/sky.py
-            for part in relief buildings pavement main; do run_blender scripts/blend.py -- "$part"; done
-            run_py blend_water_creeks
-            run_blender scripts/blend_water.py -- build
-            run_blender scripts/blend_interiors.py -- build
-            run_blender scripts/blend_landmark4.py -- build
-            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_interiors.py -- attach
-            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_water.py -- attach
-            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_landmark4.py -- attach
-            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py -- --reference
-            ;;
         realtime)
             run_py realtime
             run_py realtime_check --dimensions reports/dimensions.csv
             run_py water_city
             run_py campus_models
             run_py check_campus_models
+            ;;
+        world)
+            disk_guard 550000000
+            run_py ozark_maps
+            if ((offline)); then run_py ridge --offline; else run_py ridge; fi
+            run_py traffic
+            run_py verges "${pbf[@]}"
+            run_py world_ground
+            node sandbox/export_world.mjs
+            run_py world_glb --pack
+            run_py world_glb --check --pack
+            node sandbox/check_ozarks.mjs --layer
+            node sandbox/check_ozarks.mjs
+            node sandbox/check_ozarks.mjs --packed
+            ;;
+        master)
+            # A full realtime build already created both sets of campus layers.
+            if ! selected realtime; then run_py campus_models --layers; fi
+            run_blender scripts/sky.py
+            for part in relief buildings pavement main; do run_blender scripts/blend.py -- "$part"; done
+            run_py blend_water_creeks
+            run_blender scripts/blend_water.py -- build
+            run_blender scripts/blend_interiors.py -- build
+            run_blender scripts/blend_landmark4.py -- build
+            run_blender scripts/blend_world5.py -- build
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_interiors.py -- attach
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_water.py -- attach
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_landmark4.py -- attach
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_world5.py -- attach
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py -- --reference
             ;;
         controls)
             run_py registration
@@ -334,6 +403,18 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
             run_py coverage
             run_py overlap_check
             run_py reference_maps
+            ;;
+        sandbox)
+            disk_guard 700000000
+            for detail in woodland verges traffic motoring occlusion contacts; do
+                node "sandbox/check_${detail}.mjs"
+            done
+            node sandbox/build.mjs --offline
+            run_py package_sandbox
+            [[ $(wc -c < packages/BentonvilleSandbox.zip) -lt 100000000 ]] ||
+                fail 'The portable ZIP exceeds the repository size target.'
+            cp -- packages/BentonvilleSandbox.zip sandbox/BentonvilleSandbox.zip
+            cmp -- packages/BentonvilleSandbox.zip sandbox/BentonvilleSandbox.zip
             ;;
     esac
     disk_guard

@@ -1,3 +1,13 @@
+import {liveShadows} from './contacts.js';
+import {graphics} from './graphics.js';
+import {finishes} from './surfaces.js';
+import {chaseRig,parkedCars,laneGuide} from './motoring.js';
+import {createTraffic} from './traffic.js';
+import {woodland} from './woodland.js';
+import {verges} from './verges.js';
+let chase,traffic,updateContacts,street,parked,quality,updateWoodland,updateWear;
+const launch=new URLSearchParams(location.hash.slice(1));
+const drives=new Map([['twining',[-1046,5455,0]],['central',[1130,-866,-Math.PI/2]],['interstate',[3257.23,-2192.51,2.321]]]);
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { visibility } from './visibility.js';
@@ -100,17 +110,25 @@ function fail(line, err) {
 }
 function resize() {
   if (!renderer) return;
-  renderer.setPixelRatio(
-    Math.min(devicePixelRatio, 1.5, Math.sqrt(2350000 / (innerWidth * innerHeight))),
-  );
+  renderer.setPixelRatio(quality.ratio());
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
   camera.fov = lens();
   camera.updateProjectionMatrix();
   dirty = true;
 }
+function chooseQuality(){
+  quality.select($('quality').value);
+  parked?.quality(quality.level);
+  chase?.quality(quality.level);
+  $('qualityInfo').textContent=['Low · Reduced resolution and short detail range for software rendering.',
+    'Medium · Local shadows and environment reflections.',
+    'High · Two shadow cascades, ambient occlusion and lens effects.',
+    'Ultra · Three shadow cascades and extended detail range.'][quality.level];
+  resize();
+}
 function configure() {
-  renderer = new T.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance' });
+  renderer = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -134,20 +152,9 @@ function configure() {
   const ambient=new T.HemisphereLight();
   scene.add(sky, ambient, sun, sun.target);
   lights=lighting(scene,sun,sky,ambient,cfg.lights);
-  sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048);
-  Object.assign(sun.shadow.camera, {
-    left: -335,
-    right: 335,
-    top: 335,
-    bottom: -335,
-    near: 12,
-    far: 2400,
-  });
-  sun.shadow.bias = -0.00014;
-  sun.shadow.normalBias = 0.18;
-  sun.shadow.camera.updateProjectionMatrix();
-  resize();
+  quality=graphics(renderer,scene,sun,sky,cfg,mobile);
+  if(['low','medium','high','ultra'].includes(launch.get('quality')))$('quality').value=launch.get('quality');
+  chooseQuality();
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     fail('Graphics memory ran out. Close other 3D views and reload this page.', 'WebGL context lost');
@@ -259,9 +266,16 @@ async function mount(root) {
   root.add(creeks.scene);
   ground = buildGround(root);
   const contact=await contactLayer(cfg);
-  root.add(contact);
+  street=verges(cfg,ground);
+  root.add(contact,street.contacts);
   physics = await createPhysics(root,ground,cfg);
-  root.remove(contact);
+  root.remove(contact,street.contacts);
+  scene.add(street.group);
+  traffic=createTraffic(scene,cfg,ground,physics);
+  physics=traffic.physics;
+  updateContacts=liveShadows(scene,traffic);
+  chase=chaseRig(scene,ground,physics);
+  chase.quality(quality.level);
   campusArt=campusLayers(scene,cfg,()=>{renderer.shadowMap.needsUpdate=true;dirty=true;},hud);
   const materials = new Set();
   root.traverse((obj) => {
@@ -297,11 +311,15 @@ async function mount(root) {
   updateForest = detailForest(root, T);
   updateWalls = cladding(root, T, ground);
   root.traverse(m=>{if(m.isMesh)lights.decorate(m.material);});
+  updateWear=await finishes(root,cfg);
   drawLists=visibility(root,scene);
+  parked=parkedCars(root,scene,cfg,ground);
+  parked.quality(quality.level);
   water=aquatic(root,scene,ground);
   updateHabitat=habitat(cfg,ground,root);
   scene.add(root);
-  renderInstances=instancePass(scene);
+  updateWoodland=woodland(root);
+  renderInstances=instancePass(scene,root);
   entryIndex = entrances(root);
   surveys = groundSites(cfg.survey,ground,entryIndex.list.length);
   setupWater();
@@ -439,6 +457,7 @@ function setMode(walk, drive = false) {
   inspector.clear();
   walking = walk;
   driving = drive;
+  chase.show(drive);
   touchFlight = 0;
   touchBrake = false;
   document.body.classList.toggle('driving', drive);
@@ -490,6 +509,7 @@ function driveView(state, dt = 0, looking = false) {
     shock*=Math.exp(-dt*7);
   }
   roadState = state;
+  if(chase.update(state,dt,{looking,brake:touchBrake||keys.has(' '),steer:Number(keys.has('d'))-Number(keys.has('a'))+shiftX,dark:lights.dark.value}))dirty=true;
 }
 function snapshot(){
   return {context:area.focus,pos:pos.clone(),yaw,pitch,walking,driving,roadYaw:roadState?.yaw,title:$('destination').textContent};
@@ -555,7 +575,7 @@ function startDrive(x = pos.x, z = pos.z, facing = yaw) {
   if (room) leave();
   swim.stop();
   clearMotion();
-  car ??= driver(cfg, ground,physics);
+  car ??= driver(laneGuide(cfg),ground,physics);
   const state = car.start(x, z, facing);
   if (!state) {
     hud('No drivable street within 700 m. Choose a Bentonville destination to drive.');
@@ -809,6 +829,16 @@ function clearMotion() {
   $('lever').style.transform = '';
 }
 function controls() {
+  $('graphics').onclick=()=>{clearMotion();$('settings').showModal();};
+  $('graphicsClose').onclick=()=>$('settings').close();
+  $('quality').onchange=chooseQuality;
+  $('chase').onclick=()=>{
+    $('chase').setAttribute('aria-pressed',String(chase.toggle()));
+    dirty=true;
+  };
+  for(const b of document.querySelectorAll('#settings [data-road]'))b.onclick=()=>{
+    $('settings').close();startDrive(...drives.get(b.dataset.road));
+  };
   campusControls();
   $('enter').onclick = () => enter(selected);
   $('leave').onclick = leave;
@@ -870,7 +900,7 @@ function controls() {
   addEventListener('resize', resize);
   addEventListener('blur', clearMotion);
   addEventListener('keydown', (e) => {
-    if ($('directory').open || $('swimMenu').open || $('campusMenu').open) return;
+    if ($('settings').open || $('directory').open || $('swimMenu').open || $('campusMenu').open) return;
     if (e.metaKey || e.altKey || e.ctrlKey || $('info').open || e.target.tagName === 'SELECT') return;
     if (e.key === '?') $('help').click();
     if (!ready) return;
@@ -890,6 +920,7 @@ function controls() {
       else enter(selected || surveys.nearest(pos.x,pos.z,.001) || entryIndex.nearest(pos.x,pos.z,9) || surveys.nearest(pos.x,pos.z,9));
     }
     if ((k==='['||k===']') && !e.repeat) relativeRoom(k==='['?-1:1);
+    if(k==='c'&&driving&&!e.repeat)$('chase').click();
     if(k==='l'&&!e.repeat)$('campus').click();
     if (k === 'b' && !e.repeat) $('buildings').click();
     if (k === 'n' && !e.repeat) $('twilight').click();
@@ -1009,7 +1040,7 @@ function flyTo(x,y,z) {
   }
 }
 function move(dt) {
-  if($('directory').open||$('info').open||$('swimMenu').open||$('campusMenu').open||document.hidden)return;
+  if($('settings').open||$('directory').open||$('info').open||$('swimMenu').open||$('campusMenu').open||document.hidden)return;
   const pair = (a, b) => Number(keys.has(a)) - Number(keys.has(b));
   const spin = pair('arrowright', 'arrowleft'),
     tilt = pair('arrowup', 'arrowdown');
@@ -1022,7 +1053,7 @@ function move(dt) {
     forward = pair('w', 's') + shiftY,
     vertical = walking ? 0 : pair('e', 'q') + touchFlight;
   if (driving) {
-    if ($('directory').open || $('info').open || document.hidden) return;
+    if ($('settings').open || $('directory').open || $('info').open || document.hidden) return;
     const state = car.step(dt, forward, side, touchBrake || keys.has(' '));
     driveView(state, dt, look || spin || tilt);
     return;
@@ -1069,9 +1100,7 @@ function move(dt) {
   }
   dirty = true;
 }
-let lx = Infinity,
-  lz = Infinity,
-  lastTiles = 0;
+let lastTiles = 0,lastLife=0;
 function draw(t) {
   if(campusView&&!room&&(driving||swim.active||pos.distanceTo(point(campusView.target))>1250))clearCampus();
   const field=lens();
@@ -1086,7 +1115,7 @@ function draw(t) {
   const near = room||swim.active||agl<60 ? .049 : Math.min(1.5,agl*.002);
   // The submerged volume has a 26 m visibility limit. Once below
   // the wave trough cull the entire far city, including tree packets.
-  const far=!room&&swim.active&&water.sample(pos.x,pos.z)?.surface-pos.y>.05 ? 31 : 16000;
+  const far=!room&&swim.active&&water.sample(pos.x,pos.z)?.surface-pos.y>.05 ? 31 : 44000;
   if (Math.abs(camera.near - near) > 0.012 || camera.far!==far) {
     camera.far=far;
     camera.near = near;
@@ -1101,17 +1130,14 @@ function draw(t) {
     dirty=false;
     return;
   }
-  if (Math.hypot(lx - pos.x, lz - pos.z) > 92) {
-    lx = pos.x;
-    lz = pos.z;
-    const y = ground(lx, lz);
-    sun.target.position.set(lx, y, lz);
-    sun.position.set(lx + 355, y + 753, lz + 735);
-    renderer.shadowMap.needsUpdate = true;
-  }
+  quality.update(pos,ground(pos.x,pos.z),lights.dark.value);
+  updateWear(pos);
+  updateContacts(lights.dark.value);
+  parked.update(pos,lights.dark.value);
+  if(street.update(pos,quality.level,lights.dark.value))renderer.shadowMap.needsUpdate=true;
   const model=campusArt.update(pos,lights.dark.value);
-  drawLists.update(pos,agl);
-  const reach = Math.min(4850, 640 + agl * 1.5);
+  drawLists.update(pos,agl,quality.level);
+  const reach = Math.min(4850, [298,440,640,760][quality.level] + agl * 1.5);
   for (const cell of treeCells)
     cell.group.visible = (cell.x - pos.x) ** 2 + (cell.z - pos.z) ** 2 < reach ** 2;
   scene.fog.density = (night?.00138:.00088) / (1 + agl / 450);
@@ -1121,10 +1147,15 @@ function draw(t) {
   }
   if (updateHabitat?.(pos)) renderer.shadowMap.needsUpdate=true;
   if (updateForest?.(pos)) renderer.shadowMap.needsUpdate = true;
+  if(updateWoodland(pos,t,quality.name))renderer.shadowMap.needsUpdate=true;
   if (updateWalls?.(pos)) renderer.shadowMap.needsUpdate = true;
-  water.update(pos,t,lights.dark.value);
+  water.update(pos,t,lights.dark.value,quality.level>=2);
   if (!room || glass || room.type==='survey')
-    renderInstances(camera,renderer.shadowMap.needsUpdate,()=>renderer.render(scene,camera));
+    chase.render(camera,()=>{
+      canvas.dataset.camera=driving?(chase.active?'chase':'driver'):walking?'walk':'fly';
+      canvas.dataset.speedFov=String(camera.fov);
+      renderInstances(camera,renderer.shadowMap.enabled&&renderer.shadowMap.needsUpdate,()=>quality.draw(camera));
+    });
   swim.draw(renderer,camera,t,night);
   if (room) room.draw(renderer,camera,yaw,glass);
   if(canvas.dataset.campus!==model)canvas.dataset.campus=model;
@@ -1136,6 +1167,13 @@ function tick(t) {
   const dt = Math.min(0.08, Math.max(0.001, (t - last) / 1000));
   last = t;
   move(dt);
+  if(!document.hidden&&!document.querySelector('dialog[open]')){
+    const active=traffic.update(pos,dt,driving?roadState:null,lights.dark.value,quality.level,!!room||swim.active);
+    // Keep idle animation from filling the software rasterizer's command queue.
+    if((active||(!room&&!swim.active&&quality.level>=2))&&t-lastLife>(quality.soft?480:42)){
+      lastLife=t;dirty=true;
+    }
+  }
   if (dirty || room?.refresh?.(t) || swim.refresh(t) || (!room && water.refresh(pos,t))) draw(t);
   requestAnimationFrame(tick);
 }
@@ -1156,6 +1194,7 @@ async function main() {
     ready = true;
     jump();
     $('campus').disabled=false;
+    if(drives.has(launch.get('road')))startDrive(...drives.get(launch.get('road')));
     const vista=cfg.campuses.views.find(v=>location.hash==='#campus='+v.id);
     if(vista)frameCampus(vista);
     const link=/^#inside=(\d+)(?:\/([a-z]+))?$/.exec(location.hash);

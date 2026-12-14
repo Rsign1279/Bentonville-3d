@@ -128,7 +128,7 @@ function parts(){
   return {section,shape,box,tube,pill,finish};
 }
 
-function shell(type){
+function shell(type,heatedGlass){
   const hero=type==='hero',far=type==='far',trim=hero?'trim':'dark';
   const {section,box,tube,pill,finish}=parts();
   // The rear-wheel shoulders flare above the sill. Small changes in cross
@@ -241,8 +241,9 @@ function shell(type){
       box('dark',0x273c48,(j-2.5)*.057+(i%3-1)*.013,.561+(.5-Math.floor(i/3)/4)*.069,2.185,.0133,.0175,.005);
   });
   box('dark',0x476168,0,.606,2.185,.411,.008,.005);
-  // Contrasting floating roof panel and rear defroster strips.
-  for(let i=0;i<10;i++){
+  // The static file uses wire elements. At driving distances these are
+  // narrower than one pixel, so the live car filters them on the rear glass.
+  if(!heatedGlass)for(let i=0;i<10;i++){
     const t=i/10,z=.777+t*.622,y=1.327-t*.334;
     tube('dark',0x393834,[-.553,y,z],[.553,y,z],.0027,5);
   }
@@ -274,10 +275,15 @@ function rims(type){
   return finish()[0][1];
 }
 
-function varnish(m,glass,dark){
-  m.customProgramCacheKey=()=>glass?'coupeGlass':'coupeClearcoat';
+function varnish(m,glass,dark,heatedGlass=false){
+  m.customProgramCacheKey=()=>heatedGlass?'coupeRear':glass?'coupeGlass':'coupeClearcoat';
   m.onBeforeCompile=shader=>{
     shader.uniforms.motorDim=dark;
+    if(heatedGlass){
+      shader.vertexShader='varying vec3 coupeLocal;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>','#include <begin_vertex>\n coupeLocal=position;');
+      shader.fragmentShader='varying vec3 coupeLocal;\n'+shader.fragmentShader;
+    }
     shader.fragmentShader='uniform float motorDim;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 eyeRay=normalize(vViewPosition);
       vec3 horizon=inverseTransformDirection(reflect(-eyeRay,normal),viewMatrix);
@@ -288,11 +294,18 @@ function varnish(m,glass,dark){
         smoothstep(ridge-.09,ridge+.09,horizon.y));
       outgoingLight+=(env*(${glass?'.31+.62*edge':'.055+.52*edge'})+
         vec3(1.,.89,.63)*spec*1.44)*(1.-.845*motorDim);
+      ${heatedGlass?`
+        float wire=(coupeLocal.z-.777)/.0622;
+        float footprint=max(.01,fwidth(wire));
+        float line=abs(fract(wire+.5)-.5);
+        float heat=1.-smoothstep(.045-.5*footprint,.045+.5*footprint,line);
+        float rear=step(-.5,wire)*step(wire,9.5)*step(.93,coupeLocal.y)*step(abs(coupeLocal.x),.555);
+        outgoingLight*=1.-heat*.36*rear*(1.-smoothstep(.32,.8,footprint));`:''}
       #include <opaque_fragment>`);
   };
 }
 
-function paint(key,value,dark){
+function paint(key,value,dark,heatedGlass=false){
   const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.44,metalness:.22});
   m.name='Coupe '+key;
   if(key==='paint'){
@@ -301,7 +314,7 @@ function paint(key,value,dark){
   }
   if(key==='glass'){
     m.roughness=.11;m.metalness=.5;
-    varnish(m,true,dark);
+    varnish(m,true,dark,heatedGlass);
   }
   if(key==='trim'){m.metalness=.71;m.roughness=.27;}
   if(key==='wheel'){m.metalness=.37;m.roughness=.53;}
@@ -309,10 +322,11 @@ function paint(key,value,dark){
 }
 
 // Visible geometry can be exported independently of the animation state.
-export function createCar({color=0xe8e7dd,detail='hero'}={}){
+export function createCar({color=0xe8e7dd,detail='hero',heatedGlass=false}={}){
   const root=new T.Group(),dark={value:0};
-  if(!cache.has(detail))cache.set(detail,{panels:shell(detail),tires:rims(detail)});
-  const {panels,tires}=cache.get(detail);
+  const id=heatedGlass?detail+'-filtered':detail;
+  if(!cache.has(id))cache.set(id,{panels:shell(detail,heatedGlass),tires:rims(detail)});
+  const {panels,tires}=cache.get(id);
   const m={},far=detail==='far';
   root.name='Local road coupe';
   function add(o,name){
@@ -321,7 +335,7 @@ export function createCar({color=0xe8e7dd,detail='hero'}={}){
     root.add(o);
   }
   for(const [k,g] of panels){
-    add(new T.Mesh(g,m[k]=paint(k,color,dark)),'Finish '+k);
+    add(new T.Mesh(g,m[k]=paint(k,color,dark,heatedGlass)),'Finish '+k);
   }
   const wheels=new T.InstancedMesh(tires,paint('wheel',color,dark),4);
   wheels.boundingSphere=new T.Sphere(new T.Vector3(0,.33,0),2);
@@ -377,19 +391,21 @@ export function poseCar(car,ground,{x,z,yaw}){
 export function chaseRig(scene,ground,physics){
   const body=new T.Group();
   body.name='Player vehicle';
-  const full=createCar(),lite=createCar({detail:'traffic'});
+  const full=createCar({heatedGlass:true}),lite=createCar({detail:'traffic'});
   body.add(full,lite);
+  // Moving cars must not leave silhouettes in the cached sun maps.
+  body.traverse(m=>{if(m.isMesh)m.castShadow=false;});
   // Ground contact remains legible between the far sun-shadow updates.
-  const contact=new T.Mesh(new T.PlaneGeometry(2.55,5.28),new T.ShaderMaterial({
+  const contact=new T.Mesh(new T.PlaneGeometry(3.06,6.08),new T.ShaderMaterial({
     vertexShader:`varying vec2 v;
       void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 v;
       void main(){vec2 d=max(abs(v)-vec2(.54,.59),vec2(0.));
-        gl_FragColor=vec4(.018,.021,.023,.62*(1.-smoothstep(0.,.41,length(d))));}`,
+        gl_FragColor=vec4(.006,.007,.009,.82*(1.-smoothstep(0.,.41,length(d))));}`,
     transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
   }));
   contact.rotation.x=-pi/2;
-  contact.position.y=.027;
+  contact.position.y=.043;
   contact.name='Chassis contact';
   body.add(contact);
   const beam=new T.SpotLight(0xfff4dc,0,46,.37,.78,1.84);

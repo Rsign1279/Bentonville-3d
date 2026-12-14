@@ -6,6 +6,8 @@ import * as T from 'three';
 
 const common=`
  uniform float time,night,under;
+ uniform bool hdr;
+ vec3 displayColor(vec3 c){return hdr?pow(max(c,vec3(0.)),vec3(2.2)):c;}
  float hash(vec2 p){
    vec3 u=fract(p.xyx*vec3(.1031,.103,.0973));
    u+=dot(u,u.yzx+33.33);
@@ -95,6 +97,7 @@ const lakeSurface=common+`
      vec2 delta=bend*mix(.17,.048,smoothstep(.5,15.,dist))+
        (mat3(viewMatrix)*vec3(refracted.x,0.,refracted.z)).xy*.005;
      vec3 below=texture2D(frame,clamp(uv+delta,.002,.998)).rgb;
+     if(hdr)below=pow(max(below,vec3(0.)),vec3(1./2.2));
      vec3 absorption=mix(vec3(.075,.465,.497),vec3(.074,.69,.799),pool)*dusk;
      below=mix(below,absorption,vec3(.30,.14,.085)*min(2.6,.44*h/max(.38,c)));
      float reflectance=.047+.89*pow(1.-f,3.95);
@@ -111,7 +114,7 @@ const lakeSurface=common+`
      }
      water=mix(water,detail,near);
    }
-   gl_FragColor=vec4(haze(water,dist),1.);
+   gl_FragColor=vec4(displayColor(haze(water,dist)),1.);
  }`;
 
 const sand=common+`
@@ -136,7 +139,7 @@ const sand=common+`
    vec3 attenuation=exp(-h*mix(vec3(.16,.063,.041),vec3(.22,.047,.01),pool));
    base=(base+caustic*vec3(.82,.93,.66))*attenuation+vec3(.0,.065,.138);
    base*=1.-night*.7;
-   gl_FragColor=vec4(haze(base,d),1.);
+   gl_FragColor=vec4(displayColor(haze(base,d)),1.);
  }`;
 
 const veil=common+`
@@ -159,7 +162,7 @@ const veil=common+`
 export function waterArt(scene,g){
  const uniforms={
    time:{value:0},under:{value:0},night:{value:0},capture:{value:0},
-   frame:{value:null},screen:{value:new T.Vector2()}
+   hdr:{value:false},frame:{value:null},screen:{value:new T.Vector2()}
  };
  const surface=new T.Mesh(g,new T.ShaderMaterial({uniforms,vertexShader:vertex,fragmentShader:lakeSurface,
    transparent:true,side:T.DoubleSide,forceSinglePass:true,depthWrite:true}));
@@ -179,9 +182,9 @@ export function waterArt(scene,g){
      v=normalize(position).y;
      gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
    }`,
-   fragmentShader:`uniform float night; varying float v; void main(){
+   fragmentShader:`uniform bool hdr; uniform float night; varying float v; void main(){
      vec3 c=mix(vec3(.09,.409,.426),vec3(.277,.74,.73),smoothstep(-.17,.85,v));
-     gl_FragColor=vec4(c*(1.-night*.65),1.);
+     c*=1.-night*.65;gl_FragColor=vec4(hdr?pow(c,vec3(2.2)):c,1.);
    }`
  }));
  limit.frustumCulled=false;
@@ -194,11 +197,12 @@ export function waterArt(scene,g){
  surface.onBeforeRender=renderer=>{
    if(!uniforms.capture.value)return;
    const scr=renderer.getDrawingBufferSize(uniforms.screen.value);
+   const type=renderer.getRenderTarget()?.texture.type??T.UnsignedByteType;
    let tex=uniforms.frame.value;
-   if(!tex||tex.image.width!==scr.x||tex.image.height!==scr.y){
+   if(!tex||tex.type!==type||tex.image.width!==scr.x||tex.image.height!==scr.y){
      tex?.dispose();
      tex=uniforms.frame.value=new T.FramebufferTexture(scr.x,scr.y);
-     tex.magFilter=tex.minFilter=T.LinearFilter;
+     tex.type=type;tex.magFilter=tex.minFilter=T.LinearFilter;
    }
    renderer.copyFramebufferToTexture(tex);
  };
@@ -245,7 +249,7 @@ const livingFragment=common+`
    c*=vec3(.87,.96,1.);
    c+=vec3(.012,.055,.084);
    c=mix(c,vec3(.23,.487,.436),smoothstep(4.,33.,d)*.52);
-   gl_FragColor=vec4(haze(c*(1.-night*.7),d),1.);
+   gl_FragColor=vec4(displayColor(haze(c*(1.-night*.7),d)),1.);
  }`;
 
 function prototype(name){
