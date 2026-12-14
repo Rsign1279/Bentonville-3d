@@ -13,7 +13,7 @@ assert folder.name=='master' and bpy.data.filepath.endswith('Bentonville.blend')
 assert tuple(scene['origin'])==(391000.,4025000.,350.)
 assert scene.unit_settings.system=='METRIC' and scene.unit_settings.scale_length==1
 assert scene.render.engine=='CYCLES'
-assert sorted(x.name for x in bpy.data.libraries)==['Architecture.blend','Interiors.blend','Relief.blend','Streets.blend']
+assert sorted(x.name for x in bpy.data.libraries)==['Aquatics.blend','Architecture.blend','Interiors.blend','Relief.blend','Streets.blend']
 for lib in bpy.data.libraries:
     assert lib.filepath.startswith('//') and (folder/lib.filepath[2:]).is_file()
 images=set()
@@ -77,6 +77,8 @@ for o in scene.objects:
 sys.path.insert(0,str((folder.parent/'scripts').resolve()))
 import blend_grove
 import blend_interiors
+import blend_water
+blend_water.check(scene)
 blend_interiors.check(folder.parent,scene)
 stats['understory']=blend_grove.verify(folder.parent, reference='--reference' in sys.argv)
 lamps=[o.data for o in scene.objects if o.type=='LIGHT' and o.data.type=='POINT']

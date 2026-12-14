@@ -275,6 +275,7 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
         depth)
             run_py paving
             run_py water
+            run_py creeks
             run_py markings
             run_py facade_depth
             if ((offline)); then run_py infill --offline; else run_py infill; fi
@@ -309,8 +310,11 @@ if json.loads(Path("reports/dsm.json").read_text()) != json.loads(Path("derived/
         master)
             run_blender scripts/sky.py
             for part in relief buildings pavement main; do run_blender scripts/blend.py -- "$part"; done
+            run_py blend_water_creeks
+            run_blender scripts/blend_water.py -- build
             run_blender scripts/blend_interiors.py -- build
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_interiors.py -- attach
+            "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/blend_water.py -- attach
             "$BLENDER" -b -t "$THREADS" --factory-startup --offline-mode master/Bentonville.blend --python-exit-code 1 -P scripts/open_check.py -- --reference
             ;;
         realtime)

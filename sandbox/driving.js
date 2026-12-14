@@ -4,7 +4,7 @@ const angle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
 const towards = (a, b, step) => a + clamp(b - a, -step, step);
 
-export function driver(cfg, ground) {
+export function driver(cfg, ground, physics = null) {
   const { ways, names } = cfg.drive;
   const nodes = new Map(), edges = [];
   function node(x, z) {
@@ -34,9 +34,24 @@ export function driver(cfg, ground) {
 
   let edge, along, yaw, speed, signal, signalTime;
   const history = [];
+  let impact = null, recovery = 0, locked = 0;
+  function eye(e, at) {
+    const x = e.a.x + e.ux * at, z = e.a.z + e.uz * at;
+    return {x, y:ground(x,z) + 1.32, z};
+  }
+  // This is an assisted drive. Project the collision impulse back onto the
+  // street tangent and discard most kinetic energy through braking / crush.
+  // Keep a held accelerator from repeatedly punching into the same wall.
+  function contact(hit) {
+    const v = Math.abs(speed), dir = Math.sign(speed);
+    impact = { kind:hit.kind, speed:v, toi:hit.toi };
+    locked = dir;
+    recovery = Math.min(.8,.15 + v*.028);
+    speed = v>2 ? -dir*Math.min(1.65,v*.085) : 0;
+  }
   function state() {
     return { x: edge.a.x + edge.ux * along, z: edge.a.z + edge.uz * along,
-      yaw, speed, street: edge.street };
+      yaw, speed, impact, street: edge.street };
   }
   function clear(e, at) {
     const x = e.a.x + at * e.ux, z = e.a.z + at * e.uz;
@@ -53,25 +68,25 @@ export function driver(cfg, ground) {
   }
   function start(x, z, facing = 0) {
     // Keep remote sites in view when no modeled street is nearby.
-    let best, s, score = Infinity;
+    const candidates = [];
     for (const e of edges) {
       const dx = x - e.a.x, dz = z - e.a.z;
       const k = clamp(dx * e.ux + dz * e.uz, 0, e.len);
       // Resolve equal projections using current view direction.
       const distance = Math.hypot(dx - e.ux * k, dz - e.uz * k);
-      if (distance > 700 || distance >= score) continue;
+      if (distance > 700) continue;
       const d = distance + 1e-6 * Math.abs(angle(e.yaw - facing));
       if (k === e.len && !e.b.out.some(o => o.b !== e.a)) continue;
-      if (d < score && clear(e, k)) {
-        best = e;
-        s = k;
-        score = d;
-      }
+      candidates.push({e, k, d});
     }
-    if (!best) return null;
-    edge = best;
-    along = s;
-    yaw = best.yaw;
+    const slot = candidates.sort((a,b)=>a.d-b.d).find(({e,k}) =>
+      clear(e,k) && (!physics || physics.clear(eye(e,k),'car',e.yaw)));
+    if (!slot) return null;
+    edge = slot.e;
+    along = slot.k;
+    yaw = edge.yaw;
+    impact = null;
+    recovery = locked = 0;
     speed = signal = signalTime = 0;
     history.length = 0;
     return state();
@@ -130,7 +145,14 @@ export function driver(cfg, ground) {
     return {limit, target};
   }
 
-  function move(metres) {
+  function move(metres, heading) {
+    const turn = angle(heading - yaw);
+    const arc = Math.max(1e-8,Math.abs(metres));
+    if (physics && Math.abs(metres)<=1e-7) {
+      const pt = eye(edge,along);
+      if (!physics.sweep(pt,pt,'car',yaw,heading)) yaw=heading;
+      return;
+    }
     const back = metres < 0;
     let left = Math.abs(metres);
     while (left > 1e-7) {
@@ -144,13 +166,32 @@ export function driver(cfg, ground) {
       // Test intermediate locations even on a long browser frame.
       const step = Math.min(left, .4, back ? along : edge.len - along);
       const at = along + (back ? -step : step);
-      if (!clear(edge, at)) { speed = 0; return; }
+      if (physics) {
+        const next = yaw + turn*step/arc;
+        const a = eye(edge,along), b = eye(edge,at);
+        const hit = physics.sweep(a,b,'car',yaw,next);
+        if (hit) {
+          // Stay on the safe side of a grazing or rotating collision.
+          const fraction = clamp(hit.toi - .025/step,0,1);
+          if (fraction && physics.clear(eye(edge,along+(at-along)*fraction),'car',yaw+(next-yaw)*fraction)) {
+            along += (at-along)*fraction;
+            yaw = angle(yaw+(next-yaw)*fraction);
+          }
+          contact(hit);
+          return;
+        }
+        if (!clear(edge,at)) { contact({kind:'road edge',toi:0}); return; }
+        yaw = angle(next);
+      } else if (!clear(edge, at)) { speed = 0; return; }
       along = at;
       left -= step;
     }
   }
   function step(dt, throttle = 0, steer = 0, brake = false) {
     if (!edge) return null;
+    impact = null;
+    if (locked && Math.sign(throttle)!==locked) locked=0;
+    if (locked) throttle=0;
     dt = clamp(dt, 0, .25);
     throttle = clamp(throttle, -1, 1);
     if (Math.abs(steer) > .2) {
@@ -162,15 +203,20 @@ export function driver(cfg, ground) {
       dt -= h;
       signalTime -= h;
       const plan = speed >= 0 ? ahead() : { target: edge.yaw, limit: edge.limit };
-      if (brake) speed = towards(speed, 0, 11 * h);
+      if (recovery>0) {
+        recovery -= h;
+        speed = towards(speed,0,(brake ? 11 : 3.1)*h);
+      } else if (brake) speed = towards(speed, 0, 11 * h);
       else if (!throttle) speed = towards(speed, 0, (1.1 + Math.abs(speed) * .075) * h);
       else {
         const slowing = throttle * speed < 0 || speed > plan.limit;
         const accel = slowing ? 8 : throttle > 0 ? 4.8 : 3.2;
         speed = towards(speed, throttle * (throttle < 0 ? 4 : plan.limit), accel * h);
       }
-      move(speed * h);
-      yaw = angle(yaw + angle(plan.target - yaw) * (1 - Math.exp(-8 * h)));
+      const heading = angle(yaw + angle(plan.target - yaw) * (1 - Math.exp(-8 * h)));
+      move(speed * h,heading);
+      if (!physics) yaw = heading;
+      if (impact) break;
     }
     return state();
   }

@@ -1,0 +1,1260 @@
+{
+  "inputs": {
+    "realtime/Creeks.glb": "ae63726146d51f8367a540a6b2b9f01e9cdfe92c4a9922ae858a87177b60f4ab",
+    "realtime/Bentonville.glb": "14e64522bb2a529d241db7781c985a94a5db2d1f24b31328db8edde77979ddf7",
+    "reports/drive.json": "749b3be43a7d7e9ba2961be7b86ffd95047ede170460c4b335256af9cc3591c7",
+    "reports/habitat.bin": "f966faf03431f7f87996cf01aa2741efcdb333a94f08d43aba3305181ad301a9",
+    "sandbox/impact_course.js": "82186757103e19ecfa197dc2cc21614278f6423075866e1447b183f667531b0e",
+    "sandbox/check_impacts.py": "de404561240d34b4b7ebc9491ca68ba83542c04daadb40624d9d5d6f91d4dc24",
+    "sandbox/physics.js": "d7b15ae5c845497fe7a0554b706cdf8e7dfbd50c8ce7070ede23430a4d3cff43",
+    "sandbox/driving.js": "b77c72ffd003fdc5dfe88f57abd3b46db046af288ea954d9a35d1dfe86873e00",
+    "sandbox/ground.js": "3ee0a2039eddd3170897912549c081cb30e18c4f9df0a1e7ae45df9af147f5c1",
+    "sandbox/forest.js": "c9dce2c9bfac7938add33635091e0c49b39de68548de34579dfd96c0629cbc1f",
+    "sandbox/habitat.js": "d3b2e5abf72869e05e83a69eed66432139fa9efcc7032af35dac330bf962eaef",
+    "sandbox/package-lock.json": "1508d7ac2b513a088050684b6e2840d31ed7896d71ee378aea9d8038087b5241"
+  },
+  "fixtures": [
+    {
+      "label": "thin wall",
+      "x": 0,
+      "z": 0,
+      "side": 1,
+      "kind": "building",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.232,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "trunk",
+      "x": 24,
+      "z": 0,
+      "side": 1,
+      "kind": "tree",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.3757,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "pole",
+      "x": 48,
+      "z": 0,
+      "side": 1,
+      "kind": "pole",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.253,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "fence",
+      "x": 72,
+      "z": 0,
+      "side": 1,
+      "kind": "fence",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.241,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "parked car",
+      "x": 96,
+      "z": 0,
+      "side": 1,
+      "kind": "car",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 3.127,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "bridge pier",
+      "x": 120,
+      "z": 0,
+      "side": 1,
+      "kind": "bridge",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.727,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "rock",
+      "x": 216,
+      "z": 0,
+      "side": 1,
+      "kind": "rock",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 3.3935,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "hill",
+      "x": 144,
+      "z": 0,
+      "side": 1,
+      "kind": "terrain",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 1.5791,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "mountain",
+      "x": 168,
+      "z": 0,
+      "side": 1,
+      "kind": "terrain",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.1541,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "cliff",
+      "x": 192,
+      "z": 0,
+      "side": 1,
+      "kind": "terrain",
+      "peak_mps": 55,
+      "impact_mps": 55,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.225,
+      "frames_to_hit": 132,
+      "reverse_distance_m": 8.7415
+    }
+  ],
+  "casts": [
+    {
+      "kind": "building",
+      "mode": "car",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.2994,
+      "center_m": 2.207
+    },
+    {
+      "kind": "building",
+      "mode": "fly",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4685,
+      "center_m": 0.347
+    },
+    {
+      "kind": "building",
+      "mode": "walk",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4721,
+      "center_m": 0.307
+    },
+    {
+      "kind": "building",
+      "mode": "swim",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4721,
+      "center_m": 0.307
+    },
+    {
+      "kind": "building",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.408,
+      "center_m": 2.207
+    },
+    {
+      "kind": "building",
+      "mode": "fly",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4855,
+      "center_m": 0.347
+    },
+    {
+      "kind": "building",
+      "mode": "walk",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4872,
+      "center_m": 0.307
+    },
+    {
+      "kind": "building",
+      "mode": "swim",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4872,
+      "center_m": 0.307
+    },
+    {
+      "kind": "building",
+      "mode": "car",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.2994,
+      "center_m": 2.207
+    },
+    {
+      "kind": "building",
+      "mode": "fly",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4685,
+      "center_m": 0.347
+    },
+    {
+      "kind": "building",
+      "mode": "walk",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4721,
+      "center_m": 0.307
+    },
+    {
+      "kind": "building",
+      "mode": "swim",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4721,
+      "center_m": 0.307
+    },
+    {
+      "kind": "building",
+      "mode": "car",
+      "from": -12,
+      "to": 12,
+      "toi": 0.408,
+      "center_m": 2.207
+    },
+    {
+      "kind": "building",
+      "mode": "fly",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4855,
+      "center_m": 0.347
+    },
+    {
+      "kind": "building",
+      "mode": "walk",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4872,
+      "center_m": 0.307
+    },
+    {
+      "kind": "building",
+      "mode": "swim",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4872,
+      "center_m": 0.307
+    },
+    {
+      "kind": "tree",
+      "mode": "car",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.2863,
+      "center_m": 2.3507
+    },
+    {
+      "kind": "tree",
+      "mode": "fly",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4557,
+      "center_m": 0.4877
+    },
+    {
+      "kind": "tree",
+      "mode": "walk",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4591,
+      "center_m": 0.4502
+    },
+    {
+      "kind": "tree",
+      "mode": "swim",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4593,
+      "center_m": 0.4477
+    },
+    {
+      "kind": "tree",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4021,
+      "center_m": 2.3507
+    },
+    {
+      "kind": "tree",
+      "mode": "fly",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4797,
+      "center_m": 0.4877
+    },
+    {
+      "kind": "tree",
+      "mode": "walk",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4812,
+      "center_m": 0.4502
+    },
+    {
+      "kind": "tree",
+      "mode": "swim",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4813,
+      "center_m": 0.4477
+    },
+    {
+      "kind": "tree",
+      "mode": "car",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.2863,
+      "center_m": 2.3507
+    },
+    {
+      "kind": "tree",
+      "mode": "fly",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4557,
+      "center_m": 0.4877
+    },
+    {
+      "kind": "tree",
+      "mode": "walk",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4591,
+      "center_m": 0.4502
+    },
+    {
+      "kind": "tree",
+      "mode": "swim",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4593,
+      "center_m": 0.4477
+    },
+    {
+      "kind": "tree",
+      "mode": "car",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4021,
+      "center_m": 2.3507
+    },
+    {
+      "kind": "tree",
+      "mode": "fly",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4797,
+      "center_m": 0.4877
+    },
+    {
+      "kind": "tree",
+      "mode": "walk",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4812,
+      "center_m": 0.4502
+    },
+    {
+      "kind": "tree",
+      "mode": "swim",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4813,
+      "center_m": 0.4477
+    },
+    {
+      "kind": "pole",
+      "mode": "car",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.2975,
+      "center_m": 2.228
+    },
+    {
+      "kind": "pole",
+      "mode": "fly",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4665,
+      "center_m": 0.368
+    },
+    {
+      "kind": "pole",
+      "mode": "walk",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4702,
+      "center_m": 0.328
+    },
+    {
+      "kind": "pole",
+      "mode": "swim",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4702,
+      "center_m": 0.328
+    },
+    {
+      "kind": "pole",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4072,
+      "center_m": 2.228
+    },
+    {
+      "kind": "pole",
+      "mode": "fly",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4847,
+      "center_m": 0.368
+    },
+    {
+      "kind": "pole",
+      "mode": "walk",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4863,
+      "center_m": 0.328
+    },
+    {
+      "kind": "pole",
+      "mode": "swim",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4863,
+      "center_m": 0.328
+    },
+    {
+      "kind": "pole",
+      "mode": "car",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.2975,
+      "center_m": 2.228
+    },
+    {
+      "kind": "pole",
+      "mode": "fly",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4665,
+      "center_m": 0.368
+    },
+    {
+      "kind": "pole",
+      "mode": "walk",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4702,
+      "center_m": 0.328
+    },
+    {
+      "kind": "pole",
+      "mode": "swim",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4702,
+      "center_m": 0.328
+    },
+    {
+      "kind": "pole",
+      "mode": "car",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4072,
+      "center_m": 2.228
+    },
+    {
+      "kind": "pole",
+      "mode": "fly",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4847,
+      "center_m": 0.368
+    },
+    {
+      "kind": "pole",
+      "mode": "walk",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4863,
+      "center_m": 0.328
+    },
+    {
+      "kind": "pole",
+      "mode": "swim",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4863,
+      "center_m": 0.328
+    },
+    {
+      "kind": "fence",
+      "mode": "car",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.2985,
+      "center_m": 2.216
+    },
+    {
+      "kind": "fence",
+      "mode": "fly",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4676,
+      "center_m": 0.356
+    },
+    {
+      "kind": "fence",
+      "mode": "walk",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4713,
+      "center_m": 0.316
+    },
+    {
+      "kind": "fence",
+      "mode": "swim",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4713,
+      "center_m": 0.316
+    },
+    {
+      "kind": "fence",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4077,
+      "center_m": 2.216
+    },
+    {
+      "kind": "fence",
+      "mode": "fly",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4852,
+      "center_m": 0.356
+    },
+    {
+      "kind": "fence",
+      "mode": "walk",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4868,
+      "center_m": 0.316
+    },
+    {
+      "kind": "fence",
+      "mode": "swim",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4868,
+      "center_m": 0.316
+    },
+    {
+      "kind": "fence",
+      "mode": "car",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.2985,
+      "center_m": 2.216
+    },
+    {
+      "kind": "fence",
+      "mode": "fly",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4676,
+      "center_m": 0.356
+    },
+    {
+      "kind": "fence",
+      "mode": "walk",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4713,
+      "center_m": 0.316
+    },
+    {
+      "kind": "fence",
+      "mode": "swim",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4713,
+      "center_m": 0.316
+    },
+    {
+      "kind": "fence",
+      "mode": "car",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4077,
+      "center_m": 2.216
+    },
+    {
+      "kind": "fence",
+      "mode": "fly",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4852,
+      "center_m": 0.356
+    },
+    {
+      "kind": "fence",
+      "mode": "walk",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4868,
+      "center_m": 0.316
+    },
+    {
+      "kind": "fence",
+      "mode": "swim",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4868,
+      "center_m": 0.316
+    },
+    {
+      "kind": "car",
+      "mode": "car",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.218,
+      "center_m": 3.102
+    },
+    {
+      "kind": "car",
+      "mode": "fly",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.3871,
+      "center_m": 1.242
+    },
+    {
+      "kind": "car",
+      "mode": "walk",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.3907,
+      "center_m": 1.202
+    },
+    {
+      "kind": "car",
+      "mode": "swim",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.3907,
+      "center_m": 1.202
+    },
+    {
+      "kind": "car",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.3707,
+      "center_m": 3.102
+    },
+    {
+      "kind": "car",
+      "mode": "fly",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4482,
+      "center_m": 1.242
+    },
+    {
+      "kind": "car",
+      "mode": "walk",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4499,
+      "center_m": 1.202
+    },
+    {
+      "kind": "car",
+      "mode": "swim",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4499,
+      "center_m": 1.202
+    },
+    {
+      "kind": "car",
+      "mode": "car",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.218,
+      "center_m": 3.102
+    },
+    {
+      "kind": "car",
+      "mode": "fly",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.3871,
+      "center_m": 1.242
+    },
+    {
+      "kind": "car",
+      "mode": "walk",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.3907,
+      "center_m": 1.202
+    },
+    {
+      "kind": "car",
+      "mode": "swim",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.3907,
+      "center_m": 1.202
+    },
+    {
+      "kind": "car",
+      "mode": "car",
+      "from": -12,
+      "to": 12,
+      "toi": 0.3707,
+      "center_m": 3.102
+    },
+    {
+      "kind": "car",
+      "mode": "fly",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4483,
+      "center_m": 1.242
+    },
+    {
+      "kind": "car",
+      "mode": "walk",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4499,
+      "center_m": 1.202
+    },
+    {
+      "kind": "car",
+      "mode": "swim",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4499,
+      "center_m": 1.202
+    },
+    {
+      "kind": "bridge",
+      "mode": "car",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.2544,
+      "center_m": 2.702
+    },
+    {
+      "kind": "bridge",
+      "mode": "fly",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4235,
+      "center_m": 0.842
+    },
+    {
+      "kind": "bridge",
+      "mode": "walk",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4271,
+      "center_m": 0.802
+    },
+    {
+      "kind": "bridge",
+      "mode": "swim",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.4271,
+      "center_m": 0.802
+    },
+    {
+      "kind": "bridge",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.3874,
+      "center_m": 2.702
+    },
+    {
+      "kind": "bridge",
+      "mode": "fly",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4649,
+      "center_m": 0.842
+    },
+    {
+      "kind": "bridge",
+      "mode": "walk",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4666,
+      "center_m": 0.802
+    },
+    {
+      "kind": "bridge",
+      "mode": "swim",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4666,
+      "center_m": 0.802
+    },
+    {
+      "kind": "bridge",
+      "mode": "car",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.2544,
+      "center_m": 2.702
+    },
+    {
+      "kind": "bridge",
+      "mode": "fly",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4235,
+      "center_m": 0.842
+    },
+    {
+      "kind": "bridge",
+      "mode": "walk",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4271,
+      "center_m": 0.802
+    },
+    {
+      "kind": "bridge",
+      "mode": "swim",
+      "from": -5.5,
+      "to": 5.5,
+      "toi": 0.4271,
+      "center_m": 0.802
+    },
+    {
+      "kind": "bridge",
+      "mode": "car",
+      "from": -12,
+      "to": 12,
+      "toi": 0.3874,
+      "center_m": 2.702
+    },
+    {
+      "kind": "bridge",
+      "mode": "fly",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4649,
+      "center_m": 0.842
+    },
+    {
+      "kind": "bridge",
+      "mode": "walk",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4666,
+      "center_m": 0.802
+    },
+    {
+      "kind": "bridge",
+      "mode": "swim",
+      "from": -12,
+      "to": 12,
+      "toi": 0.4666,
+      "center_m": 0.802
+    },
+    {
+      "kind": "building",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.408,
+      "center_m": 2.207
+    },
+    {
+      "kind": "edge",
+      "mode": "fly",
+      "from": 12,
+      "to": -12,
+      "toi": 0.487,
+      "center_m": 0.3126
+    },
+    {
+      "kind": "edge",
+      "mode": "walk",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4874,
+      "center_m": 0.302
+    },
+    {
+      "kind": "edge",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.4088,
+      "center_m": 2.1892
+    },
+    {
+      "kind": "bridge",
+      "mode": "swim",
+      "from": 5.5,
+      "to": -5.5,
+      "toi": 0.3816,
+      "center_m": 1.302
+    },
+    {
+      "kind": "rock",
+      "mode": "car",
+      "from": 12,
+      "to": -12,
+      "toi": 0.3596,
+      "center_m": 3.3685
+    },
+    {
+      "kind": "edge",
+      "mode": "fly",
+      "from": 5,
+      "to": -5,
+      "toi": 0.4658,
+      "center_m": 0.342
+    },
+    {
+      "kind": "edge",
+      "mode": "car",
+      "from": 5,
+      "to": -5,
+      "toi": 0.2798,
+      "center_m": 2.202
+    },
+    {
+      "kind": "edge",
+      "mode": "walk",
+      "from": 5,
+      "to": -5,
+      "toi": 0.4698,
+      "center_m": 0.302
+    }
+  ],
+  "city": [
+    {
+      "label": "City tree",
+      "x": -3562.47,
+      "z": 3847.5,
+      "side": 1,
+      "kind": "tree",
+      "peak_mps": 30,
+      "impact_mps": 30,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.7358,
+      "frames_to_hit": 84,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "City wall",
+      "x": 4427.12,
+      "z": -2289.48,
+      "side": -1,
+      "kind": "building",
+      "peak_mps": 30,
+      "impact_mps": 30,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 9.1379,
+      "frames_to_hit": 81,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "City lamp",
+      "x": 548.94,
+      "z": -321.63,
+      "side": -1,
+      "kind": "pole",
+      "peak_mps": 30,
+      "impact_mps": 30,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 2.3411,
+      "frames_to_hit": 84,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "City white vehicle",
+      "x": 1141.7,
+      "z": 1943,
+      "side": -1,
+      "kind": "car",
+      "peak_mps": 30,
+      "impact_mps": 30,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 4.4364,
+      "frames_to_hit": 84,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "City parked vehicle",
+      "x": 1144.4,
+      "z": 1943,
+      "side": -1,
+      "kind": "car",
+      "peak_mps": 30,
+      "impact_mps": 30,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 4.4364,
+      "frames_to_hit": 84,
+      "reverse_distance_m": 8.7415
+    },
+    {
+      "label": "City hill",
+      "x": -2552,
+      "z": -3064,
+      "side": -1,
+      "kind": "terrain",
+      "peak_mps": 30,
+      "impact_mps": 30,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 1.8266,
+      "frames_to_hit": 84,
+      "reverse_distance_m": 8.7415,
+      "rise_per_metre": 0.5636
+    },
+    {
+      "label": "City hill ascending",
+      "x": -312,
+      "z": -6936,
+      "side": 1,
+      "kind": "terrain",
+      "peak_mps": 30,
+      "impact_mps": 30,
+      "outgoing_mps": -1.65,
+      "closest_center_m": 0.621,
+      "frames_to_hit": 84,
+      "reverse_distance_m": 8.7415,
+      "rise_per_metre": 0.6208
+    }
+  ],
+  "extra": [
+    {
+      "label": "pivot",
+      "from_rad": 0,
+      "to_rad": -1.5708,
+      "toi": 0.1778
+    },
+    {
+      "label": "pivot",
+      "from_rad": -1.5708,
+      "to_rad": 0,
+      "toi": 0.1778
+    },
+    {
+      "label": "bridge overpass",
+      "drive_clear": true,
+      "flight_toi": 0.2401
+    },
+    {
+      "label": "350 m vertical sweep",
+      "toi": 0.5705
+    },
+    {
+      "label": "submerged terrain",
+      "swim_clear": true,
+      "flight_blocked": true
+    },
+    {
+      "label": "embedded and tangent",
+      "mode": "car",
+      "blocked": true
+    },
+    {
+      "label": "embedded and tangent",
+      "mode": "walk",
+      "blocked": true
+    },
+    {
+      "label": "embedded and tangent",
+      "mode": "fly",
+      "blocked": true
+    },
+    {
+      "label": "embedded and tangent",
+      "mode": "swim",
+      "blocked": true
+    },
+    {
+      "label": "map edge",
+      "x": -1704,
+      "z": -7832,
+      "side": -1,
+      "mode": "walk",
+      "toi": 0.4698
+    },
+    {
+      "label": "map edge",
+      "x": -1704,
+      "z": -7832,
+      "side": -1,
+      "mode": "fly",
+      "toi": 0.4658
+    },
+    {
+      "label": "map edge",
+      "x": -1704,
+      "z": -7832,
+      "side": -1,
+      "mode": "car",
+      "toi": 0.2795
+    },
+    {
+      "label": "map edge",
+      "x": -712,
+      "z": -6616,
+      "side": 1,
+      "mode": "walk",
+      "toi": 0.4698
+    },
+    {
+      "label": "map edge",
+      "x": -712,
+      "z": -6616,
+      "side": 1,
+      "mode": "fly",
+      "toi": 0.4658
+    },
+    {
+      "label": "map edge",
+      "x": -712,
+      "z": -6616,
+      "side": 1,
+      "mode": "car",
+      "toi": 0.2787
+    },
+    {
+      "label": "map edge",
+      "x": -7880,
+      "z": -1144,
+      "side": -1,
+      "mode": "walk",
+      "toi": 0.4698
+    },
+    {
+      "label": "map edge",
+      "x": -7880,
+      "z": -1144,
+      "side": -1,
+      "mode": "fly",
+      "toi": 0.4658
+    },
+    {
+      "label": "map edge",
+      "x": -7880,
+      "z": -1144,
+      "side": -1,
+      "mode": "car",
+      "toi": 0.2791
+    },
+    {
+      "label": "map edge",
+      "x": -6952,
+      "z": -2104,
+      "side": 1,
+      "mode": "walk",
+      "toi": 0.4698
+    },
+    {
+      "label": "map edge",
+      "x": -6952,
+      "z": -2104,
+      "side": 1,
+      "mode": "fly",
+      "toi": 0.4658
+    },
+    {
+      "label": "map edge",
+      "x": -6952,
+      "z": -2104,
+      "side": 1,
+      "mode": "car",
+      "toi": 0.2788
+    }
+  ],
+  "index": {
+    "engine": "Rapier 0.21.0",
+    "tiles": 111361,
+    "trees": 115000,
+    "rockShapes": 7990,
+    "triangles": {
+      "terrain": 217872,
+      "edge": 9768,
+      "building": 1639224,
+      "pole": 201764,
+      "pavement": 1697106,
+      "car": 106336,
+      "structure": 388810,
+      "fence": 9864,
+      "tree": 128680,
+      "bridge": 3876
+    },
+    "resident": 16,
+    "source": {
+      "city": 230400,
+      "west": 2160,
+      "cut": 14688,
+      "staticCount": 4393532,
+      "terrain": 217872
+    }
+  },
+  "interstate": {
+    "frames": 3000,
+    "metres_moved": 2365.0826,
+    "peak_mps": 30
+  }
+}

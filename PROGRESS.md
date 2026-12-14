@@ -200,3 +200,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Stream nearby Rapier geometry for city and interior sweeps, integrate a first-person swimmer, and add an aquatic layer to the master, real-time models and viewer. Preserve the original rendering and geometry checks.
 
 **Next** · Verify closed creek geometry, pool movement and collision behavior, then repeat the benchmark, rebuild packages and verify a clean remote clone.
+
+### 25 · Collision and aquatic geometry
+
+**Completed** · Verified 177 basin volumes and 91 new creek volumes. Opened the five-library master in Blender, reimported the aquatic GLBs and checked geometry and animation. Added the Rapier runtime with 32 m collision tiles, traffic and ground checks, a swept car chassis and collision response. The [browser impact tests](docs/impacts.md) passed seven city and ten fixture approaches, 105 swept paths, 21 additional controls and 100 simulated seconds on I-49. The collision test loaded all 115,000 tree proxies and 7,990 rock shapes in the city with creeks.
+
+**In progress** · Integrate water controls, moving animals, pool and land transitions with the camera, finish the gallery and check the portable build.
+
+**Next** · Compare the new timing run with the recorded pass 2 HTML. Verify the final captures and archives, push main and open an independent GitHub checkout.

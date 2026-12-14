@@ -282,3 +282,6 @@ export function detailForest(root, T) {
     return true;
   };
 }
+
+// Collider envelopes are computed from these same generated LOD vertices.
+export { prototype as treePrototype };

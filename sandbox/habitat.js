@@ -339,3 +339,6 @@ export function habitat(cfg, ground, scene) {
     return shadows;
   };
 }
+
+// Reuse the original survey anchors, stone geometry and scale variation in physics.
+export { model as habitatModel, jitter as habitatJitter };

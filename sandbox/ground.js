@@ -42,6 +42,7 @@ export function buildGround(scene) {
   }
   ground.blocked = (x, z) => solid(x, z) || (wet(x, z) && dry(x, z) === null);
   ground.terrain = base;
+  ground.dry = dry;
   return ground;
 }
 
