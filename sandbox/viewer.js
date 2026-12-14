@@ -1,0 +1,567 @@
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { buildGround } from './ground.js';
+
+const $ = (id) => document.getElementById(id);
+const cfg = window.explorer,
+  canvas = $('world');
+$('credits').textContent = cfg.credit;
+const places = cfg.sites.filter((s) => s.view === 'aerial');
+const eye = new Map(cfg.sites.filter((s) => s.id.endsWith('_eye')).map((s) => [s.ref, s]));
+for (const p of places) $('place').add(new Option(p.name, p.id));
+const scene = new T.Scene(),
+  camera = new T.PerspectiveCamera(60, 1, 0.16, 16000);
+const pos = camera.position,
+  clamp = T.MathUtils.clamp;
+let renderer,
+  ground,
+  ready = false,
+  walking = false,
+  dirty = true,
+  place = places[0],
+  yaw = 0,
+  pitch = 0,
+  last = 0;
+let shiftX = 0,
+  shiftY = 0,
+  look = null,
+  stick = null,
+  msgTimer;
+let keys = new Set(),
+  touchFlight = 0;
+const eyeLevel = 1.68;
+const mobile = matchMedia('(pointer:coarse)').matches;
+const sun = new T.DirectionalLight(0xfff5e8, 2.3);
+const tiles = [],
+  treeCells = [];
+const hud = (t) => {
+  $('msg').textContent = t;
+  $('msg').hidden = false;
+  clearTimeout(msgTimer);
+  msgTimer = setTimeout(() => ($('msg').hidden = true), 2400);
+};
+function fail(line, err) {
+  ready = false;
+  $('load').hidden = false;
+  $('loadingTitle').textContent = 'Unable to open the city';
+  $('status').textContent = line;
+  $('progress').hidden = true;
+  console.error(line, err);
+}
+function resize() {
+  if (!renderer) return;
+  renderer.setPixelRatio(
+    Math.min(devicePixelRatio, 1.5, Math.sqrt(2350000 / (innerWidth * innerHeight))),
+  );
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = camera.aspect < 1 ? 74 : 58;
+  camera.updateProjectionMatrix();
+  dirty = true;
+}
+function configure() {
+  renderer = new T.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance' });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.setClearColor(0xc4d7db);
+  scene.fog = new T.FogExp2(0xcbdadb, 0.00046);
+  const sky = new T.Mesh(
+    new T.SphereGeometry(12000, 32, 18),
+    new T.ShaderMaterial({
+      side: T.BackSide,
+      depthWrite: false,
+      vertexShader:
+        'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);}',
+      fragmentShader:
+        'varying vec3 d; void main(){float y=pow(clamp(normalize(d).y*1.85,0.,1.),.68);gl_FragColor=vec4(mix(vec3(.80,.86,.87),vec3(.35,.64,.88),y),1.);}',
+    }),
+  );
+  sky.renderOrder = -1;
+  sky.frustumCulled = false;
+  scene.add(sky, new T.HemisphereLight(0xfffeff, 0xd5d5cf, 1.44), sun, sun.target);
+  sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, {
+    left: -335,
+    right: 335,
+    top: 335,
+    bottom: -335,
+    near: 12,
+    far: 2400,
+  });
+  sun.shadow.bias = -0.00014;
+  sun.shadow.normalBias = 0.18;
+  sun.shadow.camera.updateProjectionMatrix();
+  resize();
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    fail('Graphics memory ran out. Close other 3D views and reload this page.', 'WebGL context lost');
+  });
+}
+async function readCity() {
+  const bytes = new Uint8Array(cfg.size);
+  let received = 0;
+  const parts = Array.from({ length: cfg.parts }, (_, idx) => idx);
+  async function worker() {
+    while (parts.length) {
+      const i = parts.shift();
+      let data;
+      if (cfg.blobs) {
+        const raw = atob(cfg.blobs[i]);
+        data = new Uint8Array(raw.length);
+        for (let j = 0; j < raw.length; j++) data[j] = raw.charCodeAt(j);
+        cfg.blobs[i] = null;
+      } else {
+        const res = await fetch('city-' + i + '.bin');
+        if (!res.ok) throw Error(res.status);
+        data = new Uint8Array(await res.arrayBuffer());
+      }
+      bytes.set(data, i * 6291456);
+      received += data.length;
+      $('progress').value = 5 + (69 * received) / cfg.size;
+      $('status').textContent =
+        'Loading city · ' + (received / 1e6).toFixed(1) + ' of ' + (cfg.size / 1e6).toFixed(1) + ' MB';
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  if (received !== cfg.size) throw Error('Wrong scene size');
+  $('status').textContent = 'Reading buildings and aerial imagery…';
+  return new GLTFLoader().parseAsync(bytes.buffer, '');
+}
+// Regroup the four large instance sets into cells for frustum culling.
+function batchTrees(root) {
+  const sources = [];
+  root.traverse((obj) => {
+    if (obj.isInstancedMesh) sources.push(obj);
+  });
+  const matrix = new T.Matrix4();
+  for (const src of sources) {
+    const groups = new Map();
+    for (let i = 0; i < src.count; i++) {
+      const a = src.instanceMatrix.array;
+      const x = Math.floor(a[i * 16 + 12] / 384),
+        z = Math.floor(a[i * 16 + 14] / 384);
+      const k = x * 1000 + z;
+      if (!groups.has(k)) groups.set(k, { x: x * 384 + 192, z: z * 384 + 192, ids: [] });
+      groups.get(k).ids.push(i);
+    }
+    for (const { x, z, ids } of groups.values()) {
+      const group = new T.InstancedMesh(src.geometry, src.material, ids.length);
+      ids.forEach((id, i) => {
+        src.getMatrixAt(id, matrix);
+        group.setMatrixAt(i, matrix);
+      });
+      group.castShadow = true;
+      group.receiveShadow = true;
+      group.boundingSphere = new T.Sphere(new T.Vector3(x, 25, z), 320);
+      treeCells.push({ group, x, z });
+      src.parent.add(group);
+    }
+    src.removeFromParent();
+    src.dispose();
+  }
+}
+function mount(root) {
+  ground = buildGround(root);
+  const materials = new Set();
+  root.traverse((obj) => {
+    if (!obj.isMesh) return;
+    obj.castShadow = !obj.name.startsWith('Terrain');
+    obj.receiveShadow = true;
+    obj.material.shadowSide = T.FrontSide;
+    const m = obj.material;
+    if (materials.has(m)) return;
+    materials.add(m);
+    if (m.map) m.map.anisotropy = 4;
+    const match = /^Ortho (\d+) E (\d+) N$/.exec(m.name);
+    if (match) {
+      const [, e, n] = match;
+      tiles.push({ id: e + '_' + n, x: +e - 391000 + 512, z: 4025000 - n - 512, mat: m, lo: m.map });
+    }
+  });
+  batchTrees(root);
+  scene.add(root);
+}
+let loading = 0;
+function detail() {
+  const desktopMax = mobile ? 2 : 4;
+  const closest = tiles
+    .map((t) => ({ t, d: Math.hypot(pos.x - t.x, pos.z - t.z) }))
+    .filter(({ t, d }) => d < 1090 && (!cfg.tiles || cfg.tiles[t.id]))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, desktopMax);
+  const picked = new Set(closest.map(({ t }) => t));
+  for (const tile of tiles) {
+    tile.keep = picked.has(tile);
+    if (!tile.keep && tile.hi) {
+      tile.mat.map = tile.lo;
+      tile.hi.dispose();
+      tile.hi = null;
+      dirty = true;
+    }
+  }
+  for (const { t } of closest) {
+    if (loading >= 2 || t.hi || t.busy || t.failed) continue;
+    loading++;
+    t.busy = true;
+    const url = cfg.tiles ? 'data:image/jpeg;base64,' + cfg.tiles[t.id] : 'tiles/' + t.id + '.jpg';
+    new T.TextureLoader().load(
+      url,
+      (texture) => {
+        loading--;
+        t.busy = false;
+        if (t.keep) {
+          texture.flipY = false;
+          texture.colorSpace = T.SRGBColorSpace;
+          texture.anisotropy = 8;
+          t.mat.map = t.hi = texture;
+          dirty = true;
+        } else texture.dispose();
+        detail();
+      },
+      undefined,
+      () => {
+        loading--;
+        t.busy = false;
+        t.failed = true;
+        detail();
+      },
+    );
+  }
+}
+const free = (x, z) =>
+  ground(x, z) !== null &&
+  !ground.blocked(x, z) &&
+  !ground.blocked(x - 0.34, z) &&
+  !ground.blocked(x + 0.34, z) &&
+  !ground.blocked(x, z - 0.34) &&
+  !ground.blocked(x, z + 0.34);
+function openSite(x, z) {
+  if (free(x, z)) return [x, z];
+  for (let r = 1; r <= 220; r += 1)
+    for (let i = 0; i < 48; i++) {
+      const angle = (i * Math.PI) / 24;
+      const px = x + r * Math.cos(angle),
+        pz = z + r * Math.sin(angle);
+      if (free(px, pz)) return [px, pz];
+    }
+  return null;
+}
+const point = ([x, n, y]) => new T.Vector3(x, y, -n);
+function face(target) {
+  const v = target.clone().sub(pos);
+  yaw = Math.atan2(v.x, -v.z);
+  pitch = Math.atan2(v.y, Math.hypot(v.x, v.z));
+}
+function setMode(walk) {
+  walking = walk;
+  touchFlight = 0;
+  for (const key of ['walk', 'fly']) {
+    const active = walking === (key === 'walk');
+    $(key).classList.toggle('active', active);
+    $(key).setAttribute('aria-pressed', String(active));
+  }
+  $('rise').hidden = walking;
+  $('vertical').hidden = walking;
+  dirty = true;
+  detail();
+}
+// For sites lacking a measured eye-level camera, approach along the
+// existing aerial sightline and stop outside the projected roof edges.
+function walkStart(site) {
+  const p = eye.get(site.id) || site;
+  const start = point(p.position),
+    goal = point(p.target);
+  let landing = null;
+  if (eye.has(site.id)) {
+    landing = openSite(start.x, start.z);
+  } else {
+    const dir = start.clone().sub(goal);
+    dir.y = 0;
+    dir.normalize();
+    let clear = 0;
+    for (let d = 13; d <= 210; d++) {
+      const x = goal.x + d * dir.x,
+        z = goal.z + d * dir.z;
+      clear = free(x, z) ? clear + 1 : 0;
+      if (clear >= 6) {
+        landing = [x, z];
+        break;
+      }
+    }
+  }
+  if (!landing) landing = openSite(start.x, start.z);
+  if (!landing) return false;
+  pos.set(landing[0], ground(...landing) + eyeLevel, landing[1]);
+  face(goal);
+  pitch = clamp(pitch, -0.08, 0.08);
+  return true;
+}
+function jump() {
+  if (!ready) return;
+  clearMotion();
+  place = places.find((p) => p.id === $('place').value) || places[0];
+  $('destination').textContent = place.name;
+  if (walking && !walkStart(place)) {
+    setMode(false);
+    hud('No nearby walking surface');
+  }
+  if (!walking) {
+    pos.copy(point(place.position));
+    face(point(place.target));
+  }
+  dirty = true;
+  detail();
+}
+function changeMode(walk) {
+  if (!ready || walking === walk) return;
+  if (walk) {
+    if (pos.distanceTo(point(place.position)) < 5 && walkStart(place)) {
+      setMode(true);
+      return;
+    }
+    const site = openSite(pos.x, pos.z);
+    if (!site) {
+      hud('Move closer to open ground');
+      return;
+    }
+    pos.set(site[0], ground(...site) + eyeLevel, site[1]);
+    pitch = 0;
+  } else {
+    pos.y += 92;
+    pitch = -0.5;
+  }
+  setMode(walk);
+}
+function clearMotion() {
+  keys.clear();
+  shiftX = shiftY = touchFlight = 0;
+  stick = look = null;
+  $('lever').style.transform = '';
+}
+function controls() {
+  $('walk').onclick = () => changeMode(true);
+  $('fly').onclick = () => changeMode(false);
+  $('reset').onclick = jump;
+  $('place').onchange = () => {
+    $('place').blur();
+    jump();
+  };
+  $('help').onclick = () => {
+    clearMotion();
+    $('info').showModal();
+  };
+  $('close').onclick = () => $('info').close();
+  $('full').hidden = !document.fullscreenEnabled;
+  $('full').onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      hud('Fullscreen is unavailable in this browser');
+    }
+  };
+  addEventListener('resize', resize);
+  addEventListener('blur', clearMotion);
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.altKey || e.ctrlKey || $('info').open || e.target === $('place')) return;
+    if (e.key === '?') $('help').click();
+    if (!ready) return;
+    const k = e.key.toLowerCase();
+    if (k === 'r') jump();
+    if (k === 'f') changeMode(false);
+    if (k === 'g') changeMode(true);
+    if (
+      [
+        'w',
+        's',
+        'a',
+        'd',
+        'e',
+        'q',
+        'shift',
+        'arrowup',
+        'arrowdown',
+        'arrowleft',
+        'arrowright',
+      ].includes(k)
+    ) {
+      keys.add(k);
+      e.preventDefault();
+    }
+  });
+  addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+  canvas.onpointerdown = (e) => {
+    if (!ready || look) return;
+    canvas.setPointerCapture(e.pointerId);
+    look = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  };
+  canvas.onpointermove = (e) => {
+    if (e.pointerId !== look?.id) return;
+    yaw += (e.clientX - look.x) * 0.004;
+    pitch -= (e.clientY - look.y) * 0.004;
+    look.x = e.clientX;
+    look.y = e.clientY;
+    dirty = true;
+  };
+  canvas.onlostpointercapture = (e) => {
+    if (look?.id === e.pointerId) look = null;
+  };
+  canvas.onwheel = (e) => {
+    e.preventDefault();
+    if (!ready || walking) return;
+    const floor = ground(pos.x, pos.z);
+    pos.y =
+      floor +
+      clamp(
+        (pos.y - floor) * Math.exp(-clamp(e.deltaY * (e.deltaMode === 1 ? 0.045 : 0.0019), -0.45, 0.45)),
+        3,
+        3400,
+      );
+    dirty = true;
+  };
+  function steer(e) {
+    const box = $('joy').getBoundingClientRect();
+    let x = e.clientX - box.left - box.width / 2,
+      y = e.clientY - box.top - box.height / 2;
+    const cap = box.width * 0.32,
+      f = Math.max(cap, Math.hypot(x, y));
+    shiftX = x / f;
+    shiftY = -y / f;
+    $('lever').style.transform = 'translate(' + shiftX * cap + 'px,' + -shiftY * cap + 'px)';
+  }
+  $('joy').onpointerdown = (e) => {
+    stick = e.pointerId;
+    $('joy').setPointerCapture(stick);
+    steer(e);
+  };
+  $('joy').onpointermove = (e) => {
+    if (e.pointerId === stick) steer(e);
+  };
+  $('joy').onlostpointercapture = () => {
+    stick = null;
+    shiftX = shiftY = 0;
+    $('lever').style.transform = '';
+  };
+  for (const [id, dir] of [
+    ['up', 1],
+    ['down', -1],
+  ]) {
+    $(id).onpointerdown = (e) => {
+      $(id).setPointerCapture(e.pointerId);
+      touchFlight = dir;
+    };
+    $(id).onlostpointercapture = () => (touchFlight = 0);
+    $(id).onclick = (e) => {
+      if (ready && !walking && e.detail === 0) {
+        const h = ground(pos.x, pos.z);
+        pos.y = h + clamp(pos.y - h + dir * 10, 3, 3400);
+        dirty = true;
+      }
+    };
+  }
+}
+function move(dt) {
+  const pair = (a, b) => Number(keys.has(a)) - Number(keys.has(b));
+  const spin = pair('arrowright', 'arrowleft'),
+    tilt = pair('arrowup', 'arrowdown');
+  if (spin || tilt) {
+    yaw += spin * dt * 1.54;
+    pitch += tilt * dt * 1.3;
+    dirty = true;
+  }
+  const side = pair('d', 'a') + shiftX,
+    forward = pair('w', 's') + shiftY,
+    vertical = walking ? 0 : pair('e', 'q') + touchFlight;
+  if (!(side || forward || vertical)) return;
+  const terrain = ground(pos.x, pos.z),
+    alt = pos.y - terrain;
+  const speed =
+    (walking ? 3.4 : clamp(alt * 0.66, 15, 550)) * (keys.has('shift') ? (walking ? 2.65 : 3) : 1);
+  const dist = (dt * speed) / Math.max(1, Math.hypot(side, forward));
+  const count = Math.max(1, Math.ceil(dist / (walking ? 0.21 : 8)));
+  const dx = ((Math.sin(yaw) * forward + Math.cos(yaw) * side) * dist) / count;
+  const dz = ((Math.sin(yaw) * side - Math.cos(yaw) * forward) * dist) / count;
+  for (let i = 0; i < count; i++) {
+    if (walking) {
+      if (free(pos.x + dx, pos.z)) pos.x += dx;
+      if (free(pos.x, pos.z + dz)) pos.z += dz;
+    } else if (ground(pos.x + dx, pos.z + dz) !== null) {
+      pos.x += dx;
+      pos.z += dz;
+    }
+  }
+  const h = ground(pos.x, pos.z);
+  pos.y = walking ? h + eyeLevel : clamp(pos.y + dt * speed * vertical, h + 3, h + 3400);
+  dirty = true;
+}
+let lx = Infinity,
+  lz = Infinity,
+  lastTiles = 0;
+function draw(t) {
+  pitch = clamp(pitch, -1.52, 1.5);
+  camera.rotation.set(pitch, -yaw, 0, 'YXZ');
+  let heading = ((Math.round((yaw * 180) / Math.PI) % 360) + 360) % 360;
+  const agl = pos.y - ground(pos.x, pos.z);
+  $('bearing').textContent = String(heading).padStart(3, '0') + '°';
+  $('needle').style.transform = 'rotate(' + -heading + 'deg)';
+  $('agl').textContent = (agl < 10 ? agl.toFixed(1) : Math.round(agl)) + ' m';
+  if (Math.hypot(lx - pos.x, lz - pos.z) > 92) {
+    lx = pos.x;
+    lz = pos.z;
+    const y = ground(lx, lz);
+    sun.target.position.set(lx, y, lz);
+    sun.position.set(lx - 510, y + 826, lz + 530);
+    renderer.shadowMap.needsUpdate = true;
+  }
+  const reach = Math.min(5300, 1550 + agl * 1.7);
+  for (const cell of treeCells)
+    cell.group.visible = (cell.x - pos.x) ** 2 + (cell.z - pos.z) ** 2 < reach ** 2;
+  scene.fog.density = 0.00052 / (1 + agl / 780);
+  if (t - lastTiles > 450) {
+    lastTiles = t;
+    detail();
+  }
+  renderer.render(scene, camera);
+  dirty = false;
+}
+function tick(t) {
+  if (!ready) return;
+  const dt = Math.min(0.08, Math.max(0.001, (t - last) / 1000));
+  last = t;
+  move(dt);
+  if (dirty) draw(t);
+  requestAnimationFrame(tick);
+}
+async function main() {
+  controls();
+  try {
+    configure();
+  } catch (e) {
+    fail('This viewer needs WebGL 2. Enable hardware acceleration in a modern browser and reload.', e);
+    return;
+  }
+  try {
+    const gltf = await readCity();
+    $('progress').value = 86;
+    $('status').textContent = 'Preparing paths and trees…';
+    await new Promise((r) => setTimeout(r, 16));
+    mount(gltf.scene);
+    ready = true;
+    jump();
+    $('progress').value = 95;
+    $('status').textContent = 'Drawing Bentonville City Square…';
+    await new Promise((r) => setTimeout(r, 16));
+    draw(performance.now());
+    $('load').hidden = true;
+    $('place').disabled = false;
+    $('backdrop').style.opacity = 0;
+    if (getComputedStyle($('joy')).display !== 'none')
+      hud('Use the stick to move. Drag the scene to look.');
+    requestAnimationFrame(tick);
+  } catch (e) {
+    fail('Reload this page to try again. ' + e.message, e);
+  }
+}
+main();

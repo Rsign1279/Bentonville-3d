@@ -8,3 +8,4 @@ derived/
 __pycache__/
 *.blend[0-9]*
 packages/
+sandbox/node_modules/

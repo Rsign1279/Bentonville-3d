@@ -8,6 +8,8 @@ This georeferenced reconstruction covers the full 92.72 km² municipal terrain. 
 
 ## Explore the city
 
+[Walk or fly through the 3D sandbox](sandbox/README.md) with a keyboard, mouse or touch controls. The viewer starts at City Square and includes 30 landmark shortcuts. The linked guide describes both a local preview and a portable single-file version.
+
 | File | What to do |
 |---|---|
 | [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Relief.blend`, `tiles/` and `finishes/`. |
@@ -31,7 +33,7 @@ Blender uses local east, north and up. Add 391,000 to X and 4,025,000 to Y for N
 
 ## Open and verify a checkout
 
-The expanded project ZIP already contains the binary assets. In a Git checkout, use Git LFS to materialize them. The [delivery record](BLOCKERS.md) documents the interrupted GitHub transfer. A checkout ending at `76e75f7` contains only the early project files.
+The expanded project ZIP already contains the binary assets. In a Git checkout, use Git LFS to materialize them. The [delivery record](BLOCKERS.md) documents the successful GitHub transfer and fresh clone check.
 
 ```bash
 git lfs install --local

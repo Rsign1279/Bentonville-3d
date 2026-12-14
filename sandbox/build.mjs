@@ -1,0 +1,74 @@
+import { build } from 'esbuild';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+process.chdir(dirname(fileURLToPath(import.meta.url)));
+const root = '..';
+const output = resolve(root, '.tmp/sandbox-public');
+const read = (f) => readFileSync(root + '/' + f);
+const str = (f) => readFileSync(f, 'utf8');
+const model = read('realtime/Bentonville.glb');
+if (
+  createHash('sha256').update(model).digest('hex') !==
+  JSON.parse(read('reports/realtime.json')).readback.sha256
+)
+  throw Error('Check the GLB and its readback report');
+const parts = [];
+for (let i = 0; i < model.length; i += 6 * 1024 * 1024)
+  parts.push(model.subarray(i, i + 6 * 1024 * 1024));
+const fonts = ['@fontsource-variable/manrope', '@fontsource/ibm-plex-mono'];
+const licenses = ['three', ...fonts].map((x) => str('node_modules/' + x + '/LICENSE')).join('\n');
+const config = {
+  sites: JSON.parse(read('reports/cameras.json')),
+  credit: read('SOURCES.md').toString() + '\n' + licenses,
+  size: model.length,
+  parts: parts.length,
+};
+const result = await build({
+  entryPoints: ['viewer.js'],
+  bundle: true,
+  minify: true,
+  target: 'es2020',
+  format: 'iife',
+  write: false,
+  legalComments: 'inline',
+});
+const page = str('index.html')
+  .replace('{{poster}}', read('gallery/square.jpg').toString('base64'))
+  .replace(
+    '{{font}}',
+    readFileSync('node_modules/' + fonts[0] + '/files/manrope-latin-wght-normal.woff2').toString(
+      'base64',
+    ),
+  )
+  .replace(
+    '{{mono}}',
+    readFileSync('node_modules/' + fonts[1] + '/files/ibm-plex-mono-latin-500-normal.woff2').toString(
+      'base64',
+    ),
+  );
+function render(data) {
+  const code =
+    'window.explorer=' + JSON.stringify({ ...config, ...data }) + ';' + result.outputFiles[0].text;
+  return page.replace(
+    '<!--BUNDLE-->',
+    () => '<script>' + code.replace(/<\/script/gi, '<\\/script') + '</script>',
+  );
+}
+mkdirSync(output + '/tiles', { recursive: true });
+for (const file of readdirSync(root + '/master/tiles'))
+  if (/^\d+_\d+\.jpg$/.test(file))
+    copyFileSync(root + '/master/tiles/' + file, output + '/tiles/' + file);
+parts.forEach((chunk, i) => writeFileSync(output + '/city-' + i + '.bin', chunk));
+writeFileSync(output + '/index.html', render({}));
+if (process.argv.includes('--offline')) {
+  mkdirSync(root + '/packages', { recursive: true });
+  const tile = '391168_4025344';
+  const hd = read('master/tiles/' + tile + '.jpg');
+  writeFileSync(
+    root + '/packages/BentonvilleWalk.html',
+    render({ blobs: parts.map((p) => p.toString('base64')), tiles: { [tile]: hd.toString('base64') } }),
+  );
+}
+console.log('Ready in ' + output);

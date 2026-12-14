@@ -78,3 +78,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Remote publication is blocked. The first three commits reached GitHub. Later phase commits are local because Git and LFS have repeatedly received HTTP 503 errors. A read of GitHub main confirmed `76e75f7`. See [blockers](BLOCKERS.md). The working copy and portable archives provide local recovery.
 
 **Next** · Retry Git LFS transfer, a fast-forward push and the GitHub clone test using [the verification script](scripts/verify_delivery.sh) when the connection works. Additional surveyed building, road and street-level observations are needed to close the open [acceptance tests](VALIDATION.md).
+
+### Browser exploration and GitHub recovery
+
+**Completed** · Once connectivity returned, all 341 LFS history objects transferred, the 12 commits through `162945e` passed a secret scan and GitHub main matched that checkpoint. A fresh clone from GitHub passed both asset checks and rendered the downtown test frame. The [browser sandbox](sandbox/README.md) adds walk and fly modes, terrain sampling, projected building collision and 30 destinations. The browser and single-file builds reconstruct the same GLB hash. Desktop keyboard, mouse, destination changes and mode changes passed in Chromium. A 390 px touch emulation loaded the standalone document over loopback with no additional assets and switched between both modes.
+
+**In progress** · The remaining geographic and visual limitations are tracked in [VALIDATION.md](VALIDATION.md).
+
+**Next** · Incorporate additional survey evidence before claiming broader geographic accuracy.

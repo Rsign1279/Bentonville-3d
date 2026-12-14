@@ -2,9 +2,9 @@
 
 The cloud user lacks root-directory write permission even with command escalation. The build runs in a private mount namespace with the checkout at `/BentonvilleReplica`, backed by `/workspace/BentonvilleReplica` on the host. No system installation is required. Rebuild scripts work relative to the checkout.
 
-## GitHub delivery
+## GitHub delivery resolved
 
-The existing GitHub authentication worked for the initial Git and LFS transfers. The last confirmed remote checkpoint was `76e75f7` on [main](https://github.com/Rsign1279/Bentonville-3d/tree/main). Later attempts returned upstream HTTP 503 errors for Git and the Git LFS verification and batch endpoints. USGS and other unrelated services also returned HTTP 503. Repeated attempts, including slower transfers, did not resolve the connection failure. A successful remote upload and fresh GitHub clone of the finished assets remain unverified. No credentials were changed. The local commits, Git LFS objects and portable history archive preserve the work.
+The initial Git and Git LFS transfers stalled at `76e75f7` with upstream HTTP 503 responses. Once service resumed, the history passed a fresh secret scan and the Git LFS transfer completed for all 341 historical objects. The [main branch](https://github.com/Rsign1279/Bentonville-3d/tree/main) advanced to the phase 10 commit `162945e`. A new GitHub clone passed Git and LFS integrity checks, GLB readback, Blender opening and a downtown test render. The source gaps and accuracy limits below still apply.
 
 ## Source availability and time differences
 

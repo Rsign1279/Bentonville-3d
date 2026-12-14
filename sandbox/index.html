@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Bentonville · City Explorer</title>
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(data:font/woff2;base64,{{font}}) format('woff2');
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: Plex;
+        src: url(data:font/woff2;base64,{{mono}}) format('woff2');
+        font-weight: 500;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --fg: #fafbf7;
+        --accent: #d2fe79;
+        --panel: rgba(17, 25, 29, 0.93);
+        --line: #ffffff2b;
+        --space: clamp(14px, 2.2vw, 34px);
+        --dim: #c1cac9;
+      }
+      body {
+        margin: 0;
+        background: #192426;
+        color: var(--fg);
+        font:
+          600 14px Manrope,
+          system-ui,
+          sans-serif;
+        overflow: hidden;
+        user-select: none;
+      }
+      canvas,
+      #backdrop,
+      .cover {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        display: block;
+      }
+      canvas {
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      #backdrop {
+        background: #354236 url(data:image/jpeg;base64,{{poster}}) center/cover;
+        transition: opacity 0.4s;
+        pointer-events: none;
+      }
+      .cover {
+        background: linear-gradient(180deg, #09141280, transparent 23%, transparent 71%, #07141390);
+        pointer-events: none;
+      }
+      button,
+      select,
+      summary {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: none;
+        border: none;
+        padding: 0;
+        touch-action: manipulation;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .glass {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 5px 24px #0a131633;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer {
+        position: fixed;
+        left: var(--space);
+        right: var(--space);
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      header > *,
+      footer > * {
+        pointer-events: auto;
+      }
+      header {
+        top: var(--space);
+        gap: 10px;
+      }
+      footer {
+        bottom: var(--space);
+        align-items: flex-end;
+      }
+      header .glass {
+        height: 54px;
+      }
+      .brand {
+        gap: 12px;
+        padding: 0 17px 0 13px;
+      }
+      .emblem {
+        width: 32px;
+        height: 32px;
+        color: var(--accent);
+        stroke-width: 1.5;
+      }
+      .brand b {
+        font-size: 20px;
+        letter-spacing: -0.75px;
+        line-height: 1.1;
+      }
+      .brand span {
+        display: block;
+        letter-spacing: 2.5px;
+        font:
+          500 10px Plex,
+          monospace;
+        letter-spacing: 2.5px;
+        color: var(--dim);
+        margin-top: 2px;
+      }
+      #jump {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        gap: 11px;
+        padding: 0 16px;
+        max-width: 42%;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      #jump svg:first-child {
+        color: var(--accent);
+      }
+      #jump select {
+        opacity: 0;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #jump:focus-within {
+        outline: 2px solid var(--accent);
+      }
+      #jump option {
+        background: #192426;
+        color: white;
+      }
+      #destination {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 15px;
+        letter-spacing: -0.2px;
+      }
+      .tools {
+        padding: 4px;
+        gap: 1px;
+      }
+      .tools button,
+      .close {
+        height: 44px;
+        width: 44px;
+        border-radius: 12px;
+      }
+      .tools button:hover,
+      .close:hover,
+      #jump:hover,
+      .modes button:not(.active):hover,
+      #rise button:hover {
+        background-color: #344342;
+      }
+      .controls {
+        position: fixed;
+        left: 50%;
+        bottom: var(--space);
+        transform: translateX(-50%);
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+        pointer-events: none;
+      }
+      .modes {
+        padding: 5px;
+        gap: 2px;
+        pointer-events: auto;
+      }
+      .modes button {
+        height: 42px;
+        padding: 0 21px;
+        border-radius: 11px;
+        min-width: 100px;
+      }
+      .active {
+        background: var(--accent);
+        color: #19231e;
+        font-weight: 800;
+      }
+      .hints {
+        font-size: 12px;
+        display: flex;
+        gap: 18px;
+        white-space: nowrap;
+        align-items: center;
+        text-shadow:
+          0 1px 4px #000,
+          0 1px 5px #000,
+          1px 1px 10px #000;
+      }
+      .hints span {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+      kbd {
+        font:
+          500 11px Plex,
+          monospace;
+        text-shadow: none;
+        border-radius: 5px;
+        padding: 3px 6px;
+        border: 1px solid #ffffff65;
+        background: #152125c9;
+        color: #fff;
+      }
+      #telemetry {
+        gap: 14px;
+        padding: 10px 15px 10px 11px;
+      }
+      #compass {
+        width: 40px;
+        height: 40px;
+        border-radius: 100%;
+        border: 1px solid #ffffff47;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #needle {
+        width: 32px;
+        height: 32px;
+        stroke: none;
+      }
+      .data {
+        font:
+          500 14px Plex,
+          monospace;
+        letter-spacing: -0.25px;
+      }
+      .caption {
+        color: var(--dim);
+        font:
+          500 10px Plex,
+          monospace;
+        letter-spacing: 1.3px;
+        margin-bottom: 3px;
+      }
+      #rise {
+        flex-direction: column;
+        padding: 4px;
+      }
+      #rise button {
+        height: 39px;
+        width: 43px;
+        border-radius: 11px;
+        touch-action: none;
+      }
+      #rise button + button {
+        border-top: 1px solid var(--line);
+      }
+      #load {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(348px, 90vw);
+        padding: 24px;
+        text-align: center;
+      }
+      #load strong {
+        font-size: 17px;
+      }
+      #status {
+        font-size: 13px;
+        color: var(--dim);
+        margin: 6px 0;
+      }
+      progress {
+        height: 6px;
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        accent-color: var(--accent);
+        margin-top: 12px;
+      }
+      progress::-webkit-progress-bar {
+        background: #445052;
+      }
+      progress::-webkit-progress-value {
+        background: var(--accent);
+      }
+      #msg {
+        position: fixed;
+        top: calc(var(--space) + 70px);
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        max-width: 90vw;
+        padding: 9px 14px;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      dialog.glass {
+        max-width: min(440px, 93vw);
+        color: white;
+        background: #192326;
+        padding: 22px;
+        max-height: 88dvh;
+        border-radius: 20px;
+      }
+      dialog::backdrop {
+        background: #0d171985;
+      }
+      h2 {
+        font-size: 23px;
+        letter-spacing: -0.7px;
+        margin: 0;
+      }
+      dialog .row {
+        justify-content: space-between;
+      }
+      dl {
+        margin: 8px 0 16px;
+      }
+      dl div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding: 9px 0;
+      }
+      dd {
+        margin: 0;
+      }
+      dialog p,
+      summary {
+        font-weight: 500;
+        line-height: 1.6;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      summary,
+      a {
+        color: var(--accent);
+      }
+      pre {
+        font: 12px/1.58 system-ui;
+        word-break: break-word;
+        white-space: pre-wrap;
+        user-select: text;
+        color: var(--dim);
+      }
+      #joy {
+        display: none;
+        width: 110px;
+        height: 110px;
+        background: #121b1c85;
+        border: 1px solid #ffffff8f;
+        border-radius: 60px;
+        align-items: center;
+        justify-content: center;
+        touch-action: none;
+      }
+      #lever {
+        width: 43px;
+        height: 43px;
+        background: #e6f1dd;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px #0005;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (pointer: coarse), (max-width: 860px) {
+        #joy {
+          display: flex;
+        }
+        .hints,
+        #telemetry {
+          display: none;
+        }
+        .modes button {
+          min-width: 0;
+          padding: 0 14px;
+        }
+        footer {
+          align-items: center;
+        }
+        header .glass {
+          height: 49px;
+        }
+      }
+      @media (max-width: 730px) {
+        .brand {
+          padding: 0 12px;
+          gap: 8px;
+        }
+        .brand b {
+          font-size: 17px;
+        }
+        .brand span {
+          font-size: 8px;
+        }
+        .emblem {
+          width: 26px;
+        }
+        #jump {
+          left: 0;
+          top: 58px;
+          max-width: 100%;
+          height: 42px;
+          transform: none;
+          padding: 0 12px;
+        }
+        #destination {
+          font-size: 13px;
+        }
+        .tools button {
+          width: 39px;
+          height: 39px;
+        }
+        #msg {
+          top: 132px;
+        }
+        .controls {
+          left: calc(50% + 22px);
+          bottom: calc(var(--space) + 22px);
+        }
+        #joy {
+          width: 94px;
+          height: 94px;
+        }
+        .modes button {
+          font-size: 12px;
+          padding: 0 10px;
+          gap: 5px;
+          height: 39px;
+        }
+        #rise button {
+          width: 35px;
+          height: 37px;
+        }
+        .modes svg {
+          width: 17px;
+        }
+      }
+      @media (max-width: 370px) {
+        .modes svg {
+          display: none;
+        }
+        #joy {
+          width: 78px;
+          height: 78px;
+        }
+        .controls {
+          bottom: calc(var(--space) + 14px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="world" aria-label="3D Bentonville. Drag to look around. Use WASD to move."></canvas>
+    <div id="backdrop"></div>
+    <div class="cover"></div>
+    <header>
+      <div class="brand row glass">
+        <svg class="emblem" viewBox="0 0 32 32">
+          <path
+            d="M3 22 6 10 16 4l10 4 3 11-8 8-11 1Z M7 21l2-9 7-4 7 3 2 7-6 6-8 1Z M11 20l1-6 4-3 5 3v4l-4 3h-4Z"
+          />
+          <circle cx="16" cy="16" r="1.4" fill="currentColor" />
+        </svg>
+        <div><b>Bentonville</b><span>ARKANSAS</span></div>
+      </div>
+      <label id="jump" class="row glass" title="Jump to a landmark">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.8" />
+        </svg>
+        <span id="destination">Bentonville City Square</span>
+        <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg>
+        <select id="place" aria-label="Jump to a landmark" disabled></select
+      ></label>
+      <div class="row glass tools">
+        <button id="reset" title="Reset this view (R)" aria-label="Reset view">
+          <svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.8 10A8.5 8.5 0 1 1 6 18" /></svg>
+        </button>
+        <button id="help" title="Controls and data sources (?)" aria-label="Help and credits">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9 9a3 3 0 1 1 4.6 2.55C12 12.5 12 12.7 12 14m0 2.8v.15" />
+          </svg>
+        </button>
+        <button id="full" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5" /></svg>
+        </button>
+      </div>
+    </header>
+    <footer>
+      <div class="glass row" id="telemetry">
+        <div id="compass">
+          <svg id="needle" viewBox="0 0 36 36">
+            <path fill="#d2fe79" d="M18 2 26 24 18 20 10 24Z" />
+            <path fill="#ffffff80" d="M18 22 25 26 18 32 11 26Z" />
+          </svg>
+        </div>
+        <div>
+          <div class="caption">HEADING</div>
+          <div class="data" id="bearing">000°</div>
+        </div>
+        <div>
+          <div class="caption">HEIGHT</div>
+          <div class="data" id="agl">— m</div>
+        </div>
+      </div>
+      <div id="joy"><div id="lever"></div></div>
+      <div class="row glass" id="rise">
+        <button id="up" title="Ascend (E)" aria-label="Ascend">
+          <svg viewBox="0 0 24 24"><path d="M5 14 12 7l7 7" /></svg></button
+        ><button id="down" title="Descend (Q)" aria-label="Descend">
+          <svg viewBox="0 0 24 24"><path d="M5 9 12 16l7-7" /></svg>
+        </button>
+      </div>
+    </footer>
+    <section class="controls">
+      <div class="glass row modes">
+        <button id="fly" class="active" aria-pressed="true">
+          <svg viewBox="0 0 24 24">
+            <path d="m3 10 18-7-7 18-3-8Z" />
+            <path d="M11 13 21 3" /></svg
+          >Fly
+        </button>
+        <button id="walk" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <circle cx="14" cy="4" r="2" />
+            <path d="m6 13 2-4 5-1 3 4 3 1m-6-5-2 7 4 2 2 5m-5-11-2 7-5 3" /></svg
+          >Walk
+        </button>
+      </div>
+      <div class="hints">
+        <span><kbd>W A S D</kbd>Move</span><span><kbd>Drag</kbd>Look</span
+        ><span id="vertical"><kbd>Q E</kbd>Height</span><span><kbd>Shift</kbd>Faster</span>
+      </div>
+    </section>
+    <div id="load" class="glass">
+      <strong id="loadingTitle">Opening Bentonville</strong>
+      <div id="status">Preparing the 3D scene…</div>
+      <progress id="progress" max="100" value="3"></progress>
+    </div>
+    <div id="msg" class="glass" role="status" hidden></div>
+    <dialog id="info" class="glass">
+      <div class="row">
+        <h2>Explore Bentonville</h2>
+        <button class="close" id="close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <p>
+        Pick a landmark at the top to jump across town. Switch to Walk to land on nearby open terrain.
+        Fly lifts you back above the same spot.
+      </p>
+      <dl>
+        <div>
+          <dt>Look around</dt>
+          <dd>Drag or use arrow keys</dd>
+        </div>
+        <div>
+          <dt>Move</dt>
+          <dd><kbd>W A S D</kbd> or touch stick</dd>
+        </div>
+        <div>
+          <dt>Lower / raise</dt>
+          <dd><kbd>Q</kbd> <kbd>E</kbd> or scroll</dd>
+        </div>
+        <div>
+          <dt>Go faster</dt>
+          <dd>Hold <kbd>Shift</kbd></dd>
+        </div>
+        <div>
+          <dt>Fly / walk</dt>
+          <dd><kbd>F</kbd> <kbd>G</kbd></dd>
+        </div>
+        <div>
+          <dt>Reset selected view</dt>
+          <dd><kbd>R</kbd></dd>
+        </div>
+      </dl>
+      <p>
+        Height is above the modeled ground. This is a partial outdoor reconstruction. Buildings have no
+        interiors, and some buildings and street features are missing. Trees and street furniture do not
+        block movement.
+      </p>
+      <p>
+        © OpenStreetMap contributors · Arkansas GIS Office · City of Bentonville GIS · USGS · USDA ·
+        Microsoft · Meta and WRI · Maxar
+      </p>
+      <details>
+        <summary>Data, accuracy and licenses</summary>
+        <pre id="credits"></pre>
+      </details>
+    </dialog>
+    <!--BUNDLE-->
+  </body>
+</html>

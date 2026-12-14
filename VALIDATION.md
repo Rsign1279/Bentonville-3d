@@ -76,3 +76,11 @@ A separate working directory started with the processing scripts, dependency man
 | Clean local Git clone | At the phase 9 checkpoint, a clone without local Git shortcuts passed Git and LFS integrity checks, GLB readback and a factory-settings Blender open. Cycles rendered a 544 × 340 downtown test frame. |
 
 The offline run did not repeat the online DEM comparison or all 33 final renders. It does not establish continued upstream availability. [Delivery verification](scripts/verify_delivery.sh) repeats the clean clone, readback and test frame checks and verifies the remote commit when run in remote mode.
+
+## 7 · Browser sandbox and GitHub clone
+
+GitHub main matched the phase 10 commit `162945e` after the LFS transfer resumed. A separate GitHub clone passed Git and LFS checks, GLB validation, factory-startup Blender verification and a 544 × 340 downtown render.
+
+The [sandbox](sandbox/README.md) uses the same GLB. SHA-256 checks matched both the eight served pieces and the embedded single-file build against [the original report](reports/realtime.json). Its walking surface matched all 213,408 upward terrain triangle centers and the building projection agreed with 136,014 samples at GLB coordinate precision. The tests cover point queries. Trees and small street features have no collision geometry.
+
+Chromium loaded the 30-destination menu and supported movement, height changes, reset, switching modes and jumping to the Walmart Museum and Crystal Bridges. The portable build was exercised as a single served HTML file on a 390 × 810 touch viewport. This browser restricts direct file navigation, so the test used a loopback server serving only that file. Actual phone hardware and local file policies may differ.
