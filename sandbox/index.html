@@ -504,6 +504,55 @@
           bottom: calc(var(--space) + 14px);
         }
       }
+      #measure {
+        position: fixed;
+        top: calc(var(--space) + 71px);
+        right: var(--space);
+        width: min(292px, calc(100% - 2 * var(--space)));
+        padding: 12px 15px 13px;
+        box-sizing: border-box;
+      }
+      #measure .row { justify-content: space-between; gap: 8px; }
+      #measure .row > svg { color: var(--accent); }
+      #piece {
+        flex: 1;
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: -0.2px;
+        line-height: 1.24;
+        overflow-wrap: anywhere;
+      }
+      #unpick { width: 32px; height: 32px; margin: -3px -7px -3px 0; }
+      #unpick:hover { color: var(--accent); }
+      #measure .spans {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 7px;
+        margin: 10px 0 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .spans span {
+        font: 500 10px Plex, monospace;
+        text-transform: uppercase;
+        color: var(--dim);
+        letter-spacing: 0.3px;
+      }
+      .spans b {
+        display: block;
+        font: 500 14px Plex, monospace;
+        color: var(--accent);
+        text-transform: none;
+        margin-top: 3px;
+        letter-spacing: -0.4px;
+      }
+      #basis { font-size: 12px; color: var(--dim); }
+      @media (max-width: 730px) {
+        #measure { top: calc(var(--space) + 110px); left: var(--space); }
+      }
+      @media (max-height: 510px) {
+        #measure { top: calc(var(--space) + 56px); left: auto; width: 260px; }
+      }
     </style>
   </head>
   <body>
@@ -587,9 +636,26 @@
       </div>
       <div class="hints">
         <span><kbd>W A S D</kbd>Move</span><span><kbd>Drag</kbd>Look</span
-        ><span id="vertical"><kbd>Q E</kbd>Height</span><span><kbd>Shift</kbd>Faster</span>
+        ><span id="vertical"><kbd>Q E</kbd>Height</span><span><kbd>Click</kbd>Dimensions</span>
       </div>
     </section>
+    <aside id="measure" class="glass" aria-label="Model dimensions" aria-live="polite" hidden>
+      <div class="row">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2 3 7v10l9 5 9-5V7Z M3 7l9 5 9-5M12 12v10"/>
+        </svg>
+        <strong id="piece"></strong>
+        <button id="unpick" aria-label="Close dimensions" title="Close dimensions (Esc)">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div class="spans">
+        <span>East–west<b id="spanX"></b></span>
+        <span>North–south<b id="spanZ"></b></span>
+        <span>Height<b id="spanY"></b></span>
+      </div>
+      <div id="basis"></div>
+    </aside>
     <div id="load" class="glass">
       <strong id="loadingTitle">Opening Bentonville</strong>
       <div id="status">Preparing the 3D scene…</div>
@@ -605,7 +671,9 @@
       </div>
       <p>
         Pick a landmark at the top to jump across town. Switch to Walk to land on nearby open terrain.
-        Fly lifts you back above the same spot.
+        Fly lifts you back above the same spot. Click or tap a 3D part to see its bounding box.
+        The readout gives east–west, north–south and vertical spans in the model. Joined roads
+        can span several blocks. An object visible only in the aerial photograph selects the terrain beneath it.
       </p>
       <dl>
         <div>

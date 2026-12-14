@@ -1,6 +1,6 @@
 # Bentonville data and rights ledger
 
-Retrieved 13 December 2026. Dates below identify published products or observations. This model combines different survey years. Follow the linked terms for each component. No license for the whole scene supersedes those terms. Data and interpretations are supplied without endorsement by the publishers.
+Primary sources retrieved 13 December 2026. Supplemental survey access on 14 December 2026. Dates below identify published products or observations. This model combines different survey years. Follow the linked terms for each component. No license for the whole scene supersedes those terms. Data and interpretations are supplied without endorsement by the publishers.
 
 ## Attribution to carry with the model and rendered views
 
@@ -20,6 +20,12 @@ Retrieved 13 December 2026. Dates below identify published products or observati
 | [Arkansas ADOP 2023 statewide 9-inch photography](https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff) | AGIO identifies free copying, modification and redistribution, including commercial use. The exported 0.32 m grid supplies derived UV tiles, roof traces and ground texture. [Processing and reuse terms](docs/ortho.md). |
 | [The National Map USGS NAIP Plus](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer), September and October 2023 | USDA NAIP, [public domain with attribution](https://registry.opendata.aws/naip/). Acquired 30 comparison windows, checked alignment, screened vegetation and generated annotated evidence maps. See [window URLs](reports/views.json). |
 | [Meta and WRI 2024 High Resolution Canopy Height Maps](https://raw.githubusercontent.com/awslabs/open-data-registry/main/datasets/dataforgood-fb-forests.yaml) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Aggregated, projected, filtered for local maxima and combined with LiDAR. The underlying Maxar photography is excluded. [Tile links, changes and attribution](docs/forest.md). |
+
+## Supplemental solid geometry
+
+* The [supplemental LiDAR manifest](reports/infill.json) records 530 additional USGS Benton County 2015 EPT node identifiers and three additional USGS AR Western B24 tiles acquired in January 2025. They are USGS public-domain observations. [Methods](docs/infill.md) cover filtering to unresolved footprints and transforming measurements into roofs and foundations. None of the source clouds are in Git.
+* [Street profiles](docs/paving.md) use the same OSM extract and city centerline survey listed above. Each route has a measured width or a width inferred from local values. The 3D thicknesses are material assumptions. [Markings and vehicles](docs/markings.md) derive from ADOP 2023, mapped crossings and 3DEP samples. [Water volumes](docs/water.md) follow OSM boundaries and the ground grid. Their thin shells have no bathymetric meaning.
+* [Custom frontage relief](docs/facade_depth.md) uses 3DEP stair and awning evidence plus geometry traced from the project's own registered artwork. Near-field tree and cladding detail in the browser uses the project's procedural asset patterns. Neither adds a new photographic source.
 
 ## Reference material and exclusions
 

@@ -1,5 +1,6 @@
 """Check the GLB itself with no source data or external image dependencies."""
 from collections import defaultdict
+import csv
 import hashlib
 import io
 import json
@@ -14,7 +15,7 @@ from scipy.sparse.csgraph import connected_components
 import trimesh
 
 
-def topology(v,f, footings=None, dimensions=None):
+def topology(v,f, footings=None, dimensions=None,measure=None):
     """Check every oriented edge and the signed volume of every connected solid."""
     f = f.astype(np.int64)
     assert f.min()>=0 and f.max()<len(v) and np.isfinite(v).all()
@@ -45,6 +46,8 @@ def topology(v,f, footings=None, dimensions=None):
         assert np.linalg.norm(cross,axis=1).min()>0
         vols += np.bincount(ids,weights=np.sum(tri[:,0]*cross,axis=1)/6,minlength=count)
     assert (vols>0).all(),(vols.min(),count)
+    if measure is not None:
+        measure((bounds+upper)/2,spans,vols)
     if footings is not None:
         # Lowest elevation vertex on each connected structure.
         order = np.argsort(v[:,1],kind="stable")
@@ -77,7 +80,32 @@ def support(terrain,footings,trees):
             "max_tree_anchor_error_m":float(tree_error.max())}
 
 
-def validate(path):
+def validate(path, inventory=None):
+    """If requested, emit world-metre dimensions of all connected parts."""
+    if inventory is not None:
+        inventory.writerow(['layer','node','instance','part','center_e_m','center_n_m','center_z_m',
+                            'east_west_m','north_south_m','height_m','volume_m3'])
+    def measurements(group, node, transforms=None):
+        if inventory is None:
+            return None
+
+        def emit(centers,spans,volumes):
+            # The scene uses Y up and south along Z. Convert back to the
+            # local east/north/up system for the tabulation.
+            if transforms is None:
+                cases=[(-1,0.,np.ones(3))]
+            else:
+                cases=((i,tr,sc) for i,(tr,sc) in enumerate(zip(*transforms)))
+            for instance,t,s in cases:
+                points=centers*s+t
+                ranges=spans*s
+                size=volumes*np.prod(s)
+                assert (size>0).all() and (ranges>0).all()
+                for part,((e,h,south),(dx,dz,dy),volume) in enumerate(zip(points,ranges,size)):
+                    inventory.writerow([group,node,instance,part,
+                                        f'{e:.4f}',f'{-south:.4f}',f'{h:.4f}',
+                                        f'{dx:.6f}',f'{dy:.6f}',f'{dz:.6f}',f'{volume:.9g}'])
+        return emit
     p = Path(path)
     raw = p.read_bytes()
     magic,version,size,n,chunk = struct.unpack_from("<4sIII4s",raw)
@@ -172,9 +200,12 @@ def validate(path):
                 # Restore vertices across UV seams and material boundaries.
                 v,remap = np.unique(v,axis=0,return_inverse=True)
                 f = remap[f]
-            closed[group] += topology(v,f,footings if group in ("buildings","landmarks","infill") else None,spans[group])
+            transforms=(tr,sc) if group=='trees' else None
+            closed[group] += topology(v,f,
+                footings if group in ("buildings","landmarks","infill") else None,
+                spans[group],measurements(group,node_idx,transforms))
     v,remap = np.unique(np.vstack(terrain_pts),axis=0,return_inverse=True)
-    closed["terrain"] = topology(v,remap[np.vstack(terrain_tri)],dimensions=spans["terrain"])
+    closed["terrain"] = topology(v,remap[np.vstack(terrain_tri)],dimensions=spans["terrain"],measure=measurements("terrain",-1))
     placement = support(v,np.vstack(footings),np.vstack(tree_positions))
     assert len(used_images)==len(doc["images"])
     # Separate user-facing loader, independent of our buffer decoder. The
@@ -190,4 +221,15 @@ def validate(path):
 
 
 if __name__=="__main__":
-    validate(sys.argv[1] if len(sys.argv)>1 else "realtime/Bentonville.glb")
+    import argparse
+    cli=argparse.ArgumentParser()
+    cli.add_argument('file',nargs='?',default='realtime/Bentonville.glb')
+    cli.add_argument('--dimensions',type=Path)
+    args=cli.parse_args()
+    if args.dimensions:
+        if args.dimensions.suffix.lower()!='.csv':
+            cli.error('Specify a CSV destination')
+        with args.dimensions.open('w',newline='') as out:
+            validate(args.file, csv.writer(out,lineterminator='\n'))
+    else:
+        validate(args.file)

@@ -3,7 +3,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { buildGround } from './ground.js';
 import { detailForest } from './forest.js';
 import { cladding } from './cladding.js';
-let updateForest, updateWalls;
+import { inspection } from './inspect.js';
+let updateForest, updateWalls, inspector;
 
 const $ = (id) => document.getElementById(id);
 const cfg = window.explorer,
@@ -231,6 +232,7 @@ function mount(root) {
   updateForest = detailForest(root, T);
   updateWalls = cladding(root, T, ground);
   scene.add(root);
+  inspector = inspection(root, scene, camera, () => (dirty = true));
 }
 let loading = 0;
 function detail() {
@@ -304,6 +306,7 @@ function face(target) {
   pitch = Math.atan2(v.y, Math.hypot(v.x, v.z));
 }
 function setMode(walk) {
+  inspector.clear();
   walking = walk;
   touchFlight = 0;
   for (const key of ['walk', 'fly']) {
@@ -320,7 +323,7 @@ function setMode(walk) {
 // existing aerial sightline and stop outside the projected roof edges.
 function walkStart(site) {
   const p = eye.get(site.id) || site;
-  const start = p.id === 'square_eye' ? point([592, 941, p.position[2]]) : point(p.position),
+  const start = point(p.position),
     goal = point(p.target);
   let landing = null;
   if (eye.has(site.id)) {
@@ -350,6 +353,7 @@ function walkStart(site) {
 function jump() {
   if (!ready) return;
   clearMotion();
+  inspector.clear();
   place = places.find((p) => p.id === $('place').value) || places[0];
   $('destination').textContent = place.name;
   if (walking && !walkStart(place)) {
@@ -418,6 +422,7 @@ function controls() {
     if (e.key === '?') $('help').click();
     if (!ready) return;
     const k = e.key.toLowerCase();
+    if (k === 'escape') inspector.clear();
     if (k === 'r') jump();
     if (k === 'f') changeMode(false);
     if (k === 'g') changeMode(true);
@@ -444,15 +449,22 @@ function controls() {
   canvas.onpointerdown = (e) => {
     if (!ready || look) return;
     canvas.setPointerCapture(e.pointerId);
-    look = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    look = { id: e.pointerId, x: e.clientX, y: e.clientY, travel: 0, button: e.button };
   };
   canvas.onpointermove = (e) => {
     if (e.pointerId !== look?.id) return;
+    look.travel += Math.hypot(e.clientX - look.x, e.clientY - look.y);
     yaw += (e.clientX - look.x) * 0.004;
     pitch -= (e.clientY - look.y) * 0.004;
     look.x = e.clientX;
     look.y = e.clientY;
     dirty = true;
+  };
+  canvas.onpointerup = (e) => {
+    if (look?.id !== e.pointerId) return;
+    const tap = look.button === 0 && look.travel < 6;
+    look = null;
+    if (tap) inspector.pick(e.clientX, e.clientY);
   };
   canvas.onlostpointercapture = (e) => {
     if (look?.id === e.pointerId) look = null;

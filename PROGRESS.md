@@ -94,3 +94,11 @@ Compared 64 named intersections, 28 landmark vertices, 15 survey marks and two 6
 **In progress** · Regenerate the 33 camera views and annotated comparison maps. Validate delivery of the current viewer and models.
 
 **Next** · Recheck the new GitHub checkpoint and portable downloads.
+
+### 12 · Interactive dimensions and delivery checks
+
+**Completed** · GitHub main matched the phase 11 commit `b4de3c0`. We regenerated all 33 Cycles views, compared the renders with 30 overhead references and tested the gallery. The [viewer](sandbox/README.md) measures a selected mesh in three axes. The exported inventory contains 190,166 placed parts. The browser and portable version match the GLB digest. Desktop and touch inspection passed along with a 1,262-sample [comparison test](sandbox/check_inspect.mjs). See [validation](VALIDATION.md) for measurements and geographic limits.
+
+**In progress** · Additional evidence for unsupported buildings and local street detail remains outstanding. Photography alone cannot supply verified depth for every visible object.
+
+**Next** · Use [the delivery check](scripts/verify_delivery.sh) after each publication to verify the remote tip, LFS files, GLB, linked Blender master and a test render from a new checkout. New independent surveys are needed to resolve the remaining 2,206 building heights and the positional outliers.

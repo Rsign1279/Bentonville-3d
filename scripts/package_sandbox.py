@@ -1,0 +1,97 @@
+"""Run after npm run offline --prefix sandbox to check both builds and write a portable ZIP."""
+
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / '.tmp/sandbox-public'
+HTML = ROOT / 'packages/BentonvilleWalk.html'
+ARCHIVE = HTML.with_name('BentonvilleSandbox.zip')
+CHUNK = 6 * 1024 * 1024
+GUIDE = """Bentonville 3D sandbox
+
+Extract this ZIP and open BentonvilleWalk.html in a current desktop browser with WebGL 2.
+The page includes the city model and works offline. Give it a moment to load.
+
+Choose a place from the menu at the top. Select Walk to explore at street level or
+Fly for an aerial view. Drag to look around. Move with WASD or the touch joystick.
+In flight, use Q to descend and E to climb. Press R to reset the selected view.
+Click or tap a modeled part to inspect its dimensions in meters.
+
+The dimensions describe the model. Some details are approximate or missing.
+See SOURCES.md for credits and data rights.
+
+If your device limits local HTML, see the local server guide at
+https://github.com/Rsign1279/Bentonville-3d/tree/main/sandbox
+"""
+
+
+def config(page):
+    text = page.decode('utf-8')
+    marker = 'window.explorer='
+    return json.JSONDecoder().raw_decode(text, text.index(marker) + len(marker))[0]
+
+
+def check(label, cfg, expected):
+    size, digest = expected['bytes'], expected['sha256']
+    count = (size + CHUNK - 1) // CHUNK
+    prefix = 'city-' + digest[:12] + '-'
+    if (cfg['size'], cfg['prefix'], cfg['parts']) != (size, prefix, count):
+        raise ValueError(f'{label} metadata differs from the GLB report')
+    places = [p['id'] for p in cfg['sites'] if p['view'] == 'aerial']
+    if len(places) != 30 or len(set(places)) != 30:
+        raise ValueError(f'{label} needs 30 unique aerial destinations')
+    offline = label == 'portable'
+    if offline and len(cfg['blobs']) != count:
+        raise ValueError('Missing embedded chunks')
+    h = hashlib.sha256()
+    total = 0
+    for i in range(count):
+        packed = (base64.b64decode(cfg['blobs'][i], validate=True) if offline
+                  else (PUBLIC / f'{prefix}{i}.bin').read_bytes())
+        raw = gzip.decompress(packed)
+        if len(raw) != min(CHUNK, size - total):
+            raise ValueError(f'{label} chunk {i} has an unexpected length')
+        total += len(raw)
+        h.update(raw)
+    if (total, h.hexdigest()) != (size, digest):
+        raise ValueError(f'{label} reconstructed GLB differs from the original')
+    print(f'{label} verified {count} gzip chunks, {total} bytes, {len(places)} destinations, SHA-256 {digest}')
+
+
+def main():
+    report = json.loads((ROOT / 'reports/realtime.json').read_bytes())['readback']
+    model = ROOT / 'realtime/Bentonville.glb'
+    if (model.stat().st_size != report['bytes'] or
+            hashlib.sha256(model.read_bytes()).hexdigest() != report['sha256']):
+        raise ValueError('Source GLB differs from reports/realtime.json')
+    html = HTML.read_bytes()
+    served = config((PUBLIC / 'index.html').read_bytes())
+    portable = config(html)
+    if served['sites'] != portable['sites']:
+        raise ValueError('Inconsistent camera metadata between builds')
+    check('served', served, report)
+    check('portable', portable, report)
+    members = {HTML.name: html, 'START HERE.txt': GUIDE.encode(), 'SOURCES.md': (ROOT / 'SOURCES.md').read_bytes()}
+    with tempfile.TemporaryDirectory(dir=ARCHIVE.parent) as folder:
+        staged = Path(folder) / ARCHIVE.name
+        with zipfile.ZipFile(staged, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=3) as z:
+            for name, content in members.items():
+                z.writestr(name, content)
+        with zipfile.ZipFile(staged) as z:
+            if z.testzip() is not None or z.namelist() != list(members):
+                raise ValueError('Invalid ZIP contents')
+            for name, content in members.items():
+                if z.read(name) != content:
+                    raise ValueError(f'ZIP readback failed for {name}')
+        staged.replace(ARCHIVE)
+    print(f'Validated {ARCHIVE.name} ({ARCHIVE.stat().st_size} bytes)')
+
+
+if __name__ == '__main__':
+    main()

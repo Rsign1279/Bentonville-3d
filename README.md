@@ -4,16 +4,17 @@
 
 This georeferenced reconstruction covers the full 92.72 km² municipal terrain. It combines 2023 aerial photography, elevation data, mapped features and roof observations from different years. One scene unit equals one projected metre.
 
-**Acceptance remains partial.** Of 19,293 consolidated footprints, 16,009 have modeled volumes. Missing heights leave gaps, especially around recent construction. Most pavement detail comes from the aerial photographs. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
+**Acceptance remains partial.** Of 19,293 consolidated footprints, 17,087 have modeled volumes. Missing heights leave gaps, especially around recent construction. Street, sidewalk, cycling and trail surfaces have solid profiles. Most widths are estimates. Position, roof height, street detail and photographic realism fall short of the requested targets. See [validation results](VALIDATION.md) and [open issues](BLOCKERS.md) before using the model.
 
 ## Explore the city
 
-[Walk or fly through the 3D sandbox](sandbox/README.md) with a keyboard, mouse or touch controls. The viewer starts at City Square and includes 30 landmark shortcuts. The linked guide describes both a local preview and a portable single-file version.
+[Walk or fly through the 3D sandbox](sandbox/README.md) with a keyboard, mouse or touch controls. The viewer starts at City Square and includes 30 landmark shortcuts. Click or tap a modeled part to see its three dimensions. The linked guide describes both a local preview and a portable single-file version.
 
 | File | What to do |
 |---|---|
-| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Relief.blend`, `tiles/` and `finishes/`. |
-| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 44.3 MB model uses a 32 m terrain grid, simplified ordinary roofs and 82,200 tree instances. [Compatibility and checks](docs/realtime.md). |
+| [Blender master](master/Bentonville.blend) | Open in Blender 4.3.2. Keep the entire `master/` folder together, including `Architecture.blend`, `Relief.blend`, `Streets.blend`, `tiles/` and `finishes/`. |
+| [Self-contained GLB](realtime/Bentonville.glb) | Open in a glTF 2.0 viewer with `EXT_mesh_gpu_instancing`. The 80.4 MB model uses a 32 m terrain grid, measured roof relief where supported and 82,200 tree instances. [Compatibility and checks](docs/realtime.md). |
+| [Dimensions in metres](reports/dimensions.csv) | Read the axis spans and volume of each connected part in the optimized model, including separate tree trunks and crowns. See the [measurement guide](docs/volumes.md). |
 | [Comparison gallery](gallery/index.html) | Open the local HTML file in a browser. Compare 30 aerial and three eye-level renders with annotated USDA imagery at 30 locations. The references look down from above, including for the three eye-level views. |
 | [Landmark register](docs/landmarks.md) | Inspect the mapped sites, roof traces, facade references and construction-date exclusions. |
 | [Acceptance report](VALIDATION.md) | Inspect coverage, individual residuals, view reviews, topology and file checks. |
@@ -26,6 +27,8 @@ For an offline gallery served over loopback, run the following from the project 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
+
+The [paving](docs/paving.md), [road paint and vehicles](docs/markings.md), [water](docs/water.md), [architectural details](docs/facade_depth.md) and [additional surveyed buildings](docs/infill.md) are closed meshes. The browser adds [close-up tree detail](docs/forest-detail.md) and solid procedural window trim when approaching buildings.
 
 ## Coordinates
 

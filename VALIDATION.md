@@ -1,4 +1,4 @@
-# Acceptance report · 13 December 2026
+# Acceptance report · 14 December 2026
 
 **Overall result — partial reconstruction.** The terrain covers the municipal extent. The independent comparisons fall short of the requested position and height thresholds. Complete building volume, fully modeled streets and photographic fidelity remain unverified. Use this model for visual context and investigation.
 
@@ -11,18 +11,18 @@
 | Imagery | 116 tiles cover the boundary plus 250 m. No wholly black or white city blocks in the 5.12 m scan. | [Input census](reports/inputs.json) · [Raster check](reports/ortho_check.json) |
 | Street and path network | 12,076 visible-surface route lines as inspection guides. 7,122 street lines, 4,954 walking and cycling lines. The 230 exclusions include proposed works, construction, tunnels and indoor corridors. | [Routes](reports/routes.json) |
 | Municipal street comparison | 129,174 length-weighted probes at intervals ≤ 5 m on 4,594 city records covering 633.98 km. 83.481% within 2 m and 94.534% within 5 m of a model street axis. Name and class were not required for this proximity test. | [Coverage](reports/coverage.json) |
-| Building inventory | 19,293 consolidated footprints. 16,009 solids, 82.98% by count and 82.50% by summed plan area. 3,284 unresolved footprints plus the separate museum extension remain as inspection outlines. | [Fusion](reports/footprints.json) · [Solids](reports/structures.json) |
+| Building inventory | 19,293 consolidated footprints. 17,087 solids, 88.57% by count and 85.49% by summed plan area. 2,206 unresolved footprints plus the separate museum extension remain as inspection outlines. | [Fusion](reports/footprints.json) · [Base solids](reports/structures.json) · [Supplement](reports/infill.json) |
 | Canopy | 82,200 estimated sites. Only 176 of 5,141 municipal tree pins are within 5 m. The model misses street trees and includes uncertain older crowns. | [Forest](reports/forest.json) |
 
-The master uses an 8 m grid sampled from a 1 m DEM. The DEM was exported from the 0.5 m state source. Coverage refers to plan area, not native resolution everywhere. The LiDAR surface returns cover 27,142,334 of 92,722,494 city cells at 1 m, including 4,971,548 from five recent tiles. The other observed cells use decimated 2015 data.
+The master uses an 8 m grid sampled from a 1 m DEM. The DEM was exported from the 0.5 m state source. Coverage refers to plan area, not native resolution everywhere. The baseline LiDAR surface returns cover 27,142,334 of 92,722,494 city cells at 1 m, including 4,971,548 from five recent tiles. The other observed cells use decimated 2015 data. The [additional survey pass](docs/infill.md) samples unresolved buildings separately.
 
 | Reference | Eligible footprints | Overlap any merged footprint by ≥ 20% of smaller | Any positive overlap with solid | Solid intersection over union ≥ 50% |
 |---|---:|---:|---:|---:|
-| OSM | 17,053 | 17,053 | 14,511 | 14,499 |
-| Microsoft | 17,751 | 17,751 | 15,876 | 15,602 |
-| AGIO | 18,027 | 18,027 | 15,687 | 15,372 |
+| OSM | 17,053 | 17,053 | 15,428 | 15,413 |
+| Microsoft | 17,751 | 17,751 | 16,612 | 16,286 |
+| AGIO | 18,027 | 18,027 | 16,467 | 16,098 |
 
-The three inventories share source features. A match may be many-to-one. These numbers do not establish that every physical building is present. The [solid comparison](reports/coverage.json) uses the footprint associated with each emitted solid. The current GLB omits unresolved guide outlines. Neither model contains citywide geometric curbs, lane paint, sidewalks or verified widths. Ground photos carry much of this information visually. The master includes editable linework and roughness masks for 965 parsed width tags and 172 water areas.
+The three inventories share source features. A match may be many-to-one. These numbers do not establish that every physical building is present. The [solid comparison](reports/coverage.json) uses the footprint associated with each emitted solid. The current GLB omits unresolved guide outlines. Both models include [closed pavement sections](reports/paving.json), sidewalk edges and a [partial sample of raised road markings](reports/markings.json). Only 968 route widths come directly from source records. The remaining 11,108 use local median estimates. The master includes editable linework and roughness masks for 965 parsed width tags and 172 water areas.
 
 ## 2 · Position and height
 
@@ -53,17 +53,17 @@ Revisions included the surveyed plaza rim, fixed-height texture charts on the tw
 
 ## 4 · Technical review
 
-* [Blender file check](reports/master.json) opened the saved master with factory settings, loaded its two relative libraries, decoded 317 distinct image files and compared serialized vertices, triangles and face material indices with the build. All 33 cameras and five prototype references were present. The gallery was rendered with Cycles on CPU.
+* [Blender file check](reports/master.json) opened the saved master with factory settings, loaded its three relative libraries, decoded 317 distinct image files and compared serialized vertices, triangles and face material indices with the build. All 33 cameras and five prototype references were present. The gallery was rendered with Cycles on CPU.
 * [Master terrain](reports/mesh_ground8.json), [buildings](reports/mesh_structures.json), [street assets](reports/mesh_furniture.json) and the five crown prototypes passed directed-edge pairing, repeated-pair, nonzero triangle area and signed volume tests. The optional GIS wire guides are intentionally open. They are excluded from rendering.
 * [Wall probe results](reports/solid_controls.json) cover 796,157 locations. No tested wall base was above terrain. No wall top was buried at a tested point. The maximum deviation of the upper-quartile roof value from the stored design value was under 0.00004 m. This checks serialization only.
-* [Cross-object overlap](reports/overlap.json) found 49 solid pairs with positive plan overlap above 0.001 m², totaling 703.41 m², and 45 pairs with shared boundary lines. None of the overlapping pairs had nominal roof levels within 1 cm. Shared walls and intersections can still create artifacts. Absence of z-fighting, hidden self-intersections, floating subcomponents and all normal errors has not been proven.
-* [Optimized GLB](reports/realtime.json) passed schema, buffer, texture and instancing readback and a separate Trimesh import. All 316 embedded images decoded. Connected-solid checks include orientation. There are 1,243,592 stored triangles and 82,200 tree instances. The minimum tested base embedment was 0.349998 m. No sustained frame-rate benchmark was performed.
+* [Cross-object overlap](reports/overlap.json) found 49 solid pairs with positive plan overlap above 0.001 m², totaling 703.41 m², and 107 pairs with shared boundary lines. None of the overlapping pairs had nominal roof levels within 1 cm. Shared walls and intersections can still create artifacts. Absence of z-fighting, hidden self-intersections, floating subcomponents and all normal errors has not been proven.
+* [Optimized GLB](reports/realtime.json) passed schema, buffer, texture and instancing readback and a separate Trimesh import. All 316 embedded images decoded. Connected-solid checks include orientation. There are 3,443,836 stored triangles and 82,200 tree instances. The minimum tested base embedment was 0.349998 m. No sustained frame-rate benchmark was performed.
 
 ## 5 · Delivery
 
 See [progress](PROGRESS.md) and [blockers](BLOCKERS.md) for Git and fresh-checkout results. Local verification is distinct from remote publication.
 
-## 6 · Reproduction and opening
+## 6 · Original phase 10 reproduction and opening
 
 A separate working directory started with the processing scripts, dependency manifest, the DSM and EPT selections and a copy of the cached inputs. The offline build passed through the controls stage. The cross-object overlap test ran separately on this reconstruction. Results matched across the following checks.
 
@@ -81,6 +81,25 @@ The offline run did not repeat the online DEM comparison or all 33 final renders
 
 GitHub main matched the phase 10 commit `162945e` after the LFS transfer resumed. A separate GitHub clone passed Git and LFS checks, GLB validation, factory-startup Blender verification and a 544 × 340 downtown render.
 
-The [sandbox](sandbox/README.md) uses the same GLB. SHA-256 checks matched both the eight served pieces and the embedded single-file build against [the original report](reports/realtime.json). Its walking surface matched all 213,408 upward terrain triangle centers and the building projection agreed with 136,014 samples at GLB coordinate precision. The tests cover point queries. Trees and small street features have no collision geometry.
+The first [sandbox](sandbox/README.md) used the phase 10 GLB. SHA-256 checks matched both the eight served pieces and the embedded single-file build against the phase 10 report. Its walking surface matched all 213,408 upward terrain triangle centers and the building projection agreed with 136,014 samples at GLB coordinate precision. The tests cover point queries. Trees and small street features have no collision geometry.
 
 Chromium loaded the 30-destination menu and supported movement, height changes, reset, switching modes and jumping to the Walmart Museum and Crystal Bridges. The portable build was exercised as a single served HTML file on a 390 × 810 touch viewport. This browser restricts direct file navigation, so the test used a loopback server serving only that file. Actual phone hardware and local file policies may differ.
+
+
+## 8 · Volumetric update
+
+The [optimized readback](reports/realtime.json) counted 25,774 stored connected components. Every component had positive east, north and vertical span, positive signed volume, nonzero triangle area and exactly one oppositely oriented mate per edge. Expanding the trunk and crown components at the 82,200 tree positions produces [190,166 measured parts](reports/dimensions.csv). The [measurement notes](docs/volumes.md) explain the units and limits. The tests also sampled all 17,087 building bases. The minimum sampled embedment was 0.349998 m. The master and optimized [supplemental meshes](reports/depth.json) passed per-component extent, volume and edge checks.
+
+* All 12,076 selected route midpoints reached a pavement mesh at both grid spacings. Of those, 10,849 had the same material classification. Grade separation is incomplete. The [paving test](docs/paving.md) found 1,044 potential route-to-building overlaps before dissolving the strips, including driveway approaches.
+* The [water check](reports/water.json) found positive coverage of 172 mapped areas by 177 closed shells. The assumed 125 mm profile is a display surface. Lake depth is unknown.
+* The [paint and vehicle check](reports/markings.json) covers 1,670 crossing bars, 10 paver sections, 94 yellow segments and 51 parked vehicles near the square. Their components have real thickness. Placement and size are approximate.
+* A street-level review revealed a second inscription behind raised lettering. We corrected the below-grade texture coordinates and added four solid backing plates. The courthouse and Walmart Museum [detail audit](reports/facade_depth.json) now covers 583 parts. An updated browser check showed single inscriptions. The square walking camera was moved past the newly modeled parking row.
+* Browser checks loaded the city at desktop width and the single-file build at 390 × 810 with touch emulation. The viewer can enter walking mode at 1.68 m, fly, reset and jump to the museum, courthouse and Crystal Bridges. Estimated material thicknesses and procedural details do not establish survey accuracy.
+
+## 9 · Dimension inspector and gallery
+
+[The inspector test](sandbox/check_inspect.mjs) sampled 1,262 triangle hits on 676 distinct parts across all 17 landmark solids and all feature families, including street furniture, vehicles and instanced trees. All centers agreed within 0.000051 m and all axis spans within 0.000001 m of the saved CSV. The table has 190,166 unique keys. Every row has three positive dimensions and a positive volume. These tolerances check internal agreement at the table's rounding precision. They do not establish the real-world accuracy of the shape.
+
+In Chromium the [Walmart Museum selection](docs/sandbox.jpg) measured 25.90 × 28.86 × 15.81 m including the foundation. A street-level selection picked out the projecting canopy separately from the building and a parked vehicle. Touch emulation selected a close-up tree and dismissed the panel. The movement test waited for an updated height reading because software rendering can skip frames under load. Switching to Walk and Fly, dragging, keyboard movement and landmark jumps passed.
+
+[The packaging check](scripts/package_sandbox.py) recovered the same 80,374,472 bytes from 13 compressed parts in both versions. The SHA-256 value was `384a894d6d76a706f1553029e41cd4cdf37a141b1f8d0a0d325cc8ac1d77aeb0`. The ZIP passed CRC and payload comparison. Both builds have 30 aerial destinations. A separate browser test loaded all 33 regenerated views and their reference maps, stepped through each and checked horizontal layout at 1,360, 768, 390 and 320 pixels. The [updated visual observations](docs/observations.json) record remaining mismatches, particularly seasonal canopy density, the new campus and the unmodeled dome.

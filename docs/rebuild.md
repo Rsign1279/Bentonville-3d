@@ -19,19 +19,19 @@ For a fresh source build allow at least 12 GB free and start on a filesystem wit
 
 ## Reuse or regenerate textures
 
-The texture generator validates and reuses existing files in `master/tiles/`. In a normal checkout, fetch LFS files first with `git lfs pull`. To regenerate every tile, including the roughness masks after a source change, use a clean working directory with only the scripts, requirements and two selection manifests. This example runs from the repository root and keeps the published assets intact. It uses files from the current commit.
+The texture generator validates and reuses existing files in `master/tiles/`. In a normal checkout, fetch LFS files first with `git lfs pull`. To regenerate every tile, including the roughness masks after a source change, use a clean working directory with only the scripts, requirements and three selection manifests. This example runs from the repository root and keeps the published assets intact. It uses files from the current commit.
 
 ```bash
 mkdir -p .tmp
 build_dir=$(mktemp -d .tmp/rebuild.XXXXXXXX)
-git archive HEAD scripts requirements.txt reports/dsm.json reports/ept_nodes.json |
+git archive HEAD scripts requirements.txt reports/dsm.json reports/ept_nodes.json reports/infill.json |
     tar -x -C "$build_dir"
 export PYTHON="$PWD/.venv/bin/python"
 bash "$build_dir/scripts/rebuild.sh" --preflight
 bash "$build_dir/scripts/rebuild.sh"
 ```
 
-The output directories are relative to the selected copy. Open `master/Bentonville.blend` with `Relief.blend`, `Architecture.blend`, `tiles/` and `finishes/` still beside it. The single-file alternative is `realtime/Bentonville.glb`. See [real-time viewer requirements](realtime.md).
+The output directories are relative to the selected copy. Open `master/Bentonville.blend` with `Relief.blend`, `Architecture.blend`, `Streets.blend`, `tiles/` and `finishes/` still beside it. The single-file alternative is `realtime/Bentonville.glb`. See [real-time viewer requirements](realtime.md).
 
 ## Stages and checkpoints
 
@@ -45,7 +45,8 @@ Use `--from` and `--through` with the following names. Both endpoints are includ
 | `landmarks` | Apply [measured roof zones and facade artwork](landmarks.md), generate the full set of building solids and unresolved guides, audit the mesh and verify UV placement. |
 | `vegetation` | Build the [selected canopy observations](forest.md) and run exclusion, height, spacing and grounding tests. |
 | `materials` | Prepare aerial tiles, roughness masks, wall textures, five tree prototypes and camera poses. Check prototype meshes. |
-| `master` | Bake the Nishita sky, write the relief and architecture libraries, then link the master in a separate Blender process. |
+| `depth` | Generate solid paving, water, vehicle, marking and architectural meshes at both grid spacings, process the [additional point clouds](infill.md), update guide lines, split streets into a separate library and verify the solids. |
+| `master` | Bake the Nishita sky, write the relief, street and architecture libraries, then link the master in a separate Blender process. |
 | `realtime` | Assemble the GLB, validate it before publication in the working copy, then reopen the saved binary for a second check. |
 | `controls` | Register independent imagery, prepare reference sheets in `derived/`, and compare saved model geometry with [street, survey, roof and landmark controls](controls.md). |
 
@@ -58,7 +59,7 @@ bash scripts/rebuild.sh --offline --from controls
 
 ## Offline runs and reproducibility
 
-A clone excludes downloaded source datasets. For a complete offline rebuild, keep the full `raw/` directory from a successful source run, including its relative paths. Keep the Python environment and required executables available locally. Allow at least 8 GB free for reprocessing the cache and writing outputs. Resuming after the `sources` stage also requires earlier products in `derived/` and `reports/`.
+A clone excludes downloaded source datasets. For a complete offline rebuild, keep the full `raw/` directory from a successful source run, including its relative paths and the supplemental `raw/infill/` directory. The secondary preprocessing requires five GB free before transfers. Keep the Python environment and required executables available locally. Allow at least 8 GB free for reprocessing the cache and writing outputs. Resuming after the `sources` stage also requires earlier products in `derived/` and `reports/`.
 
 ```bash
 bash scripts/rebuild.sh --offline --preflight
@@ -67,7 +68,7 @@ bash scripts/rebuild.sh --offline
 
 Offline preflight checks the selected EPT and recent LAZ files, both canopy rasters, the dated PBF, both Microsoft downloads and representative entries in the other caches. Missing pages or image tiles can still be detected during processing. The driver blocks Python network requests on cache misses, disables PROJ network grids and starts Blender in offline mode. The separate comparison against a remotely served USGS DEM tile in `elevation_check.py` runs only in online mode. Local checks against the retained point clouds and control sheets still run.
 
-The driver uses [738 historical EPT nodes](../reports/ept_nodes.json) and the five newer tiles in the DSM manifest. Extra modern LAZ or reduced NPZ tiles can alter the mosaic. Keep other source selections in separate working copies. [Elevation notes](elevation.md) describe coverage and acquisition dates. The [imagery service](ortho.md), city GIS and Arkansas GIS endpoints can change. The OSM and Microsoft downloads carry explicit digest checks. A dated Geofabrik extract may expire. If a different regional extract is needed, place it under `raw/` and run `bash scripts/rebuild.sh --pbf raw/alternative.osm.pbf`. That option changes the OSM input, skips the original PBF digest constraint and may require updating landmark object IDs. Repeat all acceptance checks after a change.
+The driver uses [738 historical EPT nodes](../reports/ept_nodes.json) and the five newer tiles in the DSM manifest. The depth stage additionally uses the supplemental [selection manifest](../reports/infill.json). Extra modern LAZ or reduced NPZ tiles can alter the mosaic. Keep other source selections in separate working copies. [Elevation notes](elevation.md) describe coverage and acquisition dates. The [imagery service](ortho.md), city GIS and Arkansas GIS endpoints can change. The OSM and Microsoft downloads carry explicit digest checks. A dated Geofabrik extract may expire. If a different regional extract is needed, place it under `raw/` and run `bash scripts/rebuild.sh --pbf raw/alternative.osm.pbf`. That option changes the OSM input, skips the original PBF digest constraint and may require updating landmark object IDs. Repeat all acceptance checks after a change.
 
 A successful script exit means that the selected processing steps and their assertions ran. Review the control tables, acquisition dates, unresolved footprints, individual render comparisons and fresh-session checks before making any claim of geographic or visual accuracy. Output hashes may vary with source revisions, floating-point libraries, fonts and Blender serialization.
 
